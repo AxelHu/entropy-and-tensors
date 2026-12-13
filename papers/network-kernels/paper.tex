@@ -1,0 +1,401 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Elementary covers and the operational power of homomorphic network coding},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\DeclareMathOperator{\im}{im}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\cidx}[2]{[#1:#2]}
+\title{\vspace{-12mm}Elementary covers and the operational power\\
+of homomorphic network coding}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose the joint word of a deterministic network code with independent
+sources is uniform on a subgroup of the product of its alphabets, up to
+symbol bijections. On the same network a product of vector-linear codes
+over prime fields suffices. It keeps every source alphabet size and makes
+the support size on \emph{each set of links} a divisor of the original
+size. This answers the network-coding question in \cite[\S V]{K} in the
+ordinary source-demand model, even without block expansion.
+
+The proof constructs an elementary cover of any finite group. Its
+subgroup restrictions preserve all meets, never increase normal
+quotient costs and preserve every independent determining family.
+The method does not preserve all entropies or impose secrecy.
+On the Chan--Grant test networks we characterize admissibility by
+homomorphic codes and show that abelian representability of the
+prescribed entropy profile is not sufficient, even asymptotically.
+\end{abstract}
+
+\section{The question}
+
+Fix a finite directed acyclic network, independent uniform sources and
+a set of demands to recover source symbols. Each link symbol is a
+deterministic function of the symbols available at its tail. Multiple
+sources at a node, side information consisting of source symbols, and
+demands for several sources at one receiver are allowed. Individual link
+capacities are upper bounds on log alphabet sizes. There is no
+constraint on unused symbols, no secrecy requirement and no prescribed
+algebraic operation at any network node.
+
+An ordinary \emph{group-characterizable} tuple is obtained by observing
+a uniform member of a finite group through a list of coset partitions.
+For a \emph{homomorphic} tuple the subgroups are all normal. Equivalently,
+after a bijection on each support, the joint word is uniform on a subgroup
+of a product of groups: take the image of the tuple of quotient maps
+in one direction and the kernels of coordinate projections in the other.
+This definition applies to the entire tuple of sources and links. It
+does not demand that encoders specified on the full product of their
+input alphabets be homomorphisms. An \emph{abelian} tuple uses an abelian
+group. A \emph{mixed-linear} code is a product of independent vector-linear
+codes over possibly different finite fields, grouping the corresponding
+symbols at each source and link. Zero-dimensional symbols are allowed.
+
+\begin{thm}[Fixed network]\label{t:network}
+Every zero-error homomorphic network code has a mixed-linear replacement
+on the same instance, with the same source alphabet sizes. For every
+subtuple of sources and links its new support size divides the original
+support size. All the local maps of the replacement can be made linear
+within each factor on the full product of the incoming spaces.
+\end{thm}
+
+Consequently the homomorphic, abelian and mixed-linear regions of
+source rates and link capacities coincide, both one-shot and
+asymptotically. This is the network question posed at the end of
+\cite[\S V]{K}, with the independent-source conventions of \cite{CG}.
+By contrast the entropy cones are strictly nested
+\cite{RG,K}. The point is that some link supports may shrink.
+Nothing here applies to arbitrary nonnormal subgroups, to prescribed
+computations at the sinks, or to the separate question about perfect
+secret sharing.
+
+There is an important precedent for the conclusion: Connelly and Zeger
+\cite[Theorems 4.1--4.2]{CZ} compare linear rates over modules and rings
+with rates over fields. A single underlying module alphabet, with
+local maps given by its scalar actions, is not assumed here. Link
+groups may vary, source groups need not be abelian and the local table
+need only be defined consistently on feasible inputs. The proof below
+acts directly on the finite group of words, preserving exact source
+sizes and controlling all joint costs at once.
+
+\section{Elementary covers}
+
+Write $\calN(G)$ for the lattice of normal subgroups of a finite group
+$G$. Call a finite list $U_i\le G$ an \emph{elementary cover} if the $U_i$
+are elementary abelian, possibly of different characteristics, and
+\begin{equation}\label{eq:cover}
+ \prod_i |U_i|=|G|,
+ \qquad
+ |N|\ \bigm|\ \prod_i |N\cap U_i|
+ \quad (N\in\calN(G)).
+\end{equation}
+Repetitions are allowed; a cover need not cover $G$ as a set. By
+cancellation the second condition says
+\begin{equation}\label{eq:cost}
+ \prod_i \cidx{U_i}{N\cap U_i}\ \bigm|\ \cidx GN .
+\end{equation}
+
+\begin{lem}[Central peeling]\label{l:peel}
+If a finite $p$-group $P$ is not elementary abelian, there is a nonzero
+endomorphism $f$ of $P$ with nontrivial kernel, such that
+$f(N)\le N$ for every $N\trianglelefteq P$.
+\end{lem}
+\begin{proof}
+If $P$ is abelian use $f(x)=x^p$: this is nonzero by hypothesis and
+kills an element of order $p$. Otherwise choose $a\notin Z(P)$ central
+modulo $Z(P)$, using the nontrivial center of $P/Z(P)$. Then
+\[
+       f(x)=[a,x]=axa^{-1}x^{-1}\in Z(P).
+\]
+The identity $[a,xy]=[a,x]\,x[a,y]x^{-1}$ makes $f$ a homomorphism.
+It is nonzero since $a$ is noncentral, kills $a$, and maps every normal
+subgroup into itself.
+\end{proof}
+
+\begin{thm}\label{t:cover}
+Every finite group has an elementary cover.
+\end{thm}
+\begin{proof}
+First work in a $p$-group $P$ and induct on its order. If $P$ is
+elementary abelian take $P$ itself. Otherwise let
+$K=\ker f$ and $I=\im f$ from Lemma~\ref{l:peel}. These are proper
+subgroups and $|P|=|K|\,|I|$. For every normal $N$,
+\[
+       |N|=|N\cap K|\,|f(N)|
+          \ \bigm|\ |N\cap K|\,|N\cap I|.
+\]
+Both intersections are normal in their respective groups. Concatenate
+the covers obtained by induction for $K$ and $I$.
+
+For general $G$, choose a Sylow $p$-subgroup $P_p$ for each prime divisor
+of $|G|$. For every normal $N$, $P_p\cap N$ is Sylow in $N$:
+the index $\cidx N{P_p\cap N}=\cidx {NP_p}{P_p}$ is prime to $p$.
+Thus $|N|=\prod_p |N\cap P_p|$. Concatenating the covers of all $P_p$
+gives \eqref{eq:cover}. The empty product handles the trivial group.
+\end{proof}
+
+In categorical terms regard $\calN(G)$ as a poset category. The functor
+\[
+   N\longmapsto (N\cap U_i)_i
+   \quad\text{to}\quad\prod_i\operatorname{Sub}_{\F_{p_i}}(U_i)
+\]
+preserves all limits, including the empty meet. It need not reflect the
+order and need not preserve joins. It preserves the bottom and the total volume. Normality is
+needed for the divisibility, not the meet identity. There are at most
+$\log_2|G|$ nontrivial layers, irrespective of the number of observations.
+
+\section{A reduction of every dependency at once}
+
+For an observation kernel $N\trianglelefteq G$ the symbol is $gN$. A
+family $(B_j)$ of normal kernels is a \emph{basis} if the map
+$G\longrightarrow\prod_j G/B_j$ is bijective. In other words
+\[
+               \bigcap_j B_j=1,\qquad
+               \prod_j\cidx G{B_j}=|G|.
+\]
+For a list $(N_j)$, the tuple of symbols determines $gT$ exactly when
+$\bigcap_jN_j\le T$: compare the identity with every word in its fibre
+for necessity, and translate for sufficiency. Its support size is
+$\cidx G{\bigcap_jN_j}$.
+
+\begin{prop}\label{p:basis}
+An elementary cover replaces $G$ by a product of prime-field vector
+spaces $U_i$ with independent uniform inputs $u_i$, and each observation
+by the list
+\[
+                \big(u_i+(N\cap U_i)\big)_i .
+\]
+This replacement satisfies simultaneously:
+\begin{enumerate}
+\item Every functional dependency holds in each factor.
+\item Every joint support size divides the old one.
+\item Every basis remains a basis in each factor, with each member's
+total alphabet size unchanged.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Intersection with $U_i$ preserves every intersection and inclusion.
+Apply \eqref{eq:cost} to the joint kernel for the second assertion.
+For the third, let
+$d_{ij}=\cidx{U_i}{B_j\cap U_i}$. Each row represents an injection
+from $U_i$ to the product of its basis alphabets, so
+$\prod_jd_{ij}\ge|U_i|$. Each column has $\prod_i d_{ij}\le\cidx G{B_j}$.
+But
+\[
+             |G|=\prod_i|U_i|
+                \ \le\ \prod_{i,j}d_{ij}
+                \ \le\ \prod_j\cidx G{B_j}=|G|.
+\]
+All individual inequalities are equalities since all factors are
+positive. This reasoning works without choosing a distinguished basis
+in the construction of the cover.
+\end{proof}
+
+In particular every normal subgroup with a normal complement retains
+its cost. Any normal quotient participating in such a pair is a member
+of a two-element basis. The same holds for the joint kernel of any
+subset of a basis, by grouping symbols.
+
+\begin{proof}[Proof of Theorem~\ref{t:network}]
+Take $G$ to be the actual group of joint words after coordinate
+bijections. This removes any redundant ambient kernel. Its source
+kernels form a basis: independence realizes the entire source product
+and determinism on the acyclic graph gives a unique word for each
+source tuple. Apply Proposition~\ref{p:basis}.
+
+For clarity, work in one factor $V=U_i$ over $k=\F_{p_i}$. Let
+$D_j\le V$ be the input kernels at a node and $E\le V$ the kernel of
+a desired output. Define
+\[
+  f:V\to\prod_j V/D_j,\quad v\mapsto (v+D_j)_j,\qquad
+  g:V\to V/E,\quad v\mapsto v+E.
+\]
+The dependency is $\ker f\le\ker g$. The linear map $f(v)\mapsto g(v)$
+on $\im f$ therefore extends by a complement to the full input space.
+This includes every decoding dependency at the sinks. Since the
+source product is bijective in each factor, each tuple of new source
+values comes from exactly one tuple of factor words. Topological
+induction gives precisely their intended symbols at every link.
+If the original source labels are fixed as sets, choose one bijection
+per source to its new alphabet and invert that bijection at demand
+nodes. The assertion concerns the new code and the sizes, not equality
+of its local tables with the old ones.
+\end{proof}
+
+\begin{cor}\label{c:regions}
+For any fixed instance under the stated conventions, the one-shot
+rate--capacity regions of mixed-linear, abelian and homomorphic codes
+are equal. Their asymptotic zero-error and vanishing-error regions also
+coincide.
+\end{cor}
+\begin{proof}
+The containments in the easy direction are literal. For the other
+direction Theorem~\ref{t:network} replaces each finite zero-error code.
+In a homomorphic code, conditioning on feasible incoming symbols gives
+a uniform coset of the incoming joint kernel. Under any demanded
+projection this is uniform on a translate of a fixed subgroup. Unless
+the demand is determined exactly, success probability is at most
+$1/2$, even for a randomized decoder. Thus a vanishing-error sequence
+permits exact decoding on every sufficiently late block. Passing to
+normalized limits proves the claim; if needed, take a subsequence for
+the normalized link costs, which remain bounded.
+\end{proof}
+
+\begin{cor}[Prime budgets]\label{c:budgets}
+Give source $s$ a prescribed positive integer size $a_s$ and link $e$
+a positive integer budget $b_e$. A zero-error homomorphic solution
+exists if and only if one can choose nonnegative integers $n_{e,p}$
+over the primes dividing $\prod_s a_s$ such that
+\[
+ \prod_p p^{n_{e,p}}\le b_e\quad\text{for all }e,
+ \qquad
+ \big((v_p(a_s))_s,(n_{e,p})_e\big)
+ \text{ is feasible over }\F_p\quad\text{for all }p .
+\]
+Field feasibility here means vector-linear feasibility with source
+dimensions and link dimension budgets as specified.
+\end{cor}
+\begin{proof}
+In the replacement, group all layers of equal characteristic. Their
+dimensions add and no prime outside the source product occurs.
+Uniqueness of prime factorization fixes the source dimensions. Use
+actual image dimensions on the links. Conversely take the product of
+the specified field codes, concentrating each symbol on its image.
+\end{proof}
+
+For example, a linear solution using $k_s$ symbols of a common finite
+module alphabet $M$ at each source and $n_e$ on each link gives, for
+every $p\mid |M|$, a solution over $\F_p$ of dimensions
+$k_s v_p(|M|)$ and $n_e v_p(|M|)$, padding unused coordinates if
+necessary. Indeed the additive-group support size on link $e$ divides
+$|M|^{n_e}$, so the divisibility conclusion, not just the ordinary
+budget inequality, gives this bound. This is a direct version of the
+field transfer in \cite[Theorem 4.1]{CZ}. In general the prime
+budgets need not be proportional to a single vector of rates.
+
+\begin{ex}[Why join constraints matter]\label{e:secrecy}
+Let $(x,y)$ be uniform on $\Z/4\Z\times\Z/2\Z$, and observe $y$ and
+$(x\bmod 2)+y$. These are independent bits. The squaring step, written
+additively, uses $\ker(2)$ and $\im(2)$. In both subgroups $x$ is even.
+The new observations agree and only the kernel layer supplies a
+nonconstant bit. Their joint size drops from four to two; the old
+kernels generated the group but their restrictions no longer generate
+the first layer. In particular this method is not a privacy argument.
+\end{ex}
+
+\begin{ex}[Feasible inputs versus all inputs]
+The distinction before Theorem~\ref{t:network} cannot simply be removed
+by extending old homomorphisms. In \cite[Lemma 2]{WLE}, the extension
+statement as written in the cited preprint would apply to
+\[
+           2(\Z/4\Z)\longrightarrow \Z/2\Z,\qquad 2\longmapsto 1 .
+\]
+No homomorphism on $\Z/4\Z$ extending it exists, since
+$2\varphi(1)=0$. A set of coset representatives does not in general
+supply a subgroup complement. Our extension is made \emph{after}
+passing to vector spaces and does not require that statement.
+\end{ex}
+
+\section{The Chan--Grant test}
+
+Let $\calL_p$ denote exact entropy profiles of linear observations over
+$\F_p$ (in bits), and $\calM$ the additive monoid of finite sums of
+such profiles, allowing different primes. Restriction of scalars covers
+all finite fields. Write $\overline{\operatorname{cone}}(\calM)$ for
+the closed conic hull. We use the test network $\mathcal G^\dagger$
+and its linear prescription $T(h)$ from \cite[Fig.~2]{CG} on the
+domain of their duality theorems.
+
+\begin{cor}\label{c:test}
+The tuple $T(h)$ admits a one-shot homomorphic solution if and only
+if $h\in\calM$. It admits an asymptotic homomorphic solution, even
+allowing vanishing error, if and only if
+$h\in\overline{\operatorname{cone}}(\calM)$. Both statements also
+hold with abelian codes in place of homomorphic codes.
+\end{cor}
+\begin{proof}
+For necessity use Corollary~\ref{c:regions} and the extraction in
+\cite[Theorems 1--2]{CG}: in any one-shot solution the distinguished
+links $V_1,\ldots,V_n$ have precisely the profile $h$, and in the
+asymptotic setting their normalized profiles converge to $h$.
+These steps use information inequalities and decoding, not a common
+field. Under mixed-linear coding those link profiles belong to
+$\calM$ before normalization. For sufficiency use the linear
+realization of \cite[Theorem 3]{CG} separately for each summand, then
+take independent products. $T$ is linear, so capacities and rates add.
+Approximate conic combinations by positive scalings of finite sums
+and use closure for the asymptotic assertion.
+\end{proof}
+
+The abelian necessity statement just before Lemma~9 of \cite{CG}
+therefore does not have a converse with abelian representability alone.
+For example, with $a,b,c$ independent uniform in $\Z/4\Z$, let $h$
+be the entropy profile of
+\[
+    a,\ b,\ c,\ a+b,\ a+c,\ b+c,\ a+b+c,\ (a-b,2c).
+\]
+The last pair is one variable. This profile is abelian and hence
+quasi-uniform, so $T(h)$ is admissible by unrestricted coding
+\cite[Theorem 1]{CG}. It lies outside
+$\overline{\operatorname{cone}}(\calM)$ by the field-independent
+inequality in \cite{RG}. Thus even asymptotic homomorphic coding fails
+on this tuple. This application requires the entropy separation, not
+just a failure to match the ranks of one proposed representation.
+
+\section{Formal verification}
+
+The companion Lean 4 source uses Mathlib. Its entry point is
+\texttt{NetworkKernels.lean}; the declarations are in the
+\texttt{NetworkKernels} namespace.
+\begin{itemize}\raggedright
+\item \texttt{peel}, \texttt{primary}, \texttt{elementary\_cover}:
+the endomorphisms and cover, including the divisibility for every normal
+subgroup.
+\item \texttt{Cover.preserve}, \texttt{represent}: the squeeze for all
+bases, transport to prime-field subspaces, meet preservation and costs.
+\item \texttt{Representation.source}, \texttt{Representation.encoder},
+\texttt{Representation.joint}: bijective source tuples, linear maps on
+full input products and joint divisibility.
+\end{itemize}
+This checks the simultaneous kernel theorem and the construction of
+each linear map. The interpretation on a directed acyclic graph, prime budgets, the
+probabilistic and limiting arguments and the use of the Chan--Grant
+duality are in the text and are not Lean claims. The inequality for
+the eight-variable example has its own formalization in \cite{RG}.
+
+\begin{thebibliography}{9}
+\bibitem{CG} T. Chan and A. Grant, \emph{Dualities between entropy
+functions and network codes}, \href{https://arxiv.org/abs/0708.4328}{arXiv:0708.4328}.
+\bibitem{CZ} J. Connelly and K. Zeger, \emph{Capacity and achievable
+rate regions for linear network coding over ring alphabets},
+\href{https://arxiv.org/abs/1706.01152v2}{arXiv:1706.01152v2}.
+\bibitem{K} S. Khazaei, \emph{Separating abelian and homomorphic entropy
+cones}, \href{https://arxiv.org/abs/2608.09543}{arXiv:2608.09543} (2026).
+\bibitem{WLE} F. Wei, M. Langberg and M. Effros,
+\emph{Towards an operational definition of group network codes},
+\href{https://arxiv.org/abs/2002.00781v1}{arXiv:2002.00781v1} (2020).
+\bibitem{RG} AxelHu, with Dot, \emph{A rank test for torsion and the
+gap between abelian and mixed-linear entropy},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/rank-gap}{companion
+preprint and Lean certificate} (2026).
+\end{thebibliography}
+\end{document}

@@ -103,6 +103,39 @@ sharing, uniqueness of indecomposable factors, and the spectral, loop and
 cone arguments are proved in the paper,
 not part of the Lean claims. In particular the spectral arguments use the cited preprints.
 
+## Elementary covers and the operational power of homomorphic network coding
+
+[Paper (PDF)](papers/network-kernels/paper.pdf) · [LaTeX source](papers/network-kernels/paper.tex) · [Lean entry point](NetworkKernels.lean)
+
+Fix an acyclic network with independent sources and ordinary source
+demands. If its full source-and-link table is a subgroup up to symbol
+bijections, a product of vector-linear codes over prime fields suffices.
+It keeps **every source alphabet size**. The support size on every
+collection of links becomes a divisor of its original size.
+
+This addresses the network question at the end of
+[Khazaei, §V](https://arxiv.org/abs/2608.09543). The homomorphic,
+abelian and mixed-linear rate–capacity regions coincide, despite strict
+separations of entropy cones. On the
+[Chan–Grant networks](https://arxiv.org/abs/0708.4328), being an abelian
+entropy profile does not by itself suffice for an abelian network
+solution: the eight-observer example above gives a counterexample even
+asymptotically. The reduction **does not** preserve general privacy
+constraints or apply to arbitrary nonnormal cosets.
+
+### What Lean verifies
+
+All names below are in the `NetworkKernels` namespace.
+
+| Declaration | Statement |
+| --- | --- |
+| [`elementary_cover`](NetworkKernels/Cover.lean) | A simultaneous divisibility theorem for the normal subgroup lattice of any finite group. |
+| [`represent`](NetworkKernels/Representation.lean) | Prime-field kernels retaining all dependencies and all independent determining families. |
+| [`Representation.source`, `Representation.encoder`, `Representation.joint`](NetworkKernels/Mixed.lean) | Bijective source coordinates of the required sizes, full-domain linear maps and all joint support divisibilities. |
+
+Graph induction, limiting and probability arguments, prime budgets and
+the application of the Chan–Grant duality are given in the paper.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -110,9 +143,10 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes
+lake build RankGap NormalCodes NetworkKernels
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
+lake env leanchecker -v NetworkKernels
 ```
 
 The main theorems were checked with the standard axioms

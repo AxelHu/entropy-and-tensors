@@ -1,6 +1,6 @@
 name = "EntropyAndTensors"
 version = "0.1.0"
-defaultTargets = ["RankGap", "NormalCodes"]
+defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "RankGap"
 
 [[lean_lib]]
 name = "NormalCodes"
+
+[[lean_lib]]
+name = "NetworkKernels"
