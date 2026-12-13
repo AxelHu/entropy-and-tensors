@@ -136,6 +136,46 @@ All names below are in the `NetworkKernels` namespace.
 Graph induction, limiting and probability arguments, prime budgets and
 the application of the Chan–Grant duality are given in the paper.
 
+## Forcing entropy profiles by perfect secret sharing
+
+[Paper (PDF)](papers/secret-forcing/paper.pdf) · [LaTeX source](papers/secret-forcing/paper.tex) · [Lean entry point](SecretForcing.lean)
+
+Keeping the same access structure, can a mixed-linear scheme always
+match the individual share costs of an abelian scheme? Can abelian
+schemes always match homomorphic schemes? **No to both.** These are
+the two questions in [Jafari and Khazaei, Problem 6.4 (ePrint)](https://eprint.iacr.org/2019/575).
+This also answers the fixed-access question in
+[Khazaei, §V](https://arxiv.org/abs/2608.09543).
+
+Two reductions explain why. Access decisions and individual upper
+bounds can force the **entire** entropy profile of specified normal
+quotients of a finite p-group. A tournament of auxiliary shares then
+turns many individual bounds into a single maximum. With a one-bit secret:
+
+- 30 participants suffice for a contribution-vector separation of
+  abelian from mixed-linear schemes. For 53 participants the maximum
+  information ratio can be 2 for an abelian scheme, versus **at least
+  2 + 1/3750** for mixed-linear schemes.
+- Applying the same reductions to Khazaei's 16-variable example gives
+  strict homomorphic advantages over abelian schemes for both criteria.
+  The bounds on the numbers of participants are 1,376 and 34,012
+  respectively, not claimed minimal.
+
+### What Lean verifies
+
+Names below are in the `SecretForcing` namespace.
+
+| Declarations | Statement |
+| --- | --- |
+| [`Tower.force`](SecretForcing/Tower.lean), [`Tower.joint`](SecretForcing/Transfer.lean) | Conditional increments from access and caps, with quantitative error bounds. |
+| [`Group.realizes`, `Group.profile`, `Group.transfer`, `Group.rigid`](SecretForcing/Normal.lean) | Normal kernels on a finite p-group times a prime-order dealer, and the forcing theorem on arbitrary lists of normal quotients. |
+| [`contribution_gap`, `Amp.separation53`](SecretForcing/Result.lean) | The two explicit gaps against the closed cone of mixtures over division rings, including the finite access and cost checks for the one-bit construction. |
+
+The group statements use kernel indices, with the same elementary
+uniform-coset interpretation as above. The general tournament beyond the
+three-cycle, removal of unused nodes, the nonnormal variant and the use
+of Khazaei's external witness and inequality are in the paper, not Lean.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -143,20 +183,22 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels
+lake build RankGap NormalCodes NetworkKernels SecretForcing
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
+lake env leanchecker -v SecretForcing
 ```
 
 The main theorems were checked with the standard axioms
 `propext`, `Classical.choice`, and `Quot.sound`.
-For independent exact arithmetic checks of the first paper, run with Python 3.10 or newer
+For independent exact arithmetic checks of the first and fourth papers, run with Python 3.10 or newer
 (no dependencies):
 
 ```sh
 python3 tools/check_rank_gap.py
 python3 tools/check_frames.py
+python3 tools/check_secret.py
 ```
 
 The first script checks every one of the 256 projections. The exceptional
@@ -164,5 +206,7 @@ subset is `GH`: its entropy is 4 bits, whereas the corresponding ranks over
 the rationals and the binary field sum to 5. That discrepancy by itself
 does not establish separation; the universal inequality is essential.
 The second script checks 460 binary frames and 108 prime-power examples.
+The third checks all 491,520 conditional access digits for the 15 ordinary
+shares, the packet weights, and every step of the three-cycle helper sequence.
 
 License: [MIT](LICENSE).
