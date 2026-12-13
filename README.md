@@ -280,6 +280,43 @@ lemmas include [`unitSpan`](OddCyclic/Span.lean), [`affineCard`](OddCyclic/Affin
 [the defect comparison](OddCyclic/Comparison.lean). This target reuses
 only the elementary order-counting and score modules of `ClassThree`.
 
+## Local triangles and the entries of Ingleton offenders
+
+[Paper (PDF)](papers/local-triple/paper.pdf) · [LaTeX source](papers/local-triple/paper.tex) · [Lean entry point](LocalTriple.lean)
+
+**Neither of the first two entries of an Ingleton offender can be
+abelian.** This answers part (iii) of the concluding questions in
+[Craven's journal article](https://doi.org/10.1007/s00013-026-02308-0).
+In fact no two of the three intersections inside the first entry can
+permute as subgroups. A quantitative version counts product-one triples.
+
+The third and fourth roles admit a **complete classification**.
+A finite group can appear in the third position of an offender in
+some finite ambient group precisely when it is **not** on this list:
+
+- the trivial group or a cyclic group of prime-power order;
+- the Klein four-group or the quaternion group of order eight;
+- either group of order six.
+
+The construction uses two coset spaces and one transposition. In
+particular, this is not an answer to the odd-order or nilpotent
+**ambient** group questions. The journal article already records
+a cyclic third entry of order ten in S₁₁; the family here starts in S₇.
+
+### What Lean verifies
+
+The first-entry test is in [Main](LocalTriple/Main.lean), using
+[a lift](LocalTriple/Lift.lean) and [a fiber count](LocalTriple/Fiber.lean).
+The classification is proved both as a [subgroup lattice and
+factorization criterion](LocalTriple/Classification.lean) and as
+[the list of exceptions](LocalTriple/List.lean). The latter uses
+orders four and six, and order eight with at most one subgroup of order
+two, not the names of the small groups. The formalization includes
+the general [permutation construction](LocalTriple/Realize.lean)
+and the [cyclic family](LocalTriple/Cyclic.lean).
+The asymptotic first-entry construction and connection to
+the triple product property are proved only in the paper.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -287,7 +324,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -295,6 +332,7 @@ lake env leanchecker -v SecretForcing
 lake env leanchecker -v GuardedDuality
 lake env leanchecker -v ClassThree
 lake env leanchecker -v OddCyclic
+lake env leanchecker -v LocalTriple
 ```
 
 The main theorems were checked with the standard axioms

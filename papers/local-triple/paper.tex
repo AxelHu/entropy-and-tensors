@@ -1,0 +1,436 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Local triangles and the entries of Ingleton offenders},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\idx}[2]{[#1:#2]}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\tri}{\tau}
+\title{\vspace{-11mm}Local triangles and the entries\\of Ingleton offenders}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source files and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can the first subgroup of an Ingleton offender be abelian? No:
+three intersections inside it must have fewer product-one triples
+than predicted by uniform density. This resolves a question of
+Craven. We also classify exactly which finite groups can occupy
+the third position. The exceptions are the trivial group, cyclic
+groups of prime-power order, the Klein four-group, the quaternion
+group of order eight, and both groups of order six.
+The construction uses two coset spaces and one transposition.
+The exclusions use a rectangle of orbits in the coset space
+of the fourth subgroup. The main results are formalized in Lean.
+\end{abstract}
+
+\section{Two different roles}
+
+Let $H_1=A,H_2=B,H_3=C,H_4=D$ be subgroups of a finite group
+$G$. Write $H_I=\bigcap_{i\in I}H_i$ and abbreviate
+\[
+ X=H_{12},\quad Y=H_{13},\quad P=H_{14},\quad
+ Z=H_{23},\quad Q=H_{24},\quad M=H_{34},\quad T=H_{123},\quad U=H_{124}.
+\]
+The group form of Ingleton's inequality is $R\le 1$, where
+\begin{equation}\label{eq:R}
+ R=\frac{|X|\,|Y|\,|P|\,|Z|\,|Q|}{|A|\,|B|\,|M|\,|T|\,|U|}.
+\end{equation}
+An \emph{offender} is a quadruple with $R>1$. The two interchanges
+$A\leftrightarrow B$ and $C\leftrightarrow D$ preserve $R$,
+but the first and third entries play quite different roles.
+
+Craven \cite{Cr} excludes cyclic first entries and asks in the
+concluding questions, part (iii), whether the first entry can be
+abelian. For the third position, the journal version already records
+a cyclic example of order ten in $S_{11}$ and the prime-power
+obstruction for cyclic groups. We prove the following.
+
+\begin{thm}\label{th:first}
+In an offender, no two of $X,Y,P$ permute as subgroups of $A$.
+In fact, if $\tri(X,Y,P)$ is the number of triples in $X\times Y\times P$
+whose product is $1$, then
+\[
+ R\,\frac{|A|\,\tri(X,Y,P)}{|X|\,|Y|\,|P|}\ \le\ 1.
+\]
+In particular neither $A$ nor $B$ can be abelian.
+\end{thm}
+
+This test examines just three subgroups \emph{inside} the first
+entry. For the third entry we can go further: there is a criterion
+depending only on its isomorphism type, with no ambient group given.
+
+\newpage
+\begin{thm}\label{th:third}
+For a finite group $K$, the following are equivalent.
+\begin{enumerate}
+\item Some offender in some finite group has $C\cong K$.
+\item $|K|\ne 6$ and $K$ has two incomparable subgroups
+that do not both have index two in $K$.
+\item Some $J\le K$ factors as $J=Y_0 Z_0$ with subgroups $Y_0,Z_0$
+of respective indices $n,l$ in $J$ such that
+\begin{equation}\label{eq:wide}
+ (l+1)(n+1)<2ln,\qquad\text{equivalently}\qquad(l-1)(n-1)>2.
+\end{equation}
+\item $K$ is not trivial, cyclic of prime-power order, the Klein
+four-group, the quaternion group of order eight, or a group of order six.
+\end{enumerate}
+\end{thm}
+
+This is about \emph{entries}, not ambient groups. For example $C_3^2$
+can occur in the third position even though an abelian ambient group
+cannot violate Ingleton. We do not require the ambient group or
+quadruple to be minimal.
+
+\section{Local triangles}
+
+For three subgroups $I,J,L$, the count $\tri(I,J,L)$ is symmetric:
+cyclically rotate the three entries, or invert and reverse them.
+Equivalently it counts the pairs
+\[
+ (j,l)\in J\times L,\qquad jl^{-1}\in I.
+\]
+For any fixed $i\in I$, the nonempty fiber of $jl^{-1}=i$ is a
+torsor for $J\cap L$ by simultaneous right multiplication. Thus
+\begin{equation}\label{eq:count}
+ \tri(I,J,L)=|I\cap JL|\,|J\cap L|\le |I|\,|J\cap L|.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:first}]
+Map a pair $(y,p)$ counted by $\tri(X,Y,P)$ and arbitrary
+$(z,q)\in Z\times Q$ to $(zy,qp)$. These belong to $C,D$, respectively,
+and $zyp^{-1}q^{-1}\in B$. For a fixed output, comparing with the
+first preimage $(y_0,p_0,z_0,q_0)$ gives
+\[
+ z_0^{-1}z=y_0y^{-1}\in T,\qquad q_0^{-1}q=p_0p^{-1}\in U.
+\]
+These two differences determine the preimage. Hence
+\[
+ \tri(X,Y,P)|Z|\,|Q|
+ \ \le\ \tri(B,C,D)|T|\,|U|
+ \ \le\ |B|\,|M|\,|T|\,|U|.
+\]
+This is the quantitative claim after cancellation.
+
+If $Y$ and $P$ permute then $L=YP$ is a subgroup of $A$ and
+$|X|\,|L|\le |A|\,|X\cap L|$ by counting $XL$ inside $A$.
+Multiplying by $|Y\cap P|$ and using \eqref{eq:count} gives
+$|X|\,|Y|\,|P|\le |A|\,\tri(X,Y,P)$. By symmetry the same holds
+for either other pair. In an abelian group all pairs permute.
+\end{proof}
+
+\subsection*{A converse in the one-point case}
+
+There is a connection with group-theoretic matrix multiplication.
+For any finite $A$ and subgroups $X,Y,P\le A$, consider the left
+action on $A/X$. Put $o=X$, $L=Yo$, $N=Po$ and
+$k=[A:X],\,l=|L|,\,m=|N|,\,t=|L\cap N|$.
+Counting inverse cosets $y^{-1}o=p^{-1}o$ gives
+\[
+ \frac{|A|\,\tri(X,Y,P)}{|X|\,|Y|\,|P|}=\frac{kt}{lm}.
+\]
+When $t=1$ the reciprocal is attainable as a limit.
+
+\begin{prop}\label{prop:tpp}
+If $L\cap N=\{o\}$ there are quadruples with first entry isomorphic
+to $A$ and $R\to lm/k$. In particular, any subgroup triple with the
+triple product property of Cohn and Umans \cite{CU} and
+$|X|\,|Y|\,|P|>|A|$ yields a first entry of an offender.
+\end{prop}
+\begin{proof}
+Pad the left action to $s\ge k$ points by adding fixed points.
+Embed $A$ as its graph in $G=A\times S_s$. Take $B,C,D$
+to be the full preimages under the second projection of the
+stabilizer of $o$ and the setwise stabilizers of $L,N$, respectively.
+Then $H_{12}\cong X$. Even if $H_{13}$ contains more than the copy
+of $Y$, its orbit at $o$ is exactly $L$, so
+$[H_{13}:H_{123}]=l$; likewise $[H_{14}:H_{124}]=m$.
+The order of $C\cap D$ is $|A|(l-1)!(m-1)!(s-l-m+1)!$.
+Substituting in \eqref{eq:R} gives
+\[
+ R=\frac{lm}{k}\frac{(s-l)!(s-m)!}{(s-1)!(s-l-m+1)!}
+ \ \longrightarrow\ \frac{lm}{k}.
+\]
+The subgroup triple product property means $\tri(X,Y,P)=1$.
+Then the pairwise intersections are trivial, $t=1$, and
+$lm/k=|X|\,|Y|\,|P|/|A|$.
+\end{proof}
+
+Thus the supremum of $R$ with first entry $A$ is at least the
+subgroup TPP ratio $\rho_0(A)$ (as in \cite{Mu}) and at most
+the maximum of $|X|\,|Y|\,|P|/(|A|\,\tri(X,Y,P))$ over all triples
+of subgroups of $A$. The upper bound permits a number of triangles
+greater than one.
+
+More generally suppose that a homomorphism $Y\to E$ to an elementary
+abelian $p$-group kills $Y\cap X$, and that its kernel has orbit at
+$o$ meeting $N$ only in $o$. On $d$ copies of the action, the
+$t^d$ overlap points give at most $t^d$ words in $E^d$, well defined
+since the homomorphism kills $Y\cap X$. Only the base point maps
+to zero. A random linear map $E^d\to\mathbb F_p^{\lceil d\log_p t\rceil}$
+kills in expectation at most $(t^d-1)p^{-\lceil d\log_p t\rceil}<1$
+distinct nonzero words on this list. Choose a map killing none, and
+restrict $Y^d$ to the kernel of the composite. Its orbit has size at
+least $l^d/(p t^d)$ and meets $N^d$ in just the base point. By
+Proposition~\ref{prop:tpp} a density $kt/(lm)<1$ in this situation
+makes $A^d$ a possible first entry for every sufficiently large $d$.
+This includes elementary abelian $Y$, by taking $E=Y/(Y\cap X)$.
+
+\section{A rectangle in the fourth coset space}
+
+Work in the left $G$-set $G/D$, with base point $o=D$. Write
+\[
+ I=Ao,\quad J'=Bo,\quad F=Co,\qquad
+ r=|I|,\quad s=|J'|,\quad k=|F|,\quad x=|Xo|.
+\]
+Here $x\le\min(r,s)$, and we do not assume $Xo=I\cap J'$.
+By orbit-stabilizer,
+\begin{equation}\label{eq:chart}
+ R=\frac{x\,|Y|\,|Z|}{rs\,|M|\,|T|}
+ \ \le\ \frac{xk}{rs}
+\end{equation}
+since $|Y|\,|Z|/|T|=|YZ|\le |C|$.
+In an offender $x<r,s$: for example $x=r$ would give
+$A=XP$, contradicting Theorem~\ref{th:first}. Also $Y,Z$ are
+incomparable, since $Y\le Z$ implies $Y\le X$ and $Z\le Y$
+implies $Z\le X$. Finally if $|Y|=|Z|=2$, then
+$x\,|Y|\,|Z|=4x\le (x+1)^2\le rs$ in any putative offender.
+This rules out that case.
+
+\begin{lem}\label{lem:slice}
+If $[C:Y]=2$, and either $[C:Z]=2$ or
+$|C|\le 6$ and $[C:Z]\le 3$, then $R\le 1$.
+\end{lem}
+
+\begin{proof}
+We may assume $Z\not\le Y$ and $F\not\subseteq I$: otherwise use
+the comparison above or $k\le r$ and $x\le s$.
+The set of $g\in C$ with $go\in I$ is a union of right cosets
+of $Y$ in $C$, contains $Y$ and is not $C$. Thus it equals $Y$.
+Left translation by any $z\in Z\setminus Y$ interchanges the two
+parts of $F$ cut out by $I$ and also preserves $J'$.
+Consequently, for
+\[
+ e=|I\cap J'|,\qquad a=|I\cap J'\cap F|,\qquad b=|I\cap F|,
+\]
+we have $k=2b$ and $|F\cap J'|=2a$.
+
+Since $F$ is covered by $[C:Z]$ translates of $Zo\subset F\cap J'$,
+we have $k\le [C:Z]\,2a$. For index two this gives $b\le 2a$.
+In the other case $b\le 3\le 2a+1$ since the origin belongs to
+all three sets. By inclusion-exclusion,
+\[
+ x\le e,\quad a\le e,\quad r\ge e+b-a,\quad s\ge e+a.
+\]
+Thus
+\[
+ rs-ek\ \ge\ (e+b-a)(e+a)-2eb=(e-a)(e+a-b)\ \ge\ 0.
+\]
+Indeed if $e>a$ then $e+a\ge 2a+1\ge b$; otherwise the first
+factor vanishes. Now use \eqref{eq:chart}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:third}, (1)$\Rightarrow$(2)]
+In an offender $Y,Z$ are incomparable and by the lemma cannot both
+have index two. If $|C|=6$, both would be proper nontrivial
+subgroups. If either has order three, apply the lemma after a
+possible interchange of $A,B$. Otherwise both have order two,
+also excluded above.
+\end{proof}
+
+\section{Realization by two coset spaces}
+
+\begin{proof}[Proof of Theorem~\ref{th:third}, (3)$\Rightarrow$(1)]
+Use the left action of $K$ on the disjoint union
+$\Omega=(K/Z_0)\sqcup(K/Y_0)$.
+In these two parts let $u=Z_0$, $v=Y_0$, and put
+\[
+ L=Ju,\qquad N=Jv,\qquad W=(L\setminus\{u\})\cup\{v\}.
+\]
+Thus $|L|=l$, $|N|=n$. Put $G=K\times\Sym(\Omega)$ and
+let $C$ be the graph of the action, so that no faithfulness
+assumption is needed. Define $A,B,D$ by pulling back these setwise
+stabilizers along the projection to $\Sym(\Omega)$:
+\[
+\begin{array}{c|l}
+  A & L\cup\{v\}\\
+  B & L\setminus\{u\}\ \text{and}\ N\cup\{u\}\quad\text{separately}\\
+  D & W.
+\end{array}
+\]
+We identify $C$ with $K$. A member of $C$ preserving $L\cup\{v\}$
+must fix the sole point from the second part, hence lies in
+$Y_0$. Conversely $Y_0\le J$ preserves $L$. Similarly $C\cap B=Z_0$,
+using $u$. A member of $C$ preserving $W$ must fix $v$, hence
+belongs to $J$ and preserves $L$; it must therefore fix $u$ as well.
+This proves
+\[
+ Y=Y_0,\qquad Z=Z_0,\qquad M=T=Y_0\cap Z_0.
+\]
+
+The chart $G/D$ is the orbit of the set $W$.
+Under $A$ its image is determined by the destination of $u$
+in $L\cup\{v\}$, giving $r\le l+1$. Under $B$ it is determined
+by the destination of $v$ in $N\cup\{u\}$, giving $s\le n+1$.
+The transposition $(u\,v)$, paired with the identity of $K$,
+belongs to $X$ and moves $W$, so $x\ge 2$.
+Using $J=Y_0Z_0$, the chart formula gives
+\[
+ R=\frac{x}{rs}[Y_0:T][Z_0:T]
+    \ \ge\ \frac{2ln}{(l+1)(n+1)}>1.
+\]
+In fact equality holds in this lower bound: all indicated destinations
+are possible, and $X$ preserves $\{u,v\}$ as well as $L\setminus\{u\}$.
+\end{proof}
+
+\paragraph{A seven-letter example.}
+For $n\ge5$, let $C=C_2\times C_n$ act by independent translations
+on a two-point set $\{a,b\}$ and an $n$-point set with distinguished
+point $c$. In $S_{n+2}$ take $A$ to be the symmetric group
+\emph{supported} on $\{a,b,c\}$, $B$ the stabilizer of $a$,
+and $D$ the setwise stabilizer of $\{a,c\}$. Then
+\[
+\begin{array}{c|rrrrrrrrrr}
+ & |X| & |Y| & |P| & |Z| & |Q| & |A| & |B| & |M| & |T| & |U|\\ \hline
+ &2&2&2&n&n!&6&(n+1)!&1&1&1
+\end{array}
+\]
+and $R=4n/(3(n+1))$. For odd $n$ this $C$ is cyclic, starting
+with $C_{10}\le S_7$ and $R=10/9$. This is a smaller permutation
+degree than the $S_{11}$ example in \cite{Cr}, not a claim of
+minimality.
+
+\section{Recognizing the groups}
+
+Call $K$ \emph{narrow} if it fails condition (3). This passes to
+subgroups. If $K=YZ$ with both factors proper and indices $a,b$,
+narrowness implies $(a-1)(b-1)\le 2$, so the unordered index pair
+is $\{2,2\}$ or $\{2,3\}$. In particular a factorization into
+nontrivial subgroups of coprime orders can occur in a narrow group
+only at order six.
+
+\begin{lem}\label{lem:prime}
+In a narrow finite $p$-group, any two incomparable subgroups both
+have index two, and if such a pair exists then $p=2$.
+\end{lem}
+\begin{proof}
+The cyclic case follows from the chain of subgroup orders.
+Suppose the group is not cyclic. Each maximal subgroup $M$ is normal.
+For any proper $Z\not\le M$ we have $K=ZM$, so both indices are
+powers of the same prime and must equal two, with $p=2$.
+
+Moreover every maximal $M$ is cyclic. Take $x\notin M$ and a maximal
+subgroup $M'$ containing $\langle x\rangle$; this exists by
+noncyclicity. Then $M'\ne M$. Take $y\in M\setminus M'$.
+The preceding argument applied to $\langle x\rangle,M$ and
+$\langle y\rangle,M'$ shows $[K:M]=[K:\langle y\rangle]=2$;
+hence $M=\langle y\rangle$. Now given incomparable $Y,Z$, choose
+$M$ containing $Y$. The cyclic $p$-group $M$ cannot contain $Z$,
+so $[K:Z]=2$. Interchange $Y,Z$.
+\end{proof}
+
+\begin{lem}\label{lem:mixed}
+Every narrow finite group is a $p$-group or has order six.
+\end{lem}
+\begin{proof}
+If the only prime divisors are 2 and 3 and both occur, take Sylow
+subgroups of the two orders. Their set product already has cardinality
+$|K|$, so narrowness forces order six.
+
+Otherwise let $p\ge5$ divide $|K|$, and take $P$ Sylow at $p$.
+By Lemma~\ref{lem:prime} its cyclic subgroups are linearly ordered,
+so $P$ is cyclic. If $N_K(P)>P$, take a prime $q$ dividing its
+index over $P$. Then $q\ne p$, and by Cauchy's theorem some
+subgroup $Q$ of $N_K(P)$ has order $q$. The subgroup $PQ$ gives
+a forbidden coprime factorization. Thus $N_K(P)=P$, and $P$ is
+central in its normalizer. Burnside's normal $p$-complement theorem
+gives a complement to $P$ in $K$. Again it must be trivial, so $K=P$.
+\end{proof}
+
+These lemmas give (2)$\Rightarrow$(3) by contraposition. To
+identify the exceptions without appealing to a classification of
+minimal noncyclic groups, we give a short order bound.
+
+\begin{lem}
+A noncyclic narrow $p$-group has order four or eight. In the
+latter case it has a unique subgroup of order two.
+\end{lem}
+\begin{proof}
+Choose incomparable cyclic subgroups $H=\langle x\rangle$,
+$J=\langle y\rangle$, for instance by taking $x$ of maximum
+order and $y\notin H$. Both have index two and $p=2$. Then
+$x^2\in H\cap J$ is an even power of $y$ since $y\notin H$,
+so $x^2=t^2$ for some $t\in J$. Put $z=tx^{-1}\notin J$ and
+$c=txt^{-1}$. As $H$ is normal and cyclic, $c\in H$ commutes
+with $x$; also $c^2=tx^2t^{-1}=x^2$. Thus
+\[
+ z^2=c^{-1}t^2 x^{-1}=c^{-1}x,\qquad z^4=1.
+\]
+If $J\le\langle z\rangle$, then $|J|\le 4$; otherwise these
+subgroups are incomparable and $[K:\langle z\rangle]=2$.
+Either way $|K|\le 8$, and noncyclicity gives $|K|\ge4$.
+Two distinct subgroups of order two in a group of order eight would
+be incomparable with index four, impossible here.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:third}]
+Among the groups of order eight, the noncyclic one with a unique
+involution is $Q_8$. Indeed, choose $x$ of order four and $y$
+outside its subgroup; then $y$ and $xy$ also have order four, so
+$x^2=y^2=(xy)^2$ is the unique involution and $yxy^{-1}=x^{-1}$.
+This gives the quaternion presentation. The noncyclic group of order
+four is the Klein group. Hence failure of (3) implies membership
+in the list of exceptions.
+
+Conversely, in a cyclic $p$-group subgroups form a chain. In a group
+of order four incomparable subgroups both have index two. In a
+group of order eight with a unique involution every nontrivial
+subgroup contains it, so again incomparable subgroups both have
+index two. These groups, the trivial group and the groups of order
+six all fail (2). This completes the equivalences.
+\end{proof}
+
+\section{Verification and scope}
+
+The Lean target \texttt{LocalTriple} uses the literal order
+inequality \texttt{ClassThree.Ing}. The two steps of the triangle
+estimate are \texttt{lift} and \texttt{upper}, with the consequences
+\texttt{ingleton\_of\_dense}, \texttt{ingleton\_of\_pair} and
+\texttt{abelian\_first}. The fourth-entry chart, rectangular estimate
+and permutation envelope lead to the three equivalences
+\texttt{possible\_iff\_not\_blocked}, \texttt{possible\_iff\_wide}
+and \texttt{possible\_iff\_not\_exceptional}. The last uses orders:
+a cyclic $p$-group (including the trivial case), order four or six,
+or order eight with at most one subgroup of order two.
+The translation of the small orders into conventional group names is
+given above. The explicit family in $S_{n+2}$ and its degree-seven
+case are also checked. Proposition~\ref{prop:tpp} and the subsequent
+asymptotic observation are paper arguments only.
+
+Neither classification of possible third entries nor the first-entry
+test decides the ambient odd-order and nilpotent questions of \cite{Cr}.
+In particular, our envelope uses a transposition.
+
+\begin{thebibliography}{9}
+\bibitem{Cr}
+D.~A.~Craven, The Ingleton inequality holds for metacyclic groups and
+fails for supersoluble groups, \emph{Archiv der Mathematik} (2026),
+\href{https://doi.org/10.1007/s00013-026-02308-0}{doi:10.1007/s00013-026-02308-0}.
+\bibitem{CU}
+H.~Cohn and C.~Umans, A group-theoretic approach to fast matrix
+multiplication (2003), \href{https://arxiv.org/abs/math/0307321}{arXiv:math/0307321}.
+\bibitem{Mu}
+S.~R.~Murthy, On the triple product property for subgroups of finite
+groups of nilpotency class $2$ (2026),
+\href{https://arxiv.org/abs/2602.15796v3}{arXiv:2602.15796v3}.
+\end{thebibliography}
+\end{document}
