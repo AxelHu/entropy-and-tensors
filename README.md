@@ -344,6 +344,27 @@ to irreducible degrees, strictness, the fusion-category observation, the
 order-p refinement, categorical classification, and extension to multiple
 solutions are paper arguments.
 
+## Sharp triple product ratios for cyclic-by-cyclic groups
+
+[Paper (PDF)](papers/digit-tpp/paper.pdf) · [LaTeX source](papers/digit-tpp/paper.tex) · [Lean entry point](DigitTPP.lean)
+
+Given a cyclic normal subgroup of index `r>1`, the supremum of the
+subset triple product ratio is **r²**, even with a split cyclic
+quotient, and is never attained. This disproves
+[Hedtke–Murthy, Conjecture 7.6](https://doi.org/10.1515/gcc-2012-0006)
+at index two and [Murthy, Conjecture 5.1](https://arxiv.org/abs/2512.16730v7)
+at every prime index. The subgroup theorem of Murthy is unaffected.
+
+There is a [short counterexample](DigitTPP/Compact.lean) with group order
+220 and set sizes 10, 8, 4. The general construction encodes rotating
+positions in one cyclic group; [signed carries](DigitTPP/Stride.lean)
+force [alignment](DigitTPP/Align.lean). Lean verifies the
+[construction and sizes](DigitTPP/Bound.lean), [quantitative sharpness](DigitTPP/Sharp.lean),
+[a finite penalty in the index bound](DigitTPP/Price.lean) and an
+[inversion criterion](DigitTPP/Inversion.lean) proving the 4/3 bound
+for generalized dihedral groups. The direct-product and
+matrix-multiplication consequences are paper arguments.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -351,7 +372,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -361,6 +382,7 @@ lake env leanchecker -v ClassThree
 lake env leanchecker -v OddCyclic
 lake env leanchecker -v LocalTriple
 lake env leanchecker -v QuadraticTPP
+lake env leanchecker -v DigitTPP
 ```
 
 The main theorems were checked with the standard axioms
@@ -373,6 +395,7 @@ python3 tools/check_rank_gap.py
 python3 tools/check_frames.py
 python3 tools/check_secret.py
 python3 tools/check_guarded.py
+python3 tools/check_cyclic.py
 ```
 
 The first script checks every one of the 256 projections. The exceptional
@@ -385,5 +408,7 @@ shares, the packet weights, and every step of the three-cycle helper sequence.
 
 The fourth verifies the MMRV gluing identity, both factorial cuts and the
 exact participant count in the guarded construction.
+The fifth tests the right quotients in the order-220 and order-235296
+cyclic examples, inspecting 782 and 1,800,964 pairs respectively.
 
 License: [MIT](LICENSE).
