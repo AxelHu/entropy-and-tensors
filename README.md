@@ -317,6 +317,33 @@ and the [cyclic family](LocalTriple/Cyclic.lean).
 The asymptotic first-entry construction and connection to
 the triple product property are proved only in the paper.
 
+## Quadratic obstructions to subgroup triples in two-step groups
+
+[Paper (PDF)](papers/quadratic-tpp/paper.pdf) · [LaTeX source](papers/quadratic-tpp/paper.tex) · [Lean entry point](QuadraticTPP.lean)
+
+Let `X,Y,Z` be subgroups of a finite group `G` of class at most two.
+If `xyz=1` has just the trivial solution, put `T=|X||Y||Z|`.
+Then **T⁵ divides |G|⁶**, and the square of `T/|G|` is at most the
+largest complex irreducible degree. In particular no single subgroup
+triple here can beat the third character moment in the Cohn–Umans
+test for matrix multiplication. This does not cover arbitrary subsets
+or simultaneous triples.
+
+The fifth-power bound is attained over every finite field, with
+group order `q⁵` and subgroup orders `q²`. Equality triples can be
+classified by quadratic maps. The ratio bound also removes the
+exception in [Murthy, §6](https://arxiv.org/abs/2602.15796v3)
+for groups with character degrees 1 and p.
+
+Lean proves the [three divisibilities and central-character refinement](QuadraticTPP/Bound.lean),
+the [bound by the central-character formula for the third moment](QuadraticTPP/Moment.lean)
+and the [matching construction](QuadraticTPP/Sharp.lean).
+The core is a [ramification and character selection lemma](QuadraticTPP/Select.lean)
+and a [two-copy bound](QuadraticTPP/Width.lean). Translation of the formula
+to irreducible degrees, strictness, the fusion-category observation, the
+order-p refinement, categorical classification, and extension to multiple
+solutions are paper arguments.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -324,7 +351,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -333,6 +360,7 @@ lake env leanchecker -v GuardedDuality
 lake env leanchecker -v ClassThree
 lake env leanchecker -v OddCyclic
 lake env leanchecker -v LocalTriple
+lake env leanchecker -v QuadraticTPP
 ```
 
 The main theorems were checked with the standard axioms

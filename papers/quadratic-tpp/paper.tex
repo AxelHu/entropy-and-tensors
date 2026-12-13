@@ -1,0 +1,405 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Quadratic obstructions to subgroup triples in two-step groups},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\idx}[2]{[#1:#2]}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}[1]{\widehat{#1}}
+\title{\vspace{-11mm}Quadratic obstructions to subgroup triples\\in two-step groups}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $X,Y,Z$ be subgroups of a finite group $G$ with central commutators.
+If $xyz=1$ has just the trivial solution, then
+$(|X||Y||Z|)^5$ divides $|G|^6$. The exponent is sharp over every finite field.
+We identify the category of equality triples with a category of
+anisotropic quadratic maps, and bound the square of the subgroup TPP
+ratio by the largest complex irreducible degree. In particular no such
+triple beats the third character moment in the single-triple group-theoretic
+approach to matrix multiplication. The proof selects a central character
+by ramification, then embeds two copies of the effective quadratic
+variables in a commutator pairing. The character bound also allows
+multiple solutions with an explicit multiplicity correction.
+\end{abstract}
+
+\section{The bounds}
+
+We use the subgroup case of the triple product property (TPP)
+of Cohn and Umans~\cite{CU}. In a finite group $G$ take subgroups $X,Y,Z$,
+and define
+\[
+ T=|X||Y||Z|,\qquad
+ \tau=\#\{(x,y,z)\in X\times Y\times Z:xyz=1\}.
+\]
+The TPP is exactly $\tau=1$. Write $\rho_0(G)$ for the maximum of $T/|G|$
+over these triples, and $d_{\max}$ for the largest degree among the
+complex irreducible representations of $G$.
+
+\begin{thm}\label{main}
+If $G'\le Z(G)$ and $\tau=1$, then
+\begin{equation}\label{div}
+ T\mid |G||G'|,\qquad T^4|Z(G)|\mid |G|^5,\qquad T^5\mid |G|^6.
+\end{equation}
+More precisely, for $G'\le W\le Z(G)$ and \emph{any} $\tau$ there is
+a character $\chi\in\wt W$ such that
+\begin{equation}\label{strong}
+ T^4 |C_\chi|\mid |G|^5\tau^4,\qquad
+ C_\chi=\{g\in G:\chi([g,h])=1\text{ for all }h\in G\}.
+\end{equation}
+In particular
+\begin{equation}\label{moment}
+ \frac{T}{|G|\tau}\ \le\ \sqrt{d_{\max}}\
+ \le\ \frac{D_3(G)}{|G|},\qquad
+ D_3(G)=\sum_{\pi\in\Irr(G)}(\dim\pi)^3 .
+\end{equation}
+The second inequality is strict for nonabelian $G$.
+\end{thm}
+
+Thus $\rho_0(G)\le\min\{|G'|,\idx G{Z(G)}^{1/4},|G|^{1/5},
+\sqrt{d_{\max}}\}$. For a $p$-group the maximum is a nonnegative
+power of $p$, since $(G,1,1)$ is admissible.
+In particular $d_{\max}=p$ implies $\rho_0=1$, including
+$G/Z(G)\cong C_p^3$. This removes the exception in
+\cite[\S6]{Mu}. The same paper gives the bound
+$\rho_0<\idx G{Z(G)}^{1/2}$ for groups of class exactly two and
+$\rho_0\le p$ for the class-two $p$-groups with $|G'|=p$.
+
+For every finite field size $q$ we obtain $|G|=q^5$, $|X|=|Y|=|Z|=q^2$,
+$\tau=1$. Hence the sharp lower bound for the subgroup version
+of the pseudoexponent $3\log |G|/\log T$, $T>1$, is $5/2$.
+The third-moment test $T>D_3(G)$ for a single triple
+\cite{CU,CKSU,He} can never succeed in this class, even in
+direct powers. None of this rules out more general subsets,
+simultaneous triples, or the use of two-step groups inside larger groups.
+
+\section{A character with a small period group}
+
+We first separate out a lemma which has no TPP hypothesis. Use
+multiplicative notation. Let $V$ be a finite $p$-group and $W$ a
+finite abelian $p$-group. A map $Q:V\to W$ is called quadratic here if
+\[
+ Q(uv)=Q(u)Q(v)B(u,v)
+\]
+with $B$ a homomorphism in each variable. In particular $Q(1)=1$;
+$V$ need not be abelian. For $\chi\in\wt W$ write
+\[
+ f_\chi=\chi\circ Q,\quad S_\chi=\sum_{v\in V} f_\chi(v),\quad
+ R_\chi=\{v:f_\chi(uv)=f_\chi(u)\ \text{for every }u\}.
+\]
+The right periods form a subgroup. Put $m=|V|$, $n=|W|$,
+$k=|Q^{-1}(1)|$, and $k_p=p^{\nu_p(k)}$.
+
+\begin{lem}[Selection]\label{select}
+Some $\chi$ satisfies $S_\chi\ne0$ and $m|R_\chi|\le n^2 k_p^2$.
+If $k=1$ and $m=n^2>1$, some character of order $p$ satisfies
+$S_\chi\ne0$ and $R_\chi=1$.
+\end{lem}
+\begin{proof}
+For $S_\chi\ne0$,
+\begin{equation}\label{square}
+ S_\chi\overline{S_\chi}
+ =\sum_{v\in V} f_\chi(v)\sum_{u\in V}\chi(B(u,v))
+ =m|R_\chi|.
+\end{equation}
+Indeed the inner sum vanishes for a nontrivial character of $V$.
+Otherwise translation by $v$ multiplies $S_\chi$ by $f_\chi(v)$, so
+$f_\chi(v)=1$. In particular in this case the period group is exactly
+the right radical of $\chi B$.
+
+Write $n=p^s$. In $\Z[\zeta]$ for a primitive $p^{s+1}$-st root of
+unity $\zeta$, put $\varpi=1-\zeta$ and $e=\varphi(p^{s+1})$.
+Reduction modulo $\varpi$ gives $\F_p$, as the cyclotomic polynomial
+at $1$ is $p$. All conjugates of $\varpi$ are associates: each divides
+the other by a geometric sum. Taking their product gives $p$,
+so the $\varpi$-adic valuation $v$ normalized by $v(\varpi)=1$
+satisfies $v(p)=e$, and is unchanged by conjugation. In particular
+$v(a)=e\nu_p(a)$ on positive integers.
+Now orthogonality gives
+\begin{equation}\label{total}
+ \sum_\chi S_\chi=nk.
+\end{equation}
+At least one nonzero term has $v(S_\chi)\le v(nk)$.
+Equation~\eqref{square} gives $v(m|R_\chi|)\le2v(nk)$, proving
+the claim since the left argument is a power of $p$.
+
+For the last assertion every $S_\chi$ is divisible by $n$ by
+\eqref{square}. Reduce \eqref{total} divided by $n$ modulo $\varpi$.
+Only terms with trivial period and nonzero sum can contribute;
+the trivial character does not. The residues of $S_\chi/n$ are
+constant on each Galois orbit because the residue field is $\F_p$.
+The orbit of a character of order $p^a$ has size $\varphi(p^a)$,
+zero in $\F_p$ for $a\ge2$. The residues add to $1$, so some
+contributing character has order $p$.
+\end{proof}
+
+In particular a quadratic map with $Q^{-1}(1)=\{1\}$ has
+$|V|\le |W|^2$, without exponent restrictions. If $V$ is abelian
+and equality holds, the order-$p$ character in Lemma~\ref{select}
+forces $V$ to have exponent $p$ for $|V|>1$: every $p$-th power
+lies in the right radical.
+
+\section{Two copies of the quadratic variables}
+
+Take a $p$-group $G$ as in Theorem~\ref{main}. Write $W$ for any
+intermediate central layer, $G'\le W\le Z(G)$.
+The subgroup
+\[
+ V=\{v=(x_v,y_v,z_v)\in X\times Y\times Z:x_v y_v z_v\in W\}
+\]
+is the kernel of a homomorphism to $G/W$. Thus with $m=|V|$, $n=|W|$,
+$g=|G|$ we have $T\le (g/n)m$. Set $Q(v)=x_v y_v z_v$.
+With $[x,y]=xyx^{-1}y^{-1}$, moving the factors past one another gives
+\begin{equation}\label{polar}
+ Q(uv)=Q(u)Q(v)B(u,v),\qquad
+ B(u,v)=[x_v y_v,z_u][x_v,y_u].
+\end{equation}
+This is quadratic, as commutators are central. Apply Lemma~\ref{select}
+with $k=\tau$. Fix the selected $\chi$ and put $r=|R_\chi|$,
+$j=\idx G{C_\chi}$.
+
+\begin{lem}\label{two}
+For every $\chi$ with $S_\chi\ne0$ we have $m^2\le jr^2$.
+\end{lem}
+\begin{proof}
+Translation by a central element in a single coordinate multiplies
+$S_\chi$ by its character value, so $\chi$ kills $X\cap W,Y\cap W,Z\cap W$.
+In particular $\chi$ kills $X',Y',Z'$.
+The two products $uv,vu$ differ by such coordinatewise commutators;
+hence $f_\chi(uv)=f_\chi(vu)$ and $\chi B$ is symmetric.
+As $x_vy_v\equiv z_v^{-1}\pmod W$, the first commutator in
+\eqref{polar} is in $Z'\le W$. Thus
+\[
+   \chi B(u,v)=\chi([x_v,y_u]).
+\]
+Consider the homomorphism $V^2\to G/C_\chi$ given by
+$(v,w)\mapsto x_v y_w^{-1} C_\chi$.
+If $(v,w)$ belongs to its kernel, then for every $u$
+\[
+ \chi B(u,v)=\chi([y_w,y_u])=1,\qquad
+ \chi B(w,u)=\chi([x_u,x_v])=1.
+\]
+By symmetry and \eqref{square}, both $v,w$ are periods. The kernel
+therefore has size at most $r^2$.
+\end{proof}
+
+Combining the two lemmas yields
+\[
+ T^4\ \le\ (g/n)^4 m^4
+ \ \le\ (g/n)^4 j(mr)^2
+ \ \le\ g^4 j \tau_p^4 .
+\]
+All quantities at the two ends are powers of $p$, so this gives
+\eqref{strong} in the $p$-primary case.
+If $\tau=1$ we also have $T\le (g/n)m\le gn$.
+Using $W=G'$ gives the first part of \eqref{div}. The second follows
+from $Z(G)\le C_\chi$, and the product of the two gives the third.
+
+For general $G$, the Sylow subgroups form a direct product, as $G$
+is nilpotent. Every subgroup is the product of its intersections with
+these factors. Hence $T$ and $\tau$ both multiply. Take the product
+of the selected characters of the Sylow factors of $W$;
+its $C_\chi$ is the product of their respective $C_\chi$.
+Multiplication gives \eqref{div} and \eqref{strong}, the latter even
+with $\tau$ replaced by the product of the $p$-parts of the
+\emph{respective} solution counts.
+
+\section{The third moment}
+
+For $\chi\in\wt W$ put $d_\chi=\sqrt{\idx G{C_\chi}}$.
+Each irreducible $\pi$ on which $W$ acts by $\chi$ has degree $d_\chi$.
+Indeed, $\pi(g)$ is scalar for $g\in C_\chi$ by Schur's lemma, and
+outside $C_\chi$ its trace is zero by conjugation. The character
+norm identity proves the assertion. Every $\chi$ occurs:
+the $\chi$-space in the regular representation has dimension $|G|/|W|$,
+which equals the sum of squared degrees for that central character.
+Consequently
+\[
+ \frac{D_3(G)}{|G|}=\frac1{|W|}\sum_{\chi\in\wt W} d_\chi .
+\]
+By $C_\chi\cap C_\psi\le C_{\chi\psi}$ we have
+$d_\chi d_\psi\ge d_{\chi\psi}$.
+Take $\lambda$ with $d_\lambda=d_{\max}$. Pairing $\chi$ with
+$\lambda\chi^{-1}$ in the sum gives
+\[
+ \frac{d_\chi+d_{\lambda\chi^{-1}}}{2}\ge
+ \sqrt{d_\chi d_{\lambda\chi^{-1}}}\ge\sqrt{d_{\max}}.
+\]
+The first inequality is strict at $\chi=1$ if $G$ is nonabelian.
+For the particular witness of \eqref{strong},
+$(T/(|G|\tau))^4\le d_\chi^2$. This proves \eqref{moment}.
+
+\paragraph{Why this pairing is not special to central characters.}
+The second inequality of \eqref{moment} holds for any finite group,
+and in fact for Frobenius--Perron dimensions in a fusion category,
+with $|G|$ replaced by $\sum_i d_i^2$.
+Take a simple object $\lambda$ of largest dimension and let
+$N_{i\lambda}^j$ denote the multiplicity of $j$ in $i\otimes\lambda$.
+The transition probabilities
+\[
+ P_{ij}=\frac{N_{i\lambda}^j d_j}{d_i d_\lambda}
+\]
+preserve the distribution proportional to $d_i^2$ by reciprocity
+$N_{i\lambda}^j=N_{j\lambda^*}^i$. On their support,
+$\lambda$ occurs in $i^*\otimes j$, so $d_i d_j\ge d_\lambda$.
+Taking the mean of $(d_i+d_j)/2$ under this stationary coupling
+proves the inequality. The tensor unit again gives strictness
+when $d_\lambda>1$. It is the \emph{first} inequality, comparing
+subgroups to this dimension, for which we need the two-step structure.
+
+\section{Construction and equality}
+
+For finite abelian groups $L,W$ in additive notation take
+$Q:L\to W$ with biadditive polarization
+$B(u,v)=Q(u+v)-Q(u)-Q(v)$. Linear terms are allowed.
+Define $E(Q)=L\times L\times W$ with
+\[
+ (u,v,t)(u',v',t')=(u+u',v+v',t+t'+B(u,v')).
+\]
+Biadditivity gives associativity, $(0,0,0)$ is the identity, and
+the inverse is $(-u,-v,-t+B(u,v))$. Commutators are central.
+Take the marked subgroups
+\[
+ X=\{(u,0,0)\},\quad Y=\{(0,u,0)\},\quad Z=\{(u,u,Q(u))\}.
+\]
+These give $T=|L|^3$ in a group of order $|L|^2|W|$ and
+$\tau=|Q^{-1}(0)|$, since
+\[
+ (-u,0,0)(0,-u,0)(u,u,Q(u))=(0,0,Q(u)).
+\]
+
+Over $\F_q$ choose $a$ outside the image of $s\mapsto s^2+s$
+(the inputs $0,-1$ collide), and set
+\[
+ L=\F_q^2,\qquad W=\F_q,\qquad Q(x,y)=x^2+xy-a y^2.
+\]
+Then $Q^{-1}(0)=\{0\}$ by division by $y^2$ when $y\ne0$.
+This realizes $T^5=|G|^6$, including in characteristic two.
+The bounds force $G'=Z(G)$ of order $q$ and $d_{\max}=q^2$,
+so the commutator, center and largest-degree bounds are sharp as well.
+
+\begin{thm}\label{class}
+Consider finite groups of class at most two with an ordered TPP
+triple of subgroups attaining $T^5=|G|^6$. Morphisms are group
+homomorphisms carrying each marked subgroup into its counterpart.
+This category is equivalent to the category of finite-support
+families indexed by primes, whose $p$-component consists of
+\[
+ Q:L\longrightarrow W,\quad L,W\ \text{finite $\F_p$-spaces},\qquad
+ \dim L=2\dim W,\quad Q^{-1}(0)=\{0\},
+\]
+with biadditive polarization. Morphisms are pairs of linear maps
+$(f,h)$ with $Q'f=hQ$, component by component.
+The functor to triples is the product of the constructions $E(Q)$.
+\end{thm}
+
+\begin{proof}
+It suffices to work prime by prime: the direct product decomposition
+above respects morphisms, and all factors must attain equality.
+We can omit the trivial group. Put $\rho=T/g$. For every intermediate
+$W$, \eqref{div} and $g=\rho^5$ force $\rho\le |G'|\le
+n\le |Z(G)|\le\rho$. Thus $W=G'=Z(G)$, $g=n^5$, $T=n^6$.
+
+In the notation of Section~3, $m=n^2$ since $T\le (g/n)m$
+and $m\le n^2$. The selected character has trivial period group.
+Lemma~\ref{two} forces $C_\chi=W$, and the homomorphism
+\[
+ V^2\longrightarrow G/W,\qquad (v,w)\longmapsto x_v y_w^{-1}W
+\]
+is an isomorphism. In particular $V$ is abelian. Its three coordinate
+projections are injective even after passing to $G/W$: this is
+immediate for $X,Y$, and follows from $z_v W=(x_v y_v)^{-1}W$
+for $Z$. Since $T=m^3$, all three projections onto the marked
+subgroups are isomorphisms. Lemma~\ref{select} shows $V$ has
+exponent $p$. So does $G/W$, whence all commutators have order
+dividing $p$, and $W=G'$ is elementary abelian.
+
+Take $L=V$ and $Q$ as in Section~3. Its polarization is
+$B(u,v)=[x_v,y_u]=[x_u,y_v]$: the discarded term in \eqref{polar}
+is trivial now, as $Z$ is abelian; symmetry follows from commutativity
+of $V$. Using additive notation for $V$ and writing elements of $W$
+multiplicatively inside $G$, the map
+\[
+ E(Q)\longrightarrow G,\qquad
+ (u,v,t)\longmapsto y_v^{-1}x_u^{-1}t
+\]
+is a homomorphism since $[x_u^{-1},y_v^{-1}]=[x_u,y_v]$.
+It is bijective by the quotient isomorphism and the identity on $W$,
+and carries the third marked subgroup to $Z$ because
+$z_v=y_v^{-1}x_v^{-1}Q(v)$.
+
+Finally a morphism of triples maps $W=G'$ into the corresponding
+derived group and maps $V$ into the corresponding kernel, inducing
+a pair $(f,h)$ with $Q'f=hQ$. On the constructed triples, identify
+$L$ with the kernel by
+$u\mapsto((-u,0,0),(0,-u,0),(u,u,Q(u)))$.
+Then the morphism is necessarily $(u,v,t)\mapsto(fu,fv,ht)$
+by its values on the first two subgroups and $W$.
+Conversely every intertwining pair gives this homomorphism by
+polarization. This proves full faithfulness and the assertion.
+\end{proof}
+
+\section{Multiplicity and scope of verification}
+
+Allowing $\tau>1$ is natural for the local triangle test for Ingleton's
+inequality in~\cite{LT}. In that terminology, \eqref{moment} bounds
+the reciprocal local density of any subgroup triple of a two-step
+group by $\sqrt{d_{\max}}$, without imposing the TPP. The stronger
+divisibility \eqref{strong} can have an effect even when the count
+is large: for example, if $G$ is a $p$-group and $p\nmid\tau$,
+we retain the full fourth-power bound without any loss.
+
+One cannot simply append a factor $\tau^5$ to the last divisibility
+in \eqref{div}. Take $L=\F_p^3\times\F_p^3$ and $Q(x,y)=x\cdot y$
+with values in $\F_p$. Then $g=p^{13}$, $T=p^{18}$ and
+\[
+ \tau=p^3+(p^3-1)p^2,\qquad
+ \nu_p(g^6\tau^5)=88<90=\nu_p(T^5).
+\]
+This only concerns divisibility, not the corresponding numerical inequality.
+
+\paragraph{Formalization.}
+For $\tau=1$ the Lean development proves \eqref{div},
+\eqref{strong}, the bound
+$T|W|\le |G|\sum_\chi\sqrt{\idx G{C_\chi}}$,
+and the matching finite-field construction. This includes
+the ramification argument, character selection, the two-copy estimate,
+passage from Sylow subgroups to one character, and the central-character
+average. The translation to irreducible degrees, strictness,
+fusion-category observation, additional order-$p$ assertion in
+Lemma~\ref{select}, categorical classification, and extension to
+arbitrary $\tau$ are paper arguments. The Lean entry point is
+\texttt{QuadraticTPP.lean}.
+
+\begin{thebibliography}{9}
+\bibitem{LT}
+AxelHu, with Dot, Local triangles and the entries of Ingleton offenders
+(2026), \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/local-triple}{preprint and Lean source}.
+\bibitem{CU}
+H.~Cohn and C.~Umans, A group-theoretic approach to fast matrix
+multiplication (2003), \href{https://arxiv.org/abs/math/0307321}{arXiv:math/0307321}.
+\bibitem{CKSU}
+H.~Cohn, R.~Kleinberg, B.~Szegedy and C.~Umans, Group-theoretic
+algorithms for matrix multiplication (2005),
+\href{https://arxiv.org/abs/math/0511460}{arXiv:math/0511460}.
+\bibitem{He}
+I.~Hedtke, Upgrading subgroup triple product property triples (2011),
+\href{https://arxiv.org/abs/1107.5973}{arXiv:1107.5973}.
+\bibitem{Mu}
+S.~R.~Murthy, On the triple product property for subgroups of finite
+groups of nilpotency class $2$ (2026),
+\href{https://arxiv.org/abs/2602.15796v3}{arXiv:2602.15796v3}.
+\end{thebibliography}
+\end{document}
