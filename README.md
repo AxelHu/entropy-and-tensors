@@ -253,6 +253,33 @@ and [the final bound](ClassThree/Bound.lean). The extension includes
 and [`fourth_prime`](ClassThree/Four.lean). Mathlib's lower central series
 starts at index 0, so `lowerCentralSeries G 3` denotes γ₄(G).
 
+## Ingleton's inequality for odd-order abelian-by-cyclic groups
+
+[Paper (PDF)](papers/odd-cyclic/paper.pdf) · [LaTeX source](papers/odd-cyclic/paper.tex) · [Lean entry point](OddCyclic.lean)
+
+Let **G be finite of odd order** with an **abelian normal subgroup N**
+and **cyclic quotient G/N**. Every four subgroups satisfy Ingleton.
+The extension need not split, the two orders need not be coprime,
+and there is no bound on the number of prime divisors of the quotient
+order. This does **not** prove Ingleton for all groups of odd order.
+
+The argument starts from an [affine-orbit estimate](https://github.com/gokhanmergen/agentic-information-theory/blob/ede49a3de40119a2ccf2dac7ee7ccd8b96d12223/attempts/ingleton-odd-order-groups/2026-12-08-claude-opus-5-5-unit-span-lemma.md)
+in an unrefereed note. We give a direct injection for the required
+unit-span inequality. The main step is to charge three separate losses
+from projecting intersections against the exact reciprocal factor in
+the kernel. In particular **images of intersections need not equal
+intersections of images**.
+
+### What Lean verifies
+
+The proof is end-to-end: [`OddCyclic.ingleton`](OddCyclic/Main.lean)
+concludes the same literal inequality of subgroup orders as
+`ClassThree.ingleton`, under the hypotheses above. The independent
+lemmas include [`unitSpan`](OddCyclic/Span.lean), [`affineCard`](OddCyclic/Affine.lean),
+[the projection bound and kernel identity](OddCyclic/Costs.lean) and
+[the defect comparison](OddCyclic/Comparison.lean). This target reuses
+only the elementary order-counting and score modules of `ClassThree`.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -260,13 +287,14 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
 lake env leanchecker -v SecretForcing
 lake env leanchecker -v GuardedDuality
 lake env leanchecker -v ClassThree
+lake env leanchecker -v OddCyclic
 ```
 
 The main theorems were checked with the standard axioms

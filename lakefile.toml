@@ -1,6 +1,6 @@
 name = "EntropyAndTensors"
 version = "0.1.0"
-defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree"]
+defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree", "OddCyclic"]
 
 [[require]]
 name = "mathlib"
@@ -24,3 +24,6 @@ name = "GuardedDuality"
 
 [[lean_lib]]
 name = "ClassThree"
+
+[[lean_lib]]
+name = "OddCyclic"

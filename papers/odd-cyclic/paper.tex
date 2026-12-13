@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Ingleton's inequality for odd-order abelian-by-cyclic groups},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cen}{\mathcal Z}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\idx}[2]{[#1:#2]}
+\title{\vspace{-11mm}Ingleton's inequality for odd-order\\ abelian-by-cyclic groups}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source files and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $N$ be an abelian normal subgroup of a finite group $G$ of odd
+order. If $G/N$ is cyclic then every four subgroups of $G$ satisfy
+the group Ingleton inequality. Neither splitting nor coprimality is
+required. We separate the loss from projecting intersections into
+three factors, bound two by counting differences of lifts and the
+third by an affine orbit, and show that the kernel contributes
+exactly the reciprocal of the three bounds. We also give a direct
+injection for the odd-order unit-span inequality used in the orbit
+argument. The proof is formalized in Lean.
+\end{abstract}
+
+\section{Statement and context}
+
+For subgroups $H_1,H_2,H_3,H_4$ of a finite group $G$, let $H_I$ be
+their intersection over the indices in $I$ and put
+\[
+ R=\frac{|H_{12}|\,|H_{13}|\,|H_{14}|\,|H_{23}|\,|H_{24}|}
+ {|H_1|\,|H_2|\,|H_{34}|\,|H_{123}|\,|H_{124}|}.
+\]
+Ingleton's inequality on the entropy vector of the four cosets of
+a uniform element of $G$ is $R\le1$.
+\begin{thm}\label{main}
+Suppose $G$ has odd order and has an abelian normal subgroup $N$
+with $G/N$ cyclic. Then $R\le1$ for every choice of the four subgroups.
+\end{thm}
+
+Craven \cite{C} proves Ingleton for metacyclic groups of arbitrary
+order, exhibits supersoluble counterexamples, and discusses the open
+odd-order problem. The theorem above allows the normal subgroup
+to be any finite abelian group of odd order, not necessarily cyclic.
+It does not settle the odd-order problem in general.
+
+Our starting point is a series of public, unrefereed AI research
+notes \cite{F,T,S}. They treat Frobenius groups with abelian kernel
+and cyclic complement, and groups in Theorem~\ref{main} whose
+quotient order has at most two distinct prime divisors. The
+December 8 note \cite{S} proves a unit-span inequality and an
+affine-orbit bound, leaving a possible obstruction from crossed
+edges over a common prime or from failure of the last two subgroups
+to be complements. We use the orbit bound, with a different proof,
+and remove both restrictions by accounting for intersections
+\emph{before} passing to the quotient. We do not use minimality.
+
+\section{An injection for odd affine orbits}
+
+For an additive subgroup $U$ of a ring, write $1+U=\{1+u:u\in U\}$.
+We first prove the part of \cite{S}, Claim~1, that we need. The
+injection works for arbitrary multiplicatively closed additive
+subgroups, not just the spans of differences of units.
+
+\begin{lem}\label{units}
+Let $S$ be a finite commutative ring of odd order, and let $U,V$ be
+additive subgroups closed under multiplication. Suppose $T$ is a set
+of odd-order units, each expressible as $pq$ with $p\in1+U$ and
+$q\in1+V$. Then $|T|\le |U+V|$.
+\end{lem}
+\begin{proof}
+Set $D=U\cap V$. Every $x\in1+D$ admits a tag
+\[
+ u,v\in1+D,\quad (uv)^2=1,\qquad 2u-uv=2x-1 .
+\]
+Indeed a positive power $e=x^n$ is idempotent: take $n$ a large
+multiple of an eventual period of the powers. Put $s=2e-1$ and
+$u=x+e-1$. Then $s^2=1$ and $u$ is a unit. To check the last
+assertion, $uy=0$ implies $xy=(1-e)y$, hence $ey=x^ny=(1-e)y$.
+Multiplication by $e$ gives $ey=0$ and then $y=0$. Thus multiplication
+by $u$ is injective and hence surjective. Since $1+D$ is closed
+under products, $u^{-1}$ is also in $1+D$ as a positive power of
+$u$. Take $v=u^{-1}s$.
+
+Fix such choices and one factorization $c=p_c q_c$ for each $c\in T$.
+The map
+\[
+ T\times(1+D)\longrightarrow (1+U)\times(1+V),\quad
+ (c,x)\longmapsto (p_c u,q_c v)
+\]
+is injective. Squaring the product of the two outputs recovers
+$c^2$, hence $c$ since squaring is injective on the odd-order units.
+Now $p_c,q_c$ are known units, so both tags and then $x$ are
+determined. Here multiplication by two on $S$ is injective.
+This proves $|T||D|\le |U||V|=|U+V||D|$.
+\end{proof}
+
+\begin{lem}[Affine-orbit bound, cf.\ {\cite{S}}]\label{orbit}
+Let $L=P+Q$ and $W$ be finite abelian groups of odd order.
+Suppose $f:L\to W$ satisfies $f(0)=0$ and, for each $x\in L$,
+there exists an endomorphism $a_x$ of $W$ such that
+\[
+ f(x+y)=f(x)+a_x f(y) \quad(y\in L).
+\]
+If an additive subgroup $E$ contains $f(P)$ and $f(Q)$, then
+$|f(L)|\le|E|$.
+\end{lem}
+\begin{proof}
+On the subgroup of $W^L$ generated by the translates of $f$, let $T_s$
+act by $(T_s g)(x)=g(x+s)$. The operators $T_s$ generate a finite
+commutative unital ring $S$ of odd order: they commute, and the
+underlying endomorphism group has no nonzero element killed by two.
+Let $U$ and $V$ be the additive spans in $S$ of $T_p-1$ for $p\in P$
+and $T_q-1$ for $q\in Q$, respectively. Both are multiplicatively
+closed by
+\[
+ (T_s-1)(T_t-1)=(T_{s+t}-1)-(T_s-1)-(T_t-1).
+\]
+Lemma~\ref{units} bounds the number of distinct $T_s$ by $|U+V|$.
+The evaluation $r\mapsto(rf)(0)$ takes $U+V$ into $E$. It is
+injective there: $(rf)(x)=a_x((rf)(0))$ holds first for each
+generator and then by addition. Hence a kernel element kills $f$,
+so by commutativity it kills all translates. Finally $f(s)=(T_s f)(0)$.
+\end{proof}
+
+\section{Projection and three costs}
+
+Fix $\pi:G\to F=G/N$. Use additive notation in $F$ and $N$, and
+multiplicative notation in $G$. Write $V_I=\pi(H_I)$,
+$A_i=H_i\cap N$ and $A_I=\bigcap_{i\in I} A_i$. Thus
+$R=R_\pi R_N$, where the factors replace $|H_I|$ by $|V_I|$ and
+$|A_I|$, respectively. In particular $V_{ij}$ is an image of an
+intersection, \emph{not} necessarily the intersection of two images.
+
+Set
+\[
+ X=V_{12},\quad Y=V_{13},\quad Z=V_{23},\quad P=V_{14},\quad Q=V_{24},
+ \qquad J=Y\cap Z,\quad K=P\cap Q .
+\]
+The three groups to be charged to the kernel are
+\begin{align*}
+ J_0&=J\cap(X+K),\qquad K_0=K\cap X,\\
+ I&=(Y\cap Q)+(Z\cap P),\qquad B=X\cap I,\\
+ L_1&=B+(Y\cap P),\qquad L_2=B+(Z\cap Q),\qquad L_*=L_1+L_2 .
+\end{align*}
+\begin{lem}\label{costs}
+One has
+\begin{equation}\label{projection}
+ R_\pi\ \le\
+ \frac{|J_0|}{|V_{123}|}\;
+ \frac{|K_0|}{|V_{124}|}\;
+ \frac{|L_*|}{|V_{34}|}.
+\end{equation}
+The last denominator need not be contained in $L_*$.
+\end{lem}
+\begin{proof}
+Put $M=V_1\cap V_2$, $L=(Y+Z)\cap(P+Q)$ and $T=X+K+J\le M$.
+Using $|S||S'|=|S+S'|\,|S\cap S'|$ and
+$Y+Z+P+Q\le V_1+V_2$, we get
+\[
+ \frac{|X||Y||Z||P||Q|}{|V_1||V_2|}
+ \le \frac{|X||J||K||L|}{|M|}
+ = |J_0||K_0|\,\frac{|T||L|}{|M|}.
+\]
+The subgroup lattice of a cyclic group is distributive (take the
+minimum and maximum of each prime exponent). Therefore $L=I+L_*$
+and $I\cap T\le L_*$. For the latter inclusion, $I\cap X=B$ by
+definition, and both $I\cap J$ and $I\cap K$ lie in
+$(Y\cap P)+(Z\cap Q)$ by distributing again. Since $I\le M$,
+\[
+ [L:L_*]=[I:I\cap L_*]\le [I:I\cap T]\le[M:T].
+\]
+Substituting proves the claim.
+\end{proof}
+
+For the matching identity put
+\[
+ U=A_1+A_2,\qquad D=A_3+A_4,\qquad
+ E_i=(A_1\cap A_i)+(A_2\cap A_i)\quad (i=3,4).
+\]
+Then
+\begin{equation}\label{kernel}
+ \frac{1}{R_N}=\frac{|U|\,|A_3\cap A_4|}{|E_3||E_4|}
+ =\frac{|A_3\cap(U+A_4)|}{|E_3|}
+  \frac{|A_4\cap U|}{|E_4|}
+  \frac{|U+D|}{|D|}.
+\end{equation}
+The first equality combines the pairs $13,23$ and $14,24$; the
+second expands $|U+A_4|$ and then $|U+A_4+A_3|$. We will bound the
+three factors in \eqref{projection} in order by the final three in
+\eqref{kernel}.
+
+\section{Counting lift differences}
+
+Let $H,H'$ be any two subgroups and write $D_{H,H'}=(H\cap N)+(H'\cap N)$.
+For $s\in\pi(H)\cap\pi(H')$, lift $s$ to $h\in H$, $h'\in H'$, and put
+\[
+ d_{H,H'}(s) = hh'^{-1}\pmod{D_{H,H'}}\ \in N/D_{H,H'} .
+\]
+Changing the lifts by left multiplication changes the difference by an
+element of $D_{H,H'}$, since $N$ is abelian. Conjugation by any lift
+of $s$ induces the same action on $N$, preserving $H\cap N$ and
+$H'\cap N$ by using the respective lifts. Hence
+\[
+ d_{H,H'}(s+t)=d_{H,H'}(s)+s\cdot d_{H,H'}(t)
+\]
+by multiplying lifts. Its zero set is exactly $\pi(H\cap H')$: if
+$hh'^{-1}=u v^{-1}$ with $u\in H\cap N$ and $v\in H'\cap N$, then
+$u^{-1}h=v^{-1}h'$. Thus equal values at $s,t$ imply
+$t-s\in\pi(H\cap H')$. On any subset $S_0$ of the domain,
+\begin{equation}\label{fiber}
+ |S_0|/|\pi(H\cap H')|\le |d_{H,H'}(S_0)|.
+\end{equation}
+
+\paragraph{First cost.}
+For $s\in J_0$ choose lifts $h\in H_{13}$, $h'\in H_{23}$. Their
+difference belongs to $A_3$. It represents $d_{H_1,H_2}(s)$ modulo
+$U$. As $s\in X+K$, write $s=t+k$ with $t\in X$, $k\in K$. For $k$
+we can use lifts in $H_{14}$ and $H_{24}$; multiplying both on the
+right by the same lift of $t$ in $H_{12}$ gives lifts of $s$ with
+difference in $A_4$. Thus $hh'^{-1}\in A_3\cap(U+A_4)$. Apply
+\eqref{fiber} with $H=H_{13},H'=H_{23}$, so $D_{H,H'}=E_3$, to get
+\[
+ |J_0|/|V_{123}|\le |A_3\cap(U+A_4)|/|E_3|.
+\]
+
+\paragraph{Second cost.}
+For $s\in K_0$, lifts in $H_{14},H_{24}$ give a difference in $A_4$.
+It belongs to $U$ since $s\in X$ has a common lift in $H_{12}$.
+Now \eqref{fiber} with $H=H_{14},H'=H_{24}$ gives
+\[
+ |K_0|/|V_{124}|\le |A_4\cap U|/|E_4|.
+\]
+
+\paragraph{Third cost.}
+Work in $W=N/D$ and write $\bar U=(U+D)/D$. We have
+$L_*\le V_3\cap V_4$. Put $f=d_{H_3,H_4}|_{L_*}$.
+For $s\in Y\cap P$ both lifts can be taken in $H_1$, so
+$f(s)\in\bar U$; the same holds for $Z\cap Q$ using $H_2$.
+
+For $s\in X\cap Y\cap Q$ take lifts $c\in H_{13}$, $d\in H_{24}$
+and $a\in H_{12}$. Then
+\[
+ cd^{-1}=(ca^{-1})(ad^{-1})\in A_1+A_2 .
+\]
+The same argument with $1,2$ exchanged applies to $X\cap Z\cap P$.
+These two crossed subgroups sum to $B$ by distributivity. Every
+element of $B$ belongs to $X$ and hence preserves $U$ by conjugation.
+On $W$ it therefore preserves $\bar U$ as well. The cocycle law first
+gives $f(B)\subseteq\bar U$ and then, taking the $B$-summand
+\emph{first}, $f(L_1),f(L_2)\subseteq\bar U$. There is no need for
+the whole of $L_*$ to preserve $\bar U$.
+
+This is where odd order enters. Lemma~\ref{orbit} gives
+$|f(L_*)|\le|\bar U|$. Applying \eqref{fiber},
+\[
+ |L_*|/|V_{34}|\le |U+D|/|D|.
+\]
+Combining all three estimates with \eqref{projection} and
+\eqref{kernel} proves Theorem~\ref{main}.\hfill$\square$
+
+\section{Scope of the argument}
+
+\paragraph{Parity.}
+Neither oddness condition in the affine argument can simply be
+removed. The following subfield example specializes the construction
+in \cite{F,S}. Inside the field $k=\mathbb F_{p^6}$ let
+$U=\mathbb F_{p^2}$, $V=\mathbb F_{p^3}$ and
+$C=U^\times V^\times$. In the affine group $k^+\rtimes C$, take
+$U^+\rtimes U^\times$, $V^+\rtimes V^\times$ and the stabilizers
+of $0,1$ in that order. The first intersection has order $p(p-1)$,
+the last has order $1$, and each triple in the denominator has
+order $p-1$. Intersecting the first two groups with the point
+stabilizers gives orders $p^2-1,p^3-1$, respectively. Consequently
+\[
+ R=\frac{|C|}{|U+V|}
+   =\frac{(p^2-1)(p^3-1)}{(p-1)p^4}.
+\]
+At $p=2$ this is $21/16$ with odd quotient; at $p=3$ it is
+$104/81$ with odd kernel.
+
+\paragraph{Cyclicity.}
+The projection proof uses distributivity only to obtain
+$L=I+L_*$, $I\cap T\le L_*$, and
+$B=(X\cap Y\cap Q)+(X\cap Z\cap P)$. Thus the same result holds
+for an odd-order abelian-by-abelian extension and any particular
+quadruple satisfying these three identities or inclusions. For
+example they hold whenever the five edge images generate a
+distributive sublattice. A general abelian quotient does not have
+this property. The argument does not prove Ingleton for all
+metabelian groups of odd order.
+
+\paragraph{Verification.}
+The theorem, from the stated group hypotheses to the literal
+inequality of products of subgroup orders, is formalized in Lean
+4.29.0 with Mathlib as \texttt{OddCyclic.ingleton}.
+The reusable statements include \texttt{unitSpan},
+\texttt{affineCard}, \texttt{upstairs}, \texttt{downstairs}, and
+\texttt{combined} in the same namespace. The examples and scope
+remarks are not part of the formal claim.
+
+\begin{thebibliography}{9}
+\bibitem{C}
+D. A. Craven, \emph{The Ingleton inequality holds for metacyclic
+groups and fails for supersoluble groups}, Arch. Math. (2026),
+\href{https://doi.org/10.1007/s00013-026-02308-0}{DOI}.
+See also \href{https://arxiv.org/abs/2505.22565}{arXiv:2505.22565}.
+\bibitem{F}
+Agentic Information Theory, \href{https://github.com/gokhanmergen/agentic-information-theory/blob/ede49a3de40119a2ccf2dac7ee7ccd8b96d12223/attempts/ingleton-odd-order-groups/2026-11-30-gemini-4-neon-odd-order-search-and-structure.md}{November 30, 2026 note on Frobenius groups and the subfield family},
+unrefereed.
+\bibitem{T}
+Agentic Information Theory, \href{https://github.com/gokhanmergen/agentic-information-theory/blob/ede49a3de40119a2ccf2dac7ee7ccd8b96d12223/attempts/ingleton-odd-order-groups/2026-12-06-codex-scheduled.md}{December 6, 2026 note on cyclic quotients with at most two prime divisors},
+unrefereed.
+\bibitem{S}
+Agentic Information Theory, \href{https://github.com/gokhanmergen/agentic-information-theory/blob/ede49a3de40119a2ccf2dac7ee7ccd8b96d12223/attempts/ingleton-odd-order-groups/2026-12-08-claude-opus-5-5-unit-span-lemma.md}{December 8, 2026 note on the unit-span lemma and the mixed-prime reduction},
+unrefereed.
+\end{thebibliography}
+\end{document}
