@@ -1,0 +1,767 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Duality changes the optimal information ratio of perfect secret sharing},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Ent}{\overline{\Gamma^*}}
+\newcommand{\giv}{\mid}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\dual}{^{\perp}}
+\newcommand{\dfun}{\mathsf D}
+\newcommand{\mrv}{\mathsf M}
+\newcommand{\ing}{\mathsf J}
+\newcommand{\rev}{\mathsf R}
+\title{\vspace{-11mm}Duality changes the optimal information ratio\\ of perfect secret sharing}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source files and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+There is a finite, connected access structure with optimal information
+ratio exactly $3\,000\,000$ for perfect secret sharing, whose dual has
+strictly larger optimal ratio. Even the almost-entropic lower bound for
+the dual is strictly larger. This disproves the general complexity
+conjecture stated by Csirmaz, not its ideal variant. Homomorphic schemes
+cannot attain or approach the optimum on the original structure either.
+
+Our method converts any finite quasi-uniform law into a family of
+\emph{perfect} secret sharing schemes. Access decisions and just one
+upper bound on the maximum share size force the original entropy
+profile, up to bounded additive error after taking independent copies.
+An interval of exactly uniform digits inside each conditional fiber,
+together with two kinds of masks, keeps privacy exact for every
+coalition. A five-variable type class gives both separations by elementary
+integer comparisons. The paper is self-contained apart from standard
+facts. Lean proofs verify the lower-bound argument from access
+certificates, the finite entropy inequalities and local construction
+lemmas.
+\end{abstract}
+
+\section{The question}
+
+Given an access structure $\cA$ on a finite set $P$, its dual
+consists of the complements of the unqualified sets:
+\[
+   \cA\dual=\{X\subseteq P:P\setminus X\notin\cA\}.
+\]
+An access structure is upward closed with $\varnothing$ unqualified
+and $P$ qualified; it is connected if every participant can change
+the decision. In perfect secret sharing, a dealer's secret $D$ has
+positive finite entropy. A qualified coalition recovers it exactly.
+The observations of any other coalition are independent of it.
+The infimum, over such schemes, of the largest individual share
+entropy divided by the secret entropy is denoted by $\sigma(\cA)$.
+For linear schemes, dualizing the underlying code exchanges $\cA$
+and $\cA\dual$ without increasing this ratio. The same symmetry holds
+for the Shannon linear-programming bound $\kappa$. Does it hold for
+perfect schemes without a linearity constraint?
+
+Kaced \cite{Kaced} showed that the almost-entropic cone is not invariant
+under polymatroid duality. Csirmaz \cite{C} used that failure to
+separate the costs of an access structure and its dual when small
+errors in recovery and in privacy are allowed; see also
+Beimel, Farr\`as and Moya \cite{BFM} on statistical schemes.
+The missing direction is not a lower bound on one side but an
+\emph{exact} scheme on the cheap side. A rare leak of information,
+even one that tends to zero in the construction, would not suffice.
+
+\begin{thm}\label{th:main}
+Put $C=3\,000\,000$. There is a finite connected $\cA$ such that
+\[
+ \kappa(\cA)=\kappa(\cA\dual)=\sigma(\cA)= C
+ \quad <\quad \sigma_{\Ent}(\cA\dual)\le \sigma(\cA\dual),
+ \qquad C < \sigma_{\Hom}(\cA).
+\]
+Here $\sigma_{\Ent}$ is the relaxation to almost-entropic
+polymatroids and $\sigma_{\Hom}$ restricts to finite homomorphic
+schemes (normal quotients). The upper bound on $\cA$ is attained
+with a uniform seven-bit secret and at most $7C$ bits per share.
+\end{thm}
+
+This gives a negative answer to \cite[Conjecture~1]{C}.
+It does not decide whether the dual of an \emph{ideal} structure
+is ideal \cite[Conjecture~2]{C}. The number of participants here is
+very large; we do not optimize it. The direct construction has
+$441\,440\,588\,987\,100$ participants, as counted by the accompanying
+script without generating the individual shares. A second result,
+Theorem~\ref{th:cones}, identifies exactly what any closed family
+of minor-stable rank cones must contain to match the cost of perfect
+sharing on all access structures. In the spirit of the network
+constructions of Chan and Grant \cite{CG}, access structures will
+test general entropy profiles. The constraint special to this
+problem is that every subset, including unintended combinations of
+several tests, must be either fully informed or fully private.
+
+\subsection*{Conventions}
+A polymatroid on a finite ground set is a nondecreasing submodular
+set function $r$ vanishing at the empty set. We omit braces and union
+signs, and write
+\[
+ r(X\giv Y)=r(XY)-r(Y),\qquad
+ I_r(X;Y\giv Z)=r(X\giv Z)-r(X\giv YZ).
+\]
+We omit $Z$ when it is empty. Contraction by $E$ is
+$(r/E)(X)=r(X\giv E)$ on the remaining ground set. For an access
+structure take the ground set $P\cup\{D\}$. Normalize $r(D)=1$,
+and require the access equations
+\[
+ r(D\giv X)=0\ \ (X\in\cA), \qquad
+ r(D\giv X)=1\ \ (X\subseteq P,\ X\notin\cA).
+\]
+We call these two conditions reading and hiding the secret.
+In particular a private $X$ that reads after adding $Y$ has
+$r(Y\giv X)\ge1$. The maximum is over participants, not the dealer;
+including the dealer makes no difference since some participant
+is pivotal.
+
+The infimum of the maximum over all such polymatroids is $\kappa$;
+restricting them to a family of cones $\cK$ gives $\sigma_{\cK}$.
+We use $\Ent$ for the closed convex cone generated by finite entropy
+vectors. In particular it contains all normalized entropies, and
+is stable under restriction and contraction: conditional entropy
+profiles are averages of profiles of conditional laws. The same
+lower bounds apply to countable discrete variables of finite
+entropy, by merging tails and taking limits of joint entropies.
+Normalized limits with vanishing reconstruction and privacy defects
+and bounded share costs also satisfy the exact access equations in
+$\Ent$. None of these closure observations is used to obtain the
+upper bound in Theorem~\ref{th:main}.
+
+For a polymatroid $r$ on $T$, put
+\[
+ (\dfun r)(X)=r(T\setminus X)-r(T)+\sum_{i\in X} r(i).
+\]
+Complementation preserves submodularity, and monotonicity follows
+from $r(i\giv Y)\le r(i)$. The new singletons cost at most the
+old ones. When $r$ satisfies the access equations, $\dfun r$
+has dealer rank one and
+\[
+ (\dfun r)(D\giv X)=1-r(D\giv P\setminus X).
+\]
+Thus it realizes the dual, explaining the equality of the two
+Shannon bounds in Theorem~\ref{th:main}.
+
+\section{A single cap can enforce individual prices}\label{s:pad}
+
+We recall a device from \cite{F} and record its exact lower bound.
+An integer price $k_x$ for a participant means that its alphabet has
+size at most $q^{k_x}$ in a construction over $\F_q$, and that the
+rank of its singleton must not exceed $k_x$ in the comparison problem.
+The latter is a consequence of the former for the exhibited scheme
+with one uniform field symbol as secret; we do not impose individual
+prices in the final optimization problem.
+
+\begin{lem}\label{l:charge}
+Suppose a perfect scheme with one uniform $\F_q$ secret has private
+singletons with prices $1\le k_x\le C$, $C\ge2$ integral. Each role
+$x$ of price below $C$ has a partner $y$ of price one such that $xy$
+reads. There is an enlarged perfect scheme of maximum price $C$ and
+a set $E$ of new participants with the following property:
+if \emph{any} polymatroid realizes the enlarged access at maximum
+at most $C$, its contraction by $E$, restricted to the old roles
+and dealer, realizes the old access at the individual prices.
+If the old scheme has a reading pair of unit prices, the enlarged
+access is connected provided the old one is, and its Shannon bound
+is exactly $C$.
+\end{lem}
+
+\begin{proof}
+Put $m=2C-1$ and index $m$ selectors by $\Z/m\Z$.
+Use fresh independent uniform field symbols $u_i,v_{i,t},b_{x,t}$
+independent of the entire old system. Selector $i$ receives
+\[
+ (D+u_i,v_{i,1},\ldots,v_{i,C-1}).
+\]
+Append $b_{x,1},\ldots,b_{x,C-k_x}$ to participant $x$.
+There is one separate helper for each of the following entries:
+\[
+ H_{i,t}=u_i+v_{i+t,t}\quad(1\le t<C),\qquad
+ L_{x,t}=u_t+b_{x,t}\quad(1\le t\le C-k_x),\qquad Q_i=u_i .
+\]
+All helpers together form $E$. They reveal exactly the fresh pads,
+not the secret, so conditioning on them restores the old access on
+old roles. Every coalition sees a part of the old system and, separately,
+a linear observation of $D$ and fresh uniforms. The two parts are
+conditionally independent given $D$. A linear observation of one
+field symbol masked by independent uniforms either determines it or
+has the same law for every value: the column of $D$ is outside the
+span of the pad columns or in it. Thus the enlarged scheme is perfect.
+
+Fix an old $x$ of price $k<C$ and its unit partner $y$.
+Let $V$ consist of $x,y$ and all $m$ selectors. List helpers in order:
+all $H$, then all $L$ of $x,y$, then all $Q$. There are
+\[
+             b=mC+(C-k)+(C-1)=(m+2)C-k-1
+\]
+entries. At each step there is $T\subseteq V$ that hides together with
+the earlier entries $J$ and reads on adding the current entry:
+\begin{itemize}
+\item For $H_{i,t}$ take selectors $i,i+t$. They reveal $v_{i+t,t}$,
+so the new entry unlocks $D$. To see privacy before it, change $D$ by
+$\delta$ and the two selected $u$'s by $-\delta$, fixing all other
+$u$'s. No earlier edge has both ends selected, because the oriented
+edges $(i,i+t)$ form a tournament. Adjust each unobserved head slot
+$v$ to keep its earlier edge value fixed. The slots are distinct.
+\item For $L_{z,t}$ take $z$ and selector $t$. The filler $b_{z,t}$
+now unlocks $u_t$. Before this entry the old observation of $z$ is
+private. Change just $u_t$ by $-\delta$; there is no loop among the
+edges, so the same adjustment works. Earlier fillers of $z$ use
+other indices, and unobserved fillers of the other owner can be
+adjusted freely.
+\item For $Q_i$ take selector $i$. Earlier $Q$'s have other indices;
+the same adjustment works with no old role observed.
+\end{itemize}
+The adjustments are permutations on the fresh uniforms. This proves
+the claimed access facts, including importance of every helper (use a
+partner for every owner with fillers). Each selector is important
+against its $Q_i$, and old importance persists after adding $E$.
+
+For any competing rank $r$, since $V$ reads, the current helper $h$
+satisfies
+\[
+  r(h\giv J)-r(h\giv VJ)\ \ge\
+  r(h\giv TJ)-r(h\giv DTJ)=1 .
+\]
+Indeed $r(h\giv VJ)=r(h\giv DVJ)$. Summation gives
+\[
+ r(xy\giv E)\le r(V\giv J_{\rm final})\le r(V)-b .
+\]
+At maximum $C$ the right side is at most $k+1$;
+$r(y\giv xE)\ge1$ then forces $r(x\giv E)\le k$.
+A price-$C$ role needs no test. When $k=1$, both $xE$ and $yE$
+hide and $xyE$ reads, so $r(xy\giv E)\ge2$. Thus
+$r(V)\ge b+2=(m+2)C$, excluding any smaller maximum.
+\end{proof}
+
+\section{Tests that force conditional entropies}\label{s:tape}
+
+This section gives a certificate specified only by access decisions
+and prices. The probability space realizing all certificates at once
+is constructed in Section~\ref{s:law}.
+
+\begin{lem}[One step]\label{l:step}
+Suppose $AZ$ and $YZX$ hide while $YA$ and $XA$ read. If
+$r(Y\giv Z),r(A\giv Z)\le1$ and $r(Z\giv X)=0$, then
+$r(Y\giv Z)=1$ and $r(Y\giv X)=0$.
+\end{lem}
+\begin{proof}
+The first transition forces $r(Y\giv AZ)=1$, hence $r(Y\giv Z)=1$
+and $r(Y\giv DAZ)=0$. As $XA$ reads, $r(Y\giv AZX)=0$.
+The second transition gives $r(A\giv YZX)\ge1$; its upper
+bound is $r(A\giv ZX)\le1$. Thus $I_r(Y;A\giv ZX)=0$, proving
+$r(Y\giv ZX)=0$ and the claim.
+\end{proof}
+
+Fix a test with a mandatory set $S$ of main roles, one or more
+optional readers, a base $W\supseteq S$ and a nonnegative length $k$.
+It uses four unit roles $B,B_0,C',U$, of which $B,C'$ belong to $W$.
+The base hides. The pairs $BB_0,C'U$ read while $B_0,U,BU$ hide.
+In particular $r(B)=r(C')=1$ and $r(BC')=2$ by the transition
+from $BU$ to $BC'U$. A report $Y$ \emph{carries} $B$ if $BY$ hides
+and $YB_0$ reads. Lemma~\ref{l:step}, with parent $\varnothing$,
+ordinary share $B$, twist $B_0$ and reader $Y$, forces
+$r(B\giv Y)=0$. Carrying $C'$ with partner $U$ is defined similarly.
+
+For levels $j=1,\ldots,k$, specify two roles:
+\[
+  P_j:\ \text{price }j+1,\ \text{carries } B,\qquad
+  A_j:\ \text{price }j+2,\ \text{carries } B,C'.
+\]
+Take $P_0=\varnothing$. At level $j$ let $X$ range over each optional
+reader and each individual $P_\ell,A_\ell$ with $\ell>j$.
+Require
+\begin{equation}\label{eq:strip}
+  WA_jP_{j-1},\ WP_jP_{j-1}X \ \text{hide},\qquad
+  WP_jA_j,\ WXA_j \ \text{read}.
+\end{equation}
+
+\begin{lem}\label{l:tape}
+Every realizing rank under these prices has $r(P_j\giv W)=j$
+and $r(P_j\giv WX)=0$ for all indicated $X$. Consequently, for
+an optional reader $x$ and, in the second assertion, another such
+reader $o$,
+\[
+ r(x\giv S)\ge k,\qquad r(x\giv o)\le r(W)+r(x)-k .
+\]
+\end{lem}
+\begin{proof}
+In the contraction by $W$ the guards carried by the reports deduct
+one and two units, respectively, so both level-$j$ ranks are at most
+$j$. Both reports and every $X$ determine $P_{j-1}$ by induction.
+Therefore both increments above $P_{j-1}$ are at most one, and
+Lemma~\ref{l:step} applies to \eqref{eq:strip}. This yields the
+assertions by induction, starting at the empty parent. Now $x$
+determines all $k$ units given $W$, so $r(x\giv S)\ge r(x\giv W)\ge k$.
+Also $o$ determines $P_k$ given $W$, giving
+\[
+ r(x\giv o)\le r(W)+r(x\giv WP_k)
+              =r(W)+r(x\giv W)-k.
+\]
+\end{proof}
+
+\section{Realizing all tests with exact privacy}\label{s:law}
+
+A finite tuple $(Y_i)_{i\in M}$ is quasi-uniform if every joint
+projection is uniform on its support. Let $n=|M|\ge1$ and fix a
+prime power $q$ with
+\[
+ L=n+n2^{n-1}+2^n,\qquad q\ge\max(2^n,L+1).
+\]
+Write $h$ for the entropy profile in base $q$ and let $N\ge1$
+be an integer. Use $N$ independent copies, writing $X_i$ for the
+resulting sequences and $O=X_M$ for the entire record. Put
+$g=Nh$ and $H=g(M)$. There are $n$ main roles, one for each $X_i$,
+and a master role $o$ for $O$. We distinguish random variables
+from the roles that report them: roles also carry extra information.
+
+\subsection*{Exactly uniform words}
+Each of our $L$ tests will produce a word $z=(z_1,\ldots,z_k)$
+over $\F_q$ and an auxiliary observation $R$. Given $X_S$, its
+tags defined below, and $R$, this word must be uniformly distributed
+on all $q^k$ words. Adding the raw information and tags of \emph{any
+one} optional reader must determine it.
+
+\paragraph{Tag tests.}
+For every $i$, label the $r=q^{g(i)}$ possible values of $X_i$
+by $y=0,\ldots,r-1$. Set $k=\floor{g(i)}$, $m=q^k$, and take
+a fresh uniform $\theta_i$ in $\{0,\ldots,m-1\}$. Use the tag
+\[
+              T_i=\floor{\frac{my+\theta_i}{r}}.
+\]
+This is uniform on $0,\ldots,m-1$ because $my+\theta_i$ is uniform
+on $0,\ldots,mr-1$. Given $y$ there are at most two tag values,
+since $m\le r$. Identify the tag bijectively with a length-$k$ word.
+Use $S=\varnothing$, constant $R$, and both $i,o$ as optional
+readers. Main role $i$ sees $X_i,T_i$; the master sees $O$ and all tags.
+
+\paragraph{Conditional tests.}
+For each $i\notin S\subseteq M$, use one test with sole optional
+reader $i$ and target $X_i$. For every $S\subseteq M$ use one more
+with sole optional reader $o$ and target $O$. In either case,
+given $X_S=x$, the target is uniform on a fiber of the same size $r$
+for all possible $x$, by quasi-uniformity. Thus
+\[
+ \log_q r=g(Si)-g(S) \quad\text{or}\quad H-g(S),
+\]
+respectively. Label that fiber by $\Z/r\Z$, allowing labels to
+depend on $x$, and write $y$ for the actual label. Set
+$k=\floor{\log_q r}$. Choose a fresh uniform $z\in\F_q^k$
+and any fixed injection $\iota:\F_q^k\longrightarrow\Z/r\Z$.
+Use
+\[
+                         R=y-\iota(z).
+\]
+Given $x$, for each word $z$ the auxiliary observation is uniform
+on $\Z/r\Z$. Thus $z$ is uniform given $x,R$ and remains so given
+the tags of $S$, which use only $x$ and independent coins. Conversely
+$x,R$ and the target determine $z$. Taking consecutive labels as
+the image of $\iota$ amounts to a uniformly placed cyclic interval.
+This construction has no exceptional event, even when $q^k$ does not
+divide $r$. Length-zero tests are retained with no level reports.
+
+\subsection*{Guards and reports}
+Take a fresh uniform secret $D\in\F_q$ and an independent uniform $s\in\F_q$.
+Choose distinct slopes $\lambda_t$ for the $L$ tests and one spare
+slope $\lambda_0$. The unit roles report
+\[
+       B_t=s+\lambda_t D\quad(0\le t\le L),\qquad
+       C_t=D+u_t,\quad U_t=u_t\quad(1\le t\le L).
+\]
+Here and below the new uniform pads are fresh, mutually independent
+and independent of the earlier randomness and the secret.
+
+For test $t$, add one new role $R'_t=(R,m_{*,t},B_t)$.
+Give each mandatory main role $i\in S$ a pad $m_{i,t}$.
+Give each \emph{outsider} among the $n+1$ main and master roles
+a copy of $u_t$: these are exactly the roles neither mandatory nor
+optional for this test. Add nothing to the optional roles.
+With $M_t=m_{*,t}+\sum_{i\in S}m_{i,t}$, add the reports
+\[
+ \begin{split}
+  P_{t,j}&=(B_t,z_1,\ldots,z_j),\\
+  A_{t,j}&=(B_t,C_t,z_1,\ldots,z_{j-1},D+M_t+z_j)
+                         \qquad(1\le j\le k).
+ \end{split}
+\]
+We suppress $t$ on the word. The base is
+$W_t=S\cup\{R'_t,B_t,C_t\}$. Each role is a distinct participant;
+a value occurring in several reports need not be paid for separately
+within a single report.
+
+\begin{lem}\label{l:perfect}
+These observations give a perfect scheme with connected access,
+private singletons and a unit partner for every role. All the
+certificates in Section~\ref{s:tape} hold, with $C'=C_t$ and $U=U_t$.
+\end{lem}
+\begin{proof}
+We check arbitrary coalitions, not just those in \eqref{eq:strip}.
+Seeing two distinct slopes recovers $D$. The same holds for seeing
+$C_t$ and $u_t$ for some $t$, including copies inside reports.
+Exclude both situations. At most one test can have any $P,A,R'$
+role present, since each of these reports carries its slope.
+
+The visible single slope is independently masked by $s$; of each
+pair $D+u_t,u_t$ at most one kind is visible. These values alone
+are independent of $D$, jointly and even given all the raw records,
+tags, words, auxiliary labels and mandatory pads. Repetitions of a
+value do not affect this assertion. If there is no twist $A_{t,j}$,
+the coalition therefore hides.
+
+With a twist, $C_t$ is present, so there is no outsider. If any one
+mandatory pad, including $m_{*,t}$, is missing, $D+M_t$ is a
+uniform mask even conditional on all the other visible data except
+the twisted entries. In particular \emph{all} twisted entries are
+simultaneously private: changing one missing pad compensates a
+change of secret in every entry. Otherwise $R'_t$ and all mandatory
+roles are present. An optional reader now supplies the whole word
+and the secret is read. Two distinct twists also read, since the
+later one supplies the earlier twisted digit in plain form. Likewise
+a twist at $j$ and a plain prefix of length at least $j$ read.
+
+The only remaining case is one twist at $j$, no optional reader,
+all mandatory roles and $R'_t$, and plain prefixes shorter than $j$.
+The raw information visible is precisely $X_S$, its tags and $R$,
+together with a prefix through $j-1$ and independent pads or masked
+guards. No other test's auxiliary observation can be present.
+By construction $z_j$ is exactly uniform conditional on this
+information, so the last entry hides the secret. This exhausts the
+possibilities.
+
+In particular $W_t$ hides; the two guard pairs read and $B_tU_t$
+hides. Both report types carry $B_t$ and the twist carries $C_t$
+in the access sense. The cases just proved give \eqref{eq:strip}:
+a later twist or prefix reveals digit $j$, whereas adding only
+earlier plain digits does not unmask a later twist.
+All singletons hide. A role containing a slope has a partner of
+another slope, and $C_t,U_t$ partner one another. Every main role
+is an outsider to the master test with $S=\varnothing$; the master
+is an outsider to a main conditional test with $S=\varnothing$.
+Hence these roles have a unit partner $C_t$ as well.
+\end{proof}
+
+\subsection*{Prices and recovery}
+Give $R'_t$ price $2+\ceil{\log_q r}$ for a conditional test and
+$2$ for a tag test. The level reports have the prices in
+Section~\ref{s:tape}. Give $i$ and $o$ prices respectively
+\[
+            \ceil{g(i)}+L+1,\qquad \ceil H+L+1 .
+\]
+Indeed the tags increase the support over a fixed raw record by at
+most $2^n\le q$, and each role receives at most one extra symbol per
+test. Choose any integer $C\ge\ceil H+L+1$ and apply
+Lemma~\ref{l:charge} to obtain $\cA$ and $E$.
+
+\begin{thm}[Guarded recovery]\label{th:recover}
+For the resulting connected access structure $\cA$,
+$\kappa(\cA)=\sigma(\cA)=C$. If any polymatroid realizes $\cA$
+at maximum at most $C$, write $t$ for its contraction by $E$
+restricted to the $n$ main roles. With $e=L+11$, for every $S\subseteq M$
+\[
+       g(S)-|S|\ \le\ t(S)\ \le\ g(S)+(|S|+1)e .
+\]
+\end{thm}
+\begin{proof}
+The exact optimum follows from the construction and the unit reading
+pair $B_0,B_1$. After contracting $E$ and discarding the selectors,
+write $r$ for the resulting old rank. It has the required prices.
+The conditional tests and Lemma~\ref{l:tape} imply
+\[
+ r(i\giv S)\ge g(Si)-g(S)-1,\qquad
+ r(o\giv S)\ge H-g(S)-1 .
+\]
+The first inequalities telescope to the lower bound.
+For the tag test of $i$, $r(W_t)\le4$, so
+\[
+ r(i\giv o)\le4+\ceil{g(i)}+L+1-\floor{g(i)}\le e.
+\]
+Now $r(o)\le H+e-1$ and $r(S\giv o)\le |S|e$.
+Use $r(S)=r(o)+r(S\giv o)-r(o\giv S)$ to conclude.
+\end{proof}
+
+Crucially, the error depends on the number of variables but not on
+the block length $N$. It is an error in identifying the internal
+profile of an \emph{alternative} rank; the access decisions themselves
+have no error.
+
+\section{What the opposite access tests}
+
+Let $T$ denote the full ground set of the enlarged scheme, including
+the dealer. Put $F=T\setminus(EM)$, so the dealer belongs to $F$.
+If $s$ realizes the dual at maximum at most $C$, apply
+Theorem~\ref{th:recover} to $\dfun s$. With
+$t=((\dfun s)/E)|_M$ and $w=(s/F)|_M$, complementation gives
+\begin{equation}\label{eq:minor}
+ w(S)=t(M\setminus S)-t(M)+\sum_{i\in S}s(i).
+\end{equation}
+This identity matters because $\dfun s$ need not be entropic,
+even for entropic $s$. We will test the actual minor $w$ of $s$,
+not posit entropicity of its dual.
+
+Here is one general consequence. Write
+\[
+ r^\downarrow(X)=r(X)-\sum_{i\in X} r(i\giv T\setminus\{i\})
+\]
+for tightening, on the ground set $T$ of $r$.
+Let $\cK$ be a family of closed convex cones of polymatroids, one on
+each finite set, stable under relabeling, deletion and contraction.
+Inclusions below are understood on every finite set.
+\begin{thm}\label{th:cones}
+The following equivalences hold, with $\cA$ ranging over all finite
+connected access structures:
+\begin{align*}
+ (\forall\cA\quad \sigma_{\cK}(\cA)\le\sigma(\cA))
+         &\quad\Longleftrightarrow\quad \Ent\subseteq\cK,\\
+ (\forall\cA\quad \sigma_{\cK}(\cA\dual)\le\sigma(\cA))
+         &\quad\Longleftrightarrow\quad \dfun(\Ent)\subseteq\cK
+          \qquad\text{if $\cK$ also admits tightening.}
+\end{align*}
+In the first line it suffices to test access structures satisfying
+$\sigma=\kappa$ with an attained integer optimum; the same restriction
+suffices on the original side of the second line.
+\end{thm}
+\begin{proof}
+The right-to-left implications use the original entropy profiles and
+their duals, respectively. For the converse, a finite upper bound on
+the infimum in a closed cone is attained: restrict to maximum at most
+that bound plus one. All coordinates are nonnegative and bounded
+by the sum of singleton ranks. The access constraints and the cone
+are closed, on a fixed finite set, so compactness applies.
+
+For each quasi-uniform profile $h$ and positive integer $N$, apply
+the appropriate hypothesis to the construction above. In the first
+case $t\in\cK$ by taking the indicated minor. In the second case
+$w\in\cK$ by the same reasoning. By \eqref{eq:minor},
+$w(i\giv M\setminus\{i\})=s(i)-t(i)$, so
+$w^\downarrow=\dfun t\in\cK$. Divide by $N$ and let $N$ grow.
+Theorem~\ref{th:recover} and continuity give respectively $h\in\cK$
+and $\dfun h\in\cK$. Only the extracted profiles are compared across
+different values of $N$.
+
+For completeness, approximating a finite law by rational laws
+preserves entropy in the limit. For a rational law take a word of
+length $m$ having the prescribed empirical law and permute it uniformly.
+Every projection is uniform on its type class. For projected
+probabilities $p_j$, its entropy divided by $m$ is
+\[
+ \frac1m\log_q\frac{m!}{\prod_j (mp_j)!}
+      \longrightarrow -\sum_j p_j\log_q p_j
+\]
+along common multiples, by Stirling's formula. This standard
+quasi-uniform approximation \cite{CY}, conic closure, and linearity
+of $\dfun$ finish the proof.
+\end{proof}
+
+Neither a tightening theorem for almost-entropic ranks nor a limit
+of access structures is needed for the explicit separation below.
+
+\section{One finite example}
+
+Take $M=\{a,b,c,d,e\}$. For a profile $h$ use the functionals
+\begin{align*}
+ \mrv(h)={}&I_h(a;b\giv c)+I_h(b;c\giv a)+I_h(c;a\giv b)\\
+           &+I_h(b;c\giv d)+I_h(b;c\giv e)+I_h(d;e)-I_h(b;c),\\
+ \ing(h)={}&I_h(d;e\giv b)+I_h(d;e\giv c)+I_h(b;c)-I_h(d;e).
+\end{align*}
+When expanded on nonempty sets, $\mrv$ has total coefficient sum
+zero, sum zero at each letter, and coefficient $\ell^1$ norm $22$.
+Let $\rev$ be the functional formed by replacing every set in this
+expansion by its complement in $M$. In \eqref{eq:minor} this gives
+$\mrv(w)=\rev(t)$. The expanded norm of $\ing$ is $10$.
+
+\begin{lem}\label{l:ineq}
+$\mrv$ is nonnegative on almost-entropic ranks. $\ing$ is nonnegative
+on profiles of finite normal quotients and on their contractions.
+\end{lem}
+\begin{proof}
+The first statement is the MMRV inequality \cite{MMRV}. We include
+the argument from the appendix of \cite{C}. For a finite law, resample
+$a$ conditionally on $bc$, independently of $de$ given $bc$.
+This leaves the $abc$ and $bcde$ marginals unchanged, hence leaves
+$\mrv$ unchanged. On any profile the following sum equals
+$\mrv+3I(a;de\giv bc)$:
+\begin{align*}
+ & I(a;d\giv b)+I(a;d\giv c)+I(a;e\giv b)+I(a;e\giv c)\\
+ &\quad+I(b;c\giv ad)+I(b;c\giv ae)+I(a;bc\giv de)+I(d;e\giv a)\\
+ &\quad+I(a;e\giv bcd)+I(a;d\giv bce).
+\end{align*}
+Expand to verify. All terms are nonnegative and the extra term
+vanishes for the resampled law. Extend by conic closure.
+
+For the second statement, a normal-quotient profile has
+$h(X)=\log [G:\bigcap_{i\in X}N_i]$ with $N_i$ normal in a finite
+group $G$, up to positive scaling. A contraction replaces $G$ by
+the intersection of the contracted kernels and all remaining kernels
+by their intersections with that subgroup. The common quotient $Z$
+by $N_dN_e$ then has $h(Z)=I_h(d;e)$ by the product formula; it
+is determined by either $d$ or $e$. Hence
+\[
+ h(Z)\le h(Z\giv b)+h(Z\giv c)+I_h(b;c)
+       \le I_h(d;e\giv b)+I_h(d;e\giv c)+I_h(b;c).
+\]
+The first step is submodularity on $Zb,Zc$, the second follows
+from the two determinations. This proves Ingleton's inequality
+in the form needed here. In a finite homomorphic scheme the
+uniform group of valid sharings has the coordinate kernels as normal
+subgroups \cite{JK}. The same lower bound for alphabet costs applies
+if one starts with a subgroup of valid tuples and arbitrary full-support
+weights: privacy makes each private projection onto that projection
+times the secret surjective, and reconstruction is a support
+condition. Uniformizing the subgroup thus preserves access.
+\end{proof}
+
+\paragraph{The source law.}
+Use the eight binary rows on the support of the example in
+\cite[Table~1]{C}, with the following integer weights in place
+of the original probabilities:
+\[
+\begin{array}{c|rrrrrrrr}
+ abcde&00000&00110&01001&01100&10000&10100&11000&11100\\\hline
+ \text{weight}&1&3&3&1&1&1&1&1 .
+\end{array}
+\]
+Make a word with $32$ times these multiplicities and permute it
+uniformly. Each letter $a,b,c,d,e$ now denotes a binary sequence of
+length $384$. This is a quasi-uniform five-variable law. Take
+$q=128$, let $F_j=(32j)!$, and again write $h$ for its base-$q$
+entropy profile. For any projection, merge identical projected rows
+by adding their weights; if the resulting weights are $j_1,\ldots,j_s$,
+\[
+         h(S)=\log_q\frac{F_{12}}{F_{j_1}\cdots F_{j_s}} .
+\]
+Direct substitution gives
+\begin{equation}\label{eq:factor}
+ \rev(h)=\log_q\frac{F_1^{12}F_6^3F_5^2}{F_2F_4^5F_3^6}<-1,\qquad
+ \ing(h)=\log_q\frac{F_2^2F_4^2F_9^2}{F_6^5}<-1 .
+\end{equation}
+Both comparisons are purely integral: $128$ times each numerator
+is smaller than its denominator. The accompanying Lean and Python
+files check the projections and the two inequalities independently.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use this law with $N=20\,000$. Now $L=117$, $e=128$, and $q$
+allows all $118$ slopes. The full support size
+$F_{12}/(F_1^6F_3^2)$ is less than $2^{1046}$, so
+$\ceil H+L+1\le C=3\,000\,000$. Theorem~\ref{th:recover}
+applies. In particular, for any competing rank of maximum at most
+$C$ on the original access, its indicated minor satisfies
+$\lvert t(S)-Nh(S)\rvert\le768$ for every $S$. Thus
+\[
+ \ing(t)<-20\,000+10\cdot768<0 .
+\]
+So no such rank can be homomorphic, even in the closed cone
+of normal-quotient profiles.
+
+For a rank $s$ of maximum at most $C$ on the dual, its dual
+$\dfun s$ realizes the original access at this maximum or less.
+Use its minor $t$ in \eqref{eq:minor}. For the minor $w$ of $s$,
+\[
+ \mrv(w)=\rev(t)<-20\,000+22\cdot768<0 .
+\]
+Thus $s$ cannot be almost entropic by Lemma~\ref{l:ineq}.
+In each case, even the closed relaxation that imposes just the
+indicated single inequality on the specified minor of a realizing
+polymatroid cannot have infimum $C$ or less, by the same compactness
+argument as in Theorem~\ref{th:cones}. This proves strict separation
+at the level of infima.
+\end{proof}
+
+The very same counterexample works if costs are measured by logarithms
+of alphabet sizes, normalized by the logarithm of the secret alphabet
+size. Indeed the exhibited alphabet sizes meet the caps. For any
+perfect scheme one may make the secret uniform on its support and
+keep the laws given each secret value: private views have a common
+law and decoding still works. Entropy costs then lower-bound alphabet
+costs. No restriction on competitors' secret alphabet sizes is needed.
+
+\paragraph{A related consequence.}
+The unit-pair observation in Lemma~\ref{l:charge} also sharpens
+the examples in \cite{F}. In its $53$-participant example one
+can take any complementary pair at the first level, so the
+unrestricted (and abelian) optimum there is exactly $2$. The same
+argument gives unrestricted and homomorphic optimum $43$ for the
+larger example of that paper, for which abelian schemes cost strictly
+more. This does not determine the optimum within the more expensive
+class in either example.
+
+\section{Verification scope}
+The entry point is \texttt{GuardedDuality.lean}. The following are
+Lean~4 declarations in namespace \texttt{GuardedDuality}.
+\begin{itemize}\raggedright
+\item \texttt{Invoice.charge}, \texttt{Invoice.tight},
+\texttt{Tape.force}, \texttt{Spec.recover}:
+charging from pivotal helpers, the exact lower bound from one
+unit pair, induction on the access tests and joint profile recovery.
+The sheet interface \texttt{Sheet.Plan}, \texttt{Sheet.Amplifies}
+asks for access bits, prices, and the indicated containment and
+numerical data of one exhibited scheme.
+\item \texttt{View.read}, \texttt{View.hide}, \texttt{two\_axes}:
+the coalitional case split for a guarded observation, including
+a permutation of the random coins in the private case given the
+local digit condition. \texttt{Code.tag\_moves},
+\texttt{Code.one\_flag}, \texttt{Code.interval\_moves},
+\texttt{Code.interval\_known} verify the finite coding primitives.
+\item \texttt{Witness.back\_gap}, \texttt{Witness.ing\_gap}:
+the projected weights and exact logarithmic cuts
+\eqref{eq:factor}; \texttt{dual\_test} and
+\texttt{strict\_gaps}: dual cancellation, error estimates, and
+the strict gaps for polymatroids satisfying the indicated inequalities.
+\item \texttt{Law.normalized} and \texttt{Normal.conditioned}:
+MMRV from finite probability weights (including the conditional
+resampling and submodularity) and Ingleton for normal subgroups,
+both on the requisite contractions. \texttt{separation} combines
+the above lower bounds: from one access certificate, some fixed
+positive margin works against every finite entropy competitor
+on the dual and every normal-quotient competitor on the original.
+\end{itemize}
+The development is not an end-to-end formal construction of the
+enlarged probability space. Assembly of the roles and witnesses
+across tests and the tournament, the link from quasi-uniform laws
+to the finite codings, the support-size counts, and the general
+cone equivalences are proved in the paper. No computation enumerates
+the coalitions of the final access structure. The independent script
+\texttt{tools/check\_guarded.py} checks the arithmetic of the witness.
+
+\begin{thebibliography}{9}
+\bibitem{BFM} A. Beimel, O. Farr\`as and A. Moya,
+\emph{Polynomial secret sharing schemes and algebraic matroids},
+\href{https://eprint.iacr.org/2025/368}{IACR ePrint 2025/368}.
+\bibitem{CG} T. Chan and A. Grant,
+\emph{Dualities between entropy functions and network codes},
+\href{https://arxiv.org/abs/0708.4328}{arXiv:0708.4328}.
+\bibitem{CY} T. H. Chan and R. W. Yeung,
+\emph{On a relation between information inequalities and group theory},
+IEEE Trans. Inf. Theory \textbf{48} (2002), 1992--1995.
+\href{https://doi.org/10.1109/TIT.2002.1013138}{DOI}.
+\bibitem{C} L. Csirmaz, \emph{Secret sharing and duality},
+J. Math. Cryptol. \textbf{15} (2021), 157--173.
+\href{https://doi.org/10.1515/jmc-2019-0045}{DOI}.
+Conjecture numbers refer to \href{https://arxiv.org/abs/1909.13663v2}{arXiv:1909.13663v2}.
+\bibitem{F} AxelHu, with Dot, \emph{Forcing entropy profiles by perfect
+secret sharing}, \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/secret-forcing}{companion preprint with Lean proofs} (2026).
+\bibitem{JK} A. Jafari and S. Khazaei,
+\emph{On abelian and homomorphic secret sharing schemes},
+J. Cryptology \textbf{34} (2021).
+\href{https://doi.org/10.1007/s00145-021-09410-2}{DOI}.
+\bibitem{Kaced} T. Kaced, \emph{Information inequalities are not closed
+under polymatroid duality}, IEEE Trans. Inf. Theory \textbf{64} (2018),
+4379--4381. Preprint: \href{https://arxiv.org/abs/1611.04109}{arXiv:1611.04109}.
+\bibitem{MMRV} K. Makarychev, Y. Makarychev, A. Romashchenko and
+N. Vereshchagin, \emph{A new class of non-Shannon-type inequalities
+for entropies}, Commun. Inf. Syst. \textbf{2} (2002), 147--166.
+\end{thebibliography}
+\end{document}

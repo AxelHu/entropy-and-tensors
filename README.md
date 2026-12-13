@@ -176,6 +176,46 @@ uniform-coset interpretation as above. The general tournament beyond the
 three-cycle, removal of unused nodes, the nonnormal variant and the use
 of Khazaei's external witness and inequality are in the paper, not Lean.
 
+## Duality changes the optimal information ratio of perfect secret sharing
+
+[Paper (PDF)](papers/guarded-duality/paper.pdf) · [LaTeX source](papers/guarded-duality/paper.tex) · [Lean entry point](GuardedDuality.lean)
+
+**The largest share can have a different optimal cost on dual access
+structures, even with exact recovery and exact privacy.** This answers
+[Csirmaz, Conjecture 1](https://arxiv.org/abs/1909.13663v2) negatively.
+It does **not** settle Conjecture 2 on ideal structures.
+
+One finite connected example attains both its Shannon bound and its
+perfect optimum at C = 3,000,000, while even the almost-entropic bound
+of its dual is strictly greater than C. Homomorphic schemes also need
+strictly more than C for the original example. The example is large:
+441,440,588,987,100 participants. It proves existence, not practicality.
+
+The construction tests arbitrary quasi-uniform laws by access decisions
+and a single cap. It rounds *conditional* data to words of exactly uniform
+digits and prevents different tests from leaking partial information
+in combination. The recovered internal entropy profile has bounded
+additive error independent of block length; access itself has no error.
+Theorem 7 characterizes the minor-stable rank cones that can match the
+costs of perfect sharing on every access structure.
+
+### What Lean verifies
+
+Names below are in the `GuardedDuality` namespace.
+
+| Declarations | Statement |
+| --- | --- |
+| [`Invoice.tight`](GuardedDuality/Tight.lean), [`Spec.recover`](GuardedDuality/Profile.lean) | Exact maximum from two unit roles and charging witnesses, and recovery of a whole joint profile from guarded tests. |
+| [`View.read`, `View.hide`](GuardedDuality/View.lean), [`Code`](GuardedDuality/Coding.lean) | Guarded coalitions read or admit coin permutations, given the local digit condition; exact finite tag and interval primitives. |
+| [`Witness.back_gap`, `Witness.ing_gap`](GuardedDuality/Witness.lean) | Exact projected factorial sign checks, without floating point. |
+| [`Law.normalized`](GuardedDuality/MMRV.lean), [`Normal.conditioned`](GuardedDuality/Normal.lean) | MMRV on contractions of finite entropy profiles from probability weights, and Ingleton for finite normal-quotient contractions. |
+| [`strict_gaps`](GuardedDuality/Strict.lean), [`separation`](GuardedDuality/Result.lean) | From a [single scheme's access and price checklist](GuardedDuality/Blueprint.lean), positive uniform gaps against both competitor classes. |
+
+This is not an end-to-end Lean instantiation of the example. The paper
+assembles the finite scheme and its checklist across contexts and
+tournament helpers, derives its alphabet counts from the type class,
+and proves the general cone equivalences.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -183,22 +223,24 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
 lake env leanchecker -v SecretForcing
+lake env leanchecker -v GuardedDuality
 ```
 
 The main theorems were checked with the standard axioms
 `propext`, `Classical.choice`, and `Quot.sound`.
-For independent exact arithmetic checks of the first and fourth papers, run with Python 3.10 or newer
+For independent exact arithmetic checks of the first, fourth and fifth papers, run with Python 3.10 or newer
 (no dependencies):
 
 ```sh
 python3 tools/check_rank_gap.py
 python3 tools/check_frames.py
 python3 tools/check_secret.py
+python3 tools/check_guarded.py
 ```
 
 The first script checks every one of the 256 projections. The exceptional
@@ -208,5 +250,8 @@ does not establish separation; the universal inequality is essential.
 The second script checks 460 binary frames and 108 prime-power examples.
 The third checks all 491,520 conditional access digits for the 15 ordinary
 shares, the packet weights, and every step of the three-cycle helper sequence.
+
+The fourth verifies the MMRV gluing identity, both factorial cuts and the
+exact participant count in the guarded construction.
 
 License: [MIT](LICENSE).
