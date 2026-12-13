@@ -216,6 +216,33 @@ assembles the finite scheme and its checklist across contexts and
 tournament helpers, derives its alphabet counts from the type class,
 and proves the general cone equivalences.
 
+## Ingleton's inequality for finite groups of nilpotency class at most three
+
+[Paper (PDF)](papers/class-three/paper.pdf) · [LaTeX source](papers/class-three/paper.tex) · [Lean entry point](ClassThree.lean)
+
+Every quadruple of subgroups of a finite group of nilpotency class at
+most three satisfies the group Ingleton inequality. The subgroups need
+not be normal. This includes class three for **both 2-groups and 3-groups**,
+outside the class-less-than-prime range of the Lazard argument. In
+particular it covers finite 2-Engel groups, including groups of exponent
+three. This is partial progress on nilpotent groups, not a conclusion for
+arbitrary nilpotent or odd-order groups.
+
+The key step is a [character descent](ClassThree/Cut.lean) for a map into
+a group of homomorphisms: a cyclic identity on its polar tensor lets
+one shrink the range subgroup by a factor of `s` at domain cost at most
+`s²`. It works over arbitrary finite abelian groups, avoiding division by
+two or three.
+
+### What Lean verifies
+
+The proof is end-to-end. [`ClassThree.ingleton`](ClassThree.lean) assumes
+that the third upper central subgroup is the entire finite group and
+concludes the literal inequality on subgroup orders. The Lean modules
+include [minimality](ClassThree/Reduce.lean), [axis coordinates](ClassThree/Frame.lean),
+[the cyclic commutator identity](ClassThree/Triad.lean), [the two-error count](ClassThree/Double.lean)
+and [the final bound](ClassThree/Bound.lean).
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -223,12 +250,13 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
 lake env leanchecker -v SecretForcing
 lake env leanchecker -v GuardedDuality
+lake env leanchecker -v ClassThree
 ```
 
 The main theorems were checked with the standard axioms

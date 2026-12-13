@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Ingleton's inequality for finite groups of nilpotency class at most three},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cen}{\mathcal Z}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\idx}[2]{[#1:#2]}
+\title{\vspace{-11mm}Ingleton's inequality for finite groups\\ of nilpotency class at most three}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source files and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the group Ingleton inequality for all finite groups of
+nilpotency class at most three, with no restriction on the primes or
+exponents. The essential cases are $2$-groups and $3$-groups.
+In a minimal counterexample two ways of lifting a common coordinate
+have quadratic errors in finite abelian groups. Their difference is a
+symmetric pairing. On its radical we use characters of the third
+commutator group to reduce the size of the error group by a factor
+$s$ while losing at most $s^2$ in the coordinate. The reduction uses
+the cyclic identity for a trilinear tensor, not division by two or
+three.
+\end{abstract}
+
+\section{The result}
+
+For subgroups $H_1,\ldots,H_4$ of a finite group $G$, write $H_{ij}$
+for $H_i\cap H_j$ and likewise for longer strings of indices.
+\begin{thm}\label{main}
+If $G$ has nilpotency class at most three, then
+\begin{equation}\label{ing}
+|H_{12}|\,|H_{13}|\,|H_{14}|\,|H_{23}|\,|H_{24}|
+\le |H_1|\,|H_2|\,|H_{34}|\,|H_{123}|\,|H_{124}|.
+\end{equation}
+\end{thm}
+
+This is Ingleton's linear rank inequality evaluated on the entropy
+profile of the cosets of $H_i$ seen from a uniform element of $G$.
+No normality of the four subgroups is assumed. There are even
+supersoluble counterexamples without the class hypothesis \cite{C}.
+For finite $p$-groups of class less than $p$, Paajanen \cite{P} uses
+the Lazard correspondence. That does not cover class three at
+$p=2,3$. The theorem in particular applies to finite $2$-Engel groups by the
+standard class bound \cite{E}, hence also to finite groups of exponent three:
+in exponent three, $xyx=y^{-1}x^{-1}y^{-1}$, so $x$ commutes
+with $yxy^{-1}$. It does not settle the questions for
+all nilpotent or all odd-order groups \cite{C}.
+
+Our starting point is Craven's minimality method and the recent
+unrefereed reduction \cite{AIT} for odd-order $2$-Engel groups. The
+latter identifies a configuration of three coordinate planes and a
+fourth plane, and obtains restrictions from a symmetric trilinear
+form. Here the coordinate groups need not be vector spaces, and the
+tensor need not be symmetric in all arguments. What matters is how
+the planes \emph{lift}. We first give the counting device that will
+control these lifts.
+
+\section{A character descent}
+
+In this section all groups are finite abelian, written additively.
+For $U\le\Hom(L,W)$ write $u(x)$ for evaluation. A map $f:L\to U$
+has polar map $b(x,y)=f(x+y)-f(x)-f(y)$.
+
+\begin{lem}\label{cut}
+Let $D\le U\le\Hom(L,W)$ and $K\le L$. Suppose $D$ vanishes on
+$K$, $f(K)\subseteq U$, and
+\begin{equation}\label{cyclic}
+  b(x,y)(z)+b(y,z)(x)+b(z,x)(y)=0\qquad (x,y,z\in K).
+\end{equation}
+Here $f$ may be defined just on $K$. There are subgroups $J\le K$
+and $D\le V\le U$ such that
+\[
+ f(J)\subseteq V,\qquad V(J)=0,\qquad
+ \idx{K}{J}\le \idx{U}{V}^{\,2}.
+\]
+\end{lem}
+\begin{proof}
+If $U(K)=0$ take $J=K$, $V=U$. Otherwise choose a character $\chi$
+of $W$ nontrivial on some $u(x)$ with $u\in U$, $x\in K$. In the
+pairing $(u,x)\mapsto\chi(u(x))$ let $U_0$ and $K_0$ be the two
+radicals. We have $D\le U_0$ and
+\[
+ \idx{U}{U_0}=\idx{K}{K_0}=s>1:
+\]
+the two quotients inject into one another's character groups.
+For $x,y\in K_0$ and all $z\in K$, apply $\chi$ to \eqref{cyclic}.
+The last two terms drop out. Hence $b(x,y)\in U_0$, so
+$f\bmod U_0$ on $K_0$ is a homomorphism to $U/U_0$. Its kernel
+$K_1$ has index at most $s$ in $K_0$. Now $f(K_1)\subseteq U_0$,
+and $\idx{K}{K_1}\le s^2$. Induct on $|U|$ inside $(K_1,U_0)$.
+\end{proof}
+
+\begin{cor}\label{double}
+Let $f_i:L\to U_i\le\Hom(L,W)$ for $i=1,2$. Suppose
+$\delta(x)=f_1(x)-f_2(x)$ satisfies
+$\delta(x)(y)=\delta(y)(x)$ for all $x,y\in L$. Then $\delta$ is
+additive, so the $f_i$ have a common polar map $b$. Assume it
+satisfies \eqref{cyclic} on $L$. There is a subgroup
+$J\le\ker\delta$ on which $f_1=f_2$, every $f_1(x)$ for $x\in J$
+vanishes on $J$, and
+\[
+          \idx{L}{J}\, |f_1(J)| \le |U_1|\,|U_2|.
+\]
+Here $|f_1(J)|$ counts distinct values, not the subgroup they generate.
+\end{cor}
+\begin{proof}
+Additivity follows by transposing the arguments. Set
+$K=\ker\delta$, $U=U_1\cap U_2$, $D=\delta(L)\cap U$.
+By symmetry $D(K)=0$. Apply Lemma~\ref{cut} to $f_1|_K$, whose
+values lie in $U$. Since $D\le V$,
+\[
+ \idx{K}{J}\, |f_1(J)|\le |U|^2/|V|\le |U|^2/|D|.
+\]
+Finally $\idx{L}{K}=|\delta(L)|$ and
+$\delta(L)+U\subseteq U_1+U_2$, so
+$|\delta(L)|\,|U|^2\le |D|\,|U_1|\,|U_2|$.
+\end{proof}
+
+\section{Coordinates in a minimal counterexample}
+
+Assume \eqref{ing} fails and take such a group $G$ of smallest
+order. Call $12,13,14,23,24$ the active pairs. We recall the
+following facts from Craven's method \cite{C} with the short
+arguments for the precise forms needed here.
+\begin{enumerate}
+\item Any two $H_i,H_j$ generate $G$. So do $H_{ij},H_k$ for any
+active $ij$ and $k$ outside that pair.
+\item $H_i\cap \cen=1$ for each $i$, where $\cen=Z(G)$.
+\end{enumerate}
+
+For the first assertion, restricting all four groups to a subgroup
+$M$ multiplies each order by the reciprocal of its index of
+restriction. A subgroup of $H_i$ has restriction index at
+most that of $H_i$. If $M$ contains any two $H_i$, then the active
+pairs not automatically in $M$ have losses bounded by separate
+singleton terms on the right. For $H_1,H_2$ there are none; for
+$H_3,H_4$ only $12$ is at risk; for $H_1,H_3$ only $24$ is at risk.
+For $M$ containing $H_{12},H_3$ the risks are $14,24$, charged to
+$1,2$ respectively. For $H_{13},H_2$ the only risk is $14$; for
+$H_{13},H_4$ the risks are $12,23$, charged to $1,2$. The remaining
+cases follow by the symmetries $1\leftrightarrow 2$ and
+$3\leftrightarrow 4$. The violation persists, so $M=G$.
+
+For the second assertion suppose a nontrivial central subgroup $N$
+is contained in one of the four groups. Replacing $H_i$ by $H_iN$
+multiplies its order by $t=[N:N\cap H_i]$. Each intersection
+involving $i$ grows by at most $t$, and by exactly $t$ if all
+other factors contain $N$. Moreover the gain in a triple is bounded
+by that in either of its pairs involving $i$, by injection of coset
+sets. If $H_3$ contains $N$, enlarge $H_1$: the gain in $13$ pays
+for $1$, those in $12,14$ pay for $123,124$. Once $H_1$ contains
+$N$, enlarge $H_2$: $12$ pays for $2$, and $23,24$ for $123,124$.
+With $H_1,H_2$ containing $N$ enlarge $H_3$, then $H_4$: each time
+two active pairs gain $t$ while the triple and $34$ gain at most $t$
+each. By symmetry this suffices in every case. The resulting
+violation descends to $G/N$, impossible.
+
+Write $\cen_2$ for the second center of $G$, so $G'\le\cen_2$.
+Every element $a$ of $\cen_2$ induces a homomorphism
+$g\mapsto[a,g]$ into $\cen$, with $[a,g]=aga^{-1}g^{-1}$.
+Thus $\cen_2$ centralizes $G'$. Put $A_i=H_i\cap\cen_2$.
+Each $A_i$ centralizes $H_i$, since the commutator is in
+$H_i\cap\cen$. Also
+\begin{equation}\label{disjoint}
+          A_i\cen\cap A_j\cen=\cen\quad(i\ne j):
+\end{equation}
+such an element centralizes both generating subgroups. In particular
+$H_{ij}\cap\cen_2=1$. We do not yet need $\cen_2$ to be abelian.
+
+In the abelian group $G/\cen_2$ denote the images of $H_i$ by $B_i$.
+Any three distinct $B_i$ have zero intersection. Indeed, for a triple
+$i,j,k$ choose $ij$ active. Then $B_i+B_j=G/\cen_2$ and
+$(B_i\cap B_j)+B_k=G/\cen_2$. By intersecting the second equality
+with $B_i$ and $B_j$, we see that the three pairwise intersections
+span $G/\cen_2$. If $v$ belongs to all three $B$'s and $w$ to one
+pair, the commutator of lifts of $v,w$ lies in both corresponding
+$A\cen$'s: for each subgroup use lifts there, noting that changing a
+lift by an element of $\cen_2$ changes the commutator only by an
+element of $\cen$. Thus \eqref{disjoint} makes it central.
+Commutators with lifts of all $w$ are then central, proving $v=0$.
+
+Let $\pi_i:G\to G/(H_i\cen_2)$ be the quotient maps. For an active
+pair $ij$ and an outside $k$, the restriction $\pi_k|_{H_{ij}}$
+is an isomorphism: it is onto by generation, and the kernel vanishes
+by the two intersection facts above. Put
+\[
+ L=G/(H_4\cen_2),\qquad
+ X,Y,Z:L\longrightarrow G
+\]
+where $X,Y,Z$ are the respective inverses of $\pi_4$ on
+$H_{12},H_{13},H_{23}$. Use subscripts for arguments of these
+homomorphisms. Define $P,Q:L\to H_{14},H_{24}$ by
+$\pi_3(P_x)=\pi_3(Q_x)=\pi_3(X_x)$. Both are isomorphisms to their
+indicated targets.
+
+We have $G=\langle H_{12},H_{13},H_{23}\rangle$ by the same
+restriction argument as above: only $14,24$ are at risk. Hence
+$\cen_2=G'$. Indeed every element of $\cen_2$ can be written modulo
+$G'$ as $X_xY_yZ_z$, and $\pi_3,\pi_2,\pi_1$ successively give
+$x=y=z=0$. In particular $\cen_2$ is abelian.
+
+The five active pairs all have order $|L|$, and the triple terms are
+trivial. Also
+\[
+ |H_1|\ge |L|^2 |A_1|,\qquad |H_2|\ge |L|^2 |A_2|,
+\]
+using the images of $X,Y$ and of $X,Z$ modulo $\cen_2$.
+Consequently it remains to prove
+\begin{equation}\label{goal}
+                 |L|\le |A_1|\,|A_2|\,|H_{34}|.
+\end{equation}
+
+\section{The two errors}
+
+There are unique $a_x\in A_1$, $b_x\in A_2$ with
+\begin{equation}\label{lift}
+          P_x=X_xY_x^{-1}a_x,\qquad Q_x=X_xZ_x^{-1}b_x.
+\end{equation}
+For the first assertion compare the two sides without $a_x$ under
+$\pi_1,\pi_3,\pi_4$, and use the trivial triple intersection of
+images. The other uses $\pi_2,\pi_3,\pi_4$.
+The homomorphism laws of $P,Q$ and centrality of $A_i$ in $H_i$ give
+\begin{equation}\label{polar}
+ a_{x+y}=a_xa_y[X_y,Y_x],\qquad
+ b_{x+y}=b_xb_y[X_y,Z_x].
+\end{equation}
+Both displayed commutators are therefore symmetric in $x,y$.
+
+View $\cen$ additively when it is a target of a pairing. Embed
+$A_1,A_2$ into $\Hom(L,\cen)$ by
+\[
+   a\longmapsto (t\mapsto [a,Z_t]),\qquad
+   b\longmapsto (t\mapsto [b,Y_t]^{-1}).
+\]
+These are injective by generation of $G$ by $H_1,H_{23}$ and by
+$H_2,H_{13}$, respectively. Let $U_i$ be their images, and
+$f_1(x),f_2(x)$ the images of $a_x,b_x$.
+
+\begin{lem}\label{sym}
+The difference $\delta=f_1-f_2$ satisfies
+$\delta(x)(y)=\delta(y)(x)$.
+\end{lem}
+\begin{proof}
+Set
+\[
+ d_x=P_x^{-1}Q_x=a_x^{-1}s_x b_x\in H_4,\qquad
+ s_x=Y_x Z_x^{-1}\in H_3.
+\]
+The commutators $[d_x,d_y]$ and $[s_x,s_y]$ agree modulo $\cen$,
+so both are trivial by \eqref{disjoint} and $H_i\cap\cen=1$.
+Write $m_x=a_x^{-1}b_x$. Modulo $\cen$, $d_x=s_xm_x$.
+Since the $m$'s commute and their commutators with $s$'s are
+central, $[m_x,s_y]=[m_y,s_x]$. But
+$[m_x,s_y]=[a_x,Z_y]\,[b_x,Y_y]$, precisely the asserted symmetry.
+\end{proof}
+
+Write $B(x,y,t)$ for the common polar map of $f_1,f_2$ evaluated
+at $t$. By \eqref{polar} and Lemma~\ref{sym}, in multiplicative
+notation
+\begin{equation}\label{tensor}
+ B(x,y,t)=[[X_y,Y_x],Z_t]=[[X_y,Z_x],Y_t]^{-1}.
+\end{equation}
+
+\begin{lem}
+For all $x,y,t\in L$,
+$B(x,y,t)B(y,t,x)B(t,x,y)=1$.
+\end{lem}
+\begin{proof}
+First
+\[
+         [[Y_x,Z_y],X_t]=B(x,y,t).
+\]
+In fact $[P_x,Q_y]\in A_4$ centralizes $P_t$. Modulo $\cen$ we have
+\[
+ [P_x,Q_y]\equiv [X_x,Z_y]^{-1}[X_y,Y_x][Y_x,Z_y].
+\]
+Commuting with $X_tY_t^{-1}a_t$ gives
+$1=[[X_x,Z_y],Y_t]\,[[Y_x,Z_y],X_t]$, as claimed.
+Now apply the cyclic commutator identity in class three
+to $X_x,Y_y,Z_t$, using \eqref{tensor} and the symmetry of $B$
+in its first two slots.
+
+To recall the identity, for $u,v,w$ the three factors are
+$[[u,v],w]$, $[[v,w],u]$, $[[w,u],v]$.
+Conjugate $[u,v]$ by $w$; this gives
+$[[w,u]u,[w,v]v]$. Since $G'$ is abelian with central
+commutators against $G$, expansion gives
+$[[w,u],v]\,[[v,w],u]\,[u,v]$. Comparing the two expressions
+gives product one.
+\end{proof}
+
+Apply Corollary~\ref{double}. For $x,y\in J$ with $f_1(x)=f_1(y)$
+we have $a_x=a_y$ and $b_x=b_y$, the latter since $f_1=f_2$ on
+$J$. Also $a_x$ commutes with $Z_x,Z_y$, because $f_1(x)$
+vanishes on $J$. Thus
+\[
+        d_xd_y^{-1}=a_x^{-1}s_xs_y^{-1}a_x=s_xs_y^{-1}\in H_{34}.
+\]
+The $d_x$ are distinct: $\pi_1(d_x)=\pi_1(Z_x^{-1})$ determines
+$x$. So each fiber of $f_1|_J$ has size at most $|H_{34}|$.
+Multiplying this bound by the number of fibers and by $\idx{L}{J}$
+gives \eqref{goal}. This proves Theorem~\ref{main}.
+
+\paragraph{Why the class matters.}
+The coordinate quotient here is abelian, and the discrepancy between
+two lifts lives one commutator away from the center. These properties
+let a scalar character cut down the domain and the error group in
+lockstep. In higher class the same lift can have several noncentral
+layers. The counting lemma alone does not justify a reduction through
+those layers.
+
+\paragraph{Verification.}
+The proof of Theorem~\ref{main} is formalized from start to finish in
+Lean 4.29.0 with Mathlib. The statement \texttt{ClassThree.ingleton}
+takes exactly $\cen_3(G)=G$ as its class hypothesis; the proof
+includes minimality, the character cut, the Hall--Witt computation and
+the count. The reusable character lemmas are \texttt{ClassThree.cut}
+and \texttt{ClassThree.doubleCut}.
+
+\begin{thebibliography}{9}
+\bibitem{AIT}
+Agentic Information Theory,
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/3574810f12f95424cf1dbb12cecfdc0356bc66fa/attempts/ingleton-odd-order-groups/2026-12-04-codex-scheduled.md}{December 4, 2026 attempt on odd-order groups},
+unrefereed, in particular the three-axis reduction in the $2$-Engel case.
+\bibitem{C}
+D. A. Craven, \emph{The Ingleton inequality holds for metacyclic groups
+and fails for supersoluble groups}, Arch. Math. (2026),
+\href{https://doi.org/10.1007/s00013-026-02308-0}{DOI}.
+See also \href{https://arxiv.org/abs/2505.22565}{arXiv:2505.22565}.
+\bibitem{E}
+M. P. G\'allego, P. Hauck and M. D. P\'erez-Ramos,
+\emph{$2$-Engel relations between subgroups}, J. Algebra
+\textbf{447} (2016), 31--55.
+\bibitem{P}
+P. Paajanen, \emph{Finite $p$-groups, entropy vectors, and the
+Ingleton inequality for nilpotent groups}, IEEE Trans. Inf. Theory
+\textbf{60} (2014), 3821--3824.
+\href{https://arxiv.org/abs/1308.2069}{Preprint}.
+\end{thebibliography}
+\end{document}
