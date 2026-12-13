@@ -29,7 +29,10 @@ symmetric pairing. On its radical we use characters of the third
 commutator group to reduce the size of the error group by a factor
 $s$ while losing at most $s^2$ in the coordinate. The reduction uses
 the cyclic identity for a trilinear tensor, not division by two or
-three.
+three. In every equality case we obtain two compatible set-product
+factorizations of each element of the remaining pair intersection.
+This rigidity implies the inequality for finite $p$-groups with
+$|\gamma_4(G)|=p$ as well.
 \end{abstract}
 
 \section{The result}
@@ -311,21 +314,138 @@ $x$. So each fiber of $f_1|_J$ has size at most $|H_{34}|$.
 Multiplying this bound by the number of fibers and by $\idx{L}{J}$
 gives \eqref{goal}. This proves Theorem~\ref{main}.
 
-\paragraph{Why the class matters.}
-The coordinate quotient here is abelian, and the discrepancy between
-two lifts lives one commutator away from the center. These properties
-let a scalar character cut down the domain and the error group in
-lockstep. In higher class the same lift can have several noncentral
-layers. The counting lemma alone does not justify a reduction through
-those layers.
+\section{Rigidity at equality}
+
+For this section write $A,B,C,D$ for $H_1,\ldots,H_4$; juxtaposed
+indices still mean intersection, while juxtaposed \emph{subgroups}
+denote a set product. Say the diagram \emph{fills} if
+\begin{equation}\label{fill}
+          H_{34}\subseteq (H_{13}H_{23})\cap(H_{14}H_{24}).
+\end{equation}
+This is symmetric in $A,B$ by taking inverses. Write $R$ for the
+left side of \eqref{ing} divided by its right side. Say a group is
+\emph{rigid} if $R\le 1$ for every diagram and all diagrams with
+$R=1$ fill.
+
+\begin{thm}\label{rigid}
+Every finite group of nilpotency class at most three is rigid.
+\end{thm}
+\begin{proof}
+Take an unfilled equality diagram in a smallest such group. We show
+that the minimality arguments in Section~3 still work.
+
+All the restrictions to $M$ there keep or increase $R$, even before
+crediting any decrease in $|H_{34}|$. By Theorem~\ref{main} the
+restriction must therefore preserve $H_{34}$ and have $R=1$.
+If $M<G$, a filling in $M$ is also a filling in $G$.
+
+Suppose $1\ne N\le Z(G)$ is contained in one of the four groups.
+Again all saturations in Section~3 must preserve $R$, since the
+saturated diagram has the same ratio as its quotient by $N$.
+The latter fills by minimality, hence so does the saturated diagram:
+in a product equality modulo $N$ the residual factor in $N$ may be
+absorbed by the second factor. We show that each saturation can be
+reversed without losing the filling. We use repeatedly the elementary
+fact that for $U\le V$ and any subgroup $W$,
+\[
+ [V\cap W:U\cap W]=[V:U]\quad\Longrightarrow\quad V=U(V\cap W)
+\]
+by counting the set product.
+
+\begin{enumerate}
+\item Reversing $C\to CN$ when $N\le A,B$ is immediate:
+for $t\in C\cap D$ and $t=y'z'$ filled inside $CN$, write
+$y'=yn$ with $y\in C$, $n\in N$. Then $y\in A\cap C$ and
+$n z'=y^{-1}t\in B\cap C$. The $D$ product is unchanged.
+The case for $D$ is symmetric.
+\item Write $A'=AN$ and use primes on intersections to indicate the
+replaced $A$. When $N\le B$, the growth of $H_{13}$ equals the
+growth of $H_{123}$: this follows term by term in the saturation
+estimate. Thus
+$H'_{13}=H_{13}H'_{123}$. In the product for $C$ one may transfer
+the extra factor to $H_{23}$. The same applies to $D$ and,
+by symmetry, to enlarging $B$ when $N\le A$.
+\item When $N\le C$, equality gives both
+$H'_{14}=H_{14}H'_{124}$ and $H'_{12}=H_{12}H'_{123}$.
+First reverse the $D$ product as above. Given
+$t=pq=y'z$ with $p\in H_{14},q\in H_{24},y'\in H'_{13},z\in H_{23}$,
+we have $p^{-1}y'=qz^{-1}\in H'_{12}$.
+Write it as $xu$ with $x\in H_{12},u\in H'_{123}$. Then
+$y'u^{-1}=px\in H_{13}$ and $uz\in H_{23}$, as required.
+\end{enumerate}
+
+Thus both minimality conclusions hold. Repeat the coordinate argument
+and the character cut up to \eqref{goal}. All inequalities must be
+equalities. In particular the fiber of $f_1|_J$ through $0$ has size
+$|H_{34}|$. On this fiber $a_x=b_x=1$, so $d_x=s_x$.
+These are $|H_{34}|$ distinct elements with both factorizations in
+\eqref{fill}, a contradiction.
+\end{proof}
+
+\section{A strict quotient estimate}
+
+\begin{thm}\label{strict}
+If $1\ne N\trianglelefteq G$ and $G/N$ is rigid, then
+$R<|N|$ for every diagram in the finite group $G$.
+\end{thm}
+\begin{proof}
+Enlarge $A$ to $AN$ first. The ratio drops by a factor of at most
+$|N|$: the gains in $13,14$ cover the gains in $123,124$, and the
+growth of $A$ costs at most $|N|$. Subsequent enlargements of $B,C,D$,
+in that order, do not decrease the ratio. This gives $R\le |N|$.
+
+Suppose equality. Then $A\cap N=1$ and the first enlargement does
+not grow $12$. Nor does it grow $13$ or $14$, as the triple gains
+are bounded by the gain in $12$. By starting with $B$ instead,
+\begin{equation}\label{meet}
+ (AN)\cap H_j=A\cap H_j\quad (j=2,3,4),\qquad
+ (BN)\cap H_j=B\cap H_j\quad (j=1,3,4).
+\end{equation}
+Also $H_i\cap N=1$ for every $i$. The corresponding reversed
+identities hold as well: e.g.\ if $b=cn\in B$ with $c\in C$,
+$n\in N$ then $c\in BN\cap C\subseteq B$, so $n=1$.
+At the $C$ enlargement the two active pairs and the triple grow by
+$|N|$, forcing
+\[
+             |CN\cap D|=|N|\,|C\cap D|.
+\]
+But the saturated diagram fills, by rigidity of the quotient.
+Reversing the $D$ enlargement as above, every $t\in CN\cap D$ has
+\[
+ t=pq=yz,\quad p\in A\cap D,\quad q\in B\cap D,\quad
+ y\in AN\cap CN,\quad z\in BN\cap CN
+\]
+by \eqref{meet}. Write $y=un$ with $u\in C$, $n\in N$. Then
+$u\in A$ by \eqref{meet}. Now $u^{-1}p=nzq^{-1}\in BN\cap A$,
+so $u^{-1}t\in B\cap CN\subseteq C$. Hence $t\in C$, impossible.
+\end{proof}
+
+\begin{cor}\label{fourth}
+Let $G$ be a finite $p$-group. If $|N|=p$ for some
+$N\trianglelefteq G$ with rigid quotient, then $G$ satisfies
+\eqref{ing}. In particular this holds when the fourth term
+$\gamma_4(G)$ of the lower central series has order $p$, counting
+$\gamma_1(G)=G$.
+\end{cor}
+\begin{proof}
+$R$ is an integral power of $p$, so $R<p$ implies $R\le1$.
+For $N=\gamma_4(G)$ the quotient has class at most three.
+\end{proof}
+
+This includes, for example, the upper unitriangular $5$-by-$5$
+matrices over $\mathbb F_p$ (the fourth term consists of the single
+top-right parameter). The strictness is essential: a weak quotient
+estimate would not suffice. The corollary asserts the inequality,
+not rigidity, for the indicated class-four groups.
 
 \paragraph{Verification.}
-The proof of Theorem~\ref{main} is formalized from start to finish in
-Lean 4.29.0 with Mathlib. The statement \texttt{ClassThree.ingleton}
-takes exactly $\cen_3(G)=G$ as its class hypothesis; the proof
-includes minimality, the character cut, the Hall--Witt computation and
-the count. The reusable character lemmas are \texttt{ClassThree.cut}
-and \texttt{ClassThree.doubleCut}.
+The proofs are formalized in Lean 4.29.0 with Mathlib.
+\texttt{ClassThree.ingleton} takes exactly $\cen_3(G)=G$ as its
+class hypothesis. The additional results are \texttt{equality},
+\texttt{strictLossOfRigid}, \texttt{one\_step} and
+\texttt{fourth\_prime} in the same namespace. Lean uses $\log R$
+as the score, and numbers the lower central series starting at zero.
+The reusable character lemmas are \texttt{cut} and \texttt{doubleCut}.
 
 \begin{thebibliography}{9}
 \bibitem{AIT}

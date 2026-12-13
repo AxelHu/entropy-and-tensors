@@ -56,24 +56,29 @@ def Holds (G : Type u) [Group G] := ∀ A B C D : Subgroup G, Ing A B C D
 def Smaller (G : Type u) := ∀ (X : Type u) [Group X] [Finite X] [Low X],
     Nat.card X < Nat.card G → Holds X
 
-theorem mkTight (h : Smaller G) (bad : 0 < score A B C D) : Tight A B C D := by
-  refine ⟨bad,?_⟩
-  intro M hp
-  by_contra hn
-  have hm : Nat.card M < Nat.card G := lt_of_not_ge (fun h => hn (eq_top_of_le_card M h))
-  haveI := subLow M
-  have hh := (ing_iff _ _ _ _).mp (h M hm
-    (A.subgroupOf M) (B.subgroupOf M) (C.subgroupOf M) (D.subgroupOf M))
+omit [Low G] [Finite G] in
+theorem sub_score (M : Subgroup G) :
+    score (A.subgroupOf M) (B.subgroupOf M) (C.subgroupOf M) (D.subgroupOf M) =
+      score (A ⊓ M) (B ⊓ M) (C ⊓ M) (D ⊓ M) := by
   have eq (X : Subgroup G) : wt (X.subgroupOf M) = wt (X ⊓ M) := by
     unfold wt; rw [within]
   have meet (X Y : Subgroup G) :
       X.subgroupOf M ⊓ Y.subgroupOf M = (X ⊓ Y).subgroupOf M := rfl
   have step (X Y : Subgroup G) : X ⊓ M ⊓ (Y ⊓ M) = (X ⊓ Y) ⊓ M := by
     rw [inf_inf_inf_comm, inf_idem]
-  unfold score at hp hh
-  simp only [meet,eq] at hh
-  simp only [step] at hp
-  exact not_lt_of_ge hh hp
+  unfold score
+  simp only [meet,eq,step]
+
+theorem mkTight (h : Smaller G) (bad : 0 < score A B C D) : Tight A B C D := by
+  refine ⟨?_⟩
+  intro M hp
+  by_contra hn
+  have hm : Nat.card M < Nat.card G := lt_of_not_ge (fun h => hn (eq_top_of_le_card M h))
+  haveI := subLow M
+  have hh := (ing_iff _ _ _ _).mp (h M hm
+    (A.subgroupOf M) (B.subgroupOf M) (C.subgroupOf M) (D.subgroupOf M))
+  rw [sub_score] at hh
+  linarith only [bad,hp,hh,wt_le (show C ⊓ D ⊓ M ≤ C ⊓ D from inf_le_left)]
 
 theorem reduce (h : Smaller G) (bad : 0 < score A B C D) : Minimal A B C D := by
   have aux (H : Subgroup G) (s : H = A ∨ H = B ∨ H = C ∨ H = D) : Clear H := by

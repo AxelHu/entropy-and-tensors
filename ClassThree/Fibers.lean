@@ -1,4 +1,5 @@
 import ClassThree.Cyclic
+import ClassThree.Bridge
 
 /-! # Charging the fibers to the missing edge -/
 namespace ClassThree
@@ -44,7 +45,8 @@ lemma fiber [Finite G] (x y : L) (h1 : s.f x = s.f y) (h2 : s.g x = s.g y)
 lemma fibers [Finite G] [Finite L] (J : Subgroup L) (V : Subgroup (L →* center G))
     (e : ∀ x ∈ J, s.f x = s.g x) (mem : ∀ x ∈ J, s.f x ∈ V)
     (an : ∀ a ∈ V, ∀ x ∈ J, a x = 1) :
-    Nat.card J ≤ Nat.card V * Nat.card (C ⊓ D : Subgroup G) := by
+    Nat.card J ≤ Nat.card V * Nat.card (C ⊓ D : Subgroup G) ∧
+    (Nat.card V * Nat.card (C ⊓ D : Subgroup G) ≤ Nat.card J → Fill A B C D) := by
   classical
   let p : J → V := fun x => ⟨s.f x.val,mem x x.property⟩
   let q := Function.invFun p
@@ -56,13 +58,35 @@ lemma fibers [Finite G] [Finite L] (J : Subgroup L) (V : Subgroup (L →* center
   let k : J → V × (C ⊓ D : Subgroup G) :=
     fun x => (p x,⟨s.d x / s.d (q (p x)),u x⟩)
   rw [← Nat.card_prod]
-  apply Nat.card_le_card_of_injective k
-  intro x y he
-  have e1 : p x = p y := congrArg Prod.fst he
-  have e2 : s.d x / s.d (q (p x)) = s.d y / s.d (q (p y)) :=
-    congrArg (fun r => r.2.val) he
-  rw [e1] at e2
-  exact Subtype.ext (s.inject (div_left_injective e2))
+  have inj : Function.Injective k := by
+    intro x y he
+    have e1 : p x = p y := congrArg Prod.fst he
+    have e2 : s.d x / s.d (q (p x)) = s.d y / s.d (q (p y)) :=
+      congrArg (fun r => r.2.val) he
+    rw [e1] at e2
+    exact Subtype.ext (s.inject (div_left_injective e2))
+  refine ⟨Nat.card_le_card_of_injective k inj,?_⟩
+  intro hc t ht
+  have e1 : s.d 1 = 1 := by simp [d]
+  have b := u 1
+  change s.d 1 / s.d (q (p 1)) ∈ C ⊓ D at b
+  rw [e1,one_div] at b
+  obtain ⟨x,hx⟩ := (inj.bijective_of_nat_card_le hc).2
+    (p 1,⟨t * (s.d (q (p 1)))⁻¹,(C ⊓ D : Subgroup G).mul_mem ht b⟩)
+  have r : p x = p 1 := congrArg Prod.fst hx
+  have eq : s.d x / s.d (q (p x)) = t * (s.d (q (p 1)))⁻¹ :=
+    congrArg (fun y => y.2.val) hx
+  rw [r,div_eq_mul_inv] at eq
+  have dt : s.d x = t := mul_right_cancel eq
+  have fx : s.f x = s.f 1 := congrArg Subtype.val r
+  have gx : s.g x = s.g 1 := by rw [← e x x.property,←e 1 J.one_mem,fx]
+  have a : (s.u.a 1).val = 1 := by simpa using (s.u.lift 1).symm
+  have b : (s.v.a 1).val = 1 := by simpa using (s.v.lift 1).symm
+  have yt := s.de x
+  rw [show s.u.a x = s.u.a 1 from s.inj1 fx,show s.v.a x = s.v.a 1 from
+    s.inj2 (inv_injective gx),a,b,inv_one,one_mul,mul_one] at yt
+  exact ⟨⟨s.Y x,s.u.ay _,(s.Z x)⁻¹,(B ⊓ C : Subgroup G).inv_mem (s.v.ay _),yt.symm.trans dt⟩,
+    ⟨(s.P x)⁻¹,(A ⊓ D : Subgroup G).inv_mem (s.u.ap _),s.Q x,s.v.ap _,dt⟩⟩
 
 end Frame
 end ClassThree

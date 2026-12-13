@@ -225,8 +225,15 @@ most three satisfies the group Ingleton inequality. The subgroups need
 not be normal. This includes class three for **both 2-groups and 3-groups**,
 outside the class-less-than-prime range of the Lazard argument. In
 particular it covers finite 2-Engel groups, including groups of exponent
-three. This is partial progress on nilpotent groups, not a conclusion for
-arbitrary nilpotent or odd-order groups.
+three.
+
+At equality every element of the remaining intersection has **two
+factorizations** using the four adjacent intersections. This gives a
+strict quotient bound: over a quotient with this rigidity property, the
+Ingleton ratio is strictly smaller than the order of the nontrivial
+kernel. Consequently the inequality also holds for **finite p-groups with
+|γ₄(G)| = p**, including certain groups of class four. This does not
+settle the general nilpotent or odd-order questions.
 
 The key step is a [character descent](ClassThree/Cut.lean) for a map into
 a group of homomorphisms: a cyclic identity on its polar tensor lets
@@ -236,12 +243,15 @@ two or three.
 
 ### What Lean verifies
 
-The proof is end-to-end. [`ClassThree.ingleton`](ClassThree.lean) assumes
+The proof is end-to-end. [`ClassThree.ingleton`](ClassThree/Main.lean) assumes
 that the third upper central subgroup is the entire finite group and
 concludes the literal inequality on subgroup orders. The Lean modules
 include [minimality](ClassThree/Reduce.lean), [axis coordinates](ClassThree/Frame.lean),
 [the cyclic commutator identity](ClassThree/Triad.lean), [the two-error count](ClassThree/Double.lean)
-and [the final bound](ClassThree/Bound.lean).
+and [the final bound](ClassThree/Bound.lean). The extension includes
+[`equality`](ClassThree/Equality.lean), [`strictLossOfRigid`](ClassThree/Strict.lean)
+and [`fourth_prime`](ClassThree/Four.lean). Mathlib's lower central series
+starts at index 0, so `lowerCentralSeries G 3` denotes γ₄(G).
 
 ## Reproduction
 
