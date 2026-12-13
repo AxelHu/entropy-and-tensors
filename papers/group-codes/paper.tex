@@ -1,0 +1,1017 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sylow coordinates for finite groups, secret sharing and the geometry of code tensors},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Pol}{Pol}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Gm}{\Gamma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Cat}{\mathcal I}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\Norm}{\mathcal N}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\ord}{\mathop{\rm ord}\nolimits}
+\title{\vspace{-12mm}Sylow coordinates for finite groups, secret sharing\\
+and the geometry of code tensors}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite group need not be the direct product of its Sylow subgroups.
+Nevertheless one bijection to that product, given in both directions by
+group words with constants, simultaneously splits every subgroup of
+every power containing the diagonal. In particular the entire diagram of
+normal quotients splits in sets, and arbitrary group codes split by
+independent permutations of the alphabets.
+
+This gives coprime decomposition of perfect homomorphic secret sharing
+schemes. We address the six questions of Ghasemi et al., including
+a criterion and a uniqueness theorem for ideal schemes, even when
+arbitrary symbol changes are allowed. For a fixed access structure their
+pointed category is equivalent to finite modules over an explicit
+finitely presented ring.
+
+We also extend the Gaussian cut formula of \emph{Arithmetic tensor
+geometry}, Appendix~A, from abelian to arbitrary finite group codes over
+every coefficient field. The new step is a descent on central quotients
+which localizes the characters of a path translation. We state separately
+which results have Lean proofs and which use external mathematical inputs.
+\end{abstract}
+
+\section{The simultaneous decomposition}
+
+All groups are finite unless otherwise indicated. Fix a group $G$,
+the primes $\calP$ dividing its order, and an arbitrary Sylow
+$p$-subgroup $P_p$ for each $p\in\calP$. Write $D=\prod_p P_p$.
+A \emph{polynomial} is a group word with constants from $G$, possibly
+restricted to specified domains. A subgroup $R\le G^I$ is
+\emph{reflexive} if it contains every constant tuple. We work in sets:
+there is no assertion that the maps below preserve multiplication.
+
+\begin{thm}[Simultaneous Sylow coordinates]\label{t:main}
+There is a bijection $b:G\longrightarrow D$ such that each component
+$b_p$ and the inverse $e:D\longrightarrow G$ are polynomials.
+For every index set $I$, the same bijection acts entrywise as
+\begin{equation}\label{eq:subpower}
+             R\ \xrightarrow{\ \sim\ }\
+             \prod_{p\in\calP}(R\cap P_p^I)
+             \qquad(R\le G^I\ \text{reflexive}).
+\end{equation}
+One may moreover require $e$ to restrict to the usual inclusion on
+every coordinate axis $P_p\subset D$.
+\end{thm}
+
+The existence of an individual polynomial retraction onto a Sylow
+subgroup is attributed to Kearnes, Kiss and Szab\'o in \cite[\S1]{CK}.
+Here the retractions can be chosen jointly bijective, mutually trivial
+on the other axes and with a polynomial decoder. Constants are essential
+to the proof. We do not assert a decomposition of the clone into a product
+of clones: a general operation may mix the different coordinates.
+
+\begin{lem}\label{l:syl}
+If $I$ is finite and $R\le G^I$ is reflexive, then $R_p:=R\cap P_p^I$
+is a Sylow $p$-subgroup of $R$.
+\end{lem}
+\begin{proof}
+Extend $R_p$ to a Sylow subgroup $U$ of $R$. Each coordinate image
+of $U$ is a $p$-subgroup containing $P_p$ by the constant tuples,
+so it equals $P_p$. Thus $U\le R_p$.
+\end{proof}
+
+\paragraph{Counting equalities and inequalities.}
+For a finite set $I$ and reflexive $R\le G^I$, a uniform $x\in R$
+and independent uniform $x_p\in R_p$ induce exactly the same
+\emph{distribution of partitions} of $I$ by equality of entries, comparing
+$x$ with the tuple $(x_p)_p$. Indeed for any list $L$ of equalities
+$x_i=x_j$, its solution subgroup $R_L$ is still reflexive. By
+Lemma~\ref{l:syl},
+\[
+                 |R_L|=\prod_p|(R_p)_L|.
+\]
+This remains a count identity for a prescribed partition by
+inclusion--exclusion on unwanted equalities; the right hand count
+now requires that, on an unequal pair, \emph{some} component differ,
+not necessarily all. This is a direct use of the counting principle
+behind homomorphism-count reconstruction.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}, without the axis requirement]
+Take $I=G$ and let $R=\Pol_1(G)$ be the pointwise subgroup of $G^G$
+generated by the constants and the identity map. The discrete
+partition occurs, witnessed by the identity. Hence it occurs for a
+tuple $(b_p)$ of $P_p$-valued polynomials. This tuple defines an
+injection and therefore a bijection $b:G\to D$.
+
+Every polynomial preserves every reflexive subgroup, by substituting
+in the word. Hence entrywise $b$ maps the left side of
+\eqref{eq:subpower} injectively into the right side. For finite $I$
+it is onto by Lemma~\ref{l:syl}. Apply this to $I=D$ and to the
+subgroup generated by all constants and the coordinate functions
+$D\to P_p\subseteq G$. The tuple of coordinate functions lies on the
+right. Its unique preimage is $e$, proving polynomiality of $e$.
+Now both directions of \eqref{eq:subpower} hold for arbitrary $I$ by
+substitution.
+\end{proof}
+
+\begin{proof}[Axis normalization]
+Reverse the counting construction. On $D$ let $R$ be generated by
+constants and coordinate functions. Write $D_0$ for the union of the
+axes, including the identity, and $a:D_0\to G$ for their usual inclusions.
+Write $a_p$ for the restriction of the $p$th coordinate function.
+For any equality list $L$, restrict functions to $D_0$ by
+$\rho:R_L\to G^{D_0}$. Its image $B$ is reflexive. Surjections send
+Sylow subgroups to Sylow subgroups, so
+$\rho((R_L)_p)=B\cap P_p^{D_0}$ by Lemma~\ref{l:syl} and containment.
+
+Now $a\in B$ if and only if all $a_p\in B$: their nonidentity supports
+are disjoint, their product is $a$, and each is a power of $a$ by the
+Chinese remainder theorem. Therefore the count of $f\in R_L$ restricting
+to $a$ is the product of the corresponding counts for
+$f_p\in (R_L)_p$ restricting to $a_p$. If nonempty, these counts are
+the kernel sizes, and the identity follows also by dividing the size
+identity for $R_L$ by that for $B$.
+Inclusion--exclusion again matches the injective counts, with these
+restrictions imposed. The tuple of coordinate functions is injective,
+so we obtain a bijective polynomial $e:D\to G$ extending $a$.
+Substitution and equal cardinalities give \eqref{eq:subpower} in the
+reverse direction first. Applying it to $\Pol_1(G)$ and the identity
+map gives polynomial inverse components. If $G$ is trivial, use the
+constant identity word directly.
+\end{proof}
+
+\subsection{A natural isomorphism and a code consequence}
+Regard the normal subgroups of $G$, ordered by inclusion, as a category
+$\Norm(G)$. All structure maps in the following two functors are the
+usual quotient maps, viewed as maps of sets.
+\begin{cor}\label{c:natural}
+There is an isomorphism of functors $\Norm(G)\to\mathrm{Set}$:
+\[
+         (N\mapsto G/N)\ \cong\
+         \left(N\mapsto\prod_p P_p/(P_p\cap N)\right).
+\]
+It is natural in $N$, not asserted natural in $G$.
+\end{cor}
+\begin{proof}
+For normal $N$, the relation $\{(x,y):x^{-1}y\in N\}$ is a reflexive
+subgroup of $G^2$. Apply \eqref{eq:subpower}. The descended bijections
+commute with forgetting distinctions because they all come from $b$.
+\end{proof}
+
+A \emph{group code} is a subgroup $C\le\prod_{j\in J}A_j$.
+Discard unused symbols so that $C$ projects onto every $A_j$.
+\begin{cor}\label{c:code}
+Choose Sylow subgroups $P_p$ of $C$. Independent bijections
+$A_j\to\prod_p\pi_jP_p$ turn $C$ into the Cartesian product of
+the codes $P_p$, carrying the uniform law to the independent product law.
+\end{cor}
+\begin{proof}
+Use Corollary~\ref{c:natural} on $G=C$ with $N=\ker\pi_j$.
+\end{proof}
+In particular every code is equivalent as a table to a nilpotent
+group code, even if the original group is simple. Equality of projected
+cardinalities alone would be much weaker than this assertion.
+
+
+\subsection{A smaller construction when only quotients matter}
+For clarity we give a second proof of Corollary~\ref{c:natural}.
+This one needs neither a search among polynomials nor
+inclusion--exclusion on $|G|$ points. It is the proof used for the
+normal-quotient part of the Lean development.
+
+If $G$ is solvable, multiplication in any fixed order of the selected
+Sylow subgroups is a bijection $D\to G$. In fact an ordered product of
+elements of prescribed subgroups at distinct primes determines all
+its factors. Induct on $|G|$, choosing for nontrivial $G$ a nontrivial
+normal $p$-subgroup $M$ (take a primary component in the last nontrivial
+derived subgroup). In $G/M$ the product determines each factor modulo
+$M$. Only the factor at $p$ can then be ambiguous, and cancellation
+fixes it too. Counting gives bijectivity for Sylow factors. Applying the
+same argument in every quotient proves compatibility.
+
+For nonsolvable $G$ we first find $P\unlhd G$ and $H<G$ with
+\begin{equation}\label{eq:dig}
+    G=PH,\qquad K\unlhd G\ \Longrightarrow\
+                      P\le K\ \text{or}\ K\le H .
+\end{equation}
+Choose $N$ maximal normal subject to $G/N$ being nonsolvable and
+$P$ minimal among the normal subgroups not contained in $N$. The image
+of every such subgroup in $G/N$ contains a term of its derived series.
+If $K\unlhd G$ is also not contained in $N$, the image of $[P,K]$
+contains another derived term and is nontrivial. Since
+$[P,K]\le P\cap K$, minimality implies $P\le K$. The image of $P$
+cannot lie in the Frattini subgroup of $G/N$: that subgroup is
+nilpotent and the quotient by the image of $P$ is solvable. Lift a
+maximal subgroup missing this image to obtain $H$, proving
+\eqref{eq:dig}.
+
+Write each element uniquely as $t_d h$ with $d\in G/H$, representatives
+$t_d\in P$ and $h\in H$. For any normal $K$, congruence modulo $K$
+means congruence of the $H$ entries modulo $K\cap H$, with the
+additional requirement of equal digits $d$ precisely if $P\nleq K$.
+Here $G/H$ denotes the coset set.
+
+Choose $B_p$ Sylow in $H$ and $A_p$ Sylow in $G$ containing $B_p$.
+Then $A_p\cap H=B_p$ and $A_p=(A_p\cap P)B_p$: indeed the image of
+$B_p$ in $G/P$ is Sylow since $H$ maps onto $G/P$.
+Thus the same digit rule applies to $A_p$ with digits $A_p/B_p$,
+using representatives in $A_p\cap P$. Choose any bijection
+$\prod_p A_p/B_p\to G/H$, possible by cardinalities, and recurse on
+$H$ (allowing trivial factors). This constructs the required
+coordinates. Conjugating the chosen $A_p$ individually changes
+none of the normal congruences and handles the prescribed Sylow
+subgroups.
+
+\section{Perfect secret sharing}
+
+\subsection{Conventions}
+We follow the numbering in the author manuscript of \cite{GKKPR}.
+Fix a dealer $d$ and a nonempty set of participants $J\setminus\{d\}$.
+An access structure $\Gm$ is the upward closed family of qualified
+coalitions of participants. A perfect scheme has a nonconstant secret
+$X_d$ and shares $X_i$ such that a qualified coalition recovers the
+secret, while the observations of an unqualified coalition are
+independent of it. We use the actual support alphabets. In particular
+the homomorphic case is the uniform law on a subgroup
+$C\le\prod_{j\in J}A_j$. Each projection is uniform. The scheme is
+ideal when all shares have the same entropy as the secret.
+
+A decomposition means an independent product after arbitrary separate
+bijections of the alphabets, including the secret; the factors must
+have nonconstant secrets and the same access structure. This is
+\cite[Definition 4.3]{GKKPR}, not group isomorphism. In a product with
+nonconstant component secrets, perfectness with access structure
+$\Gm$ passes to both factors: conditional entropies add on qualified
+sets, and mutual informations add on unqualified sets. Conversely a
+product of two perfect schemes for $\Gm$ is perfect for $\Gm$.
+
+\begin{thm}[Coprime decomposition; Question 6.4]\label{t:coprime}
+Any perfect homomorphic scheme with secret size $rs$, where
+$r,s>1$ are coprime, decomposes into perfect homomorphic schemes
+with secret sizes $r$ and $s$.
+\end{thm}
+\begin{proof}
+Use Corollary~\ref{c:code} on the support group. Since the image of
+a Sylow subgroup under each surjection is Sylow, the alphabet
+at coordinate $i$ in the $p$-factor has size the $p$-part of
+$|A_i|$. Assign all primes dividing $r$ to the first scheme and
+\emph{all} others to the second, including those carrying no secret
+information. This preserves the full joint law. Perfectness follows
+as above.
+\end{proof}
+
+This extends \cite[Theorem 5.1]{GKKPR} without assuming commutativity
+or ideality. For tasks concerned only with upper bounds on individual
+share-to-secret entropy ratios, pure-noise factors can instead be
+discarded. The remaining factors are schemes on $p$-groups. If one
+has replacements preserving the secret entropy of each such factor
+while not increasing its share entropies, then their product gives the
+same guarantee for the original scheme. A claim about arbitrary
+replacement ratios without preserving the weights of the factors
+would need a separate argument.
+
+\subsection{Tests for arbitrary restrictions and quotients}
+Let $f_i:C\to A_i$ be the projections. Restrict the uniform input
+to any subgroup $U\le C$ and pass at each alphabet to the quotient
+by a normal $N_i\unlhd A_i$. Denote the transformed maps by $u_i$
+and assume $B=u_d(U)$ is nontrivial. For a coalition $S$ define
+\begin{equation}\label{eq:uncertain}
+ D(S)=u_d\left(U\cap\bigcap_{i\in S} f_i^{-1}(N_i)\right)\le B .
+\end{equation}
+\begin{prop}[Questions 6.1 and 6.2]\label{p:tests}
+The resulting scheme is perfect precisely when each $D(S)$ is either
+trivial or $B$. Its qualified sets are exactly those with $D(S)=1$.
+For the same access structure it suffices and is necessary to test
+triviality on the minimal qualified sets and equality to $B$ on the
+maximal unqualified sets of the original scheme.
+\end{prop}
+\begin{proof}
+For given feasible shares on $S$, the possible inputs constitute one
+coset of the kernel of $u_S$. Thus the conditional secret law is
+uniform on one coset of $D(S)$. Its entropy is $\log_2|D(S)|$,
+independently of the given shares. Now use antitonicity of $D$.
+\end{proof}
+As usual, a new access structure may include a singleton or a redundant
+participant; if these are forbidden, check the resulting family as
+well. For restriction alone ($N_i=1$) qualified sets persist. For
+quotient alone ($U=C$), unqualified sets persist if only the shares
+are coarsened, and qualified sets persist if only the secret is
+coarsened. With both kinds of coarsening the displayed criterion,
+rather than monotonicity in one direction, applies.
+
+\subsection{Why nonnormal cosets change the answer}
+A group-induced scheme uses the left cosets of subgroups of a common
+finite group under uniform sampling; the subgroups need not be normal.
+
+\begin{thm}[Question 6.5]\label{t:latin}
+For nontrivial $G$, take the secret $xy$ and shares $x,y$ for independent
+uniform $x,y\in G$. This ideal group-induced scheme decomposes, even
+allowing arbitrary symbol bijections, if and only if $G$ is a
+nontrivial direct product. In particular $S_3$ gives an indecomposable
+example with secret size six.
+\end{thm}
+\begin{proof}
+Sample $(a,b)\in G\times G$ uniformly, set $x=a$, $y=b^{-1}$, and
+use the fibres of $ab^{-1}$, $a$, $b^{-1}$. They are left cosets
+of the diagonal and the two coordinate kernels. The scheme is
+perfect for the two-out-of-two structure and is ideal.
+
+Given a product decomposition, let $m_i(u,v)$ select the first
+component of $u$ and the second of $v$ under the new bijection for
+coordinate $i$, and return to the old alphabet. The support is
+closed under this coordinatewise operation. Hence
+\[
+         m_d(xy,zt)=m_1(x,z)m_2(y,t).
+\]
+Taking $y=t=1$ or $x=z=1$ shows that all three maps coincide,
+since $m_i(1,1)=1$. The common map $m:G^2\to G$ is therefore a
+homomorphism. Now $x\mapsto(m(x,1),m(1,x))$ is a homomorphism and
+a bijection onto the product of the two images, as one sees in
+the new alphabet. Both images are nontrivial. The converse follows
+by taking the two multiplication tables in a direct product.
+A nontrivial product of order six would be abelian.
+\end{proof}
+The argument is also a direct way to use the rigidity of group
+isotopy familiar from Albert \cite{Albert}. The obstruction is
+stronger than indivisibility of the alphabet size. In the positive
+direction, coset systems of nilpotent groups split by primes even
+without normality: each subgroup is the product of its intersections
+with the Sylow subgroups, by taking powers.
+
+
+\section{What an ideal scheme remembers}\label{sec:ideal}
+
+Here we impose the assumptions of \cite{GKKPR}: each participant is in
+a minimal qualified coalition and every such coalition has size at least two.
+Fix an access structure $\Gamma$ admitting an ideal homomorphic scheme.
+For two such schemes $C,C'$ a \emph{pointed map} consists of arbitrary
+functions $m_j:A_j\to A'_j$ fixing the identities and sending $C$ into
+$C'$ coordinatewise. These are maps of tables, not initially of groups
+and not required to preserve the uniform measures. Alphabets and
+participants are labelled.
+
+\begin{thm}[Automatic additivity]\label{t:auto}
+The alphabet groups are abelian. Every pointed map is a family of
+group homomorphisms, determined by its component on the secret.
+An unpointed map of tables is a translation of a pointed map.
+\end{thm}
+\begin{proof}
+Let $S$ be minimal qualified and $i\in S$. For each secret $a$, one
+can choose a word $x$ of secret $a$ trivial on $S\setminus\{i\}$ by
+privacy. On this slice $x_i$ determines $a$ by reconstruction. Since
+the alphabets have equal size, the sets of possible $x_i$ for the
+different $a$ are disjoint nonempty sets and hence singletons. Thus
+$x_i=\sigma_{S,i}(a)$ for an isomorphism
+$\sigma_{S,i}:A_d\to A_i$; multiplication of lifts gives the homomorphism
+property. For $i\ne j$ in $S$ choose lifts $x,y$ on the respective
+slices of arbitrary secrets $a,b$. The words $xy$ and $yx$ coincide
+on $S$, so $ab=ba$. The slice isomorphisms transfer this to every
+alphabet. This also recovers the familiar abelian conclusion for
+ideal homomorphic sharing.
+
+Now $m(xy)$ and $m(x)m(y)$ coincide on $S$ since at each coordinate
+there at least one input is the identity. Reconstruction in the target
+gives $m_d(ab)=m_d(a)m_d(b)$. On the slices,
+\[
+                m_i\sigma_{S,i}=\sigma'_{S,i}m_d.
+\]
+This proves the assertion on all alphabets. For an unpointed map,
+subtract the image of the zero word, a word of the target.
+\end{proof}
+
+We now use additive notation. For $C$ let
+\[
+ E(C)=\{(u_i)_i\in\textstyle\prod_i\End(A_i):
+                         (u_i x_i)_i\in C \text{ for all } x\in C\}.
+\]
+Restriction to the dealer embeds this ring into $\End(A_d)$.
+This gives a finite algebraic test from the table: fix one slice
+isomorphism at each participant, transport a prospective dealer
+endomorphism along each fixed isomorphism, and test inclusion in $C$
+on any generating set of $C$.
+
+\begin{thm}[Question 6.6]\label{t:idem}
+An ideal homomorphic scheme decomposes if and only if $E(C)$ contains
+an idempotent different from $0,1$, equivalently one whose dealer
+component is neither zero nor the identity. Every decomposition into
+indecomposables, even by arbitrary set bijections, has the same factors
+up to equivalence and permutation.
+\end{thm}
+\begin{proof}
+For a splitting of a table as a Cartesian product, mixing one component
+of a word with the other components of the zero word is a pointed
+map. It is an idempotent in $E(C)$ by Theorem~\ref{t:auto}. Its dealer
+component is nontrivial and proper since both secret components are
+nonconstant.
+
+Conversely, for an idempotent $u$, the coordinate maps
+$x_i\mapsto (u_i x_i,x_i-u_i x_i)$ identify the code with the product
+$uC\times(1-u)C$. Indeed the map is inverted by adding the two words,
+and the alphabets split as image and kernel. The secret components
+are nonconstant, so the factors are perfect for the same $\Gamma$.
+The slice isomorphisms conjugate each $u_i$ to $u_d$, giving ideality.
+Every original factor, even in a decomposition with no group structure
+specified, is equivalent to the corresponding slice obtained by fixing
+the other factors at the components of zero. These slices are precisely
+the images of the associated product projections and have the uniform
+law. This proves the criterion and permits us to work with additive
+decompositions for uniqueness.
+
+For completeness the Krull--Schmidt argument here is short. The scheme
+is the finite diagram of abelian groups $C\to A_i$. Its endomorphisms
+are exactly $E(C)$, since the projections are jointly injective.
+For any endomorphism, take a common large power on all these groups
+so that images and kernels have stabilized. The groups split into
+these stable images and kernels, compatibly with every arrow. Thus
+on an indecomposable scheme every endomorphism is invertible or
+nilpotent. Its endomorphism ring is local: for a nonunit $a$, every
+$ba$ is a nonunit by finiteness and hence nilpotent, so $1-ba$ is
+invertible. In particular the nonunits form an ideal.
+
+Given two decompositions, compose inclusion of the first summand
+$L$ on one side with the projections and inclusions of the other
+side, then project back to $L$. These endomorphisms sum to $1_L$,
+so one is invertible. The corresponding map from $L$ to that summand
+$M$ is split injective and therefore an isomorphism by indecomposability
+of $M$. In the second decomposition the copy of $M$ can consequently
+be replaced by $L$ without changing the other summands: projection
+onto $M$ restricts to an isomorphism on $L$. Quotient by this common
+copy of $L$ and proceed by induction. Existence follows by finite size.
+\end{proof}
+
+For instance a cyclic secret of order $p^k$ forces indecomposability
+since $\Z/p^k\Z$ has no nontrivial idempotents. A noncyclic secret
+alone does not imply the opposite; see below.
+
+\paragraph{Question 6.3.}
+There is also a direct restriction-only route to the ideal linear
+scheme of \cite[Theorem 3.5]{GKKPR}. Choose a prime $p$ dividing the
+secret size. In the common abelian alphabet $A$ the subgroup
+$A[p]=\{x:px=0\}$ is nontrivial by Cauchy's theorem and characteristic.
+By the restriction result \cite[Theorem 3.1]{GKKPR} the subcode
+on $A[p]$ is ideal for the original access structure; if $A[p]=A$
+nothing needs to be done. As a subgroup of an elementary abelian group
+it is already linear over $\F_p$. We give a second explanation below.
+
+\subsection{A ring for a fixed access structure}\label{sec:ring}
+Adjoin the one-word scheme on trivial groups as a zero object to the
+category $\Cat_\Gamma$ of ideal homomorphic schemes and pointed maps.
+A module is called finite when its underlying set is finite.
+
+\begin{thm}\label{t:ring}
+There is an explicit finitely presented associative unital ring
+$R_\Gamma$ such that $\Cat_\Gamma$ is equivalent to the category of
+finite left $R_\Gamma$-modules. Under this equivalence the underlying
+abelian group of the module is the secret group, up to natural
+isomorphism.
+\end{thm}
+
+\begin{proof}
+For a nonzero scheme the normalized entropy
+$r(S)=\log_{|A_d|}|\pi_SC|$ is a matroid rank by the
+Brickell--Davenport theorem \cite{BD,GKKPR}. Any two schemes for
+$\Gamma$ have the same rank. Indeed their independent product is
+again ideal, and its normalized rank is a strictly convex combination
+of the two ranks. On a smallest set of disagreement the two integers
+differ by exactly one, contradicting integrality for the product.
+Write $M$ for this common labelled matroid. It is connected: adding
+$d$ to any minimal qualified set gives a circuit, and these circuits
+cover every participant. To see minimality, a dependence inside such
+a set would allow deletion of a member without affecting recovery.
+
+For each basis $B$ of $M$, projection $C\to\prod_{i\in B}A_i$ is
+a bijection by the rank formula. Thus for $j\in J$ there are
+homomorphisms $\lambda^B_{ji}:A_i\to A_j$ with
+\[
+                  x_j=\sum_{i\in B}\lambda^B_{ji} x_i .
+\]
+The rows on $B$ form the identity. If $j\notin B$, then
+$\lambda^B_{ji}$ is invertible when $B-i+j$ is a basis and zero
+otherwise: hold the other basis symbols fixed and use the cardinality
+of the projection to $B-i+j$.
+Fix a basis $B_0$. Its fundamental bipartite graph between $B_0$ and
+its complement has an edge for each admissible exchange. It is
+connected, since otherwise the displayed equations would separate
+the variables by component, contradicting connectedness of $M$.
+Use the edge isomorphisms along a fixed spanning tree rooted at $d$
+to identify all groups with $A_d$. These identifications make the
+tree entries identities and are natural for pointed maps: applying
+a pointed map to a word whose restriction to $B$ has a single
+nonzero coordinate shows that the coordinate maps intertwine the corresponding
+entries.
+
+Define $R_\Gamma$ by generators $L^B_{ji}$ for all these entries and
+the following relations, with no commutativity imposed:
+\begin{enumerate}
+\item Basis rows are the identity, nonexchange entries outside the
+basis are zero, and tree entries for $B_0$ equal $1$.
+\item For any bases $B,D$ impose the coordinate-change equations
+\[
+                  L^B_{ji}=\sum_{k\in D} L^D_{jk}L^B_{ki}
+                    \qquad (j\in J,\ i\in B).
+\]
+\end{enumerate}
+These are finitely many relations; imposing invertibility of exchange
+entries separately is unnecessary, by the coordinate changes in both
+directions between adjacent bases. The normalized secret group is a
+left $R_\Gamma$-module by construction.
+
+Conversely let $A$ be a nonzero finite left module and take the
+image of $A^{B_0}$ under the matrix $L^{B_0}$. The coordinate-change
+relations and identity rows show this is also the image in every
+other chart, projecting bijectively onto each basis. For any $S$,
+extend a maximal independent subset $I$ of $S$ to a basis $B$.
+For $j\in S\setminus I$ the coefficients at $B\setminus I$ vanish,
+since replacing such an element by $j$ leaves the dependent subset
+$I\cup\{j\}$. Hence $|\pi_SC|=|A|^{|I|}$.
+The rank formula gives ideality and the original access structure:
+the dealer contributes either zero or one more unit of rank over a
+coalition. The zero module yields the adjoined object.
+
+A module map acts on all alphabets and preserves the table. In the
+other direction every pointed map is additive and intertwines the
+entries. In tree coordinates it is a single map on all alphabets.
+These constructions are inverse up to the indicated natural
+identifications.
+\end{proof}
+
+The presentation is related to coordinatizations by skew partial
+fields \cite{PVZ}. Here the action is on finite abelian groups of
+arbitrary exponent, and the morphisms start as functions of symbols.
+In particular the category is abelian. Finite submodules and quotient
+modules produce ideal schemes. The $p$-torsion submodule recovers the
+restriction argument above without the restriction theorem. Every
+simple object is linear over some prime field: its nonzero $p$-torsion
+submodule must be the whole module.
+
+\subsection{How complicated can the factors be?}
+With three participants and threshold two, the four coordinates of a
+homomorphic ideal scheme have the form $x,y,x+y,x+Ay$ after
+normalization. Indeed any pair gives a chart, and the first three
+rows and the coefficient at $x$ in the fourth can be normalized
+along a tree. Precisely $A$ and $A-1$ must be automorphisms. Over
+elementary abelian secret groups the pointed classification is
+therefore similarity of one matrix. A single Jordan block with
+eigenvalue outside $\{0,1\}$ over $\F_p$ for $p>2$ gives
+indecomposable examples in arbitrarily large dimensions: its
+commutant is the local ring of polynomials in the nilpotent part.
+
+\begin{prop}\label{p:wild}
+For every prime $p$, with four participants and threshold two,
+the category of ideal homomorphic schemes on elementary abelian
+$p$-groups contains a fully faithful exact image of the category of
+finite-dimensional $\F_p$-spaces with two arbitrary endomorphisms.
+Thus even up to arbitrary symbol relabellings the classification
+includes simultaneous similarity of a pair of matrices.
+\end{prop}
+\begin{proof}
+For an input $(V,X,Y)$ let $K/\F_p$ be a fixed finite extension
+with four primitive field generators $\lambda_1,\ldots,\lambda_4$
+in distinct Frobenius orbits and a $\beta$ outside
+$\{0,1,\lambda_1,\ldots,\lambda_4\}$; we also require each
+$\lambda_i\ne 0,1$. For example take a sufficiently large prime
+extension degree $m$, since $(p^m-p)/m$ grows without bound.
+Here a generator is only required to generate the field.
+Put $U=K\otimes_{\F_p} V$, let $F$ act by Frobenius on $K$ and
+identity on $V$, and extend $X,Y$ $K$-linearly. On $U^4$ take the
+following $\F_p$-linear operators:
+\[
+ A=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3,\lambda_4),
+ \qquad
+ B=\begin{pmatrix}
+ \beta&1&X& F\\
+ 0&\beta&1&Y\\
+ 0&0&\beta&1\\
+ 0&0&0&\beta
+ \end{pmatrix}.
+\]
+Use the five symbols $x,y,x+y,x+Ay,x+By$, the first being secret.
+Any two are independent coordinates since $A,B,A-1,B-1,A-B$
+are invertible by triangularity. Thus the table gives the claimed
+threshold scheme.
+
+In this normalization pointed maps are single additive maps
+intertwining both $A,B$ (compare the first three rows and then the
+last two). The distinct irreducible polynomials on the diagonal of
+$A$ force a block diagonal map; each block is $K$-linear. The three
+identity entries of $B$ force all four blocks to be the same map $T$.
+Intertwining $F$ makes $T$ the extension of an $\F_p$-linear map:
+the $F$-fixed part of $U$ is $1\otimes V$. The two remaining entries
+are exactly the two desired intertwining conditions. Conversely every
+such input map works. The construction is exact on secret groups,
+hence exact by Theorem~\ref{t:ring}. Finally any alphabet isomorphism
+can be made pointed by a translation.
+\end{proof}
+
+
+\section{A Gaussian cut formula beyond abelian codes}\label{sec:cut}
+
+Let $C\le\prod_{j\in J}A_j$ be a group code, $J$ finite and nonempty.
+Over any field $k$ put
+\[
+ T_C=\sum_{c\in C}\bigotimes_{j\in J}\ket{c_j},\qquad
+ f(S)=\log_2|\pi_SC|.
+\]
+Place index $j$ at $x_j\in\R^d$ and group factors at coincident points.
+Write $H_C(x)=H(T_C;x)$ for any ordinary spectral system on the
+whole flat, in the sense of \cite{Eucl,ATG}. Thus we work in
+logarithmic units in which tensor products add and a bit shared
+on a finite nonempty point set $P$ costs
+$\delta(P)=\sqrt{2\pi}\,\E\max_{x\in P}\langle g,x\rangle$,
+where $g$ is standard Gaussian in $\R^d$. Write $r_T(S)$ for the
+matrix rank of the flattening with row indices $S$.
+
+\begin{thm}\label{t:gauss}
+For arbitrary finite group codes, including nonabelian ones,
+\[
+ H_C(x)=\sqrt{\pi/2}\ \E_g\int_{\R}
+     \log_2 r_{T_C}(\{j:\langle g,x_j\rangle>t\})\,dt,\qquad
+ r_{T_C}(S)=\frac{|\pi_SC|\,|\pi_{J\setminus S}C|}{|C|}.
+\]
+The same holds on translating the code in the product group.
+\end{thm}
+
+Throughout this section all logarithms are binary.
+The abelian case is \cite[Theorem A.1]{ATG}. We use its reduction
+to segment extrusion and prove the missing lower bound for general
+groups. Ordinary row rank is not the difficulty here. The issue is
+extracting a long wire without losing a linear number of copies of
+the code tensor. For example, translation matrices of a nonabelian
+group need not be simultaneously triangularizable. Factoring by
+primes and then peeling off the centre at successive levels avoids
+triangularizing such a family.
+
+\subsection{Segment extrusion}
+Let $E$ be the value when each $c_j$ appears twice, once at $x_j$
+and once at $x_j+v$, in a single sum over $c\in C$. We claim
+\begin{equation}\label{eq:segment}
+                   E=H_C(x)+\|v\|\log_2|C|.
+\end{equation}
+The upper bound follows from the convexity estimate
+\cite[(A.2)]{ATG}: all displacements zero give the original value
+by local duplication, and displacements alone at scale $m$ give
+two points sharing a $|C|$-valued label at distance $m\|v\|$.
+The case $v=0$ follows too. By Corollary~\ref{c:code}, local
+changes of basis turn both tensors in question into tensor products
+over primes; duplicate symbols are changed by the same permutation
+on both copies. Thus it suffices to handle a $p$-group $C$. We may
+take the coordinate projections $C\to A_j$ to be onto.
+
+Fix $n\ge2$ and chain $n$ independent copies of the doubled tensor,
+translated by $iv$ for $0\le i<n$. Call the words $c_0,\ldots,c_{n-1}$.
+At $x_j+iv$ for $1\le i<n$, keep the adjacent pair of letters
+and adjoin the letter of $d_i=c_{i-1}^{-1}c_i$. The end words
+are gathered to $0,nv$ at cost bounded by
+$2\sum_j\|x_j\|\log_2|A_j|$, by transporting their letters along
+wires. Work with separate registers also when points coincide.
+
+The following intermediate tensor keeps the \emph{original}
+difference letters throughout. At a given stage we have a quotient
+$q:C\to Q$, a subdirect inclusion $Q\hookrightarrow\prod_j Q_j$
+with projections $\rho_j$, and quotients $A_j\to Q_j$ inducing
+$\rho_j q$. Set $a=n-1$. The tensor is
+\begin{equation}\label{eq:stage}
+ \sum_{\substack{z_0\in Q\\ d_1,\ldots,d_a\in C}}
+    \ket{z_0}_0\ket{z_a}_{nv}
+    \bigotimes_{i=1}^{a}\bigotimes_j
+       \ket{\rho_j z_{i-1},\rho_j z_i,d_{ij}}_{x_j+iv},
+       \qquad z_i=z_{i-1}q(d_i).
+\end{equation}
+Products of kets mean tensor products. Initially $Q=C$ by the
+bijective change of indices $(c_i)\leftrightarrow(c_0,(d_i))$.
+When $Q=1$ we have $a$ independent copies of $T_C$, with no
+constraint remaining at the ends.
+
+\paragraph{One central step.}
+Take $Q\ne1$, $M=Z(Q)$ and $M_j=Z(Q_j)$. Because the projections
+are surjective and jointly injective,
+\[
+      M=Q\cap\prod_j M_j,\qquad
+      R=Q/M\hookrightarrow\prod_j R_j,\quad R_j=Q_j/M_j
+\]
+and this inclusion is again subdirect. Also $|M|>1$ by the class
+equation. Map each interior pair in \eqref{eq:stage} to its quotient
+pair, retaining $d_{ij}$. Write $w_i=z_i M$ and choose sections
+$s:R\to Q$ and $s_j:R_j\to Q_j$. In endpoint bases
+$z=m s(w)$ the lifts of a fixed $(w_0,(d_i))$ yield
+\[
+       \sum_{m\in M} \ket{m,w_0}_0 \ket{mT,w_a}_{nv},
+  \qquad
+       T=s(w_0)q(d_1)\cdots q(d_a)s(w_a)^{-1}\in M .
+\]
+Thus the matrix on the two $M$ registers is translation by $T$.
+There is no factor $|M|$ from summing over hidden indices:
+the initial lift $m$ is present at the endpoint and determines all
+later lifts.
+
+\paragraph{Diagonal extraction.}
+Use the scalar extension and interpolation arguments of
+\cite[Proposition 3.1, \S16.1 and Lemma A.2]{ATG}, on the finite
+point set of this construction. More explicitly, extend the
+functional to an algebraic closure of $k$. In a common triangular
+basis for the commuting translation matrices of $M$, conjugation by
+$\operatorname{diag}(t^{|M|-1},\dots,t,1)$ leaves the diagonal in
+degree zero and places the strictly upper triangular entries in
+positive degrees. This conjugation uses separate changes of basis
+at the endpoints for $t\ne0$. The degree-zero tensor costs no more:
+the $k'$th power of a polynomial of degree $b$ needs at most
+$bk'+1$ evaluations at nonzero parameters to recover its constant
+term. The logarithmic sum overhead, divided by $k'$, tends to zero
+for fixed $n$. The surviving terms have an index $\ell$ shared
+between $0$ and $nv$ and a weight $\chi_\ell(T)$, where each
+$\chi_\ell$ is a multiplicative character by the translation law.
+There are $|M|$ indices, even if some characters coincide in
+positive characteristic.
+
+\paragraph{Local cancellation of the path weight.}
+Extend each character from $M$ to the abelian group $\prod_j M_j$
+and write it as a product of coordinate characters. Such extensions
+exist: to adjoin an element of order $h$ modulo the current subgroup,
+take an $h$th root of the value on its $h$th power. Put
+$w_{ij}=\rho_j(z_i)M_j$, and denote the projection of an arbitrary
+$w\in R$ by $w_j$. Define
+\[
+ b_j(w)=\rho_j(s(w))s_j(w_j)^{-1},\qquad
+ t_{ij}=s_j(w_{i-1,j})\,\rho_j(q(d_i))\,s_j(w_{ij})^{-1}.
+\]
+Both quantities belong to $M_j$ and
+\begin{equation}\label{eq:phase}
+       \rho_j(T)=b_j(w_0)\left(\prod_{i=1}^{a}t_{ij}\right)
+                               b_j(w_a)^{-1}.
+\end{equation}
+Indeed all intermediate section terms cancel. The two boundary
+factors are visible at the respective ends. Each $t_{ij}$ is visible
+at its \emph{single} interior location, since $\rho_j(q(d_i))$
+depends only on $d_{ij}$. There is no need for a global section
+whose projections are local sections.
+
+Copy $\ell$ temporarily to the interior locations. By
+\cite[(A.3)]{ATG}, the cost per bit is at most the increment in
+$\delta$ of the hull of its locations. That hull lies in
+$[0,nv]+\conv(\{0\}\cup\{x_j:j\in J\})$, so the cost is bounded
+independently of $n$ by additivity of width on Minkowski sums.
+Use \eqref{eq:phase} to multiply by inverse character factors
+locally, then delete the temporary copies. The result is precisely
+a $|M|$-wire and \eqref{eq:stage} for $Q/M$ with the original
+$d_i$ still present. Both are defined over the original field.
+
+Iterating until $Q=1$ takes a number of stages independent of $n$.
+The sizes of the wires multiply to $|C|$. Hence
+\[
+          n\|v\|\log_2|C|+(n-1)H_C(x)\le nE+O_{C,x}(1).
+\]
+Letting $n$ tend to infinity proves \eqref{eq:segment}.
+
+\subsection{From a wire to the formula}
+We record the remaining reduction to specify precisely where
+the abelian hypothesis is no longer needed. For any order of $J$,
+let $S_j$ be the prefix before $j$. Feasible next letters after
+each feasible prefix form a coset of $\pi_j\ker(\pi_{S_j}|_C)$.
+These cosets are disjoint or equal and have common size
+$2^{a_j}$, where $a_j=f(S_j\cup\{j\})-f(S_j)$. Number the letters
+in each coset separately. The number is a function of the letter
+alone; the numbers up to any step recover all letters to that
+step. They independently parametrize the code.
+
+The proof of \cite[Corollary A.3 and Proposition A.5]{ATG} now
+applies. In detail, repeated segment extrusion duplicates at the
+vertices of a zonotope $Z$ at extra cost $\delta(Z)f(J)$, since
+nonvertex copies are free inside the hull and duplicated codes
+are still subgroup codes. Choose a full-dimensional zonotope whose
+normal cones refine the orders of $u_j=\langle g,x_j\rangle$
+and dilate it to have support function $h_Z(g)>\max_j|u_j|$
+for $g\ne0$. Use decreasing order in each chamber, breaking ties
+consistently. For copies at $tZ$ send each digit to the corresponding
+vertex of $(t+1)Z$; conversely, from whole words at $tZ$ send each
+digit to its and all later sites translated by that vertex of
+$(t+1)Z$. Here copies at a polytope mean copies at its vertices.
+The limiting width charges per bit on that vertex's cone are
+$h_Z(g)-u_j$ and $h_Z(g)+u_j$, respectively, integrated with
+$\sqrt{2\pi}\,d\mathbb P(g)$. Other cones make zero contribution
+to this vertex's limit by \cite[(A.5)]{ATG}. Since the digits sum
+in length to $f(J)$, the two bounds agree:
+\[
+                  H_C(x)=\sqrt{2\pi}\,\E_g\sum_j a_j(g)u_j.
+\]
+In dimension zero both sides vanish. Pairing $g$ with $-g$ and
+summing the increments above each threshold gives the integral
+with integrand $f(S)+f(J\setminus S)-f(J)$.
+Indeed the sum for $g$ is $f(J)\min_j u_j$ plus the integral of
+$f(S)$ between the extreme projections, and likewise for $-g$.
+Finally the nonempty row supports of the flattening are cosets
+of $\pi_{J\setminus S}\ker(\pi_S|_C)$ of size $|C|/|\pi_S C|$.
+Thus its nonzero part is a union of disjoint all-ones blocks, one
+rank each over every field. Counting the blocks proves the rank
+formula. Translations are local permutations, completing the proof
+of Theorem~\ref{t:gauss}.
+
+\subsection{A nonassociative variant}
+\begin{cor}\label{c:loop}
+Theorem~\ref{t:gauss} also holds for a finite subloop
+$C\le\prod_j A_j$ that is centrally nilpotent as a loop.
+\end{cor}
+\begin{proof}
+Recall that a loop has an identity and uniquely solvable left
+and right divisions. Its centre comprises elements commuting with
+all elements and associating in each of the three slots. These form
+an abelian group acting freely by multiplication, its orbits form
+the quotient loop, and central nilpotence means that successive
+quotients by the centre reach the trivial loop. Restrict the
+alphabets to the coordinate images. The centre is again detected
+by all projections, by lifting the variables in its defining
+identities. Therefore the same quotient step gives a subdirect
+inclusion: if each projected pair differs by a central element,
+the right quotient of the two words lies in the centre.
+
+Start directly with \eqref{eq:stage}, now using left division
+$c_{i-1}\backslash c_i$ to compute $d_i$. Define $T_i\in M$ by
+$s(w_{i-1})q(d_i)=T_i s(w_i)$. Centrality gives final endpoint
+shift $T=\prod_i T_i$. Define $b_j,t_{ij}$ by
+$\rho_j(s(w))=b_j(w)s_j(w_j)$ and
+$s_j(w_{i-1,j})\rho_j(q(d_i))=t_{ij}s_j(w_{ij})$.
+Projecting the defining identity for $T_i$ gives
+$\rho_j(T_i)=b_j(w_{i-1})t_{ij}b_j(w_i)^{-1}$.
+This proves \eqref{eq:phase} without rebracketing any noncentral
+product, and the rest of the extraction is unchanged.
+
+For digits and cuts, any projected two-block relation is a subloop.
+If it contains $(x,u),(y,u),(y,v)$, applying the term $(a/b)c$
+coordinatewise to these three entries yields $(x,v)$, with $a/b$
+defined by $(a/b)b=a$. Thus row supports are disjoint or equal.
+Translation by one relation element acts bijectively on the relation
+and can carry any row to any other, giving equal support sizes.
+This supplies exactly the digits and flattening argument above.
+\end{proof}
+
+No extension to arbitrary nonnormal coset systems is intended.
+For instance the multiplication table of $S_3$ is group-induced
+but is not equivalent as a table to a subgroup code: that would
+contradict Theorems~\ref{t:coprime} and \ref{t:latin}.
+
+
+\section{Strict inclusions for functions of placements}
+
+Fix $d\ge1$. Consider functions of the entire placement
+$(x_j)_{j\in J}\in(\R^d)^J$, not just a value at a single placement.
+Write $\calL_J,\calA_J,\calG_J$ for the pointwise closed convex
+cones generated by these $H_C$ for, respectively, linear codes over
+finite fields, abelian group codes and arbitrary finite group codes.
+A label can carry a vector or a group element; its alphabet is not
+fixed across generators.
+
+\begin{cor}\label{c:cones}
+For $|J|\ge17$,
+\[
+                   \calL_J\ \subsetneq\ \calA_J\
+                         \subsetneq\ \calG_J .
+\]
+The first strict inclusion already holds for $|J|\ge9$.
+Within $\calG_J$ it suffices to use $p$-group codes with varying $p$.
+\end{cor}
+\begin{proof}
+The last assertion follows from Corollary~\ref{c:code}.
+A placement on two points at unit distance reads off the log cut
+rank $s(S)=f(S)+f(J\setminus S)-f(J)$ by Theorem~\ref{t:gauss}.
+
+Suppose $L$ is a linear inequality nonnegative on all abelian
+entropy profiles $h$ on $I$ and negative on some homomorphic one.
+Here a homomorphic profile is $\log_2|\pi_S C|$ for a finite group
+code, and an abelian one requires $C$ abelian. For
+$e_i(S)=\one_{i\in S}$ put
+\[
+ L_0(h)=L(h)-\sum_{i\in I}L(e_i)\,[h(I)-h(I\setminus\{i\})].
+\]
+This kills modular functions and is no larger than $L$ on monotone
+profiles, since $e_i$ is abelian. It stays nonnegative on abelian
+profiles: quotient the code by the product of its single-coordinate
+subgroups $C\cap A_i$, each embedded at $i$, and quotient each
+alphabet by the corresponding subgroup. This subtracts exactly
+the indicated private increments from the profile before applying $L$.
+
+For an abelian code on $J=I\sqcup\{*\}$, its annihilator in the
+product of the dual groups has profile
+\[
+        f^\perp(S)=f(J\setminus S)-f(J)+\sum_{i\in S}\log_2|A_i|,
+\]
+by counting the characters trivial on the projected subgroup.
+Consequently $L_0(s|_I)\ge0$ since $s$ is $f+f^\perp$ up to a
+modular term. But taking the homomorphic witness on $I$ and
+appending the entire word as its symbol at $*$ gives a group code
+with $s|_I=h$, still violating $L_0$. The functional uses only
+finitely many two-point evaluations, so separates even after closure.
+Use the sixteen-variable separation in \cite[Theorem 1]{Kha}.
+
+The same argument with linear codes in place of abelian ones
+uses the usual vector-space dual and the eight-variable witness
+of \cite{RG}. Extra labels may carry constant symbols: in the
+separation argument restrict the inequality to the original
+nonanchor labels and put all remaining labels on the anchor side
+of the cut.
+\end{proof}
+
+\section{Verification and scope}
+
+The accompanying Lean development uses Lean 4.29.0 with mathlib.
+The top-level import is \texttt{NormalCodes}. The following names
+omit the prefix \texttt{NormalCodes.}
+\begin{itemize}
+\raggedright
+\item \texttt{Reflexive.pattern}, \texttt{polynomial},
+\texttt{all\_reflexive}: the equality-pattern argument, polynomial
+coordinates in both directions, and simultaneous splitting of
+reflexive subgroups, without the optional normalization on the axes.
+\item \texttt{simultaneous}, \texttt{natIso}, \texttt{word\_factor}:
+normal congruences, the natural isomorphism of quotient functors
+and the symbol decomposition for homomorphic observations.
+\item In \texttt{Sharing}: \texttt{coprime\_split},
+\texttt{perfect\_iff} and \texttt{modified\_uncertainty} give the
+coprime decomposition and the subgroup tests. Here perfectness is
+expressed on supports by recovery and full availability of each
+secret for every feasible unqualified view. Uniform coset fibres give
+the probability interpretation for homomorphic observations.
+\item Also in \texttt{Sharing}: \texttt{Ideal.automatic} and
+\texttt{Ideal.criterion} give automatic additivity and the equivalence
+between rectangular splitting and an idempotent. The theorems
+\texttt{table\_cosets}, \texttt{table\_perfect},
+\texttt{MultiplicationMix.direct} and \texttt{not\_rectangle}
+cover the coset realization, recovery and privacy on the table,
+the product obstruction and the example of order six.
+\item \texttt{central\_descent}, \texttt{Subdirect.subdirect\_next},
+\texttt{Chart.endpoint}, \texttt{extend\_character},
+\texttt{factor\_character} and \texttt{Subdirect.phase} cover the
+new algebraic part of the wire construction. In particular, the
+character of a path translation factors into local terms for every
+path length.
+\end{itemize}
+These statements do not depend on the tensor preprints. The
+probabilistic interpretation, the uniqueness argument, the ring
+and representation results, and the spectral, loop and cone
+applications are mathematical proofs, not claims of Lean verification.
+In particular the spectral results use the framework of the cited
+preprints.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Albert}
+A.~A.~Albert, \emph{Quasigroups. I},
+Trans. Amer. Math. Soc. \textbf{54} (1943), 507--519.
+\href{https://doi.org/10.1090/S0002-9947-1943-0009962-7}{DOI}.
+\bibitem{RG}
+AxelHu, with Dot,
+\emph{A rank test for torsion and the gap between abelian and
+mixed-linear entropy}, 2026,
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/main/papers/rank-gap/paper.pdf}{companion preprint}.
+\bibitem{BD}
+E.~F.~Brickell and D.~M.~Davenport,
+\emph{On the classification of ideal secret sharing schemes},
+J. Cryptology \textbf{4} (1991), 123--134.
+\href{https://doi.org/10.1007/BF00196772}{DOI}.
+\bibitem{CK}
+L.~Conaway and K.~A.~Kearnes, \emph{Minimal sets in finite rings},
+\href{https://math.colorado.edu/~kearnes/Papers/minsets.pdf}{author manuscript}.
+\bibitem{GKKPR}
+F.~Ghasemi, R.~Kaboli, S.~Khazaei, M.~Parviz and M.-M.~Rafiei,
+\emph{On ideal homomorphic secret sharing schemes and their decomposition},
+Des. Codes Cryptogr. \textbf{89} (2021), 2079--2096.
+\href{https://doi.org/10.1007/s10623-021-00901-8}{DOI};
+\href{https://www.researchgate.net/publication/352463186_On_ideal_homomorphic_secret_sharing_schemes_and_their_decomposition}{author manuscript}.
+\bibitem{Kha}
+S.~Khazaei, \emph{Separating Abelian and Homomorphic Entropy Cones},
+2026, \href{https://arxiv.org/abs/2608.09543}{arXiv:2608.09543}.
+\bibitem{Eucl}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors},
+November 2026,
+\href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{preprint}.
+\bibitem{ATG}
+OpenAI, \emph{Arithmetic tensor geometry},
+December 2026,
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{preprint},
+especially Appendix~A.
+\bibitem{PVZ}
+R.~A.~Pendavingh and S.~H.~M.~van Zwam,
+\emph{Skew partial fields, multilinear representations of matroids, and a matrix tree theorem},
+Adv. Appl. Math. \textbf{50} (2013), 201--227.
+\href{https://arxiv.org/abs/1106.3088}{Preprint}.
+\end{thebibliography}
+\end{document}

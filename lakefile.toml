@@ -1,6 +1,6 @@
 name = "EntropyAndTensors"
 version = "0.1.0"
-defaultTargets = ["RankGap"]
+defaultTargets = ["RankGap", "NormalCodes"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "v4.29.0"
 
 [[lean_lib]]
 name = "RankGap"
+
+[[lean_lib]]
+name = "NormalCodes"
