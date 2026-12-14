@@ -517,6 +517,27 @@ the binary cancellation and algebraic steps in graph reconstruction;
 the tensor, positivity and classification theorems are paper proofs.
 Run `python3 tools/check_catalytic.py` for the independent finite checks.
 
+## Polynomial replica bounds and the sign problem for qubit stabilizers
+
+[Paper (PDF)](papers/replica-bounds/paper.pdf) · [LaTeX source](papers/replica-bounds/paper.tex) · [Lean entry point](ReplicaBounds.lean) · [Exact checks](tools/check_replica.py)
+
+On n labelled qubits we find a distinguishing permutation moment of
+order O(n³) for any two locally inequivalent stabilizer states, or a
+product unitary relating them, in polynomial time. The separator can be
+straightened to a binary nullity test. For every r ≥ 2 an explicit pair
+on 2r²+r−1 qubits first differs at order r+1.
+
+A nonnegative product basis exists exactly on the local-unitary orbits
+of CSS states. Grouping copies by site gives three possibilities for
+the powers admitting such a basis: all, even only, or none. The results
+extend to stabilizer code projectors.
+
+Lean proves the direct-anchor dichotomy and the general delayed-family
+rank obstruction, and verifies the local contraction, Walsh, phase,
+cost and cancellation lemmas. The full invariant and classification
+theorems are paper proofs. Run `python3 tools/check_replica.py` for
+the finite checks including the hexacode and delays through r=20.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -524,7 +545,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP PriceDigits CharacterProfile SpectralFlags CatalyticCodes
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP PriceDigits CharacterProfile SpectralFlags CatalyticCodes ReplicaBounds
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -543,11 +564,13 @@ lake env leanchecker -v PriceDigits
 lake env leanchecker -v CharacterProfile
 lake env leanchecker -v SpectralFlags
 lake env leanchecker -v CatalyticCodes
+lake env leanchecker -v ReplicaBounds
 ```
 
-The main theorems were checked with the standard axioms
+The formalized statements were checked with at most the standard axioms
 `propext`, `Classical.choice`, and `Quot.sound`.
-For independent exact arithmetic checks of the first, fourth and fifth papers, run with Python 3.10 or newer
+The scope of formalization varies by paper; see the individual sections above.
+For independent exact arithmetic checks of selected examples, run with Python 3.10 or newer
 (no dependencies):
 
 ```sh
