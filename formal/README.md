@@ -37,3 +37,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [27](../papers/bias-compression/) | [`BiasCompression`](BiasCompression.lean) | [13 modules](BiasCompression/) | — | — |
 | [28](../papers/layer-criterion/) | [`LayerCriterion`](LayerCriterion.lean) | [55 modules](LayerCriterion/) | [BiasCompression](BiasCompression.lean) | [27](../papers/bias-compression/) |
 | [29](../papers/countable-corner/) | [`CountableCorner`](CountableCorner.lean) | [72 modules](CountableCorner/) | [LayerCriterion](LayerCriterion.lean) | [28](../papers/layer-criterion/) |
+| [30](../papers/quotient-baer/) | [`QuotientBaer`](QuotientBaer.lean) | [30 modules](QuotientBaer/) | [CountableCorner](CountableCorner.lean), [LayerCriterion](LayerCriterion.lean) | [28](../papers/layer-criterion/), [29](../papers/countable-corner/) |

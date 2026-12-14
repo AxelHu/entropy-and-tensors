@@ -104,3 +104,8 @@ formalization.
   and the unrestricted criterion. Cyclic charts, the double-chain
   obstruction and a directed Luzin gap are proved internally; the
   references to Cohen–Kaplansky and Momtahan are for context only.
+- [30](quotient-baer/) uses the plane and tensor arguments of
+  [28](layer-criterion/) and the regular charts, clopen lemmas and
+  directed gap of [29](countable-corner/). The Baer tests are stated
+  as multiplier extension on ideals. Klatt–Levy and Momtahan provide
+  historical context, not assumed classification theorems.

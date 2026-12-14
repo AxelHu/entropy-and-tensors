@@ -57,3 +57,4 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 27 | [Compression and bias on finite modules](bias-compression/) | [PDF](bias-compression/paper.pdf) · [TeX](bias-compression/paper.tex) · [Lean](../formal/BiasCompression.lean) |
 | 28 | [Scalar layers in tensor products: when does the corner split?](layer-criterion/) | [PDF](layer-criterion/paper.pdf) · [TeX](layer-criterion/paper.tex) · [Lean](../formal/LayerCriterion.lean) |
 | 29 | [Countable tensor corners and the first uncountable threshold](countable-corner/) | [PDF](countable-corner/paper.pdf) · [TeX](countable-corner/paper.tex) · [Lean](../formal/CountableCorner.lean) |
+| 30 | [Three Baer tests for quotients of commutative rings](quotient-baer/) | [PDF](quotient-baer/paper.pdf) · [TeX](quotient-baer/paper.tex) · [Lean](../formal/QuotientBaer.lean) |
