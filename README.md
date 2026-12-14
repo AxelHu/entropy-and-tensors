@@ -434,6 +434,22 @@ the matching-family size. The mixed-characteristic asymptotics use
 external results; those and the third character moment comparison
 are paper arguments, not part of the formal verification.
 
+## Prices on zero-sum-free sequences and finite differences
+
+[Paper (PDF)](papers/price-digits/paper.pdf) · [LaTeX source](papers/price-digits/paper.tex) · [Lean entry point](PriceDigits.lean) · [Small exact checks](tools/check_prices.py)
+
+Give each allowed label in an abelian p-group any positive price.
+A [greedy scan of p-power multiples](PriceDigits/Slots.lean) computes
+the [maximum cost](PriceDigits/Optimal.lean) with no nonempty zero sum.
+It gives a [unique tiling by bounded sums](PriceDigits/Uniform.lean)
+and the [cyclic indices along a flag](PriceDigits/Chain.lean).
+For mixed finite differences modulo **p^(b+1)**, the [sharp maximum](PriceDigits/Threshold.lean)
+is the same cost **plus b times the largest price times totient of order**
+(maximum of the product over nonzero labels). The paper identifies
+both convex hulls, computes an exact signed count at the constructed
+optimum, gives a short exact sequence rule and describes a filtered
+complete intersection. These further consequences are paper arguments.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -441,7 +457,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP PriceDigits
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -456,6 +472,7 @@ lake env leanchecker -v PowerCover
 lake env leanchecker -v NeumannGap
 lake env leanchecker -v FlagPacking
 lake env leanchecker -v MatchTPP
+lake env leanchecker -v PriceDigits
 ```
 
 The main theorems were checked with the standard axioms
