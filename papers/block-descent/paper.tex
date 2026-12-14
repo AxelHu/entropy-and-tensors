@@ -1,0 +1,500 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Block cuts over finite abelian groups and bilinear descent},
+pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\op}{\mathsf{T}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\g}[1]{\langle #1\rangle}
+\title{\vspace{-11mm}Block cuts over finite abelian groups\\and bilinear descent}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs:
+\url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a finite additive family of maps $A\to C$ between
+finite abelian groups. For all sufficiently large $n$, the largest
+image of a $qn$ by $pn$ array of these maps has size
+$\min_{D\le A}([A:D]^p |HD|^q)^n$. One array can attain the
+cuts of arbitrarily many fixed representations of $H$ at once.
+We give an elementary proof: sample all but one row, and combine
+successful arrays using a finite recurrence. As an application,
+two finite observations of abelian groups with costs $a,b$ bits
+can be refined on large powers so that every bilinear map
+vanishing on their joint zero box splits through the two labels.
+The costs per copy are at most $a+\lambda b$ and
+$b+a/\lambda$ at rational ratios $\lambda$ and appropriate
+integral scales. At $\lambda=1$ there is no divisibility
+restriction. The resulting factor two for equal costs is sharp.
+\end{abstract}
+
+\section{Two cuts}
+Let $A,C,H$ be finite abelian groups and
+$F:H\to\Hom(A,C)$ a homomorphism. Write $FD=\sum_{h\in H}F(h)D$.
+For positive integers $p,q$ and $w\in H^{qn\times pn}$, write
+\[
+ F[w]:A^{pn}\longrightarrow C^{qn},\qquad
+ (F[w]x)_j=\sum_i F(w_{ji})x_i.
+\]
+An array is over the actual alphabet $H$; no generic indeterminates
+or enlarged groups are allowed in the answer.
+
+\begin{thm}[Block cut]\label{t:cut}
+For any finite list of $F$ (with $A,C$ allowed to vary and $H,p,q$
+fixed), for every sufficiently large $n$ one array $w$ satisfies
+simultaneously
+\begin{equation}\label{eq:cut}
+ |\im F[w]|=\min_{D\le A}\big([A:D]^p |FD|^q\big)^n.
+\end{equation}
+The right side is an upper bound for every $n,w$.
+\end{thm}
+
+In particular a single injective array at a positive scale implies
+injective arrays at every sufficiently large scale. The criterion
+is $|D|^p\le |FD|^q$ for every subgroup $D$. Over prime fields,
+taking logarithms gives the shrunk-subspace formula of
+Fortin--Reutenauer \cite{FR} in the language of matrix blow-ups.
+The field literature includes much finer algorithmic and
+degree estimates \cite{IQS,DM,I}. We do not claim new
+field bounds or regularity at a prescribed small size: the
+corresponding divisibility assertion is false over small fields
+\cite{small}. One can also use field results on the prime socles,
+as we do for an optional quantitative bound in Section~\ref{s:size}.
+The proof of Theorem~\ref{t:cut} itself uses neither field results
+nor the classification of finite abelian groups.
+
+Here is the second cut. Let $X,Y$ be arbitrary abelian groups with
+finite-index subgroups $U,V$. An observation is the quotient map.
+Write $a=\log_2[X:U]$ and $b=\log_2[Y:V]$. Labels at length $N$
+are quotients by $K\le U^N$ and $L\le V^N$. They must work
+for \emph{every} abelian target $W$ and \emph{every} bilinear map
+$T:X^N\times Y^N\to W$ zero on $U^N\times V^N$, in the sense that
+\begin{equation}\label{eq:split}
+ T(x,y)=P(x+K,y)+Q(x,y+L)
+\end{equation}
+for bilinear $P,Q$. Thus the inputs can be coupled across copies
+even in the tests, not just in the labels.
+
+\begin{thm}[Bilinear block descent]\label{t:descent}
+Fix positive integers $p,q$ and $\lambda=q/p$.
+For every sufficiently large $n$, at $N=pqn$ there are labels
+as above with
+\begin{equation}\label{eq:labels}
+ [X^N:K]\le [X:U]^N [Y:V]^{q^2 n},
+ \qquad [Y^N:L]\le [Y:V]^N [X:U]^{p^2 n}.
+\end{equation}
+At every length $N$, one may replace the exponents $q^2n,p^2n$
+by $\lceil\lambda N\rceil+c,\lceil N/\lambda\rceil+d$
+respectively, with $c,d$ independent of $N$.
+The same labels work with an arbitrary free third input $Z$:
+a trilinear map zero on $U^N\times V^N\times Z$ splits as
+in \eqref{eq:split} with $z$ as a further argument of each summand.
+\end{thm}
+
+For $p=q=1$ each label costs at most $a+b$ bits per copy
+for every sufficiently large $N$. This is a bound independent of
+the ranks of the observation groups, in contrast with the
+single-instance bounds of \cite{TF,LT}. The labels may depend
+on the \emph{pair} of observations; the uniformity across unrelated
+partners obstructed in \cite{RD} is not asserted.
+
+\section{Combining arrays without a field}\label{s:merge}
+
+A demand asks that $F[w]$ be injective, or that $G[w^\op]$
+be injective, where the latter demand interchanges $p,q$.
+Say that a list is attainable if, for each sufficiently large $n$,
+some array of shape $qn\times pn$ meets it.
+
+\begin{lem}[Common array]\label{l:merge}
+The union of two attainable lists is attainable.
+\end{lem}
+\begin{proof}
+Take two arrays $w,v$ at one common scale $n$, each serving its
+own list. We show that their union is served at $nL$ for every
+sufficiently large $L$.
+For a forward demand use the two maps $U=F[w],V=F[v]$;
+for a reversed demand take $G[w^\op],G[v^\op]$.
+In either case at least one is injective. Choose an integer $B$
+at least the size of every domain here, set $D=B!$ and take
+$L>2D$.
+
+Index an $L\times L$ block array from $0$ to $L-1$. Put
+$E_t(i,j)=1$ if $i+j=t$ and zero otherwise. Use the array
+\begin{equation}\label{eq:merge}
+  (E_{L-2}+E_{2L-D-2}-E_{2L-2})\otimes w
+     +(E_{L-1}+E_{2L-D-1})\otimes v .
+\end{equation}
+All scalar matrices are symmetric, so a transpose just transposes
+the individual blocks. For kernel coordinates $x_i$ (zero outside
+$[0,L)$) set
+\[
+ y_i=x_{L-1-i}+x_{2L-D-1-i}\quad(0\le i<L),\qquad
+ y_L=y_D-y_0 .
+\]
+This is an invertible change on the first $L$ coordinates: after
+reversal the transformation is unit triangular. Reading the rows
+of \eqref{eq:merge} gives
+\begin{equation}\label{eq:orbit}
+ U y_{i+1}+V y_i=0 \qquad(0\le i<L).
+\end{equation}
+For the last row, $y_D-y_0=x_{L-1-D}-x_{L-1}$ since $L>2D$.
+
+If $V$ is injective, the trajectory is deterministic backwards.
+Starting at $y_L$, some two of the first $B+1$ states agree.
+Thus, beyond the first $B$ steps it repeats with period dividing
+$D$, wherever the indices are available. Hence $y_0=y_D$,
+so $y_L=0$ and all states are zero.
+
+If $U$ is injective, forward determinism gives
+$y_D=y_{2D}$ and $y_{L-D}=y_L$.
+The endpoint condition gives $y_D=y_{L-D}+y_0$.
+By additivity and forward uniqueness in \eqref{eq:orbit},
+$y_{D+i}=y_{L-D+i}+y_i$ for $0\le i\le D$.
+Taking $i=D$ gives $y_L=0$. Now $y_D=y_0$,
+so the sequence repeats every $D$ steps from the start.
+It vanishes on $[L-D,L]$ by forward uniqueness and hence everywhere.
+
+Finally, do this at two consecutive large scales $n,n+1$.
+For every sufficiently large $m$ write $m=nL+(n+1)L'$ with
+both $L,L'$ above the required thresholds: choose $L'$ in
+the residue class of $m$ modulo $n$ just above its threshold.
+Block direct sum finishes the proof.
+\end{proof}
+
+\section{Sampling all but one row}\label{s:hall}
+
+\begin{thm}[Rectangular Hall criterion]\label{t:hall}
+The injectivity demand on $F$ is attainable if and only if
+\begin{equation}\label{eq:hall}
+ |D|^p\le |FD|^q\quad\text{for every }D\le A.
+\end{equation}
+Any finite combination of forward and reversed demands satisfying
+their respective criteria is attainable.
+\end{thm}
+
+\begin{proof}
+Necessity follows by restricting to $D^{pn}$ at any one positive
+scale. For sufficiency use induction on $|A|$, the trivial group
+being immediate. If some nonzero proper subgroup $S$ is tight,
+apply induction to the restriction on $S$ and the induced maps
+$A/S\to C/FS$. For the latter, divide \eqref{eq:hall} for
+$D\ge S$ by the equality for $S$. By Lemma~\ref{l:merge} one
+array works on both. A kernel tuple must first lie in $S^{pn}$,
+then vanish.
+
+Assume now that every nonzero proper subgroup is strict. Choose
+a uniform row in $H^{pn}$. For a tuple $x$ whose coordinates
+generate $D$, the evaluation is uniform in $FD$: the map in the
+row is a homomorphism with exactly this image. With $k$ independent
+rows the expected number of nonzero kernel tuples generating $D$
+is at most $|D|^{pn}|FD|^{-k}$. For $k=qn$ or $qn-1$ the sum
+over strict subgroups tends to zero. This suffices when $A$ is
+strict as well.
+
+In the remaining case $|A|^p=R^q$, where $R=|FA|\ge 2$.
+Sample $qn-1$ rows. The number $M$ of full-span kernel tuples
+has expectation at most $R$; the number $P$ of nonzero proper-span
+ones has expectation less than $1/8$ for large $n$. Thus some
+array has
+\[
+ M+2RP < 5R/4 < 2R-1.
+\]
+It has $P=0$, and its kernel size $1+M$ is less than $2R$.
+It is a multiple of $R$ since the domain has order $R^{qn}$ and
+the image is a subgroup of $(FA)^{qn-1}$. There are exactly $R-1$
+nonzero residual vectors, all of full span. A last uniform row
+misses each with probability $1/R$; it can avoid all misses.
+This proves the forward assertion. Transpose for an individual
+reversed demand and apply Lemma~\ref{l:merge} repeatedly.
+\end{proof}
+
+\section{The maximum rectangle}
+
+Let $X_0,Y_0$ be finite abelian groups, $C_0$ finite cyclic, and
+$\phi(h,x,y)\in C_0$ additive in $h\in H,x\in X_0,y\in Y_0$.
+Among rectangles $S\times T$ of subgroups on which every
+$\phi(h,-,-)$ vanishes, choose one maximizing
+\begin{equation}\label{eq:weight}
+ |S|^p|T|^q.
+\end{equation}
+Contract along one side:
+\[
+ G(h):X_0/S\longrightarrow\Hom(T,C_0),\qquad
+ G(h)(x+S)(y)=\phi(h,x,y).
+\]
+\begin{lem}\label{l:expand}
+$G$ satisfies \eqref{eq:hall}. Interchanging the sides gives a
+second such demand, with $p,q$ interchanged.
+\end{lem}
+\begin{proof}
+Take $D\le X_0/S$, its preimage $S'$ in $X_0$, and $T'\le T$
+the common kernel of $GD$. Evaluation embeds $T/T'$ into
+$\Hom(GD,C_0)$, so $[T:T']\le |GD|$ by the elementary dual
+size bound for a cyclic target. The rectangle $S'\times T'$ is
+admissible. Comparing \eqref{eq:weight} gives
+$|D|^p\le[T:T']^q\le |GD|^q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:cut}]
+The image of $D^{pn}$ is in $(FD)^{qn}$, giving the upper bound.
+For a matching lower bound take $X_0=A$, $C_0$ cyclic of order
+$|C|$, $Y_0=\Hom(C,C_0)$, and
+$\phi(h,x,y)=y(F(h)x)$. Use both demands of
+Lemma~\ref{l:expand}, the second on the transpose. By
+Theorem~\ref{t:hall} one array meets them for every member of the
+list. The first forces $\ker F[w]\subseteq S^{pn}$. The second
+forces
+\begin{equation}\label{eq:saturate}
+ F[w](S^{pn})=(FS)^{qn}.
+\end{equation}
+Indeed, let $y=(y_j)$ be a character of $C^{qn}$ killing the
+left side. Then $\sum_j y_j(F(w_{ji})x)=0$ for all $x\in S$ and
+each $i$. The second demand puts all $y_j$ in $T$, which vanishes
+on $FS$. This proves \eqref{eq:saturate} by character separation;
+characters into $C_0$ suffice since all orders divide $|C|$.
+Counting first on $S^{pn}$ and then on the quotient proves
+equality with the cut for $S$, necessarily a minimum.
+\end{proof}
+
+\section{From block arrays to labels}\label{s:labels}
+
+\paragraph{Layers.}
+For fixed finite-index $K,L$ the criterion of \cite{LC}
+for \eqref{eq:split} is
+\begin{equation}\label{eq:layers}
+ d x\in K,\quad d y\in L \quad\Longrightarrow\quad
+ d T(x,y)=0\qquad(d\in\Z).
+\end{equation}
+Apply the finite-label criterion of \cite{LC} over $\Z$. For
+the trilinear case take a zero observation in the third slot.
+The criterion includes splitting the image of the tensor map;
+no extension assumption on $W$ is needed. We seek labels
+enforcing \eqref{eq:layers} for all admissible maps.
+
+Write $A=X/U$, $B=Y/V$, $M=|A||B|$, and $C_0=\Z/M\Z$.
+Any bilinear $f:X\times Y\to W$ zero on $U\times V$ is killed
+by $M$, by applying $|A|$ and $|B|$ in the two slots.
+Characters therefore reduce the desired vanishing to $C_0$-valued
+maps even for infinite $W$. Also, testing all one-coordinate
+pairs $(x_i,y_j)$ suffices, by expanding an arbitrary map on
+powers as a sum over $i,j$. These facts apply to a free third
+slot by fixing its value.
+
+For each $d$ modulo $M$ put $A_d=A[d]$, $B_d=B[d]$, the
+subgroups killed by $d$. A scalar map $f$ as above gives a table
+\begin{equation}\label{eq:table}
+ \phi_d(f,\bar x,\bar y)=d f(x,y),\qquad
+ (\bar x,\bar y)\in A_d\times B_d.
+\end{equation}
+This is well defined: changing $x$ by $u\in U$ adds
+$f(u,dy)=0$, and likewise on the other side. Let $H$ be the
+\emph{image} of all such $f$ in the product of these finite
+table groups. For every $h\in H$ choose one lift $f_h$. No
+additive section is needed. Choose a maximizing rectangle
+$S_d\times T_d$ for each table family, with weights $p,q$.
+
+\paragraph{Universal probes.}
+Theorem~\ref{t:hall} and Lemma~\ref{l:expand} give, for
+$N=pqn$ and all large $n$, an array $w\in H^{q^2 n\times N}$
+such that for every $d$ and $\xi\in A_d^N$,
+\begin{equation}\label{eq:detect}
+ \left[\sum_i\phi_d(w_{ji},\xi_i,t)=0
+  \quad\forall j,\ t\in T_d\right]\quad\Longrightarrow\quad
+  \xi\in S_d^N .
+\end{equation}
+Here the scale in Theorem~\ref{t:hall} is $qn$.
+Independently an array $v\in H^{p^2 n\times N}$ works
+in the opposite direction at scale $pn$.
+
+Define
+\[
+ K=\{u\in U^N:\ \textstyle\sum_i f_{w_{ji}}(u_i,y)=0
+           \text{ for every row }j\text{ and }y\in Y\},
+\]
+and define $L$ from $v$ with the slots reversed. Each row
+imposes on $U^N$ one homomorphism into $\Hom(B,C_0)$, of size
+at most $|B|$, giving \eqref{eq:labels}. If $dx\in K$, testing
+against lifts of $T_d$ in the definition of $K$ gives
+\eqref{eq:detect} for $\xi_i=x_i+U$. Hence $x_i+U\in S_d$.
+Similarly $dy\in L$ forces $y_j+V\in T_d$. The rectangles are
+zero, so $d f(x_i,y_j)=0$ for every scalar map and every $i,j$.
+This proves the exact-scale assertion of Theorem~\ref{t:descent}.
+
+\paragraph{An explicit all-length alternative.}
+Take $k=\lceil qN/p\rceil+c$ random independent uniform rows from
+$H^N$. For a fixed $d$ and nonzero tuple in $(A_d/S_d)^N$
+spanning $D$, a row misses with probability $1/|GD|$, where
+$G$ is the contracted pencil. By \eqref{eq:hall},
+$|GD|\ge 2$, and $|D|^N|GD|^{-k}\le 2^{-c}$.
+Thus it suffices that $2^c$ exceed
+$\sum_{d\bmod M}\#\{D:D\le A_d/S_d\}$. Repeat for the other
+side. This proves the rest of Theorem~\ref{t:descent}.
+
+\paragraph{Sharpness and costs.}
+Take $X=Y=\Z/4\Z$, $U=V=2X$. If both $K,L$ are nonzero, write
+$0\ne 2x\in K$ and $0\ne 2y\in L$. Some $x_i,y_j$ are odd.
+The admissible map $T(x,y)=x_i y_j$ violates \eqref{eq:layers}
+at $d=2$. Thus one label must cost two bits per copy, even with
+arbitrary mixing. This proves sharpness for the larger of the
+two costs, not their sum.
+
+For $a,b>0$, rational $\lambda$ approaching $a/b$ give
+asymptotic factors at most two relative to \emph{each} observation.
+Choosing $\lambda$ near $\sqrt{a/b}$ instead gives total cost
+at most $a+b+2\sqrt{ab}$ per copy in the limit. If either cost is zero the original labels already suffice:
+for instance if $U=X$, the map descends through $Y^N/V^N$.
+For scalar trilinear maps with the free third slot,
+decomposing each finite label into cyclic prime-power factors
+gives corresponding sums of products as in \cite{E}: a factor
+of order $m$ contributes a term $uv/m$ in $\T=\mathbb R/\Z$,
+where $u$ is linear and $v$ bilinear modulo $m$, priced at
+$\log_2 m$. This bounds the amortized sum of prices also for the
+direct sum of copies. It makes no assertion for a general box
+with \emph{three} nontrivial observations.
+
+\section{How large a block?}\label{s:size}
+
+The elementary merging proof uses enormous thresholds.
+Here we record a separate quantitative consequence of
+Iwamasa's symbolic blow-up bound \cite[Theorem 1.1]{I}.
+It is not needed for either main theorem.
+
+\begin{cor}\label{c:threshold}
+Consider finitely many forward and reversed Hall demands.
+At prime $\ell$, restrict each input and output to the subgroups
+killed by $\ell$, and discard tests with zero input there.
+Suppose at most $s_\ell$ tests remain and, in a common basis of
+$H/\ell H$, every coefficient in each remaining pencil has
+$\F_\ell$-rank at most $r_\ell\ge 1$.
+If $\ell^{h_\ell}>r_\ell s_\ell$ with $h_\ell\ge1$, then all
+scales
+\[
+ n\ \ge\ \max_\ell 3r_\ell h_\ell
+\]
+work, taking only primes with nonempty lists. At any prime with
+$r_\ell=1$ the local threshold may be replaced by $h_\ell$.
+\end{cor}
+\begin{proof}
+An array map is injective exactly when it is injective on all
+prime socles, since a nonzero kernel contains an element of
+prime order. The prime-$\ell$ tests only see $H/\ell H$; lift
+the entries for the different primes by the Chinese remainder
+theorem. Thus fix one prime and abbreviate $r=r_\ell,h=h_\ell$.
+
+View each socle demand as a symbolic matrix in the coefficient
+variables at the $q$ by $p$ positions of a scale-one array.
+Each coefficient is supported in one block, so has rank at most
+$r$. The noncommutative rank is full column rank, since the
+qualitative theorem gives full column rank at some actual
+blow-up. By \cite[Theorem 1.1]{I}, the symbolic blow-up of
+every size $d\ge r$ has full column rank. Here $d$ by $d$
+blocks of independent scalar variables replace each variable;
+in a reversed demand these blocks are also transposed, a
+renaming that does not affect nonvanishing.
+
+For each test choose a nonzero full-column minor and take
+their product in the common variables. Its degree in each scalar
+variable is at most $r s_\ell$: the coefficient of one such
+variable in a blown-up matrix still has rank at most $r$, and
+a determinant with a rank-$r$ perturbation has degree at most
+$r$ in that parameter. The product is nonzero somewhere over
+$\F_{\ell^e}$ for each $e\ge h$, by univariate interpolation
+in each variable.
+
+Represent the scalars by multiplication matrices over $\F_\ell$.
+For reversed demands their transposes are conjugate to the same
+multiplication matrices by one common change of basis: use the
+nonsingular pairing $(x,y)\mapsto f(xy)$ for any nonzero
+$\F_\ell$-linear functional $f$ on the extension. This gives
+success at every scale $de$, $d\ge r$, $e\ge h$.
+If $r=1$ this suffices. Otherwise put $u=\min(r,h)$,
+$v=\max(r,h)$. All scales $u a$ and $(u+1)b$ work when
+$a,b\ge v$. For $n\ge3uv$, choose $v\le b<v+u$ congruent to
+$n$ modulo $u$. Then $a=(n-(u+1)b)/u\ge v$, since $a$ is integral and
+$uv+(u+1)(v+u-1)\le3uv+u-1$ for $u\le v$.
+Block addition proves the claim.
+\end{proof}
+
+In the balanced label theorem, take
+\[
+ r_\ell=\min\{\dim_{\F_\ell} A[\ell],\dim_{\F_\ell} B[\ell]\},
+ \qquad s_\ell=v_\ell(M),
+\]
+ignoring primes with $r_\ell=0$. Indeed each contracted source
+is a subquotient of one observation and its target embeds in the
+dual of a subgroup of the other. Their prime ranks bound the
+coefficient rank. Choose the maximizing rectangles prime by prime:
+all subgroups split this way, cross terms vanish, and the objective
+multiplies. On the $\ell$-part of a table only the valuation of $d$
+matters, up to multiplication by a unit. Valuation zero gives
+trivial input and valuation at least $v_\ell(M)$ gives the zero
+table. Thus one can take identical local choices at equal
+valuations, with at most $s_\ell$ tests per prime in each of
+the two independent arrays. For example, on writing
+$R=\max_\ell r_\ell\ge1$ the balanced conclusion holds for
+$N\ge 3R\lceil\log_2(1+R(a+b))\rceil$.
+
+The logarithmic dependence on list size is real even at
+coefficient rank one. Take $p=q=1$, $H=\F_\ell^t$, and all
+nonzero functionals $H\to\F_\ell$ up to scaling, each interpreted
+as a scalar endomorphism on $\F_\ell$. To pass all demands every
+nonzero linear combination of $t$ matrices of size $n$ must be
+invertible. Evaluating on one fixed nonzero vector gives $t\le n$.
+Conversely one may take multiplication by $t$ independent elements
+of $\F_{\ell^n}$ when $n\ge t$. Thus the exact threshold for
+this list is $t$.
+
+\paragraph{Formal scope.}
+The Lean library \texttt{BlockDescent} proves the cofinite
+Hall criterion, the simultaneous block cut (upper bound and
+equality), both parts of the label theorem and the mod-four
+obstruction. For the additive overhead it proves existence and the
+underlying finite sieve. The explicit choice above, the asymptotic
+cost and cyclic-factor interpretations, and this entire quantitative
+section are manuscript deductions. The field estimate in this
+section is the only use of \cite{I} in a proof.
+
+\begin{thebibliography}{99}
+\bibitem{FR} M. Fortin and C. Reutenauer,
+\href{https://www.mat.univie.ac.at/~slc/wpapers/s52reut.pdf}{Commutative/noncommutative rank of linear matrices and subspaces of matrices of low rank},
+S\'em. Lothar. Combin. \textbf{52} (2004), B52f.
+\bibitem{IQS} G. Ivanyos, Y. Qiao and K. V. Subrahmanyam,
+Constructive noncommutative rank computation is in deterministic polynomial time,
+\href{https://arxiv.org/abs/1512.03531}{arXiv:1512.03531}.
+\bibitem{DM} H. Derksen and V. Makam,
+Polynomial degree bounds for matrix semi-invariants,
+\href{https://arxiv.org/abs/1512.03393}{arXiv:1512.03393}.
+\bibitem{small} H. Derksen and V. Makam,
+The regularity lemma is false over small fields,
+\href{https://arxiv.org/abs/1812.02223}{arXiv:1812.02223}.
+\bibitem{I} Y. Iwamasa, Blow-up size for the noncommutative rank
+of linear symbolic matrices with low-rank coefficients,
+\href{https://arxiv.org/abs/2611.31963v2}{arXiv:2611.31963v2}, preprint.
+\bibitem{E} S. Eberhard, Biased multilinear maps of abelian groups,
+\href{https://arxiv.org/abs/2108.01580}{arXiv:2108.01580}.
+\bibitem{LC} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/layer-criterion}{Scalar layers in tensor products: when does the corner split?},
+preprint and Lean development, 2026.
+\bibitem{TF} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/twin-filtration}{Quasilinear refinement of zero boxes for multilinear maps},
+preprint and Lean development, 2026.
+\bibitem{LT} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/layer-tree}{Triangular cost for multilinear descent through finite observations},
+preprint and Lean development, 2026.
+\bibitem{RD} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/local-decoder}{The sharp cost of reusable quotients for multilinear maps},
+preprint and Lean development, 2026.
+\end{thebibliography}
+\end{document}

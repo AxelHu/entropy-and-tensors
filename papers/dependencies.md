@@ -182,3 +182,9 @@ formalization.
   does not require a free Lie ring comparison. The converse for
   sensors uses Magnus–Witt and integral PBW. The algorithm for fixed
   probabilities additionally uses the effective bound of [38](bias-rigidity/).
+- [43](block-descent/) uses the cyclic dual size bound of
+  [27](bias-compression/) and the finite-label criterion of
+  [28](layer-criterion/). The Hall and image-size theorems use no
+  external rank theorem. The optional threshold estimate in §6
+  uses [Iwamasa, Theorem 1.1](https://arxiv.org/abs/2611.31963v2);
+  §6 is not part of the Lean claims or needed for the main results.
