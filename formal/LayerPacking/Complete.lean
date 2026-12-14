@@ -1,4 +1,5 @@
 import LayerPacking.Bands
+import LayerPacking.Primary
 
 /-! A zero box bounds the exponent of every value; this closes the infinite tail. -/
 namespace LayerPacking
@@ -30,14 +31,21 @@ lemma after_budget (hp : p.Prime) (hX : Primary p X) (hY : Primary p Y) (hZ : Pr
 
 theorem packing [Finite W] [IsAddCyclic W] (hp : p.Prime)
     (hX : Primary p X) (hY : Primary p Y) (hZ : Primary p Z)
-    (hz : BoxZero T U V L) {d : ℕ} (c : cod p U + cod p V + cod p L ≤ ((2^(2*d):ℕ):ℝ)) :
-    Cover p T (fun _ => True) (192 * ((2^(2*d):ℕ):ℝ) * (2:ℝ)^d) := by
-  obtain ⟨A,B,C,h,e⟩ := finite_cover hp hX hz c
-  refine ⟨A,B,C,h,?_⟩
-  intro t _ x hx y hy z he
-  rcases lt_or_ge t (2^(2*d)) with ht|ht
-  · exact e _ ht _ hx _ hy _ he
-  exact after_budget hp hX hY hZ hz (c.trans (by exact_mod_cast ht)) _ _ _
+    (hz : BoxZero T U V L) {d : ℕ} (c : cod p U + cod p V + cod p L ≤ (2:ℝ)^(5*d)) :
+    Cover p T (fun _ => True) (384 * (cod p U + cod p V + cod p L) * (4:ℝ)^d) := by
+  obtain ⟨u,hu⟩ := integral_cod hp hX U
+  obtain ⟨v,hv⟩ := integral_cod hp hY V
+  obtain ⟨l,hl⟩ := integral_cod hp hZ L
+  let B := u+v+l
+  have he : cod p U + cod p V + cod p L = B := by simp [B,hu,hv,hl]
+  rw [he] at c ⊢
+  have h : B ≤ 2^(5*d) := by exact_mod_cast c
+  obtain ⟨A,D,C,h',e⟩ := finite_cover hp hX hz he.le h
+  refine ⟨A,D,C,h',?_⟩
+  intro t _ x hx y hy z he'
+  rcases lt_or_ge t B with ht|ht
+  · exact e _ ht _ hx _ hy _ he'
+  exact after_budget hp hX hY hZ hz (he.le.trans (by exact_mod_cast ht)) _ _ _
 
 #print axioms packing
 

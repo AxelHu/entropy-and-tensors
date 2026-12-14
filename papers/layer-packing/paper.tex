@@ -31,13 +31,15 @@ Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
 We bound the sum of the logarithms of the prime powers in a
 cyclic expansion of a trilinear map on arbitrary finite abelian
 groups. If the map has bias $\eps$, the bound is
-$O(\log^{3/2}(1/\eps))$. There is no homocyclicity condition.
+$O(\log^{7/5}(1/\eps))$. There is no homocyclicity condition.
 A separate result compresses a whole family of bilinear forms
 simultaneously on all torsion layers, using logarithmically many
 pivots from the family itself. In the trilinear argument a band
 of layers is handled at once: two pencils dispose of the terms
 with a short coordinate, and a short--short correction permits
 the long coordinates to be chosen independently of the layer.
+For low layers a relative subgroup cut interpolates two valid
+endpoints, leaving one of the three arguments unchanged.
 \end{abstract}
 
 \section{Results}
@@ -62,10 +64,10 @@ each time, not just once.
 \begin{thm}\label{t:main}
 One has
 \[
- \beta\le w(T)\le 1536\beta^{3/2}\ll\alpha^{3/2}.
+ \beta\le w(T)\le 1536\beta^{7/5}\ll\alpha^{7/5}.
 \]
 The constants are absolute. In the upper bound one can replace
-$\beta^{3/2}$ by $\sum_p(\log_2 p)b_p^{3/2}$, where $b_p$ is the
+$\beta^{7/5}$ by $\sum_p(\log_2 p)b_p^{7/5}$, where $b_p$ is the
 optimal box cost on the $p$-part in base $p$.
 \end{thm}
 Taking singleton kernels gives the lower bound. The compression
@@ -240,22 +242,112 @@ common kernel. It would be incorrect simply to apply
 need not satisfy the new cuts. The extra short--short term is
 what allows the same lists to work for the entire band.
 
-\section{Adding the bands}
-If the box cost $b$ is zero the map vanishes. Otherwise take
-$d\ge0$ minimal with $B=2^{2d}\ge b$ and $h=4d+2$.
-All values of $T$ are killed by $p^b$, by multiplying the three
-arguments by the respective indices. Cover $0\le t<4\cdot 2^d$
-individually by item 1, for total cost at most $16B 2^d$.
-Use the preceding band construction for $m=2^{d+i}$,
-$0\le i< d$. Their total cost is bounded by
-\[
- d(8h+5) B + \sum_{i=0}^{d-1}\frac{16 B^2}{2^{d+i}}
- \le \big(32d^2+21d\big)B+32 B 2^d .
-\]
-Since $d\le2^d$, $d^2\le2\cdot 2^d$, a layer cover of cost
-at most $192 B2^d$ suffices. As $B<4b$, this proves
-Theorem~\ref{t:main}.
+\section{Interpolating low layers}
 
+A direct union of $M$ single-layer covers would cost $O(MB)$.
+We show how to replace $M$ by $M^{2/3}$. The key is not to cut
+all three slots at every step.
+
+Write $U_j=X_j(U)$ and $d_j(U)=c(U_j)-c(U_{j+1})$. Thus
+$d_j(U)=\len((p^j(X/U))[p])$ counts cyclic factors of exponent
+strictly larger than $p^j$. For integers $a<b$ define
+\[
+ r_{ab}(U)=d_a(U)-d_{b-1}(U),
+\]
+counting those of order strictly between $p^a$ and $p^b$.
+For an unaltered slot the widths of two children sum to at most
+the parent width.
+
+\begin{lem}\label{l:patch}
+If $a<t<b$, there exists $K\le U$ such that
+\begin{align*}
+ p^t K_t&\subset p^t U_a + p^b U_b,\\
+ c(K)-c(U)&\le b\,r_{ab}(U),\\
+ r_{at}(K),\ r_{tb}(K)&\le r_{ab}(U).
+\end{align*}
+\end{lem}
+\begin{proof}
+Put $H=p^t U_a+p^b U_b\le U$. Choose $K$ maximal in $[H,U]$
+with $K\cap p^tX=H$, and write $G=X/K$, $R=U/K$,
+$\sigma=\len R[p]$. Then $R[p]\subset p^tG$:
+otherwise adjoining an outside line of order $p$ to $K$
+modulo $K$ preserves the intersection. Since $p^bU\le K$,
+$\len R\le b\sigma$.
+
+We claim
+\[
+ \sigma+d_{b-1}(U)\le d_t(K)\le d_a(U).
+\]
+Indeed $U_a\le K_t$ gives the second inequality. For the first,
+the map $G\to X/U$ sends $(p^tG)[p]$ onto a subgroup containing
+$(p^{b-1}(X/U))[p]$: if $p^b x\in U$, then $p^b x\in K$ by the
+definition of $H$, and $p^{b-1}x$ gives a lift. The kernel on
+$(p^tG)[p]$ is $R[p]$. This proves the claim and the cost bound.
+
+Finally $d_a(K)\le d_a(U)+\sigma$, by mapping the socles
+of $p^aG$ to those of $p^a(X/U)$. As $d_{t-1}(K)\ge d_t(K)$,
+this gives the left width bound. On the right use
+$d_{b-1}(K)\ge d_{b-1}(U)$ and the claim.
+\end{proof}
+
+Call a layer valid when \eqref{eq:layers} holds at that index.
+If $a,b$ are valid, we can make $t$ valid by applying
+Lemma~\ref{l:patch} to $U,V$ alone. Indeed in the first argument
+replace $p^t x$ by $p^t x_0+p^b x_1$ with $x_0\in U_a$,
+$x_1\in U_b$. The second summand drops out by validity at $b$.
+Do the same with $y$, noting that $x_0\in U_b$.
+In the remaining term $p^{t-a}z\in W_a$, so validity at $a$
+suffices. Refinement never invalidates an endpoint.
+
+\begin{prop}\label{p:inter}
+Suppose $a,b$ are valid and $b-a\le 8^j$. One can cover
+the entire interval $[a,b]$ at additional cost at most
+\[
+ b(4^j-1)\big(r_{ab}(U)+r_{ab}(V)+r_{ab}(W)\big).
+\]
+\end{prop}
+\begin{proof}
+Bisect at the integer midpoint. Use the two cuts just described,
+then solve the two child problems independently and intersect
+their answers. Codimensions \emph{relative to} the common parent
+add as upper bounds, so no previous cut is charged twice.
+Rotate slots before recursing. If child costs divided by their
+upper endpoints have coefficients $(r,s,u)$ on the widths
+in slot order $(Z,X,Y)$, the parent has coefficients
+$(1+2s,1+2u,r)$ in order $(X,Y,Z)$: both cut slots can recur
+on both sides, but the idle slot pays only once between them.
+The same bound applies if no bisection is needed. Starting with
+$(E,E,E)$, three steps give $(4E+3,4E+3,4E+3)$.
+An interval of length one needs no cut, so $E=4^j-1$ suffices.
+\end{proof}
+
+Here is a useful uniform count. On $[a,b]$ with
+$b\le8(a+1)$ and $b-a\le8^j$, intersect two single-layer covers
+of total cost at most $8B$. For each resulting slot
+$b\,r_{ab}(U)\le8(a+1)d_a(U)\le8c(U)$.
+Proposition~\ref{p:inter} gives cost at most $64B\,4^j$
+including the endpoints. Cover $0$ separately and use
+$[8^i,8^{i+1}]$, $0\le i<d$, to cover $0\le t<8^d$
+at cost at most $4B+64B\sum_{i<d}4^{i+1}\le86B\,4^d$.
+Three further intervals of length $8^d$ cover all
+$t<4\cdot8^d$ at total cost at most $278B\,4^d$,
+including the first part.
+
+\section{Adding the bands}
+Let $B$ be the actual box cost in base $p$. It is an integer.
+If it is zero the map vanishes. Otherwise take $d\ge0$
+minimal with $B\le2^{5d}$ and $h=10d+2$.
+All values of $T$ are killed by $p^B$, by multiplying the three
+arguments by the respective indices. For $t\ge4\cdot8^d$
+use the band construction for $m=2^{3d+i}$,
+$0\le i<2d$. These bands cost at most
+\[
+ 2d(8h+5) B + \sum_{i=0}^{2d-1}\frac{16 B^2}{2^{3d+i}}
+ \le (160d^2+42d)B+32 B4^d .
+\]
+Since $160d^2+42d\le74\cdot4^d$ (by induction),
+the total including low layers is at most $384B4^d$.
+As $4^d\le4B^{2/5}$, this proves Theorem~\ref{t:main}.
 
 Here is one way to read off a quantitative consequence for
 \cite[Corollary 1.3]{E}. Given $F:X\times Y\to D$ biadditive with
@@ -267,7 +359,7 @@ singleton slot gives
 \]
 All maps are additive in each argument. The groups through which
 $g_1,g_2,g_{12}$ factor here are their respective target groups,
-of product of orders at most $2^{O(\log^{3/2}(1/\eps))}$.
+of product of orders at most $2^{O(\log^{7/5}(1/\eps))}$.
 Indeed take the corresponding products of cyclic groups. For a
 singleton $\chi$ term, $a(\chi)/m$ determines a fixed element of
 $D$ by duality, and $g_{12}$ records $b(x,y)$. For a singleton
@@ -286,12 +378,12 @@ recorded as a cyclic coordinate acting by an integer representative
 on a bilinear map of order the row denominator; that order divides
 the target order. Theorems \texttt{from\_box} and \texttt{weighted}
 give the expansion with cost at most
-$1536\sqrt{s/\log 2}\,s$ in natural logs, for $s$ equal to the
+$1536(s/\log 2)^{2/5}\,s$ in natural logs, for $s$ equal to the
 given box cost or to five times the negative log zero probability.
 They include the reduction to primary groups and use the explicit
 three-slot criterion in \cite{LC} and the compression theorem in
-\cite{BC}, both proved in the same development. The simultaneous
-pencil is formalized with cost $4hb$; the $2hb$ refinement,
+\cite{BC}, both proved in the same development. The interpolation argument is formalized in
+\texttt{interpolate}. The simultaneous pencil is formalized with cost $4hb$; the $2hb$ refinement,
 the circle identification, character averaging and the corollary
 for $F$ are manuscript arguments.
 

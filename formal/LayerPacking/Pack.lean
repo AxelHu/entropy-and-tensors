@@ -70,40 +70,13 @@ lemma Packed.weaken {a b : ℝ} (h : Packed T a) (e : a ≤ b) : Packed T b := b
 
 theorem pack_primary (hp : p.Prime) (hX : Primary p X) (hY : Primary p Y)
     (hZ : Primary p Z) (hz : BoxZero T U V L) (d : ℕ)
-    (c : size U V L ≤ (2:ℝ)^(2*d) * Real.log p) :
-    Packed T (768 * (2:ℝ)^d * size U V L) := by
-  induction d with
-  | zero =>
-    by_cases h : size U V L < Real.log p
-    · have h₁ : cod p U + cod p V + cod p L < 1 := by
-        rw [cod_size,div_lt_iff₀ (lg_pos hp),one_mul]; exact h
-      have cu := cod_nonneg (p:=p) U
-      have cv := cod_nonneg (p:=p) V
-      have cl := cod_nonneg (p:=p) L
-      have hu := cod_gap hp hX U (by linarith)
-      have hv := cod_gap hp hY V (by linarith)
-      have hl := cod_gap hp hZ L (by linarith)
-      subst U V L
-      exact ⟨⊤,⊤,⊤,by simp only [size,vol_top,sub_self,add_zero,mul_zero,le_refl],fun _ x y z _ _ _ => by
-        rw [hz x mem_top y mem_top z mem_top,smul_zero]⟩
-    · have he : cod p U + cod p V + cod p L ≤ ((2^(2*0):ℕ):ℝ) := by
-        rw [cod_size,div_le_iff₀ (lg_pos hp)]
-        simpa using c
-      apply (pack_cover hp hX hY hZ (packing hp hX hY hZ hz he)).weaken
-      simp; linarith [lg_pos hp]
-  | succ d ih =>
-    by_cases h : size U V L ≤ (2:ℝ)^(2*d)*Real.log p
-    · apply (ih h).weaken
-      rw [pow_succ];linarith [mul_nonneg (by positivity : (0:ℝ) ≤ 2^d) (size_nonneg U V L)]
-    have he : cod p U + cod p V + cod p L ≤ ((2^(2*d.succ):ℕ):ℝ) := by
-      rw [cod_size,div_le_iff₀ (lg_pos hp)]
-      push_cast
-      exact c
-    apply (pack_cover hp hX hY hZ (packing hp hX hY hZ hz he)).weaken
-    push_cast
-    rw [show 2*d.succ = 2*d+2 by omega,pow_add]
-    change 192 * ((2:ℝ)^(2*d)*2^2) * 2^(d+1) * Real.log p ≤ _
-    linarith [mul_lt_mul_of_pos_right (lt_of_not_ge h) (by positivity : (0:ℝ)<2^(d+1))]
+    (c : size U V L ≤ (2:ℝ)^(5*d) * Real.log p) :
+    Packed T (384 * (4:ℝ)^d * size U V L) := by
+  rw [←div_le_iff₀ (lg_pos hp),←cod_size] at c
+  have h := pack_cover hp hX hY hZ (packing hp hX hY hZ hz c)
+  rw [cod_size, show 384*(size U V L / Real.log p) * 4^d * Real.log p =
+      384*(4:ℝ)^d * size U V L by have := lg_pos hp;field_simp] at h
+  exact h
 
 end
 end LayerPacking

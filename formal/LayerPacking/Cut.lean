@@ -9,24 +9,25 @@ variable {p : ℕ} {X Y Z W : Type*} [AddCommGroup X] [AddCommGroup Y]
 
 variable [Finite X]
 
-lemma choose_cut (hp : p.Prime) (H : Submodule ℤ X) (t : ℕ) :
-    ∃ K : Submodule ℤ X, H ≤ K ∧ depth p t K = depth p t H ∧
-      depth p 1 K ≤ K ⊔ LinearMap.range (p^t • LinearMap.id : X →ₗ[ℤ] X) := by
+lemma relative_cut (hp : p.Prime) {H U : Submodule ℤ X} (hu : H ≤ U) (t : ℕ) :
+    ∃ K : Submodule ℤ X, K ≤ U ∧ H ≤ K ∧ depth p t K = depth p t H ∧
+      U ⊓ depth p 1 K ≤ K ⊔ LinearMap.range (p^t • LinearMap.id : X →ₗ[ℤ] X) := by
   classical
-  let S := {K : Submodule ℤ X | H ≤ K ∧ depth p t K = depth p t H}
+  let S := {K : Submodule ℤ X | K ≤ U ∧ H ≤ K ∧ depth p t K = depth p t H}
   haveI : Finite (Submodule ℤ X) :=
     Finite.of_injective (fun K : Submodule ℤ X => (K : Set X)) SetLike.coe_injective
-  obtain ⟨K,hK,hmax⟩ := Set.Finite.exists_maximalFor id S (Set.toFinite S) ⟨H, le_rfl, rfl⟩
-  change H ≤ K ∧ depth p t K = depth p t H at hK
-  refine ⟨K,hK.1,hK.2,?_⟩
+  obtain ⟨K,hK,hmax⟩ := Set.Finite.exists_maximalFor id S (Set.toFinite S) ⟨H, hu, le_rfl, rfl⟩
+  change K ≤ U ∧ H ≤ K ∧ depth p t K = depth p t H at hK
+  obtain ⟨hU,hH,eK⟩ := hK
+  refine ⟨K,hU,hH,eK,?_⟩
   let D := (p^t • LinearMap.id : X →ₗ[ℤ] X)
   intro x hx
   change x ∈ K ⊔ D.range
-  have hpx : (p:ℤ) • x ∈ K := by simpa using hx
+  have hpx : (p:ℤ) • x ∈ K := by simpa using (mem_depth.mp hx.2)
   by_contra h
   have h' : K ⊔ ℤ ∙ x ∈ S := by
-    refine ⟨hK.1.trans le_sup_left, ?_⟩
-    rw [← hK.2]
+    refine ⟨sup_le hU (Submodule.span_le.mpr (Set.singleton_subset_iff.mpr hx.1)),hH.trans le_sup_left, ?_⟩
+    rw [← eK]
     apply le_antisymm _ (depth_mono le_sup_left t)
     intro y hy
     obtain ⟨a,ha,b,hb,e⟩ := Submodule.mem_sup.mp (mem_depth.mp hy)
@@ -48,6 +49,12 @@ lemma choose_cut (hp : p.Prime) (H : Submodule ℤ X) (t : ℕ) :
   have h₁ : K ⊔ ℤ ∙ x ≤ K := hmax h' (show K ≤ K ⊔ ℤ ∙ x from le_sup_left)
   have h₂ : ℤ ∙ x ≤ K ⊔ D.range := (le_sup_right.trans h₁).trans le_sup_left
   exact h (h₂ (Submodule.mem_span_singleton_self _))
+
+lemma choose_cut (hp : p.Prime) (H : Submodule ℤ X) (t : ℕ) :
+    ∃ K : Submodule ℤ X, H ≤ K ∧ depth p t K = depth p t H ∧
+      depth p 1 K ≤ K ⊔ LinearMap.range (p^t • LinearMap.id : X →ₗ[ℤ] X) := by
+  obtain ⟨K,_,h,e,h'⟩ := relative_cut hp (le_top (a:=H)) t
+  exact ⟨K,h,e,by simpa using h'⟩
 
 lemma cut_drop (K : Submodule ℤ X) (t : ℕ)
     (hc : depth p 1 K ≤ K ⊔ LinearMap.range (p^t • LinearMap.id : X →ₗ[ℤ] X)) :

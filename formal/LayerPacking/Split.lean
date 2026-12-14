@@ -24,8 +24,8 @@ theorem all_primes (n : ℕ) (hn : 0 < n) (d : ℕ) :
       [Finite X] [Finite Y] [Finite Z] {T : Tri X Y Z W}
       {U : Submodule ℤ X} {V : Submodule ℤ Y} {L : Submodule ℤ Z},
       Kills X n → Kills Y n → Kills Z n → BoxZero T U V L →
-      size U V L ≤ (2:ℝ)^(2*d)*Real.log 2 →
-      Packed T (768 * (2:ℝ)^d * size U V L) := by
+      size U V L ≤ (2:ℝ)^(5*d)*Real.log 2 →
+      Packed T (384 * (4:ℝ)^d * size U V L) := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
     intro X Y Z _ _ _ _ _ _ T U V L kx ky kz hz c
