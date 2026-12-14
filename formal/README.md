@@ -1,0 +1,36 @@
+# Formal proofs
+
+[Home](../README.md) · [Papers](../papers/README.md) · [Reproduction](../tools/README.md)
+
+All library names are stable. Each entry file imports a directory with the same stem. The last two columns distinguish direct Lean library imports from companion papers linked in the TeX. A citation need not be a formal dependency, and some mathematical dependencies have no import.
+
+For the exact boundary between machine proofs, manuscript arguments and examples, follow a paper number. Lean checks only the statements actually encoded.
+
+| No. | Entry point | Source | Imports | Cites |
+| ---: | --- | --- | --- | --- |
+| [01](../papers/rank-gap/) | [`RankGap`](RankGap.lean) | [8 modules](RankGap/) | — | — |
+| [02](../papers/group-codes/) | [`NormalCodes`](NormalCodes.lean) | [20 modules](NormalCodes/) | — | [01](../papers/rank-gap/) |
+| [03](../papers/network-kernels/) | [`NetworkKernels`](NetworkKernels.lean) | [9 modules](NetworkKernels/) | [NormalCodes](NormalCodes.lean) | [01](../papers/rank-gap/) |
+| [04](../papers/secret-forcing/) | [`SecretForcing`](SecretForcing.lean) | [22 modules](SecretForcing/) | [RankGap](RankGap.lean) | [01](../papers/rank-gap/), [03](../papers/network-kernels/) |
+| [05](../papers/guarded-duality/) | [`GuardedDuality`](GuardedDuality.lean) | [21 modules](GuardedDuality/) | [SecretForcing](SecretForcing.lean) | [04](../papers/secret-forcing/) |
+| [06](../papers/class-three/) | [`ClassThree`](ClassThree.lean) | [29 modules](ClassThree/) | — | — |
+| [07](../papers/odd-cyclic/) | [`OddCyclic`](OddCyclic.lean) | [17 modules](OddCyclic/) | [ClassThree](ClassThree.lean) | — |
+| [08](../papers/local-triple/) | [`LocalTriple`](LocalTriple.lean) | [29 modules](LocalTriple/) | [ClassThree](ClassThree.lean) | — |
+| [09](../papers/quadratic-tpp/) | [`QuadraticTPP`](QuadraticTPP.lean) | [22 modules](QuadraticTPP/) | [ClassThree](ClassThree.lean) | [08](../papers/local-triple/) |
+| [10](../papers/digit-tpp/) | [`DigitTPP`](DigitTPP.lean) | [20 modules](DigitTPP/) | — | — |
+| [11](../papers/power-cover/) | [`PowerCover`](PowerCover.lean) | [27 modules](PowerCover/) | [DigitTPP](DigitTPP.lean), [QuadraticTPP](QuadraticTPP.lean) | [10](../papers/digit-tpp/) |
+| [12](../papers/neumann-gap/) | [`NeumannGap`](NeumannGap.lean) | [11 modules](NeumannGap/) | [DigitTPP](DigitTPP.lean) | — |
+| [13](../papers/flag-packing/) | [`FlagPacking`](FlagPacking.lean) | [14 modules](FlagPacking/) | [NeumannGap](NeumannGap.lean) | [12](../papers/neumann-gap/) |
+| [14](../papers/matching-tpp/) | [`MatchTPP`](MatchTPP.lean) | [14 modules](MatchTPP/) | [DigitTPP](DigitTPP.lean), [QuadraticTPP](QuadraticTPP.lean) | [09](../papers/quadratic-tpp/) |
+| [15](../papers/price-digits/) | [`PriceDigits`](PriceDigits.lean) | [15 modules](PriceDigits/) | [MatchTPP](MatchTPP.lean) | [14](../papers/matching-tpp/) |
+| [16](../papers/character-profile/) | [`CharacterProfile`](CharacterProfile.lean) | [18 modules](CharacterProfile/) | [MatchTPP](MatchTPP.lean), [PriceDigits](PriceDigits.lean) | [14](../papers/matching-tpp/), [15](../papers/price-digits/) |
+| [17](../papers/spectral-flags/) | [`SpectralFlags`](SpectralFlags.lean) | [9 modules](SpectralFlags/) | — | [15](../papers/price-digits/), [16](../papers/character-profile/) |
+| [18](../papers/catalytic-codes/) | [`CatalyticCodes`](CatalyticCodes.lean) | [11 modules](CatalyticCodes/) | — | — |
+| [19](../papers/replica-bounds/) | [`ReplicaBounds`](ReplicaBounds.lean) | [17 modules](ReplicaBounds/) | — | [18](../papers/catalytic-codes/) |
+| [20](../papers/polar-signs/) | [`PolarSigns`](PolarSigns.lean) | [13 modules](PolarSigns/) | — | [18](../papers/catalytic-codes/) |
+| [21](../papers/four-copies/) | [`FourCopies`](FourCopies.lean) | [28 modules](FourCopies/) | [PolarSigns](PolarSigns.lean) | [18](../papers/catalytic-codes/), [20](../papers/polar-signs/) |
+| [22](../papers/wire-moments/) | [`WireMoments`](WireMoments.lean) | [21 modules](WireMoments/) | [FourCopies](FourCopies.lean) | [18](../papers/catalytic-codes/), [19](../papers/replica-bounds/), [20](../papers/polar-signs/), [21](../papers/four-copies/) |
+| [23](../papers/dyadic-lift/) | [`DyadicLift`](DyadicLift.lean) | [12 modules](DyadicLift/) | — | [18](../papers/catalytic-codes/), [21](../papers/four-copies/) |
+| [24](../papers/group-compression/) | [`GroupCompression`](GroupCompression.lean) | [26 modules](GroupCompression/) | — | — |
+| [25](../papers/cyclic-covers/) | [`CyclicCovers`](CyclicCovers.lean) | [19 modules](CyclicCovers/) | — | [24](../papers/group-compression/) |
+| [26](../papers/slice-descent/) | [`SliceDescent`](SliceDescent.lean) | [24 modules](SliceDescent/) | [CyclicCovers](CyclicCovers.lean) | [25](../papers/cyclic-covers/) |

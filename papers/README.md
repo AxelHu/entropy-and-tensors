@@ -1,0 +1,56 @@
+# Papers
+
+[Home](../README.md) · [Lean proof map](../formal/README.md) · [Reproduction](../tools/README.md)
+
+Select a title for the result and its formal scope. Numbers are stable identifiers, not a reading order. All manuscripts are preprints.
+
+## Entropy, codes and secret sharing
+
+| No. | Paper and verification notes | Files |
+| ---: | --- | --- |
+| 01 | [A rank test for torsion and the gap between abelian and mixed-linear entropy](rank-gap/) | [PDF](rank-gap/paper.pdf) · [TeX](rank-gap/paper.tex) · [Lean](../formal/RankGap.lean) |
+| 02 | [Sylow coordinates for finite groups, secret sharing and the geometry of code tensors](group-codes/) | [PDF](group-codes/paper.pdf) · [TeX](group-codes/paper.tex) · [Lean](../formal/NormalCodes.lean) |
+| 03 | [Elementary covers and the operational power of homomorphic network coding](network-kernels/) | [PDF](network-kernels/paper.pdf) · [TeX](network-kernels/paper.tex) · [Lean](../formal/NetworkKernels.lean) |
+| 04 | [Forcing entropy profiles by perfect secret sharing](secret-forcing/) | [PDF](secret-forcing/paper.pdf) · [TeX](secret-forcing/paper.tex) · [Lean](../formal/SecretForcing.lean) |
+| 05 | [Duality changes the optimal information ratio of perfect secret sharing](guarded-duality/) | [PDF](guarded-duality/paper.pdf) · [TeX](guarded-duality/paper.tex) · [Lean](../formal/GuardedDuality.lean) |
+
+## Ingleton and finite groups
+
+| No. | Paper and verification notes | Files |
+| ---: | --- | --- |
+| 06 | [Ingleton's inequality for finite groups of nilpotency class at most three](class-three/) | [PDF](class-three/paper.pdf) · [TeX](class-three/paper.tex) · [Lean](../formal/ClassThree.lean) |
+| 07 | [Ingleton's inequality for odd-order abelian-by-cyclic groups](odd-cyclic/) | [PDF](odd-cyclic/paper.pdf) · [TeX](odd-cyclic/paper.tex) · [Lean](../formal/OddCyclic.lean) |
+| 08 | [Local triangles and the entries of Ingleton offenders](local-triple/) | [PDF](local-triple/paper.pdf) · [TeX](local-triple/paper.tex) · [Lean](../formal/LocalTriple.lean) |
+| 24 | [Sharp characteristic subgroup bounds and polynomial commuting probability](group-compression/) | [PDF](group-compression/paper.pdf) · [TeX](group-compression/paper.tex) · [Lean](../formal/GroupCompression.lean) |
+
+## Triple products and character bounds
+
+| No. | Paper and verification notes | Files |
+| ---: | --- | --- |
+| 09 | [Quadratic obstructions to subgroup triples in two-step groups](quadratic-tpp/) | [PDF](quadratic-tpp/paper.pdf) · [TeX](quadratic-tpp/paper.tex) · [Lean](../formal/QuadraticTPP.lean) |
+| 10 | [Sharp triple product ratios for cyclic-by-cyclic groups](digit-tpp/) | [PDF](digit-tpp/paper.pdf) · [TeX](digit-tpp/paper.tex) · [Lean](../formal/DigitTPP.lean) |
+| 11 | [Solvable covers and the two triple product ratios](power-cover/) | [PDF](power-cover/paper.pdf) · [TeX](power-cover/paper.tex) · [Lean](../formal/PowerCover.lean) |
+| 12 | [Near-tilings and the triple product property](neumann-gap/) | [PDF](neumann-gap/paper.pdf) · [TeX](neumann-gap/paper.tex) · [Lean](../formal/NeumannGap.lean) |
+| 13 | [Binomial rigidity for tight triple product packings](flag-packing/) | [PDF](flag-packing/paper.pdf) · [TeX](flag-packing/paper.tex) · [Lean](../formal/FlagPacking.lean) |
+| 14 | [Matching vectors and the triple product property](matching-tpp/) | [PDF](matching-tpp/paper.pdf) · [TeX](matching-tpp/paper.tex) · [Lean](../formal/MatchTPP.lean) |
+| 15 | [Prices on zero-sum-free sequences and finite differences](price-digits/) | [PDF](price-digits/paper.pdf) · [TeX](price-digits/paper.tex) · [Lean](../formal/PriceDigits.lean) |
+| 16 | [Character detection and the triple product property](character-profile/) | [PDF](character-profile/paper.pdf) · [TeX](character-profile/paper.tex) · [Lean](../formal/CharacterProfile.lean) |
+| 17 | [Prescribing character flags in finite groups](spectral-flags/) | [PDF](spectral-flags/paper.pdf) · [TeX](spectral-flags/paper.tex) · [Lean](../formal/SpectralFlags.lean) |
+
+## Graph tensors, catalysts and isometry
+
+| No. | Paper and verification notes | Files |
+| ---: | --- | --- |
+| 18 | [Catalytic CSS reduction and the signs of graph tensors](catalytic-codes/) | [PDF](catalytic-codes/paper.pdf) · [TeX](catalytic-codes/paper.tex) · [Lean](../formal/CatalyticCodes.lean) |
+| 19 | [Polynomial replica bounds and the sign problem for qubit stabilizers](replica-bounds/) | [PDF](replica-bounds/paper.pdf) · [TeX](replica-bounds/paper.tex) · [Lean](../formal/ReplicaBounds.lean) |
+| 20 | [Seven parties detect polarizations of finite systems](polar-signs/) | [PDF](polar-signs/paper.pdf) · [TeX](polar-signs/paper.tex) · [Lean](../formal/PolarSigns.lean) |
+| 21 | [Four copies and the order of catalysts](four-copies/) | [PDF](four-copies/paper.pdf) · [TeX](four-copies/paper.tex) · [Lean](../formal/FourCopies.lean) |
+| 22 | [Wire moments on graph tensors](wire-moments/) | [PDF](wire-moments/paper.pdf) · [TeX](wire-moments/paper.tex) · [Lean](../formal/WireMoments.lean) |
+| 23 | [Dyadic lifting and ordered isometry](dyadic-lift/) | [PDF](dyadic-lift/paper.pdf) · [TeX](dyadic-lift/paper.tex) · [Lean](../formal/DyadicLift.lean) |
+
+## Covers and rank descent
+
+| No. | Paper and verification notes | Files |
+| ---: | --- | --- |
+| 25 | [The exact cost of symmetry in multipartite covers](cyclic-covers/) | [PDF](cyclic-covers/paper.pdf) · [TeX](cyclic-covers/paper.tex) · [Lean](../formal/CyclicCovers.lean) |
+| 26 | [Slice rank under field extension: sharp descent and imperfect-field counterexamples](slice-descent/) | [PDF](slice-descent/paper.pdf) · [TeX](slice-descent/paper.tex) · [Lean](../formal/SliceDescent.lean) |
