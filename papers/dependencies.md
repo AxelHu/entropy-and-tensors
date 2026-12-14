@@ -164,3 +164,10 @@ formalization.
   [37](local-decoder/) and the necessary scalar layer test from
   [28](layer-criterion/). The comparison with the upper bound in
   [34](twin-filtration/) is not used in its proof.
+- [40](commuting-graphs/) uses the nilpotent case of
+  [24](group-compression/) with an elementary normal-core construction.
+  No Fitting estimate is needed for the spectrum, rigidity or closure;
+  only the sharper quantitative bounds use the Guralnick–Robinson
+  inequality. The compact-group interpretation uses the structure
+  theorems of [Hofmann–Russo](https://arxiv.org/abs/1001.4856) and
+  [Abdollahi–Soleimani Malekan](https://arxiv.org/abs/2103.11336).

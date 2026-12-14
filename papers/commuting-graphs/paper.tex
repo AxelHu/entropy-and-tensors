@@ -1,0 +1,766 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Limits and rigidity of finite-group commuting graphs},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cp}{\operatorname{cp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cut}{\square}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cg}{\mathcal C}
+\newcommand{\model}{\Phi}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Tau}{\boldsymbol\tau}
+\newcommand{\pathfour}{P_4}
+\title{\vspace{-10mm}Limits and rigidity of finite-group commuting graphs}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Put independent uniform elements of a finite group at the vertices of
+a graph and ask that they commute along its edges. We determine the
+joint closure of these probabilities over all finite groups. Every
+nonzero limit is a finite commuting graph with two intrinsic integer
+parameters: retain a fraction $1/m$ of the vertices as the active
+part and divide its edge weights by $n$. The Cantor--Bendixson rank
+is the number of prime factors of $mn$, counted with multiplicity.
+An exact positive probability for even one graph bounds the index of
+the centre and gives an effective finite list up to isoclinism. Unlike
+the single edge, the four-vertex path misses a positive limit, $1/8$.
+Finally the worst-case number of steps for cut approximation to
+accuracy $\eps$ is $\exp(\Theta(\log^2(1/\eps)))$.
+\end{abstract}
+
+\section{Two factors in a limit}
+
+Throughout, a test $F$ is a finite simple graph with $v=v(F)$ vertices,
+$e=e(F)>0$ edges and no isolated vertices. Deleting isolated vertices
+does not change the experiment. Write
+\[
+ \tau_F(G)=\Pr\bigl([x_i,x_j]=1\text{ for all }ij\in E(F)\bigr),
+ \qquad \Tau(G)=(\tau_F(G))_F ,
+\]
+where the $x_i$ are independent uniform elements of the finite group
+$G$ and $[x,y]=xyx^{-1}y^{-1}$. In particular $\cp(G)=\tau_{K_2}(G)$.
+The labels may repeat. Equivalently, $\tau_F$ counts homomorphisms
+from the right-angled Artin group of $F$ to $G$, divided by $|G|^v$.
+Use one coordinate per isomorphism type of test, and the product topology.
+For positive integers $m,n$ put
+\[
+ \model(H;m,n)_F=\frac{\tau_F(H)}{m^{v(F)}n^{e(F)}} .
+\]
+Let $\Omega(d)$ count prime factors with multiplicities; $\Omega(1)=0$.
+For a closed set $C$, let $C^{(0)}=C$ and $C^{(j+1)}$ be the set of
+accumulation points of $C^{(j)}$, with $C^{(\omega)}$ the intersection
+of the finite stages.
+
+\begin{thm}[Joint limits]\label{t:joint}
+Let $\cg$ be the closure of all $\Tau(G)$. For $j=0,1,\ldots$,
+\begin{equation}\label{eq:layers}
+ \cg^{(j)}=\{0\}\ \cup\
+ \bigl\{\model(H;m,n): H\text{ finite},\ \Omega(mn)\ge j\bigr\}.
+\end{equation}
+The pair $(m,n)$ and the profile $\Tau(H)$ are unique at every
+nonzero point. In particular all actual finite-group profiles are
+isolated, and $\cg^{(\omega)}=\{0\}$.
+\end{thm}
+
+\begin{thm}[Scalar spectra]\label{t:scalar}
+Fix $F$ and put $S_F=\{\tau_F(G):G\text{ finite}\}$.
+The same formula holds for $(\overline{S_F})^{(j)}$, taking just
+the $F$-coordinate on the right. The terminal intersection is $\{0\}$.
+All points are rational, and $S_F$ in decreasing order has order
+type $\omega^\omega$. But
+\[
+                 1/8\in\overline{S_{\pathfour}}\setminus S_{\pathfour}
+\]
+for the path on four vertices.
+\end{thm}
+
+The scalar formula uses \emph{all} representations of a point, not
+a selected one. For the joint profile the two integers describe two
+different operations. In graphon language one sets aside isolated mass
+$1-1/m$; on the remainder one uses the commuting relation of $H$
+with weights divided by $n$. For compact groups with Haar measure,
+exactly the nonzero models with $n=1$ occur, as well as zero
+(Section~\ref{s:compact}).
+
+\begin{thm}[Fixed-value rigidity]\label{t:rigidity}
+For each $F$ there is an explicit polynomial $P_F$ such that, for
+positive integers $a,b$,
+\begin{align*}
+ \tau_F(G)=a/b &\ \Longrightarrow\ [G:Z(G)]\le \exp(P_F(b)),\\
+ \tau_F(G)<a/b &\ \Longrightarrow\ a/b-\tau_F(G)\ge \exp(-P_F(b)).
+\end{align*}
+There is an algorithm to list all groups with the prescribed value
+up to isoclinism, and to decide membership in $S_F$, its closure
+and each of the derived sets above.
+\end{thm}
+
+A lower bound on the probability would not suffice: large nondegenerate
+symplectic spaces give bounded-away-from-zero probabilities and unbounded
+central quotients. The point of an \emph{exact} value is that an
+approximation from below, on a controlled rational grid, must be exact.
+We arrange that equality forces centrality. A fixed-resolution version
+of the same argument gives a sharp order of growth for weak regularity
+(Section~\ref{s:regularity}).
+
+\paragraph{Background.}
+For a single edge, Eberhard \cite{E} proved rationality of limit points
+and reverse well-ordering, and Browning \cite[Theorems 1.2--1.3]{B}
+proved positive closure and the exact order type, resolving the
+remaining questions of Joseph. In this case every $1/n$ is attained
+\cite[Proposition 2.1]{B}, and direct products absorb the two factors.
+We use the class-two subgroup strategy of this literature, including
+the character calculation in \cite[Section 3]{B}. The main additional
+issue is to control many edge conditions involving the same variables.
+Our comparison works one edge at a time and retains strictness.
+For related work on pairwise commuting tuples (cliques) see
+\cite{LS,LS2}. For specific prescribed values of $\cp$ see, for example,
+\cite{BM,BR}. Our aim is a uniform bound and a finite decision
+procedure, not an efficient classification for a particular fraction.
+
+\section{Comparing edges without independence}
+
+For subgroups $A,B,N$ of a finite group, define
+\[
+ f_N(x,y)=\1_{[x,y]=1}-|N|^{-1}\1_{[x,y]\in N},
+ \qquad D_N(A,B)=\E_{x\in A,y\in B} f_N(x,y).
+\]
+
+\begin{lem}[Two monotonicities]\label{l:two}
+$D_N(A,B)$ is nonnegative and decreases weakly under enlargement of
+either subgroup $A,B$. The unnormalised sum $|A|\,|B|D_N(A,B)$
+increases weakly under either enlargement. Both are strictly positive
+if $N\ne1$.
+\end{lem}
+\begin{proof}
+For fixed $x$, the commutator $[x,y]$, with $y$ uniform in $B$, is
+uniform on its image $I(x,B)$: its fibres are cosets of $C_B(x)$.
+The row average is therefore
+\[
+             \frac{1-|I(x,B)\cap N|/|N|}{|I(x,B)|}.
+\]
+It is nonnegative and decreases as $B$ grows. The column statement
+follows by symmetry since reversing an edge inverts the commutator.
+For the raw sum, adding rows or columns gives a nonnegative increment
+by the same formula. The row $x=1$ gives strictness.
+\end{proof}
+
+Suppose $N\trianglelefteq J$. Use one of two kernels on each edge:
+\[
+ W(x,y)=\1_{[x,y]=1},\qquad B(x,y)=|N|^{-1}\1_{[x,y]\in N}.
+\]
+A mixed density is the average over $J^{V(F)}$ of their product.
+
+\begin{lem}[One edge]\label{l:edge}
+Changing one $W$ to $B$ decreases the mixed density by an amount in
+$[0,D_N(J,J)]$, strictly positive when $N\ne1$. In particular
+\begin{equation}\label{eq:edge}
+ 0\le \tau_F(J)-|N|^{-e}\tau_F(J/N)\le eD_N(J,J).
+\end{equation}
+\end{lem}
+\begin{proof}
+Fix all vertices except the endpoints. No further edge joins those
+two vertices. Each remaining condition involving one endpoint puts it
+in a centralizer or the inverse image of a centralizer in $J/N$.
+Thus the conditional difference is a constant in $[0,1]$ times the raw
+sum of $f_N$ on a subgroup rectangle divided by $|J|^2$. Apply
+Lemma~\ref{l:two}. When all other labels are $1$ the constant is positive.
+Telescope and note that the all-$B$ product is the quotient test
+with factor $|N|^{-e}$.
+\end{proof}
+
+\section{Choosing an active subgroup and a quotient}\label{s:search}
+
+Let $K\trianglelefteq G$ have class at most two. Keep the budget
+\[
+                    [G:K]|K'|\le p
+\]
+fixed. We explain how to obtain such $K$ later. Given $U\le K$, set
+\[
+ J=K C_G(U),\qquad N=[U,K],\qquad
+ m=[G:J],\quad n=|N|,\quad s=[G:U].
+\]
+Then $N\le K'\le Z(K)$, and $C_G(U)$ normalizes $K$ and fixes $U$
+pointwise. Consequently $J$ is a subgroup, $N\trianglelefteq J$ and
+$[U,J]=N$. In particular $U$ maps into the centre of $J/N$.
+For $D\le K'$ set
+\[
+                  R_D=\{x\in K:[x,K]\le D\}.
+\]
+These are subgroups, by centrality of $K'$.
+
+For a positive integer $M$ call the choice ready at $M$ if
+\begin{align}
+ [G:C_G(x)]&>M &&(x\notin J), \label{eq:ready1}\\
+ [K:R_D]&>M &&(D\le K',\ N\not\le D). \label{eq:ready2}
+\end{align}
+
+\begin{lem}[A step]\label{l:step}
+If not ready, one can replace $U$ by a subgroup $U_1\le U$ with
+$s_1\le Ms$ and $m_1n_1\le mn/2$.
+\end{lem}
+\begin{proof}
+Shrinking $U$ can only enlarge $J$ and shrink $N$. A witness against
+\eqref{eq:ready1} permits $U_1=U\cap C_G(x)$, putting $x$ into the new
+$J$. A witness against \eqref{eq:ready2} permits $U_1=U\cap R_D$,
+putting the new $N$ inside $D$. The index costs are as stated.
+\end{proof}
+
+\begin{prop}[Simultaneous approximation]\label{p:approx}
+If ready at $M$, then for every test $F$, writing
+$\beta_F=\model(J/N;m,n)_F$, one has
+\begin{equation}\label{eq:approx}
+ 0\le \tau_F(G)-\beta_F\le (v+e)/M,\qquad
+                 s^v n^e\beta_F\in\Z.
+\end{equation}
+The left inequality is strict if $mn>1$, and equality holds if $mn=1$.
+The vector $\beta$ is determined by an $s$-by-$s$ binary table and $n$.
+\end{prop}
+\begin{proof}
+Discarding assignments with some vertex outside $J$ costs at most
+$v/M$: select a neighbour of that vertex and use \eqref{eq:ready1}.
+If $J<G$, a label outside $J$ with all other labels $1$ gives strict
+loss. Inside $J$, apply Lemma~\ref{l:edge}, with the common factor
+$m^{-v}$. To bound the defect, Lemma~\ref{l:two} gives
+$D_N(J,J)\le D_N(K,K)$. Orthogonality on the finite abelian group $K'$
+gives
+\begin{equation}\label{eq:char}
+ D_N(K,K)
+ =\frac1{|K'|}\sum_{\substack{\chi\in\widehat{K'}\\\chi|_N\ne1}}
+           [K:R_{\ker\chi}]^{-1}\le 1/M.
+\end{equation}
+Indeed the Fourier expansion of $\1_1-|N|^{-1}\1_N$ retains exactly
+these characters with coefficient $1/|K'|$. For fixed $x$ the average of
+$\chi([x,y])$ over $y\in K$ is $1$ on $R_{\ker\chi}$ and $0$ off it,
+since $[x,\cdot]$ is a homomorphism on $K$. Now use \eqref{eq:ready2}.
+
+Finally consider on $G^2$ the kernel
+\begin{equation}\label{eq:table}
+ B_{J,N}(x,y)=n^{-1}\1_{x,y\in J}\1_{[x,y]\in N}.
+\end{equation}
+Its test density is $\beta_F$ since there are no isolated vertices.
+It is constant on pairs of left $U$-cosets, because $U$ maps centrally
+in $J/N$. This proves both the table and grid assertions. When $mn=1$,
+the kernel is the original commuting relation.
+\end{proof}
+
+Start at $U=K$ with $s,mn\le p$. At each stage prescribe any positive
+integer $M$ depending on the current $s$. A ready choice is reached
+after at most $\lfloor\log_2 p\rfloor$ changes. For fixed $M$,
+\begin{equation}\label{eq:fixed}
+                 s\le p M^{\lfloor\log_2 p\rfloor}.
+\end{equation}
+For $M=Cs^v$ with $C$ a positive integer, $C s_1\le (Cs)^{v+1}$, so
+\begin{equation}\label{eq:adaptive}
+              s\le (Cp)^{(v+1)^{\lfloor\log_2 p\rfloor}} .
+\end{equation}
+
+\section{Rigidity and effectivity}\label{s:rigidity}
+
+\paragraph{Two budgets.}
+The existence of a bounded budget at $\cp(G)\ge 1/b$ is the content
+of P.\,M.~Neumann's theorem \cite{N}. We use the following estimates:
+\begin{equation}\label{eq:budgets}
+  p=b^{16},\qquad\text{or alternatively}\qquad
+  p=b^{15}(r d^{d+1})!,\qquad r=2b,\quad d=r^{3r}.
+\end{equation}
+The first follows from the characteristic subgroup estimate in
+\cite{GC}. To specify its input, that paper gives a characteristic
+class-at-most-two subgroup in any finite nilpotent group $L$ with
+budget in $L$ at most $\cp(L)^{-15}$. In the general case take $L$
+to be the Fitting subgroup and use Guralnick--Robinson \cite{GR}:
+\[
+                   [G:L]\le \cp(L)\cp(G)^{-2}.
+\]
+Since $\cp(L)\ge\cp(G)$, the budget in $G$ is at most
+$\cp(G)^{-2}\cp(L)^{-14}\le b^{16}$. The monotonicity here holds for
+any subgroup: restricting either input increases the average weakly
+by the index inequality for a centralizer with the other input fixed.
+
+For clarity we give the elementary alternative used in the
+unconditional formal development, avoiding the Fitting estimate.
+Write $A(t)=\{x:[G:C_G(x)]\le t\}$. Then $A(s)A(t)\subseteq A(st)$
+by intersecting centralizers, and $A(t)$ is symmetric. Averaging the
+reciprocal indices gives $|A(r)|\ge |G|/r$. For some $i\le 3r$,
+\[
+                  A(r)A(r^i)\subseteq A(r^i).
+\]
+Otherwise, for each $i=3k+1$, $0\le k<r$, take
+$z\in A(r^{i+1})\setminus A(r^i)$. The translate $zA(r)$ is contained
+in $A(r^{i+2})$ and disjoint from $A(r^{i-1})$. After $r$ increments
+one gets at least $1+r|A(r)|>|G|$ elements. The left stabilizer $A$
+of a ball at such a plateau contains $A(r)$ and lies in $A(d)$.
+
+Choose $x\in A$ maximizing $|I(x,A)|$, at most $d$, and one $y\in A$
+per value of $[x,y]$. The common centralizer $B$ in $A$ of $x$ and
+these representatives has index at most $r d^{d+1}$ in $G$. For
+$u\in B$ we have $[xu,y]=[x,y]$ for each representative, so by
+maximality $I(xu,A)=I(x,A)$. Thus for $u,v\in B$,
+$[u,v]=[xu,v]=[x,y]$ for some representative $y$, which implies
+$[u,v]\in Z(B)$. Take the normal core $L$ of $B$; it still has class
+at most two, and $[G:L]\le(r d^{d+1})!$ by the coset action.
+Apply the nilpotent bound of \cite{GC} to $L$. The resulting subgroup
+is normal in $G$, giving the second budget of \eqref{eq:budgets}.
+
+\paragraph{Snapping to the grid.}
+For a given test put
+\[
+ C=2b(v+e)p^e,\qquad
+ T(b,p)=(Cp)^{(v+1)^{\lfloor\log_2 p\rfloor}}.
+\]
+Assume a budget $p$ is available and $\tau=\tau_F(G)\le a/b$.
+Use \eqref{eq:adaptive} and Proposition~\ref{p:approx}:
+\[
+ s\le T(b,p),\qquad
+ \beta_F\in \frac1{s^v n^e}\Z,\qquad
+ 0\le \tau-\beta_F\le \frac1{2b s^v p^e}.
+\]
+If $a/b-\tau<1/(2b T(b,p)^v p^e)$, then
+$0\le a/b-\beta_F<1/(b s^v n^e)$. Hence $\beta_F=\tau=a/b$.
+Strictness gives $J=G$ and $N=1$, so $U\le Z(G)$.
+
+For exact equality we can take $p=b^{16}$ since $\cp(G)\ge\tau$.
+For the gap from below, if $a/b-\tau<1/(2b)$ take $p=(2b)^{16}$;
+otherwise there is already the stated gap. In either case
+$\log T=O_F(b^{16\log_2(v+1)}\log(2b))$. This proves the numerical
+assertions of Theorem~\ref{t:rigidity}. The alternative budgets in
+\eqref{eq:budgets} work in the same grid argument with correspondingly
+larger bounds.
+
+\paragraph{Why one can enumerate.}
+Groups are isoclinic if their central quotients and derived subgroups
+admit respective isomorphisms intertwining the commutator maps.
+All $\tau_F$ are invariant under this relation: sample uniform central
+cosets and test whether their commutators are the identity.
+Here are elementary size details for the enumeration.
+
+\begin{lem}\label{l:small}
+If $q=[G:Z(G)]$, there is a finite group isoclinic to $G$ of order
+at most $q^{2q^2+1}$.
+\end{lem}
+\begin{proof}
+Put $Q=G/Z(G)$, choose lifts $s_x$ of its elements with $s_1=1$, and
+in $G\times(\Z/|G|\Z)^Q$ generate $L$ by $t_x=(s_x,e_x)$, where
+$e_x$ are the coordinate vectors. Each $t_x^q$ is central.
+The subgroup $D$ generated by these powers meets $G\times\{0\}$
+trivially: if $\prod t_x^{qa_x}$ has second coordinate zero, every
+$qa_x$ is divisible by $|G|$. The commutator subgroup of $L$ is
+$G'\times\{0\}$, since the first coordinates represent all central
+cosets. Quotienting by $D$ preserves all commutators, so $E=L/D$
+has central quotient $Q$ and is isoclinic to $G$.
+
+Write $u_x$ for the images of $t_x$. The centre of $E$ is generated by
+the $q^2$ central elements $u_xu_yu_{xy}^{-1}$, since killing them
+gives exactly $Q$. The abelianization of $E$ has exponent dividing $q$.
+For $g\in E$ of image $\bar g$ in $Q$, the product
+\[
+               \lambda(g)=\prod_{x\in Q}g u_x u_{\bar g x}^{-1}
+\]
+is central and defines a homomorphism, by reindexing one factor in
+the product for $\lambda(gh)$. Its image has exponent dividing $q$.
+Since $\lambda(z)=z^q$ for central $z$, the centre has exponent dividing
+$q^2$. Counting its generators gives the claim.
+\end{proof}
+
+It now suffices to enumerate finite multiplication tables up to the
+bound obtained by composing the two estimates, testing the rational
+value exactly and deduplicating by isoclinism. For the closure and its
+derivatives, Theorem~\ref{t:scalar} reduces a positive rational query
+to finitely many such tests: $mn\le m^v n^e\le b/a$, and one must test
+$a m^v n^e/b$ with the prescribed lower bound on $\Omega(mn)$.
+Zero is not attained and belongs to every displayed closed layer.
+No efficiency assertion is intended.
+
+\section{The joint closure}
+
+\begin{lem}[Extraction]\label{l:upper}
+A sequence of finite groups has a subsequence on which the profiles
+tend either to zero or to some $\model(H;m,n)$. In the second case,
+one may require either $mn>1$ or constancy of the profiles along
+that subsequence.
+\end{lem}
+\begin{proof}
+If the edge probability tends to zero along a subsequence, every
+coordinate does. Otherwise use a common budget $p$ on a tail and
+choose $K_i$ as above. Among infinite subsequences and choices
+$U_i\le K_i$ with $s_i$ uniformly bounded and $m_i n_i$ constant,
+minimize the latter positive integer. Such choices exist by taking
+$U_i=K_i$ and passing to a subsequence. For each fixed $M$, the
+choices are eventually ready at $M$. Otherwise Lemma~\ref{l:step}
+gives a smaller product on a further subsequence, still with uniformly
+bounded indices.
+
+Pass to a subsequence on which $m_i,n_i,s_i$ and the table of
+Proposition~\ref{p:approx} are constant. Thus the whole approximating
+vector is fixed, represented by taking $H=J_i/N_i$ at any one index.
+For every test the error tends to zero by \eqref{eq:approx}, without
+any need for a bound on the size of the test family. If $mn=1$ all
+the original vectors on this subsequence coincide.
+\end{proof}
+
+\begin{lem}[Realization]\label{l:lower}
+Every $\model(H;m,n)$ is the limit of actual profiles, approaching
+strictly from above in every coordinate when $mn>1$. Zero is also
+a limit.
+\end{lem}
+\begin{proof}
+Products of finite groups multiply profiles coordinatewise. For the
+vertex factor use
+\[
+              A_{m,k}=(\Z/k\Z)^m\rtimes \Z/m\Z
+\]
+with the cyclic shift action. Labels in the base always commute. Every
+element outside the base has centralizer index at least $k$, by
+conjugating with the $k$ entries at a single position moved by its
+shift. As in the exterior estimate in Proposition~\ref{p:approx},
+\[
+          m^{-v}\le \tau_F(A_{m,k})\le m^{-v}+v/k.
+\]
+The lower inequality is strict for $m>1$, by any constant assignment
+outside the base. Taking $m=k\to\infty$ also gives zero.
+
+For the edge factor let $L_{n,k}$ consist of triples
+$(x,y,z)\in(\Z/n\Z)^k\times(\Z/n\Z)^k\times\Z/n\Z$ with product
+\[
+       (x,y,z)(x',y',z')=(x+x',y+y',z+z'+x\cdot y').
+\]
+The last coordinate gives a central subgroup $N$ of order $n$ with
+abelian quotient. The commutator is $x\cdot y'-x'\cdot y$ in this
+coordinate, so the row image is all of $N$ if any entry of $x$
+equals $1$. By the row formula and Lemma~\ref{l:edge},
+\[
+         n^{-e}\le \tau_F(L_{n,k})\le n^{-e}+e(1-1/n)^k,
+\]
+strict on the left when $n>1$. This works without a primality
+assumption. Take $H\times A_{m,k}\times L_{n,k}$.
+\end{proof}
+
+\begin{lem}[Reading the two integers]\label{l:unique}
+The nonzero joint profile determines $m$ and $n$.
+\end{lem}
+\begin{proof}
+For $r,s\ge1$,
+\[
+                     |H|^{-r}\le\tau_{K_{r,s}}(H)\le1
+\]
+by labelling the left side with identities. Hence, for
+$w=\model(H;m,n)$,
+\[
+ \lim_{r\to\infty}w_{K_{r,r}}^{1/r^2}=1/n,\qquad
+ \lim_{s\to\infty}w_{K_{1,s}}^{1/s}=1/(mn).
+\]
+Rescaling then recovers $\Tau(H)$, though we do not assert that it
+determines the isoclinism type of $H$.
+\end{proof}
+
+\begin{proof}[Proof of the layer formulas]
+This countably indexed product is compact metrizable when each
+coordinate is restricted to $[0,1]$. Lemmas~\ref{l:upper} and
+\ref{l:lower} prove the joint closure formula. Projection gives the
+scalar closure by compactness.
+
+For either problem let $C_j$ denote the proposed right-hand side at
+level $j$. In a convergent sequence of distinct points of $C_j$ with
+nonzero limit, a positive coordinate stays bounded below on a tail.
+Since that coordinate is at most $1/(mn)$, pass to fixed $m,n$.
+The underlying finite-group profiles are not constant on any infinite
+subsequence. Lemma~\ref{l:upper} gives a further factor pair with
+product greater than one. The limit therefore belongs to $C_{j+1}$.
+
+Conversely, for a nonzero point of $C_{j+1}$ choose a representation
+with $\Omega(mn)\ge j+1$. Remove one prime factor from either $m$ or
+$n$, replacing its effect by the corresponding actual group in
+Lemma~\ref{l:lower}, multiplied into $H$. This approaches the point
+strictly from above by points of $C_j$. Zero is a limit of nonzero
+points of $C_j$ by letting $m$ tend to infinity through powers of two.
+Thus $C_j'=C_{j+1}$. Since $mn\ge 2^j$ at nonzero points, the
+intersection is $\{0\}$. Together with Lemma~\ref{l:unique} this proves
+Theorem~\ref{t:joint} and the derived-set assertion of
+Theorem~\ref{t:scalar}.
+\end{proof}
+
+\paragraph{The order type.}
+The scalar closure is rational by the formula. Every nonempty subset
+has a largest member: its supremum lies in the closure and, if
+positive, has a gap from below by Section~\ref{s:rigidity}, since
+the same open gap excludes closure points. Thus the compact closure in
+reverse order is an ordinal interval $[0,\gamma]$. Its order topology
+agrees with the subspace topology, by compactness and continuity of the
+identity to the order topology. The first derived set of an ordinal
+interval consists of the nonzero limit ordinals, and iterating gives
+the positive multiples of $\omega^j$ at stage $j\ge1$ (take the
+limit points in the increasing enumeration of the preceding multiples).
+By Cantor normal form, stage $\omega$ consists of the positive
+multiples of $\omega^\omega$. Having just the greatest point here
+forces $\gamma=\omega^\omega$. The dense actual spectrum contains all
+isolated points and omits the greatest point, which represents the
+number zero. It has order type $\omega^\omega$, since the successors
+below $\omega^\omega$ already have that order type.
+
+\section{Graphons and Haar models}\label{s:compact}
+
+Represent $G$ by a graphon $W_G$ on $|G|$ equal cells, with value
+$\1_{[x,y]=1}$ on cell pairs (including diagonal cells). Modulo cut
+distance zero, convergence is exactly convergence of all simple graph
+densities \cite[Section 8]{J}. The coordinates above suffice, since
+isolates and edgeless tests add no information. The graphon for
+$\model(H;m,n)$ is $W_H/n$ on a block of mass $1/m$ and zero elsewhere.
+This proves the claimed interpretation of Theorem~\ref{t:joint}
+including the topology. In ordinary simple graphs on the \emph{whole}
+group one drops the loops: this costs at most $1/|G|$ in cut norm.
+As $|G|\to\infty$ one gets the same limit set, since products with
+abelian groups can enlarge orders without changing profiles. We are
+not removing central vertices.
+
+\begin{cor}[Compact groups]
+The joint profiles of compact Hausdorff groups, using normalized Haar
+measure, are exactly zero and $\model(H;m,1)$.
+\end{cor}
+\begin{proof}
+If $\cp(G)>0$, the FC-centre $A$ (elements with finite conjugacy class)
+is an open subgroup of finite index $m$ with open centre, and is
+isoclinic to a finite group $H$; see \cite{HR,AS}. In particular
+$\Tau(A)=\Tau(H)$ by the uniform law on the finite central quotient.
+The single-edge identity $\cp(G)=m^{-2}\cp(A)$ of \cite{AS} says
+that commuting pairs outside $A^2$ have Haar measure zero. Every
+vertex is incident to an edge, so the whole test gives
+$m^{-v}\tau_F(H)$. If $\cp(G)=0$ every test vanishes.
+Conversely use the product of $H$ and the circle version of
+$A_{m,k}$, with base $(\R/\Z)^m$. Outside the base, commuting with
+a uniform element has probability zero: for fixed shift of the other
+element its base coordinates must satisfy a nontrivial difference
+equation between two circle coordinates. The base contributes exactly
+$m^{-v}$. A countable product of copies of a nonabelian finite group
+realizes zero.
+\end{proof}
+
+\section{A missing value for the path}\label{s:path}
+
+We prove the last assertion of Theorem~\ref{t:scalar} directly.
+The limit $1/8$ comes from $L_{2,k}$, with $e=3$.
+In fact its path probability is $(1+5/4^k+2/16^k)/8$.
+
+Write $Q=G/Z(G)$, now using $h=|Q|$. On $Q$ write $x\sim y$ if their
+lifts commute. Each row $C_x=\{y:x\sim y\}$ is a subgroup containing
+$x$; let $d_x=|C_x|$, $r_x=h/d_x$ and $w_x=1/r_x$. The identity has
+$d_1=h$ and for $x\ne1$ we have $2\le d_x\le h/2$. Conditioning on
+the middle two vertices gives
+\[
+                 h^4\tau_{\pathfour}(G)=\sum_{x\sim y}d_xd_y,
+\]
+where the sum is ordered, with loops. Define
+$\Sigma=\sum_{\{x,y\}}(d_x-d_y)^2$ over \emph{unordered}, distinct,
+adjacent nonidentity pairs. Removing the identity row and column and
+using $2d_xd_y=d_x^2+d_y^2-(d_x-d_y)^2$ gives
+\[
+ h^2\tau_{\pathfour}(G)
+ =1+2\sum_{x\ne1}w_x+\sum_{x\ne1}(hw_x-1)w_x^2-\Sigma/h^2.
+\]
+All nonidentity weights $1/2$ would give $(h^2+5h+2)/8$, as occurs
+for $L_{2,k}$ with $h=4^k$ by nondegeneracy of its symplectic pairing.
+
+Suppose $\tau_{\pathfour}(G)=1/8$. Then $h$ is even by integrality.
+Set $T=\{x:r_x\ge3\}$ and $t=|T|$. Subtracting from the baseline,
+\begin{equation}\label{eq:loss}
+ \frac{5h+2}8=\frac{\Sigma}{h^2}
+    +\sum_{x\in T}\left((1/2-w_x)(3/2-w_x)+h(1/8-w_x^3)\right).
+\end{equation}
+Each summand is at least $7/36+19h/216$. Hence $1\le t\le7$;
+if $t=0$ then also $\Sigma=0$.
+
+Assume $2t<h$. For any $z\in T$ there are at least $h-2t$
+decompositions $z=xy$ with $x,y\notin T$. Neither can be the identity.
+Then $C_x\cap C_y\le C_z$, and the intersection of two index-two
+subgroups has index two or four. Thus $r_z=4$ and
+$C_z=C_x\cap C_y$. In particular $x\in C_z$ but $x\ne1,z$, so
+\[
+                    h-2t\le h/4-2,\qquad t\ge3h/8+1.
+\]
+Every summand of \eqref{eq:loss} is now $5/16+7h/64$, forcing
+$t\le5$. Yet $t<h/2$ gives $h>8$ and $4\mid h$, whence $h\ge12$
+and $t>5$, a contradiction.
+
+Thus $h\le2t\le14$. At $h=2,4$ there is no possible row in $T$.
+For $h=6,8,10,14$, divisibility forces $d_x=2$ on $T$.
+Such rows contain just $1$ and $x$, so $\Sigma=0$.
+Equation~\eqref{eq:loss} gives, respectively,
+\[
+              t=72/13,\quad 84/19,\quad 25/6,\quad 882/215,
+\]
+none integral. At $h=12$ we have $t\ge6$ and the available sum is
+$31/4$. The minimum summand is $5/4$; any $r_x\ge4$ would cost at
+least $13/8$. Hence exactly six rows have degree four and five have
+degree six, besides the identity of degree twelve. All degrees are even.
+Modulo two,
+\[
+  \frac{h^4}{32}=\sum_{x\sim y}\frac{d_x}2\frac{d_y}2
+          \equiv\sum_x(d_x/2)^2\equiv5\pmod2
+\]
+by cancellation off the diagonal. The left side is even. This finishes
+the exclusion without searching any multiplication tables.
+
+\section{Optimal order of weak regularity}\label{s:regularity}
+
+Write $\|D\|_{\cut}=\sup_{S,T}|\int_{S\times T}D|$ over measurable
+sets. Cut distance takes the infimum of this norm after pullback to
+a common coupling of the two probability spaces. Let $L(\eps)$ be the
+least number of steps sufficient to approximate every $W_G$ to cut
+distance at most $\eps$. A step graphon is constant on each pair of
+cells of one measurable partition, and its values may be arbitrary
+in $[0,1]$.
+
+\begin{thm}\label{t:steps}
+As $\ell=\log_2(1/\eps)\to\infty$,
+\[
+ \tfrac12\ell^2-O(\ell\log\ell)\ \le\ \log_2 L(\eps)\
+                \le\ 64\ell^2+O(\ell).
+\]
+The upper bound works in the original labelling using equal cells
+that are subgroup cosets. The lower bound allows arbitrary couplings.
+\end{thm}
+\begin{proof}[Upper bound]
+For $\cp(G)\le\eps$ use zero. Otherwise take a class-two normal
+subgroup with budget $p=\lceil\eps^{-16}\rceil$ by \cite{GC}, and a
+ready choice at $M=\lceil512\eps^{-4}\rceil$. Approximate by
+$B_{J,N}$ of \eqref{eq:table}. Outside $J^2$ the error in $L^1$
+is at most $2/M$ by \eqref{eq:ready1}. Inside, normalize on $J$ and
+let $D=W-B$ as in Lemma~\ref{l:edge}. By two Cauchy--Schwarz
+inequalities,
+\[
+       \|D\|_{\cut}^4\le
+       \E_{x,x',y,y'\in J}D(x,y)D(x,y')D(x',y)D(x',y').
+\]
+Expand the right hand side into $16$ signed mixed densities for the
+four-cycle. Their signs sum to zero, so subtract the all-$B$ density
+in each term. A term with $a$ copies of $W$ now has absolute value
+at most $a/M$ by Lemma~\ref{l:edge} and \eqref{eq:char}.
+The sum of these $a$'s is $32$. Thus the total cut error is at most
+$2/M+(32/M)^{1/4}\le\eps$ for $0<\eps\le1$. By \eqref{eq:fixed}
+we need at most $pM^{\lfloor\log_2 p\rfloor}$ steps. Taking logarithms
+proves the upper estimate.
+\end{proof}
+
+\begin{proof}[Lower bound]
+Use the product $G_r=(L_{2,r})^r$ and put $W=W_{G_r}$.
+The central cosets of a uniform label give independent uniform
+$v_j\in V=\F_2^{2r}$, $1\le j\le r$. Two labels commute precisely
+when all corresponding vectors are symplectically orthogonal, for
+the standard form $\omega$. Let $B$ be any step graphon, and couple
+it with $W$ with cut norm error $\eta$. We keep writing $W,B$ for
+their pullbacks, and use $x,y$ for independent points of the coupling.
+
+For each $j$ form the row vector indexed by $a\in V$,
+\[
+ f_j(x)_a=\int_{\{y:v_j(y)=a\}} W(x,y)\,dy
+ =2^{-2r}\1_{\omega(v_j(x),a)=0}
+          \prod_{i\ne j} q(v_i(x)),\qquad
+ q(v)=\begin{cases}1&v=0,\\1/2&v\ne0.\end{cases}
+\]
+Different values of $v_j(x)$ give different indicators on exactly
+half the entries by nondegeneracy. There the nonzero entry is at least
+$2^{-2r}2^{1-r}$. Hence different $v_j$ imply Euclidean separation
+at least $\delta=2^{-2r+1/2}$. Let $g_j$ be the vector defined by the
+same integrals with $B$ instead of $W$; it depends only on the row cell
+of $B$.
+
+For every sign vector $\sigma$ one has
+$\E_x|\langle\sigma,f_j(x)-g_j(x)\rangle|\le4\eta$:
+use the sign of the inner product on the row side and split the
+two signs on each side into indicator functions. Averaging over
+independent fair signs gives
+\[
+                 \E_x\|f_j(x)-g_j(x)\|_2\le4\sqrt3\,\eta.
+\]
+Indeed a sign sum with coefficient vector $u$ has second moment
+$\|u\|_2^2$ and fourth moment at most $3\|u\|_2^4$, so interpolation
+gives first absolute moment at least $\|u\|_2/\sqrt3$.
+
+For $\eps\le2^{-2r}/(64r)$ and cut distance at most $\eps$, take
+$\eta<2\eps$. Outside a set of measure at most
+$8\sqrt3\, r\eta/\delta<1/2$, all $r$ errors are less than
+$\delta/2$ by Markov's inequality. Two such good rows in the same
+cell must specify the same entire tuple $(v_1,\ldots,v_r)$. Each tuple
+has mass $2^{-2r^2}$ even in the coupling; hence there are at least
+$2^{2r^2-1}$ cells. Take
+$r=\lfloor(\ell-\log_2(64\ell))/2\rfloor$ for large $\ell$.
+\end{proof}
+
+\section{Formal scope}
+
+The accompanying Lean 4 development \texttt{CommutingGraph} proves
+the joint and scalar closure formulas, scale uniqueness, all finite
+derived-set formulas, the terminal intersections, rationality and
+reverse well-ordering. It proves the path exclusion and limiting
+example, including the exact $L_{2,k}$ formula. It also proves the
+fixed-value index and one-sided gap estimates with the elementary
+budget, using the nilpotent theorem from \texttt{GroupCompression}.
+The faster estimates take as hypothesis the existence of a
+characteristic nilpotent subgroup satisfying the displayed Fitting
+inequality; the external input is \cite{GR}. This hypothesis is not
+used for any of the closure or derivative results.
+
+The formal proof of extraction uses ultrafilters instead of
+subsequences, minimizing the same bounded integer. The interpretation
+as graphons, the compact-group corollary, weak regularity, the conversion
+of the derivative calculation to an ordinal order type, isoclinism
+enumeration and algorithmic consequences are manuscript arguments.
+
+\begin{thebibliography}{99}
+\bibitem{AS}
+A.~Abdollahi and M.~Soleimani Malekan,
+Commuting probability of compact groups,
+\href{https://arxiv.org/abs/2103.11336}{arXiv:2103.11336}.
+\bibitem{GC}
+AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/group-compression}{Sharp characteristic subgroup bounds and polynomial commuting probability},
+preprint and Lean development, 2026.
+\bibitem{BR}
+B.~Beyer de Ryke, The solution to Kourovka problem 21.88,
+\href{https://arxiv.org/abs/2608.03003}{arXiv:2608.03003}.
+\bibitem{B}
+T.~Browning, Limit points of commuting probabilities of finite groups,
+\href{https://arxiv.org/abs/2201.09402}{arXiv:2201.09402}.
+\bibitem{BM}
+S.~M.~Buckley and D.~MacHale,
+\href{https://archive.maths.nuim.ie/staff/sbuckley/Papers/bm_GpCP_1_3.pdf}{Groups with $\Pr(G)=1/3$}.
+\bibitem{E}
+S.~Eberhard, Commuting probabilities of finite groups,
+\href{https://arxiv.org/abs/1411.0848}{arXiv:1411.0848}.
+\bibitem{GR}
+R.~M.~Guralnick and G.~R.~Robinson, On the commuting probability in
+finite groups, \emph{J. Algebra} \textbf{300} (2006), 509--528.
+\bibitem{HR}
+K.~H.~Hofmann and F.~G.~Russo, The probability that $x$ and $y$
+commute in a compact group,
+\href{https://arxiv.org/abs/1001.4856}{arXiv:1001.4856}.
+\bibitem{J}
+S.~Janson, Graphons, cut norm and distance, couplings and rearrangements,
+\href{https://arxiv.org/abs/1009.2376}{arXiv:1009.2376}.
+\bibitem{LS}
+V.~E.~Levit and R.~Shwartz, Higher commutativity in finite groups:
+exact asymptotics and finite spectrum,
+\href{https://arxiv.org/abs/2605.02071}{arXiv:2605.02071}.
+\bibitem{LS2}
+V.~E.~Levit and R.~Shwartz, Higher commutativity in finite groups,
+rigidity, extremal bounds, and Heisenberg-type families,
+\href{https://arxiv.org/abs/2605.17171}{arXiv:2605.17171}.
+\bibitem{N}
+P.~M.~Neumann, Two combinatorial problems in group theory,
+\emph{Bull. London Math. Soc.} \textbf{21} (1989), 456--458.
+\end{thebibliography}
+\end{document}

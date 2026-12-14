@@ -22,6 +22,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 07 | [Ingleton's inequality for odd-order abelian-by-cyclic groups](odd-cyclic/) | [PDF](odd-cyclic/paper.pdf) · [TeX](odd-cyclic/paper.tex) · [Lean](../formal/OddCyclic.lean) |
 | 08 | [Local triangles and the entries of Ingleton offenders](local-triple/) | [PDF](local-triple/paper.pdf) · [TeX](local-triple/paper.tex) · [Lean](../formal/LocalTriple.lean) |
 | 24 | [Sharp characteristic subgroup bounds and polynomial commuting probability](group-compression/) | [PDF](group-compression/paper.pdf) · [TeX](group-compression/paper.tex) · [Lean](../formal/GroupCompression.lean) |
+| 40 | [Limits and rigidity of finite-group commuting graphs](commuting-graphs/) | [PDF](commuting-graphs/paper.pdf) · [TeX](commuting-graphs/paper.tex) · [Lean](../formal/CommutingGraph.lean) |
 
 ## Triple products and character bounds
 
