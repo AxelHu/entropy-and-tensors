@@ -401,6 +401,22 @@ realizes (4,4,2). The finite bounds use [weighted transfers](NeumannGap/Flow.lea
 and a [second-neighborhood count](NeumannGap/Cubic.lean), not the
 [asymptotic removal bound](https://arxiv.org/abs/2309.03878) or a small-group database.
 
+## Binomial rigidity for tight triple product packings
+
+[Paper (PDF)](papers/flag-packing/paper.pdf) · [LaTeX source](papers/flag-packing/paper.tex) · [Lean entry point](FlagPacking.lean)
+
+At equality in Neumann's packing bound, `n = a(b+c−1)`, the first
+size satisfies **a ≥ C(b+c−2,c−1)**. Below twice this threshold
+the other two sets are [subgroup cosets](FlagPacking/Near.lean).
+At the threshold all three come from [regular actions on pointed
+subsets](FlagPacking/Flags.lean); the converse is in
+[Action](FlagPacking/Action.lean) and [Converse](FlagPacking/Converse.lean).
+A separate [sharp translate bound](FlagPacking/Orbit.lean) identifies when
+the first set alone is a coset. For that case and `b ≥ c ≥ 6`, the
+minimum is actually **(b+c−2)!/2**. This factorial corollary and the list
+of attainable binomial equalities use the external classification of
+homogeneous permutation groups and are not Lean claims.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -408,7 +424,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -421,6 +437,7 @@ lake env leanchecker -v QuadraticTPP
 lake env leanchecker -v DigitTPP
 lake env leanchecker -v PowerCover
 lake env leanchecker -v NeumannGap
+lake env leanchecker -v FlagPacking
 ```
 
 The main theorems were checked with the standard axioms

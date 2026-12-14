@@ -1,0 +1,412 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Binomial rigidity for tight triple product packings},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\title{\vspace{-10mm}Binomial rigidity for tight triple product packings}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a finite group $G$ contain a triple of nonempty subsets of
+sizes $a,b,c$ with the triple product property. Suppose Neumann's
+packing inequality is tight: $|G|=a(b+c-1)$. Then
+$a\ge\binom{b+c-2}{c-1}$. Below twice this threshold, the last two
+sets must already be cosets of subgroups. At the threshold all
+three are, and the triples come exactly from regular actions on
+pointed $c$-subsets of $b+c-1$ points. In fact the set $S^{-1}U$
+has at least $\binom{b+c-1}{c}$ distinct right translates, with
+equality for $b\ge2$ if and only if $S$ is a coset. The proof keeps
+track of the entire neighborhood profile of a weighted graph of
+translates. The main inequalities, rigidity statements and
+constructions are formalized in Lean. Using the classification of
+homogeneous permutation groups, we list the numerical cases of
+equality in the bound on $a$.
+\end{abstract}
+
+\section{What tightness forces}
+Let $S,T,U$ be nonempty subsets of a finite group $G$. The
+\emph{triple product property} (TPP), introduced by Cohn and
+Umans~\cite{CU}, means
+\[
+    ss'^{-1}tt'^{-1}uu'^{-1}=1\quad\Longrightarrow\quad
+                s=s',\quad t=t',\quad u=u'
+\]
+for $s,s'\in S$, $t,t'\in T$, $u,u'\in U$. We write
+\[
+ a=|S|,\quad b=|T|,\quad c=|U|,\quad n=|G|,
+ \quad m=b+c-1,\quad a_0=\binom{m-1}{c-1}.
+\]
+We may permute the sets by cyclic rotation and inversion of the
+product equation, or translate the three sets independently on the
+right. Call a triple \emph{normalized} if all three sets contain $1$.
+
+Neumann~\cite[Observation 3.1]{N} proved $n\ge am$ and gave
+tight triples in the symmetric group of degree $m$, with
+$a=(m-1)!$. We ask how small $a$ can be at equality, and whether
+permutation actions are essential there. Our earlier
+note~\cite{gap} studied the weaker hypothesis $n<a(b+c)$.
+Here the absence of even a single uncovered point is crucial.
+
+\begin{thm}\label{main}
+Suppose the triple has the TPP and $n=am$. Put $W=S^{-1}$.
+\begin{enumerate}
+\item There are at least $\binom mc$ distinct right translates of
+$WU$. If $b\ge2$, equality holds if and only if $S$ is a right
+coset of a subgroup.
+\item We have $a\ge a_0$, equivalently $n\ge c\binom mc$.
+If $a<2a_0$, both $T$ and $U$ are right cosets of subgroups.
+The factor $2$ cannot be increased.
+\item For $b,c\ge2$, the triples with $a=a_0$, after
+normalization, are exactly the following. Let $G$ act regularly
+on the flags $(\omega,C)$ where $C$ is a $c$-subset of an
+$m$-point set and $\omega\in C$. Fix such a flag; put
+$B=C^c\cup\{\omega\}$. Take $S=G_\omega$, $T=G_B$, $U=G_C$,
+where set stabilizers are setwise.
+\end{enumerate}
+\end{thm}
+
+For instance, for $b=c=k$, the lower bound on $a$ is the central
+binomial coefficient $\binom{2k-2}{k-1}$. In particular no family
+of tight triples with the other two sizes equal can have first
+size growing only polynomially in them. In this balanced case
+the lower bound is not attained for $k\ge3$; see
+Section~\ref{sec:classification}.
+
+\section{Two translate families and a comparison principle}
+Assume $n=am$ throughout. Normalize the triple, a harmless step
+also for counting translates, since
+$(Sr)^{-1}(Ut)=r^{-1}(S^{-1}U)t$. Use the notation
+\[
+    X_g=WUg,\qquad Y_h=WTh,\qquad D=X_1.
+\]
+Make two copies of $G$ into a bipartite graph by joining $g$ to $h$
+when $ug=th$ for some $u\in U,t\in T$. The TPP gives uniqueness
+of the labels. For example, $ug=th,\ u'g=t'h$ gives
+$t't^{-1}uu'^{-1}=1$. The same argument gives disjoint cells
+$Wug$ in each $X_g$, and $Wth$ in each $Y_h$. On such an edge
+\begin{equation}\label{cover}
+            X_g\cap Y_h=Wug=Wth,\qquad X_g\cup Y_h=G .
+\end{equation}
+Indeed a second overlap $s^{-1}u'g=s'^{-1}t'h$ gives
+$ss'^{-1}t't^{-1}uu'^{-1}=1$, so the cell is unique. The union
+has size $ac+ab-a=n$. Taking $h=1,t=1,g=u^{-1}$ shows
+$X_{u^{-1}}=X_1$, as both are $(G\setminus Y_1)\cup W$.
+Consequently
+\[
+      U\subset H:=\{g:X_g=D\},\qquad
+      T\subset K:=\{h:Y_h=Y_1\}.
+\]
+Here $H,K$ are subgroups. In particular $|H|\ge c$.
+
+Use the two integer statistics
+\[
+ p_g=|X_g\setminus D|=|D\setminus X_g|,\qquad
+ q_h=|Y_h\cap D|.
+\]
+On each edge, $q_h=p_g+|Wug\cap D|$, so
+$p_g\le q_h\le p_g+a$. Put
+\[
+ M_i=\#\{g:p_g\le ai\},\quad A_i=\sum_g(ai-p_g)_+,\qquad
+ N_i=\#\{h:q_h\le ai\},\quad B_i=\sum_h(ai-q_h)_+ .
+\]
+The notation $x_+$ means $\max(x,0)$. In particular $M_0=|H|$.
+
+\begin{lem}\label{transfer}
+For nonnegative integers $i$,
+\begin{align}
+ b\big(a(c-i)M_i+A_i\big)+cB_{i+1}&\le ca(i+1)N_{i+1}
+                                  &&(i\le c),\label{forward}\\
+ c\big(a(b-i)N_i+B_i\big)+bA_i&\le baiM_i
+                                  &&(i\le b),\label{back}\\
+ A_{i+1}&\ge A_i+aM_i,\qquad
+ B_{i+1}\ge B_i+aN_i.             &&\label{step}
+\end{align}
+\end{lem}
+\begin{proof}
+Give an edge weight $|Wug\cap D|$. Each $X_g$-cell
+appears on $b$ edges; each $Y_h$-cell appears on $c$.
+All edges leaving the vertices counted by $M_i$ end among
+those counted by $N_{i+1}$. Thus
+\[
+       b\sum_{p_g\le ai}(ac-p_g)\le c\sum_{q_h\le a(i+1)}q_h .
+\]
+This is~\eqref{forward}. Reverse the edges and use the weights
+$|Wth\setminus D|$. All edges leaving $N_i$ end in $M_i$, giving
+$c\sum_{q_h\le ai}(ab-q_h)\le b\sum_{p_g\le ai}p_g$. This
+is~\eqref{back}. Finally~\eqref{step} follows term by term.
+The first inequality there is strict if some $p_g$ is strictly
+between $ai$ and $a(i+1)$, and similarly for the second.
+\end{proof}
+
+The comparison profiles are
+\[
+ u_i=c\binom ci\binom{b-1}i,\qquad
+ v_i=i\binom ci\binom bi,\qquad
+ U_i=\sum_{j=0}^i u_j,\qquad V_i=\sum_{j=0}^i v_j .
+\]
+On an $m$-point set with a fixed $c$-set $C_0$, the numbers $u_i$
+count pointed $c$-sets missing exactly $i$ members of $C_0$.
+Set
+\[
+      L_i=\sum_{j<i}U_j,\qquad R_i=\sum_{j<i}V_j,\qquad
+      r=\min(b,c).
+\]
+For $i\ge1$, $i\binom bi=b\binom{b-1}{i-1}$, so the
+$v_i$ count pointed $b$-sets on the same $m$-point set with
+intersection size $i$, with any of the $b$ points marked.
+
+\begin{lem}\label{compare}
+For $0\le i\le r$, writing $\lambda=|H|/c$,
+\[
+    M_i\ge\lambda U_i,\qquad N_i\ge\lambda V_i,\qquad
+    A_i\ge a\lambda L_i,\qquad B_i\ge a\lambda R_i .
+\]
+If $n=\lambda c\binom mc$, all $p_g,q_h$ are multiples of $a$.
+\end{lem}
+\begin{proof}
+The profiles satisfy
+$b(c-i)u_i=c(i+1)v_{i+1}$ and $c(b-i)v_i=biu_i$.
+Summing, or taking first differences, gives
+\begin{align*}
+ b\big((c-i)U_i+L_i\big)+cR_{i+1}&=c(i+1)V_{i+1},\\
+ c\big((b-i)V_i+R_i\big)+bL_i&=biU_i.
+\end{align*}
+Start with $M_0=\lambda c$ and the other three lower bounds zero.
+For $i<r$,~\eqref{step} gives the next bounds for $A,B$.
+Then~\eqref{forward} gives the bound for $N_{i+1}$ and
+\eqref{back} at $i+1$ gives the bound for $M_{i+1}$.
+The step works because every coefficient on the left of these
+inequalities is nonnegative.
+
+By Vandermonde's identity, $U_r=c\binom mc$, so
+\[
+                n\ge M_r\ge |H|\binom mc.
+\]
+At equality,~\eqref{back} at $r$ forces equality for both
+$A_r$ and $B_r$, since their coefficients are positive.
+Any slack in~\eqref{step} at an earlier stage would persist up
+to this endpoint. Since $p_g\le\min(ac,n-ac)$ and
+$q_h\le\min(ab,ac)$, both statistics lie in $[0,ar]$.
+The strictness criterion in Lemma~\ref{transfer} finishes the proof.
+\end{proof}
+
+\section{From an integer profile to an action}
+\begin{proof}[Proof of Theorem~\ref{main}]
+There are $n/|H|$ distinct translates $X_g$. By
+Lemma~\ref{compare} this number is at least $\binom mc$.
+As $|H|\ge c$, the lower bound on $a$ follows. Moreover
+\[
+              H=(W\cap H)U,\qquad K=(W\cap K)T
+\]
+with unique products. Indeed $1\in X_1$ implies $H\subseteq X_1$,
+and since $U\subseteq H$ a product $wu$ lies in $H$ exactly when
+$w$ does. The second identity is symmetric. Thus $|H|$ is
+a multiple of $c$, and $|K|$ of $b$. For $a<2a_0$,
+\[
+            |H|\le n/\binom mc < 2c,
+\]
+whence $U=H$. Exchanging $b,c$ gives $T=K$.
+
+Now suppose $b\ge2$ and $n=|H|\binom mc$. We prove that $W$ is a
+subgroup. For every $s\in G$, write $s=ug=th$ to get
+\[
+                  |Ws\cap D|=q_h-p_g\in\{0,a\}
+\]
+by Lemma~\ref{compare}. Translating on the right shows that
+$Ws$ is contained in or disjoint from each $X_g$. But every $Wr$
+is a difference of two $X$-sets: choose $u\in U$, distinct
+$t,t'\in T$, and set $h=t^{-1}r$, $g=u^{-1}r$,
+$g'=u^{-1}t'h$. Then~\eqref{cover} gives
+\[
+    X_g=(G\setminus Y_h)\sqcup Wr,\qquad
+    X_{g'}=(G\setminus Y_h)\sqcup Wt'h .
+\]
+The two cells in $Y_h$ are disjoint, so $Wr=X_g\setminus X_{g'}$.
+Hence right translates of $W$ that meet are equal. As $1\in W$,
+we have $Ww=W$ for every $w\in W$, proving the assertion.
+
+Conversely, whenever $S$ is a subgroup, $W=S$ and $G$ acts on the
+$m$ right cosets by right translation. Each $X_g$ consists of $c$
+cosets, giving the reverse bound $\binom mc$ on their number.
+Thus all $c$-subsets occur. Let $\omega=W$, and write $C$ for
+the set of cosets in $X_1$, $B$ for those in $Y_1$. By~\eqref{cover},
+$B=C^c\cup\{\omega\}$. We have $S=G_\omega$, $H=G_C$, $K=G_B$.
+The elements of $U\subseteq H$ move $\omega$ to each point of $C$
+exactly once, and likewise for $T\subseteq K$ and $B$.
+Consequently the action on flags is transitive. At $a=a_0$
+we have $n=c\binom mc$, so the action is regular, and $U=H,T=K$
+as already shown.
+
+For the reverse construction, suppose $G$ is transitive on flags.
+A regular action is not required yet. Set $S=G_\omega$, and take
+any $U\subseteq G_C$, $T\subseteq G_B$ sending $\omega$ exactly
+once to each member of $C$, respectively $B$. Such selectors exist:
+the other flag description $(\omega,B)$ is equivariantly equivalent.
+If $ss'^{-1}tt'^{-1}uu'^{-1}=1$, then
+\[
+           \omega tt'^{-1}=\omega u'u^{-1}\in B\cap C=\{\omega\}.
+\]
+Thus $t=t'$, $u=u'$ and $s=s'$. This gives the TPP and
+$n=am$ by point transitivity. For regular flag actions the two
+set stabilizers themselves are the selectors, and $a=a_0$.
+
+Finally take $G=S_4$, $\omega=1$, $C=\{1,2\}$, $B=\{1,3,4\}$.
+The choices $U=\{1,(12)\}$, $T=\{1,(13),(14)\}$ show that $T$
+need not be a subgroup at $a=6=2a_0$.
+\end{proof}
+
+\begin{prop}\label{local}
+In the construction it suffices that $G_C$ be transitive on $C$
+and $G_B$ on $B$: these two local conditions already give
+transitivity on all flags.
+\end{prop}
+\begin{proof}
+Select $T,U$ as in the proof above, including the identity.
+The same intersection argument gives the TPP. The union
+$B\cup C$ is the point set, so the point orbit is full and $n=am$.
+Since $S=G_\omega$ is a subgroup, the equality case of the
+translate bound gives all $c$-sets, and hence all flags.
+Alternatively, an element of $G_B$ can replace the mark in $C$
+by any outside point; conjugation by $G_C$ lets us replace any
+member. The graph of single replacements is connected.
+\end{proof}
+
+\paragraph{Why the first set need not always be a coset.}
+Take $G=S_3\times C_2$ with the second factor written additively.
+In $S_3$ let $L$ stabilize $1$, and put
+$T=\{1,(13)\}$, $U=\{1,(12)\}$ in the first factor. For $g=(12)$
+take $W=(L\times\{0\})\cup(gL\times\{1\})$. This contains $1$ but
+is not a subgroup since $g$ does not normalize $L$. The triple
+$(W^{-1},T,U)$ has the TPP: $s,s'$ must be in the same layer when checking the equation, and in that
+layer the first set is a right translate of $L$. Thus the
+ordinary $S_3$ flag construction applies. Here $n=12=am$
+but there are strictly more than $\binom32$ translates of $WU$.
+
+\section{Numerical equality cases}\label{sec:classification}
+The group classification used in this section is external to
+the Lean proof. Assume $b\ge c\ge2$ by symmetry.
+
+\begin{cor}
+There exists a tight triple with $a=a_0$ if and only if one
+of the following holds:
+\begin{enumerate}
+\item $c=2$ and $m$ is a prime power;
+\item $c=3$ and $m=q+1$ for a prime power $q\ge7$ with
+$q\equiv3\pmod4$;
+\item $c=4$ and $m=9$ or $33$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+When $c=2$ the action must be sharply doubly transitive, and
+an affine line over any finite field supplies such a group.
+Here is the elementary necessity argument. There are $m-1$
+derangements: nonidentity elements in the $m$ point stabilizers
+are disjoint and number $m(m-2)$. For each pair of distinct
+points there is a unique involution swapping them. When $m$ is
+even, involutions cannot fix a point, so counting swapped pairs
+gives $m-1$ involutions; these are all the derangements.
+When $m$ is odd, each involution fixes exactly one point and
+counting swapped pairs gives $m$ involutions, one per point.
+The product of two distinct involutions is then fixed-point-free:
+otherwise they would fix the same point or interchange the same
+pair. Holding one factor fixed gives all $m-1$ derangements,
+and double transitivity makes these products conjugate.
+In both cases the derangements have a common order. For each
+prime dividing $m$ an element of that prime order exists and
+cannot fix a point, proving that $m$ is a prime power.
+
+For $c\ge3$ the action is faithful and $c$-homogeneous, but its
+order $c\binom mc$ is too small for $c$-transitivity.
+First take $b>c$, so $m\ge2c$. By the classification in
+\cite[Theorem 7 and the subsequent discussion]{MS}, there are
+no cases for $c\ge5$. For $c=3$, the projective family has
+$\mathrm{PSL}_2(q)$ as a subgroup in degree $q+1$,
+$q\equiv3\bmod 4$. This subgroup has exactly the required
+order and is regular on flags. Among the exceptional affine
+possibilities $\mathrm{AGL}_1(8)$, $\mathrm{A\Gamma L}_1(8)$
+and $\mathrm{A\Gamma L}_1(32)$ only $\mathrm{A\Gamma L}_1(8)$
+qualifies, and degree $8$ is already covered by $q=7$.
+For $c=4$ the groups $\mathrm{PGL}_2(8)$ and
+$\mathrm{P\Gamma L}_2(32)$ are regular on flags in degrees $9$
+and $33$, whereas $\mathrm{P\Gamma L}_2(8)$ has three times
+the required order.
+
+Finally if $b=c$, the point stabilizer would act sharply
+$k$-homogeneously on $2k$ points for $k=c-1\ge2$. Its order
+$\binom{2k}k$ excludes $k$-transitivity. Again~\cite[Theorem 7]{MS}
+excludes $k\ge5$ and implies transitivity for $k=2,3,4$,
+impossible since $4,6,8$ do not divide $6,20,70$, respectively.
+\end{proof}
+
+\begin{cor}\label{factorial}
+If $b\ge c\ge6$ and $S$ is a coset, tightness forces
+\[
+                    n\ge \frac{m!}{2},
+             \qquad a\ge \frac{(m-1)!}{2}.
+\]
+For each such pair $(b,c)$ these minima are attained.
+\end{cor}
+\begin{proof}
+The permutation image on the $m$ cosets is transitive on flags.
+If $b>c$, the image is $c$-homogeneous with $c\le m/2$,
+hence contains the alternating group by the classification
+of finite multiply transitive groups~\cite[Section 5]{MS}.
+If $b=c$, the point stabilizer is $(c-1)$-homogeneous on
+$2(c-1)$ points. By~\cite[Theorem 7]{MS} it is $(c-1)$-transitive,
+making the image $c$-transitive. Again the classification applies.
+The alternating group of degree $m$ is itself transitive on flags
+because $c\le m-2$; use the selector construction above.
+\end{proof}
+This identifies a potential obstruction to reducing the factorial
+size of Neumann's examples: for these parameters, a reduction by
+a factor greater than two must use a first set that is not a coset.
+
+\section*{Verification and scope}
+The Lean 4.29.0 and Mathlib v4.29.0 entry point is
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/main/FlagPacking.lean}
+{\texttt{FlagPacking.lean}}. Theorems \texttt{threshold},
+\texttt{distinct}, \texttt{minimal\_iff} and \texttt{near} prove
+the size, orbit and subgroup assertions, using the same indexed
+TPP convention as~\cite{gap}. Reindexing via independent right
+translations is \texttt{translate}. The orbit of the concrete
+flag of cells is surjective in \texttt{transitive}, bijective in
+\texttt{regular}; \texttt{first\_stab}, \texttt{second\_stab}
+and \texttt{third\_stab} identify the three stabilizers in $G$.
+The converse uses left actions (equivalently, invert the acting
+element), with the TPP and sizes proved in \texttt{sections},
+\texttt{sections\_packed}, \texttt{Regular.triple} and
+\texttt{Regular.attains}. The identification of the concrete
+cell orbit with the usual coset action, the examples, the local
+criterion as a statement about permutation groups, and the
+classification corollaries are given in ordinary mathematics here.
+The binomial bound need not give the next attainable size when
+equality is excluded.
+
+\begin{thebibliography}{9}
+\bibitem{CU}
+H.~Cohn and C.~Umans, A group-theoretic approach to fast matrix
+multiplication (2003), \href{https://arxiv.org/abs/math/0307321}{arXiv:math/0307321}.
+\bibitem{N}
+P.~M.~Neumann, A note on the triple product property for subsets of
+finite groups, LMS J. Comput. Math. \textbf{14} (2011), 232--237,
+\href{https://doi.org/10.1112/S1461157010000288}{doi:10.1112/S1461157010000288}.
+\bibitem{gap}
+AxelHu, with Dot, \emph{Near-tilings and the triple product property}
+(2026), \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/neumann-gap}{companion preprint}.
+\bibitem{MS}
+W.~J.~Martin and B.~E.~Sagan, A new notion of transitivity for groups
+and sets of permutations, J. London Math. Soc. (2) \textbf{73}
+(2006), 1--13, \href{https://doi.org/10.1112/S0024610705022441}{doi:10.1112/S0024610705022441}.
+\end{thebibliography}
+\end{document}
