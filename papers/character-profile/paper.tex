@@ -1,0 +1,683 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Character detection and the triple product property},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\zsf}{\operatorname{ZF}}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\shad}{\operatorname{sh}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cyc}[1]{C_{#1}}
+\newcommand{\Ab}{\mathrm{ab}}
+\title{\vspace{-10mm}Character detection and the triple product property\\[3pt]
+\large Unbounded gaps for isomorphic group algebras}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite group $G$ with bounded derived subgroup, suppose
+$C=G'\cap Z(G)$ is a $p$-group. For $1\ne c\in C$, let $\Delta(c)$
+be the least dimension of an irreducible complex representation
+detecting $c$. We prove
+\[
+ \rho(G)\asymp_{|G'|}\max_{S}\prod_{c\in S}(1+\log\Delta(c)),
+\]
+where $S$ runs over zero-sum-free sequences in $C$ and $\rho$
+is subset TPP capacity divided by $|G|$. For elementary abelian
+$C$ only a few Plancherel quantiles are needed. But for each prime
+$p$ we construct class-two $p$-groups with isomorphic group algebras over
+$\Z[1/p]$ and unbounded ratios of TPP capacities, even with isomorphic
+centres, central quotients, derived groups and abelianizations.
+The main tools are a triangular compression with position-dependent
+alphabets, weighted augmentation products, simultaneous commutator
+isolation and a density transfer through nonsplit extensions.
+\end{abstract}
+
+\section{Statement and background}
+
+For subsets $X,Y,Z$ of $G$ the triple product property (TPP) is
+\[
+ xx'^{-1}yy'^{-1}zz'^{-1}=1
+ \quad\Longrightarrow\quad x=x',\ y=y',\ z=z'
+\]
+for every pair of elements from each set. Write
+$\rho(G)=\max |X||Y||Z|/|G|$ under this constraint. The problem
+comes from the group-theoretic approach to matrix multiplication
+\cite{CU,N}. This is the ordinary, single-triple, \emph{subset}
+parameter; we neither take powers of $G$ nor restrict the sets to be
+subgroups. The algebraic cost in that approach depends on character
+degrees. How much do they say about the combinatorial parameter itself?
+
+For a finite abelian group $C$ write $\zsf(C)$ for vectors
+$m\in\Z_{\ge0}^{C}$ such that no nonempty subsequence of $m$
+sums to zero. Thus $m_0=0$ and $\sum m_c<|C|$, by taking partial
+sums. For nonnegative scales $q_c$ put
+\[
+ \vol_C(q)=\max_{m\in\zsf(C)}\prod_{c\ne0}(1+q_c)^{m_c}.
+\]
+Multiplying the individual factors $1+q_c$ by bounded factors changes
+this maximum by a bounded factor for fixed $|C|$. We use base-two
+logarithms unless indicated otherwise. We write the centre layer
+additively for these expressions, identifying its $0$ with the
+identity of $G$.
+
+\begin{thm}\label{t:main}
+Fix $B$ and let $|G'|\le B$, $C=G'\cap Z(G)$. For $c\in C\setminus\{1\}$ set
+\[
+ \Delta(c)=\min_{\chi\in\Irr(G),\ \chi(c)\ne\chi(1)}\chi(1).
+\]
+Then $\rho(G)\gg_B\vol_C(\log\Delta)$.
+If $C$ is a $p$-group, including the trivial group,
+$\rho(G)\asymp_B\vol_C(\log\Delta)$.
+\end{thm}
+
+The data here are read from the ordinary complex character table:
+the central columns have full centralizer order by column orthogonality;
+the derived subgroup is the common kernel of linear characters.
+The group law on central columns follows by pointwise multiplying
+the normalized columns $\chi(c)/\chi(1)$. Thus the theorem is an
+individual estimate rather than a worst-case bound for a class of
+groups. The price algorithm of \cite{PD} computes the maximum, using
+prices $\log(1+\log\Delta(c))$. They are positive for $c\ne1$ since
+linear characters kill $G'$.
+
+For elementary abelian $C$ the columns themselves can be discarded
+(Section~\ref{s:quantiles}). The next theorem shows a limitation on
+going further.
+\begin{thm}\label{t:gap}
+For every prime $p$ and integer $r\ge2$ there are class-two groups
+$G_r,H_r$ of order $p^{14r+16}$ such that
+\begin{enumerate}
+\item their centres, central quotients, derived groups and abelianizations
+are respectively isomorphic, with derived group
+$(\cyc{p^2}\times\cyc p)^2$;
+\item their group algebras over $\Z[1/p]$ are isomorphic, even
+preserving augmentation and the involution induced by inversion;
+\item $\rho(G_r)/\rho(H_r)\asymp_p r^{(p-1)^2}$.
+\end{enumerate}
+\end{thm}
+In particular the group algebras are isomorphic over \emph{every}
+field of characteristic different from $p$. The isomorphism is not
+required to preserve group bases or comultiplication. This is a
+distinction between the multiplication tensor up to change of bases
+and its TPP witnesses in a specified group basis, not a separation
+between matrix multiplication exponents.
+
+A previous matching-vector bound \cite{MV} gives a polynomial
+of degree $D(C)=\sum_i(p^{a_i}-1)$ in the number of directions for
+$C=\prod_i\cyc{p^{a_i}}$, sharp on suitable families. It uses
+one width for all labels; even the correct \emph{exponent} for
+an individual family can be smaller. We need two additional steps:
+give different labels different numbers of available positions,
+and conversely find sufficiently many independent positions of
+each label inside the given group.
+
+\section{Probes and detection}
+Put $N=C_G(G')$, $a=[G:N]\le B!$. The commutator
+$[x,y]=xyx^{-1}y^{-1}$ on $N$ takes values in $C$:
+for $g\in G$, conjugating $x,y\in N$ multiplies them by elements
+of $G'\cap N$, central in $N$. Consequently
+$b(x,y)=[x,y]$ is an alternating bi-homomorphism $N\times N\to C$.
+We use
+\begin{equation}\label{eq:reduce}
+ \rho(N)\le\rho(G)\le a^2\rho(N).
+\end{equation}
+For the first inequality, multiply the first set on the right by
+a full list of representatives of right cosets of $N$; the TPP equation
+forces equal representatives. For the second, take from each set a most
+populated right coset and translate it on the right into $N$.
+We will also use the first argument for nonnormal subgroups.
+
+For $T\subseteq N$ write $S_T=C_N(T)$ and
+$L_T=\langle b(S_T,N)\rangle\le C$. For $c\ne0$ define
+\[
+ d_c=\min\{|T|: c\notin L_T\},\qquad d_0=0.
+\]
+These minima exist by taking $T=N$. This definition is independent
+of any basis. If $c$ is outside $N'$ its cost is zero.
+For $\lambda\in\widehat C$ let
+\[
+ R_\lambda=\{x\in N:\lambda(b(x,N))=1\},\quad
+ d(\lambda)=[N:R_\lambda]^{1/2},\quad
+ L(c)=\min_{\lambda(c)\ne1}\log [N:R_\lambda].
+\]
+\begin{lem}\label{l:scale}
+For $c\ne0$,
+\[
+ d_c\le L(c)\le d_c\log |C|,\qquad
+ L(c)\le 2\log\Delta(c)\le L(c)+2\log a.
+\]
+\end{lem}
+\begin{proof}
+Fix $\lambda$ detecting $c$. Start with $N$ and intersect successively
+with kernels $\{x:\lambda(b(x,t))=1\}$ until reaching $R_\lambda$,
+choosing $t$ to make each cut proper. This takes at most
+$\log[N:R_\lambda]$ probes, whose simultaneous ordinary centralizer
+is contained in $R_\lambda$. They suffice to exclude $c$ from $L_T$.
+Conversely take a minimizing $T$ and choose a character of $C/L_T$
+detecting $c+L_T$. Inflating to $C$ gives $S_T\le R_\lambda$,
+and $[N:S_T]\le |C|^{|T|}$ by the tuple of commutators.
+
+Every irreducible representation of $N$ with central character
+$\lambda$ on $C$ has degree $d(\lambda)$. Indeed, its trace vanishes
+off $R_\lambda$ by conjugation, and its operators on $R_\lambda$
+are scalar by Schur's lemma. The character norm then gives the formula.
+Each $\lambda$ occurs, by induction from $C$. Every irreducible of
+$G$ over $\lambda$ has degree in $[d(\lambda),a d(\lambda)]$:
+restrict to $N$, then use Frobenius reciprocity with one constituent.
+Again every $\lambda$ occurs. Minimizing proves the second assertion.
+\end{proof}
+It remains to estimate $\rho(N)$ with the scales $d_c$. Until
+Section~\ref{s:quantiles} all arguments work for \emph{any} finite
+group $N$ with $N'\le C\le Z(N)$, not necessarily with small $|G'|$.
+Put $h=|C|$.
+
+\section{The upper bound: one palette per value}
+We write $\langle r,v\rangle=\sum_{t\in E}r_t v_t$ for
+$r\in\mathbb N^{E}$, $v\in C^{E}$. An affine matching family is a list
+$(r_i,v_i)_{i\in I}$ satisfying
+\[
+ \langle r_i,v_j\rangle=\langle r_j,v_j\rangle
+ \quad\Longleftrightarrow\quad i=j.
+\]
+A palette $A_c\subseteq E$ for $c\in C$ means that $v_j(t)=c$
+is allowed only when $t\in A_c$. Palettes may overlap.
+
+\begin{lem}\label{l:pal}
+If $C$ is a $p$-group of exponent dividing $e=p^u$, $u\ge1$,
+put $D_c=[c]-1$ in the group algebra $\F_p[C]$. Let
+$\mathcal M$ consist of vectors $m\in\mathbb N^C$ with
+$\prod_c D_c^{m_c}\ne0$. Then
+\[
+ |I|\le \sum_{m\in\mathcal M}\ \prod_c
+     \binom{|A_c|+m_c-1}{m_c}
+ \le e^h\max_{m\in\zsf(C)}\prod_c(|A_c|+e)^{m_c},
+\]
+with the empty multiset counted once.
+\end{lem}
+\begin{proof}
+Over $\F_p$ the rows
+$([\langle r_i,v_j\rangle])_{j\in I}$ are independent:
+in column $j$ extract the coefficient of $[\langle r_j,v_j\rangle]$.
+By expansion, they are in the span of monomials in the vectors
+$D(t)=(D_{v_j(t)})_{j\in I}$ under pointwise multiplication.
+For each nonzero monomial choose \emph{one} witnessing column
+and label each occurrence of $t$ with its value $c$ there.
+The multiplicity vector belongs to $\mathcal M$; each label
+uses a multiset of positions from $A_c$. Forgetting the labels
+recovers the monomial's indices. This gives the first bound without
+a factor for the number of columns. Since $D_c^e=0$, each $m_c<e$.
+The summands are at most $\prod_c (|A_c|+e)^{m_c}$.
+The price theorem \cite{PD} says that the maximum of every positive
+linear price over $\mathcal M$ equals the maximum over $\zsf(C)$.
+Apply it to the logarithms of these bases.
+\end{proof}
+
+Here is the compression giving the palettes. Choose $T_c$ witnessing
+$d_c$ for each nonzero $c$, $T_0=\varnothing$. List the probes with
+repetition as pairs $(c,t)$, $t\in T_c$, in order of nondecreasing
+$d_c$, with arbitrary tie-breaking. Denote the probe in position
+$i$ by $f_i$. For each $z\in C$ choose $a_{i,z}$ with
+\[
+ b(a_{i,z},f_i)=z,\qquad b(a_{i,z},f_j)=0\quad(j<i)
+\]
+if possible, and put $a_{i,z}=1$ otherwise. To encode $x$, start with
+residual $x$. At step $i$ measure its value $z_i$ against $f_i$,
+then multiply it on the left by $a_{i,z_i}^{-1}$. The residual
+always certifies existence of the representative at the current
+step, and remains orthogonal to all processed probes. The final
+residual is central: a nonzero commutator $c$ would belong to
+$L_{T_c}$. Hence
+\[
+ b(x,y)=\sum_{i,z}\ind_{z=z_i(x)}b(a_{i,z},y).
+\]
+In the column for $y$, if position $(i,z)$ takes value $c\ne0$,
+probe $i$ must come from a label of cost at most $d_c$; otherwise
+$a_{i,z}\in S_{T_c}$. Thus $c$ uses a palette of size at most
+$h^2d_c$, not the total number of positions.
+
+For a TPP triple in $N$ take a largest product fibre
+$x_i y_i z_i=P$. Its size is at least $|X||Y||Z|/|N|$.
+As in \cite{MV}, the two commutators
+\[
+ b(x_i,x_j^{-1})+b(x_i y_i,y_j^{-1})
+\]
+single out $i=j$ by equality with the diagonal value in column $j$.
+Indeed, in $x_i x_j^{-1} y_i y_j^{-1} z_i z_j^{-1}$ move $x_j^{-1}$
+and $y_j^{-1}$ to the front, leaving $x_j^{-1}y_j^{-1}Pz_j^{-1}$
+times the displayed central factor. Applying the compression to
+both terms gives an affine matching family with palette sizes
+at most $2h^2 d_c$ for $c\ne0$. By Lemma~\ref{l:pal},
+when $C$ is a nontrivial $p$-group take $e=h$ to obtain
+\begin{equation}\label{eq:upper}
+ \rho(N)\le h^h(2h^2+h)^{h}\vol_C(d).
+\end{equation}
+For trivial $C$, $N$ is abelian and $\rho(N)=1$ directly.
+
+\section{Orthogonal pairs in the given group}
+We must recover a large supply of pairs with prescribed commutators.
+The definition of $d_c$ speaks only of a generated subgroup, not a
+single commutator, and it controls only one side of the pair.
+
+\begin{lem}\label{l:iso}
+If $(h+1)(|T|+2h)<d_c$, there exist $x,y\in S_T$ with $b(x,y)=c$.
+\end{lem}
+\begin{proof}
+For any $U$, form the triangular representatives of the preceding
+section just for the probes in $U$. Add all these representatives
+to $U$, obtaining $U^+$ of size at most $(h+1)|U|$. For
+$x\in S_{U^+}$ and any $y$, the expansion of $y$ against the probes
+in $U$ gives $b(x,y)=b(x,y_{\rm res})$ with $y_{\rm res}\in S_U$.
+Consequently
+\[
+ L_{U^+}\le\langle b(S_U,S_U)\rangle.
+\]
+In particular, if $|U|\le |T|+2h$ the right side contains $c$.
+
+Start with $U=T$ and the zero subgroup of $C$. While the subgroup
+does not contain $c$, choose $x_i,y_i\in S_U$ with
+$b(x_i,y_i)$ outside it, adjoin this value to the subgroup and add
+both probes to $U$. This takes at most $h$ iterations. Distinct pairs
+are mutually orthogonal. Write $c=\sum m_i b(x_i,y_i)$ and take
+$x=\prod x_i^{m_i}$, $y=\prod y_i$. This gives the required pair.
+\end{proof}
+
+Set $K=4(h+1)^2$ and $n_c=\lfloor d_c/K\rfloor$. Schedule $n_c$
+pairs of value $c$ in order of nondecreasing $d_c$. When processing
+$c$ there are at most $h n_c-1$ earlier pairs. Use their entries
+as probes in Lemma~\ref{l:iso}; its hypothesis follows from
+$(h+1)(2h n_c-2+2h)<K n_c\le d_c$ when $n_c\ge1$. We get
+mutually orthogonal pairs $(x_{c,i},y_{c,i})$ for $1\le i\le n_c$.
+
+For any $m\in\zsf(C)$ let $m'_c=m_c$ if $m_c\le n_c$ and $0$
+otherwise. For each tuple $S=(S_c)$ of $m'_c$-subsets of
+$\{1,\ldots,n_c\}$ put
+\[
+ a_S=\prod_c\prod_{i\in S_c}x_{c,i},\qquad
+ b_S=\prod_c\prod_{i\in S_c}y_{c,i}.
+\]
+The $a$'s commute among themselves, as do the $b$'s. Moreover
+\[
+ [a_Sa_T^{-1},b_T]=-\sum_c|T_c\setminus S_c|\,c
+ \quad\text{in }C,
+\]
+which vanishes precisely when $S=T$. The number of pairs is
+\begin{equation}\label{eq:choices}
+ \prod_c\binom{n_c}{m'_c}\gg_h\prod_c(1+d_c)^{m_c}.
+\end{equation}
+Indeed, a discarded positive multiplicity costs at most a bounded
+factor since then $d_c<K h$. Otherwise for $m_c>0$ use
+$\binom{n_c}{m_c}\ge(n_c/m_c)^{m_c}$.
+This argument did not require $C$ to be primary.
+
+\section{A density transfer without splitting}\label{s:flat}
+There is no assumption that the pairs lift from a standard split
+Heisenberg group. Even central powers of the selected elements can
+have arbitrarily large order. The following argument handles all
+such relations at once.
+
+\begin{lem}\label{l:boxes}
+Let $A$ be a finite abelian group and $D\subseteq A\setminus\{0\}$
+have size at most $h$. There is a coloring $F$ of $A$ with
+$h^{O(1)}$ colors (with a constant allowance for $h=1$) such that
+\[
+ F(a)=F(a'),\ F(b)=F(b'),\ F(c)=F(c')
+ \quad\Longrightarrow\quad
+ (a-a')+(b-b')+(c-c')\notin D .
+\]
+\end{lem}
+\begin{proof}
+By orthogonality some character $\psi$ of $A$ has
+$\sum_{x\in D}\Re\psi(x)\le0$. At most $2|D|/3$ points have
+$\Re\psi(x)>1/2$. Iterate on these points until none remain.
+Thus $k$ characters suffice whenever $2^kh<3^k$.
+Partition the circle into a fixed number $Q$ of pieces of chordal
+diameter strictly less than $1/6$ (for instance $Q=40$ equal arcs).
+Record the pieces of all $k$ values. Each of the three ratios
+for a given character has distance less than $1/6$ from $1$;
+their product is within $1/2$ of $1$ and has real part greater than
+$1/2$. No point of $D$ survives.
+\end{proof}
+
+\begin{lem}\label{l:trans}
+Suppose $a_i,b_i\in N$ for $i\in I$, the $a$'s commute pairwise,
+the $b$'s commute pairwise, and $[a_i a_j^{-1},b_j]\ne1$ for $i\ne j$.
+Then $\rho(N)\ge |I|/(h Q^{3k})$ with $Q,k$ as above.
+\end{lem}
+\begin{proof}
+Let $X=\langle a_i\rangle$, $Y=\langle b_i\rangle$ and
+$H=XYC\le N$. Choose $Y_0\subseteq Y$ representing the right cosets
+$Xy$ for $y\in Y$. We have $|H|\le |X||Y_0|h$.
+The set of products $XY$ has a flattened abelian law:
+\[
+ A=(X\times Y)/\{(x,y):xy=1\},\qquad \phi(x,y)=(x,y)\bmod\ker .
+\]
+Here and below the denominator is the subgroup displayed explicitly;
+ordinary multiplication need not be a homomorphism.
+Indeed $xy=x'y'$ iff $x'^{-1}x=y'y^{-1}$, precisely equality of
+the images in $A$, using internal commutativity. Hence each nonidentity
+element of $C$ in $XY$ specifies a unique nonzero target in $A$.
+Color to avoid all these targets by Lemma~\ref{l:boxes}.
+
+Keep a largest color class separately for $\phi(x,1)$, $x\in X$,
+for $\phi(1,y)$, $y\in Y_0$, and for $\phi(a_i,b_i)$, $i\in I$.
+Use the retained $x,y$ and the third elements $z_i=b_i a_i$.
+A TPP collision implies
+\[
+ xx'^{-1}yy'^{-1}=b_j a_j a_i^{-1} b_i^{-1}.
+\]
+The sum of the three color differences is
+$\phi(xx'^{-1}a_i a_j^{-1},yy'^{-1}b_i b_j^{-1})$.
+Multiplying its two arguments in $N$ gives exactly
+$[a_i a_j^{-1},b_j]$: move $a_i a_j^{-1}$ to the far left
+within $X$ before using the collision. This commutator belongs to
+$C$, so it must be trivial by the coloring. Thus $i=j$, and the
+transversal property gives $y=y'$ and $x=x'$. The triple in $H$
+has product at least $|X||Y_0||I|/Q^{3k}$. Pad from $H$ to $N$
+as in \eqref{eq:reduce}.
+\end{proof}
+
+Combining \eqref{eq:choices} and Lemma~\ref{l:trans} gives
+$\rho(N)\gg_h\vol_C(d)$. With \eqref{eq:upper},
+\eqref{eq:reduce} and Lemma~\ref{l:scale} this proves
+Theorem~\ref{t:main}. In particular even for nonprimary $C$,
+no loss of a growing factor arises from having to split a central
+extension in this lower construction.
+
+\section{What is visible without the column labels?}\label{s:quantiles}
+
+For an integer $i$ between $1$ and $|C|$ let $P_i$ be the least
+degree threshold $D$ such that
+\[
+ \frac{1}{|G|}\sum_{\chi(1)\le D}\chi(1)^2>\frac{i-1}{|C|}.
+\]
+List the $d(\lambda)$ in increasing order with multiplicities as
+$d_1,\ldots,d_h$. For all $i$,
+\begin{equation}\label{eq:quant}
+ d_i\le P_i\le a d_i .
+\end{equation}
+Indeed each central character has mass exactly $1/h$, by inducing
+it from $C$ and comparing multiplicities with degrees. All its degrees
+are in the interval of Lemma~\ref{l:scale}.
+
+\begin{cor}\label{c:elem}
+For $C\cong\F_p^s$ and $|G'|\le B$,
+\[
+ \rho(G)\asymp_B
+ \prod_{j=1}^s(1+\log P_{p^{j-1}+1})^{p-1}.
+\]
+For cyclic $C$ of prime power order the degree multiset together with
+$|C|$ likewise determines $\rho(G)$ up to constants depending only on $B$.
+\end{cor}
+\begin{proof}
+Greedily choose an ordered basis $\lambda_1,\ldots,\lambda_s$ of
+$\widehat C$, taking the least $d(\lambda)$ outside the previous span.
+Put $l_j=\log d(\lambda_j)$. At least one of the first $p^{j-1}+1$
+characters in the sorted list is outside the previous span, and
+all $p^j$ elements in the enlarged span have log-degree at most $j l_j$:
+intersect the radicals of the first $j$ characters. Thus
+$l_j\le \log d_{p^{j-1}+1}\le j l_j$.
+
+Let $e_i$ be a dual basis of $C$. For $c\ne0$, if the first nonzero
+coordinate of $c$ is at $i$, then $\min_{\lambda(c)\ne1}\log d(\lambda)=l_i$:
+all earlier basis characters kill $c$, and $\lambda_i$ detects it.
+The sequence with $p-1$ copies of every $e_i$ is zero-sum-free.
+Conversely a zero-sum-free sequence has at most $(s-i+1)(p-1)$ entries
+in $\langle e_i,\ldots,e_s\rangle$. This is the elementary abelian
+zero-sum bound: in the group algebra over $\F_p$ a product of more
+than $(s-i+1)(p-1)$ augmentation differences vanishes by truncation
+in those variables, whereas for a zero-sum-free sequence its identity
+coefficient is $\pm1$. Summing by parts with the increasing prices
+$\log(1+l_i)$ proves optimality. Apply \eqref{eq:quant} and
+Theorem~\ref{t:main}.
+
+For cyclic $C$ of order $p^s$, a label of order $p^j$ is first detected
+by a character of order $p^{s-j+1}$. Radicals are nested, so its
+minimum detecting degree in $N$ is $d_{p^{s-j}+1}$. Use \eqref{eq:quant}
+and the same maximum over $\zsf(C)$; no formula assuming that a
+maximum-length sequence optimizes unequal prices is needed.
+\end{proof}
+
+A useful specialization is a two-scale family: if a subgroup $U\le C$
+contains exactly the labels of growing cost together with zero,
+the growing costs are all $\asymp r$, and others are $O(1)$,
+then
+\begin{equation}\label{eq:two}
+ \rho(G)\asymp_B r^{D(U)},\qquad
+ D(\textstyle\prod_i\cyc{p^{a_i}})=\sum_i(p^{a_i}-1)
+\end{equation}
+for a fixed $p$-group $C$ and uniform scale constants (absorbed into
+the implied constants). Restrict a zero-sum-free sequence to $U$
+for the upper bound; take $p^{a_i}-1$ copies of the corresponding
+cyclic generators for the lower bound. Maximality follows as above
+using truncation at $p^{a_i}$.
+
+\section{Swapping two spectral bands}
+We prove Theorem~\ref{t:gap}. Throughout this section use base-$p$
+logarithms for dimensions. Write
+\[
+ C_0=\langle e\rangle\oplus\langle f\rangle
+   \cong \cyc{p^2}\times\cyc p.
+\]
+For a biadditive map $\beta:U\times U\to C_0$ and a central
+abelian group $Z\supseteq C_0$ let
+\[
+ E_Z(\beta)=U\times U\times Z,\qquad
+ (x,y,z)(x',y',z')=(x+x',y+y',z+z'+\beta(x,y')).
+\]
+We use direct orthogonal sums of the following blocks:
+\begin{itemize}
+\item An $e$-pair has $U=\cyc{p^2}$ and $\beta(x,y)=xy e$.
+Likewise a $pe$-pair or $f$-pair has $U=\F_p$ with that label.
+\item A pencil of width $r\ge2$ has $U=\F_p^r$ and
+$\beta(x,y)=(x^\top y)pe+(x^\top T y) f$, where
+$\alpha I+\gamma T$ is invertible for every nonzero
+$(\alpha,\gamma)\in\F_p^2$. For instance take multiplication by an
+element of $\F_{p^r}\setminus\F_p$.
+\end{itemize}
+Each block has zero common left and right radicals. Fix $s\ge1$,
+$m=r+s$, and use the following lists:
+\begin{align*}
+ A_{r,s}&:\quad m\ e\text{-pairs},\quad s\ f\text{-pairs};\\
+ B_{r,s}&:\quad s\ e\text{-pairs},\quad r\ pe\text{-pairs},\quad
+ s\ f\text{-pairs},\quad\text{one pencil of width }r.
+\end{align*}
+Both give $|U|=p^{2r+3s}$; the centre is precisely $Z$ and the
+derived group is $C_0$, since the commutator is
+$\beta(x,y')-\beta(x',y)$. For the moment suppress $Z$.
+
+Index a character of $C_0$ by $(u,v)\in\Z/p^2\times\F_p$
+using the usual primitive roots of orders $p^2$ on $e$ and $p$ on $f$.
+The log-degree is the logarithm of the image size of
+$x\mapsto(y\mapsto\lambda(\beta(x,y)))$: the alternating pairing
+has index the square of that size. An $e$-pair contributes $2,1,0$
+according as $u$ is a unit, a nonzero multiple of $p$, or zero.
+The $pe$-pairs and $f$-pairs contribute $1$ when the corresponding
+character is nontrivial, and the pencil contributes $r$ iff
+$(u\bmod p,v)\ne(0,0)$. Thus the following are \emph{all} the bands,
+with counts of characters of $C_0$, not of the whole group:
+\[
+\begin{array}{cc|r|cc}
+ u&v&\#& A_{r,s}&B_{r,s}\\\hline
+ 0&0&1&0&0\\
+ 0&\ne0&p-1&s&m\\
+ p\alpha\ne0&0&p-1&m&s\\
+ p\alpha\ne0&\ne0&(p-1)^2&m+s&m+s\\
+ p\nmid u&0&p(p-1)&2m&2m\\
+ p\nmid u&\ne0&p(p-1)^2&2m+s&2m+s
+\end{array}
+\]
+Only two equally populated bands have switched. In particular the
+degree multisets are identical: each character of $Z$ extending
+a row character contributes $|U|^2/d^2$ irreducibles of degree $d$.
+
+With $Z=C_0$ and $s=1$ this already gives a complex group algebra
+example. The common kernel in $C_0$ of all bounded-degree characters
+is $\langle e\rangle$ in $A$ but $\langle pe,f\rangle$ in $B$.
+On all its nonidentity elements $\log_p\Delta\asymp r$; elsewhere
+the detecting cost is bounded. By \eqref{eq:two} the respective
+growth exponents are $p^2-1$ and $2(p-1)$.
+
+\section{An isomorphism away from the group prime}\label{s:cross}
+To retain the gap and match rational data we make two changes.
+First take
+\[
+ Z=\langle E\rangle\oplus\langle F\rangle\cong
+ \cyc{p^3}\times\cyc{p^2},\qquad e=pE,\quad f=pF.
+\]
+This gives each character of $C_0$ exactly $p^2$ extensions,
+of order $p^3$ when $u$ is a unit and $p^2$ when $p\mid u$ and
+$(u,v)\ne(0,0)$. The trivial character extends to characters of
+order at most $p$. Second, use the groups for this $Z$ in
+\[
+ G_r=A_{r,1}\times B_{r,r},\qquad
+ H_r=B_{r,1}\times A_{r,r}.
+\]
+Both have order $p^{14r+16}$, centre $Z^2$ and derived group $C_0^2$.
+For $A_{r,s}$ we have $U=(\cyc{p^2})^{r+s}\times(\cyc p)^s$,
+and for $B_{r,s}$, $U=(\cyc{p^2})^s\times(\cyc p)^{2r+s}$.
+The products of the two $U$'s therefore agree in type on the two
+sides. This matches both the quotients by the centre and the
+abelianizations: they are the square of the product of the $U$'s,
+respectively that square times $(Z/C_0)^2$.
+
+In either second factor ($s=r$) every nonzero label in $C_0$
+has log-detection of order $r$. Thus for the products the two
+high-cost subgroups are $\langle e\rangle\times C_0$ and
+$\langle pe,f\rangle\times C_0$. The same exponent difference
+$(p-1)^2$ follows from \eqref{eq:two}. It remains to check the
+assertion about algebras, which does not follow just from counting
+degrees over $\C$.
+
+Put $R=\Z[1/p]$ and $R_i=R[\zeta_{p^i}]$, $R_0=R$.
+For a character $\lambda$ of the full centre of one product group
+we may use the presentation $E_{Z^2}(\beta)$ with $U$ the product
+of the two axes. Set
+\[
+ Y_\lambda=\{y:\lambda(\beta(U,y))=1\},\qquad
+ d=[U:Y_\lambda].
+\]
+The two radical indices agree by duality for finite abelian groups.
+For completeness we give models of the irreducibles over $\lambda$.
+On the normal subgroup $D=U\times Y_\lambda\times Z^2$ take
+\[
+ (x,y,z)\longmapsto \xi(x)\eta(y)\lambda(z)
+\]
+for $\xi,\eta$ arbitrary characters of $U,Y_\lambda$. This is
+multiplicative by construction. Its conjugate by $(0,t,0)$ changes
+$\xi$ by $x\mapsto\lambda(\pm\beta(x,t))$, so the inertia group is
+exactly $D$. Induction gives an irreducible of degree $d$ (the
+restriction is the sum of $d$ distinct conjugates, so the norm is
+one by reciprocity). These exhaust the irreducibles over $\lambda$,
+since the number up to conjugation is $|U||Y_\lambda|/d=|U|^2/d^2$.
+The induced matrices in a coset basis are monomial with root-of-unity
+entries.
+
+For a nonlinear irreducible, $\lambda$ has order $p^i$ with
+$i=2$ or $3$. Since $U$ has exponent dividing $p^2$, the matrices
+are defined over $R_i$, and the trace field contains $\Q(\zeta_{p^i})$
+by scalar central values. Consequently its Galois orbit has size
+$\varphi(p^i)$ and these matrices are a model over its character
+field with no division algebra obstruction, also for $p=2$.
+For linear characters the analogous statement uses their ordinary
+order, determined in aggregate by the abelianization.
+
+For the two products, the table shows identical multiplicities of
+nonlinear irreducibles by degree and by order of the full central
+character: order $p^3$ occurs precisely when at least one $u$ is
+a unit, and otherwise the nonlinear case has order $p^2$.
+Indeed in each factor we matched degrees with this unit flag even
+before taking the product. Linear character orders agree by the
+preceding group calculation.
+
+Choose one model $\pi$ per Galois orbit. The representation map for
+either product $P$ gives
+\[
+ R[P]\ \longrightarrow\
+ \prod_{[\pi]}\operatorname{Mat}_{d_\pi}(R_{i_\pi}).
+\]
+This is an isomorphism. To see integrality as well as bijectivity,
+extend a tuple of matrices to all complex irreducibles by taking
+entrywise Galois conjugates, choosing the conjugate models accordingly.
+The inverse complex Fourier formula gives coefficient at $g$ equal to
+\[
+ |P|^{-1}\sum_\pi d_\pi\operatorname{tr}\big(\pi(g^{-1})M_\pi\big),
+\]
+where this sum is over \emph{all} the models. Before division it is
+a Galois-invariant algebraic element of $R_3$, hence belongs to $R$
+(clear powers of $p$ and use rational algebraic integrality).
+Also $|P|$ is a unit of $R$. This proves surjectivity; injectivity
+follows from complex Fourier inversion. Inversion acts by conjugate
+transpose because the chosen matrices are unitary. Matching the factors,
+taking the trivial representations to each other, proves the claimed
+isomorphism with involution and augmentation. This proves
+Theorem~\ref{t:gap}.
+
+\section{Verification and scope}
+The Lean 4 target \texttt{CharacterProfile} formalizes the finite
+two-sided theorem with the probe scales, and their comparison
+with the distinct-row counts of scalar commutator pairings.
+In detail:
+\begin{itemize}
+\item \texttt{Pairing.pressures}, \texttt{Pairing.shadowLower} and
+\texttt{Pairing.shadowUpper} give the minimal schedules and the
+bounds $2^{d_c}\le \min_{\lambda(c)\ne1}[N:R_\lambda]\le h^{d_c}$
+in row-count form.
+\item \texttt{generalUpper} proves the estimate for every indexed
+TPP triple, via \texttt{palette}, \texttt{product\_bound} and
+\texttt{Pairing.coordinate}. It uses a looser constant by bounding
+each multiplicity separately.
+\item \texttt{generalLower} gives a TPP witness for every zero-sum-free
+vector with explicit finite losses. The proof includes
+\texttt{Pairing.realize}, \texttt{Pairing.orthogonal},
+\texttt{selected}, \texttt{Flat.transfer}, and coset padding.
+The fixed finite alphabet is given by \texttt{cover} using compactness.
+\end{itemize}
+The character-theoretic interpretation, quantiles, group constructions
+and algebra isomorphisms are paper arguments, not claimed as
+Lean proofs. The independent script \texttt{tools/check\_characters.py}
+checks the spectral table from the block matrices using modular pivots
+and checks multiplicities for $p=2,3,5,7$ and $2\le r\le7$.
+It verifies the two first-factor zero-free lengths by exhaustive
+sum-set recursion for $p=2,3$. These are finite checks, not a search
+over TPP triples.
+
+The restriction on $C$ matters for the upper bound: the argument
+requires one group algebra in which all the augmentation differences
+are nilpotent. Nor do we assert a bound for the gap when
+$|G'|$ is unrestricted. It would be interesting to characterize
+the finite abelian $p$-groups $C$ for which the degree multiset and
+the type of $C$ suffice up to a constant, between
+Corollary~\ref{c:elem} and the obstruction in Section~\ref{s:cross}.
+
+\begin{thebibliography}{9}
+\bibitem{CU}
+H.~Cohn and C.~Umans, A group-theoretic approach to fast matrix
+multiplication (2003), \href{https://arxiv.org/abs/math/0307321}{arXiv:math/0307321}.
+\bibitem{N}
+P.~M.~Neumann, A note on the triple product property for subsets of
+finite groups, LMS J. Comput. Math. \textbf{14} (2011), 232--237,
+\href{https://doi.org/10.1112/S1461157010000288}{doi:10.1112/S1461157010000288}.
+\bibitem{MV}
+AxelHu, with Dot, Matching vectors and the triple product property (2026),
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/matching-tpp}{companion preprint}.
+\bibitem{PD}
+AxelHu, with Dot, Prices on zero-sum-free sequences and finite differences (2026),
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/price-digits}{companion preprint}.
+\end{thebibliography}
+\end{document}
