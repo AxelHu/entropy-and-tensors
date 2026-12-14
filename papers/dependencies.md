@@ -93,3 +93,9 @@ formalization.
   The module pencil bound and the trilinear cyclic expansion are proved
   directly. [Eberhard's Lemma 2.8](https://arxiv.org/abs/2108.01580)
   is used only for an optional individual denominator refinement.
+- [28](layer-criterion/) proves the scalar-layer criterion directly.
+  The three ring classifications have no dependency on [27](bias-compression/):
+  its group lemmas are imported only by a second, explicit three-slot
+  construction. The [Chase](https://msp.org/pjm/1962/12-3/pjm-v12-n3-p07-s.pdf)
+  argument is proved within the development. The local Gill–Lafon
+  classification is used only to identify the middle class by name.
