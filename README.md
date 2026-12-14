@@ -674,6 +674,29 @@ The high-girth construction, real and weighted extensions, general
 transfer and multilinear application are manuscript arguments. Run
 `python3 tools/check_cyclic_covers.py` for supplementary checks.
 
+## Slice rank under field extension: sharp descent and imperfect-field counterexamples
+
+[Paper (PDF)](papers/slice-descent/paper.pdf) · [LaTeX](papers/slice-descent/paper.tex) · [Lean](SliceDescent.lean) · [Finite checks](tools/check_slice_descent.py)
+
+Over one fixed field F₂(t₁,t₂,…) there are trilinear forms of slice rank
+8^m whose slice rank over the algebraic closure is at most 3·(27/4)^m.
+This disproves the unrestricted forms of
+[Adiprasito–Kazhdan–Ziegler, Conjectures 1.7 and 1.16](https://arxiv.org/abs/2102.03659).
+The paper gives examples in **every** positive characteristic, including
+counterexamples to linear bounds for cubic strength by Birch rank for p > 3.
+The perfect-field results are not contradicted.
+
+In any fixed order d ≥ 3 a finite linear descent bound holds precisely in
+characteristic zero or at finite p-rank. The sharp constant at p-rank r,
+1 ≤ r ≤ d−1, is r!·(d/(r+1))^r. We give exact cover programs for all finite
+purely inseparable extensions and a sharp bound for each simple extension
+degree, attained over every cyclic Galois extension.
+
+Lean proves the simple-extension bound, its cyclic sharpness, and the
+unbounded ratio over the single characteristic-two field. The general
+prime, fixed-field classification, geometric and polynomial consequences,
+multidimensional coupling and product identities are manuscript proofs.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -681,7 +704,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP PriceDigits CharacterProfile SpectralFlags CatalyticCodes ReplicaBounds PolarSigns FourCopies WireMoments DyadicLift GroupCompression CyclicCovers
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP PriceDigits CharacterProfile SpectralFlags CatalyticCodes ReplicaBounds PolarSigns FourCopies WireMoments DyadicLift GroupCompression CyclicCovers SliceDescent
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -707,6 +730,7 @@ lake env leanchecker -v WireMoments
 lake env leanchecker -v DyadicLift
 lake env leanchecker -v GroupCompression
 lake env leanchecker -v CyclicCovers
+lake env leanchecker -v SliceDescent
 ```
 
 The formalized statements were checked with at most the standard axioms

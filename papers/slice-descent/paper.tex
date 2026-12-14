@@ -1,0 +1,809 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Slice rank under field extension: sharp descent and imperfect-field counterexamples},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\K}{\overline K}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SR}{\operatorname{sr}}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\Br}{\operatorname{Brk}}
+\newcommand{\PR}{\operatorname{pr}}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cN}{C_{d,N}}
+\newcommand{\al}{\alpha}
+\newcommand{\x}{\mathbf x}
+\newcommand{\q}{\mathbf q}
+\newcommand{\aA}{\mathbf a}
+\newcommand{\bB}{\mathbf b}
+\newcommand{\ol}{\overline}
+\newcommand{\kth}{\kappa}
+\title{\vspace{-11mm}Slice rank under field extension:\\sharp descent and imperfect-field counterexamples}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each prime $p$ there is a single field $K$ of characteristic $p$
+over which the ratio of slice rank to slice rank over $\K$ is
+unbounded already for trilinear forms. Thus the unrestricted
+partition-rank stability conjecture of Adiprasito--Kazhdan--Ziegler
+fails. Even for $p>3$ there is no linear bound for the strength of
+cubics by geometric strength, border strength or Birch rank.
+The examples are product forms on fields with many independent
+$p$th roots.
+
+We determine exactly which ground fields admit a linear bound for
+slice rank in a fixed order $d\ge3$: in positive characteristic the
+criterion is $[K:K^p]<\infty$. We give the optimal constant for each
+imperfect field as a continuous packing problem; at $p$-rank $r$
+between $1$ and $d-1$ it is $r!(d/(r+1))^r$. For every finite
+purely inseparable extension we obtain an exact finite linear program.
+For a simple extension of degree $N$ the sharp universal constant is
+$2N(dL-N+1)/(dL(L+1))$, $L=\lfloor 2(N-1)/d\rfloor+1$;
+it is attained over each cyclic Galois extension. This last assertion
+and the fixed-field counterexample in characteristic two have Lean
+proofs.
+\end{abstract}
+
+\section{Results}
+
+All vector spaces in the rank problems are finite-dimensional.
+For a $d$-linear form $T$ on $V_1\times\cdots\times V_d$ over $K$,
+write
+\begin{equation}\label{e:box}
+ \SR_K(T)=\min\left\{\sum_i\cod_{V_i}U_i:
+             U_i\le V_i,\ T|_{U_1\times\cdots\times U_d}=0\right\}.
+\end{equation}
+This is ordinary slice rank. Indeed a sum of slices vanishes on the
+kernels of the distinguished linear forms, intersected in each
+slot. Conversely, in bases extending bases of the $U_i$, each
+nonzero coefficient uses some complementary coordinate; group
+the coefficients by one such coordinate. Padding input spaces with
+ignored coordinates has no effect, by restriction and extension of
+zero boxes. We assume $d\ge2$.
+
+For a field extension $F/K$ put
+\[
+ \D_d(F/K)=\sup_{T\ne0}\frac{\SR_K(T)}{\SR_F(T_F)},
+ \qquad \D_d(K)=\D_d(\K/K),
+\]
+where $T_F$ denotes scalar extension, and the formats in the supremum
+are arbitrary. The same constant $\D_d(K)$ works for \emph{all}
+extensions of $K$: existence of a zero box with prescribed dimensions
+is a finite polynomial feasibility condition over $K$ (choose pivot
+minors, inverting their determinants), hence descends to $\K$ from
+any extension by the Nullstellensatz.
+
+\begin{thm}[Failure of unrestricted stability]\label{t:negative}
+If $K$ has characteristic $p>0$ and $[K:K^p]=\infty$, then for
+each $d\ge3$ and $r\ge1$ there is a $d$-linear form on $d$ copies
+of $K^{p^r}$ such that
+\[
+ \SR_K(T)=p^r,\qquad
+ \SR_{\K}(T_{\K})\le d\left(
+       \inf_{0<x\le1}\frac{1+x+\cdots+x^{p-1}}{x^{(p-1)/d}}
+                     \right)^r.
+\]
+The base inside parentheses is strictly less than $p$. In particular
+$\D_3(\F_p(t_1,t_2,\ldots))=\infty$ for each prime $p$.
+\end{thm}
+
+For order three, slice and partition rank coincide. The counterexample
+and implications for several conjectures are self-contained in
+Section~\ref{s:neg}; no sharp constants are needed for them.
+
+\begin{thm}[One generator]\label{t:simple}
+For every simple extension $F/K$ of finite degree $N$,
+\begin{equation}\label{e:cost}
+ \D_d(F/K)\le \cN:=\frac{2N(dL-N+1)}{dL(L+1)},
+ \qquad L=\left\lfloor\frac{2(N-1)}d\right\rfloor+1.
+\end{equation}
+There is equality if $F/K$ is cyclic Galois or purely inseparable.
+In both cases the supremum is attained. In particular $\cN$ is
+best possible even on restricting to finite fields of any fixed
+characteristic.
+\end{thm}
+
+For example $C_{3,2}=4/3$ and $C_{3,3s}=(3s+1)/(2s+1)$. As
+$N$ tends to infinity the limit is $d/2$, the bound of Derksen for
+perfect fields \cite{Der}. We do not claim equality for every
+simple extension. The constant is also the sharp covering ratio
+for part-preserving cyclic group actions on multipartite hypergraphs
+\cite{CC}. There is a reason for this coincidence: leading
+coefficients give a fractional cover; a twisted trace makes cyclic
+translates into terms in a scalar extension.
+
+\begin{thm}[Fixed ground field]\label{t:fixed}
+For $d\ge3$, $\D_d(K)$ is finite if and only if $K$ is of
+characteristic zero or $[K:K^p]<\infty$ in characteristic $p$.
+For perfect fields $\D_d(K)\le d/2$, with equality for finite
+fields. For imperfect fields of finite $p$-rank
+$r=\log_p[K:K^p]$, $\D_d(K)$ depends only on $d,r$. It equals the
+reciprocal of the packing mass in \eqref{e:packing} below. In particular
+\begin{equation}\label{e:fixed}
+ \D_d(K)=r!\left(\frac{d}{r+1}\right)^r
+                       \quad(1\le r\le d-1).
+\end{equation}
+\end{thm}
+
+For trilinear forms the sharp constants at $p$-ranks one and two
+are thus $3/2$ and $2$. Order two always has constant one.
+The proofs of the upper bounds also apply to simultaneous zero
+boxes of any collection of forms on the same spaces, with the
+cost counted only once: just extract leading coefficients for
+each equation separately.
+
+
+\section{The obstruction and what it disproves}\label{s:neg}
+
+A useful starting point is the degree-$p$ example of Barez
+\cite[Proposition~9.1]{Barez}: over an imperfect field, a product
+form on a field with one $p$th root has full ground-field support
+functionals, but its square shows a loss. We use many
+\emph{independent} roots instead of powers of one fixed tensor.
+The distinction matters. We compare ordinary, not asymptotic,
+slice ranks.
+
+\begin{lem}\label{l:field}
+Let $D/K$ be a field of degree $N$ and let $\lambda:D\to K$
+be a nonzero linear functional. Then
+$\mu_D(x_1,\ldots,x_d)=\lambda(\prod_i x_i)$ has slice rank $N$.
+\end{lem}
+\begin{proof}
+In a zero box, a zero space costs $N$ by itself. Otherwise fix
+nonzero elements in all but two slots. The resulting pairing is
+perfect, since multiplication by any nonzero field element is
+surjective. Hence the two remaining spaces have codimension sum at
+least $N$. One zero slot suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:negative}]
+Choose $t_1,\ldots,t_r$ successively outside the field generated by
+$K^p$ and the preceding choices. Each step has degree $p$: a
+$p$th root over a field has degree one or $p$. By Frobenius,
+\[
+ D=K(\al_1,\ldots,\al_r),\qquad \al_i^p=t_i
+\]
+has degree $p^r$ over $K$. Take $T=\mu_D$, of full slice rank by
+Lemma~\ref{l:field}. Over $\K$ the algebra becomes
+\[
+ \K\otimes_K D \simeq
+ \K[u_1,\ldots,u_r]/(u_1^p,\ldots,u_r^p),
+ \qquad u_i=1\otimes\al_i-\al_i\otimes 1;
+\]
+generation and dimension suffice. Restrict each slot to the span
+of monomials of degree strictly greater than $r(p-1)/d$.
+Every product of $d$ such monomials vanishes. For $0<x\le1$ the
+codimension in one slot is bounded by
+\[
+ \#\{a\in\{0,\ldots,p-1\}^r:|a|\le r(p-1)/d\}
+ \ \le\ x^{-r(p-1)/d}(1+x+\cdots+x^{p-1})^r,
+ \qquad |a|=\sum_j a_j .
+\]
+The logarithmic derivative of the base at $x=1$ is
+$(p-1)(1/2-1/d)>0$. A choice just below one gives the strict gap.
+In the rational function example, independence is immediate by
+clearing denominators and grouping monomials by their exponents
+modulo $p$.
+\end{proof}
+
+\paragraph{Explicit binary certificate.}
+With $p=2$, $d=3$, $r=3m$, take the constant coefficient in
+the power basis of $D$. The array in subset coordinates is
+\[
+ T(A,B,C)=
+ \begin{cases}
+  \prod_{i\in A\cup B}t_i,& C=A\mathbin{\triangle}B,\\
+  0,&\text{otherwise}.
+ \end{cases}
+\]
+The choice $x=1/2$ gives
+$\SR_K(T)=8^m$ but $4^m\SR_{\K}(T_{\K})\le 3\cdot27^m$.
+There is no passage from an asymptotic invariant to ordinary rank in
+this argument. Over $\K$, after diagonal rescaling by square roots,
+the support indicator is a product of $3m$ even-parity indicators
+$1+a_i+b_i+c_i$ on bits, another way to see the low-degree cover.
+
+\subsection{Consequences in order three}
+
+A partition term is a product of two multilinear forms on complementary
+nonempty sets of variables. In order three one set is a singleton,
+so $\PR=\SR$. Further, consider $f=T(x,y,z)$ as a single homogeneous
+cubic in the concatenated variables. Its strength is the minimum
+number of products of positive-degree forms needed to write $f$.
+Over every ground field, as polynomial identities,
+\begin{equation}\label{e:str}
+ \str_K(f)\le\SR_K(T)\le 3\str_K(f).
+\end{equation}
+Indeed the tridegree $(1,1,1)$ component of a linear times a
+quadratic form gives at most three slices, and each slice gives
+one product. Even allowing products of two inhomogeneous
+polynomials of degrees below three, the right inequality still
+holds with factor six, by taking the two possible degree pairs.
+
+Both border strength (over the geometric closure) and geometric
+strength are at most $\SR_{\K}(T_{\K})$. The Birch rank, the
+codimension of $\{\nabla f=0\}$ over $\K$, is at most twice this
+quantity: the common zero set of both factors of every summand is
+contained in the singular locus, is nonempty, and has codimension
+at most the number of equations. Likewise the geometric rank of
+$T$, the codimension of $\{(y,z):T(-,y,z)=0\}$ over $\K$, is
+at most $\SR_{\K}(T_{\K})$: on the last two spaces of a zero box
+it suffices to impose as many equations as the codimension of
+the first space. These statements concern geometric dimensions,
+not the dimensions of the closures of the sets of $K$-points.
+
+\begin{cor}\label{c:counter}
+Over one fixed $\F_p(t_1,t_2,\ldots)$, trilinear partition rank
+is not bounded by a constant times geometric partition rank, nor
+by a constant times geometric rank. Strength of cubics is not
+bounded by a constant times geometric strength, border strength or
+Birch rank. These failures include any fixed prime $p>3$.
+\end{cor}
+
+Here is the precise scope with respect to statements in the
+literature. The qualifiers on the fields are important.
+\begin{itemize}
+\item This gives negative answers to Conjectures~1.7 and 1.16 of
+Adiprasito--Kazhdan--Ziegler \cite{AKZ} in their unrestricted
+formulations: for 1.16 take the one-dimensional space $KT$ and
+use \eqref{e:box}. It also disproves the unrestricted reading of
+their Theorem~1.9 and the all-fields subspace bound in
+Chen--Ye \cite[Theorem~5.11]{CY}. The subtlety is that Derksen
+\cite[\S1.2]{Der} imposes a standing perfect-field assumption.
+In \cite{CY} compare Proposition~5.4 and the use of (22) in
+the proof of Theorem~5.11. The matrix-subspace case and
+perfect-field estimates are not contradicted.
+\item Taking $p>3$ gives negative answers to Lampert--Ziegler
+\cite[Conjecture~1.6]{LZ}, Baily--Lampert
+\cite[Conjecture~1.3]{BL}, and the corresponding all-fields
+formulations in Chen--Ye \cite[Conjectures~1.3, 1.4, 1.7]{CYG}.
+Taking just the first $r$ indeterminates in each example already
+precludes a bound uniform over finitely generated fields.
+There is no contradiction with a bound depending on finite absolute
+transcendence degree, such as \cite[Theorem~1.4]{BL}, or with
+the perfect-field or finite-field results in \cite{CYG,CYF}.
+\item Both proposed linear bounds in Bik--Draisma--Lampert--Ziegler
+\cite[Question~1.8]{BDLZ} fail in this generality. For the
+derivative formulation, if a cubic belongs to the algebra generated
+by $m$ linear or quadratic derivatives (even allowing mixtures),
+set all $m$ linear parts to zero. Only even degrees remain, so
+the cubic vanishes there. It lies in the ideal of those linear
+parts and has strength at most $m$. The polynomial bounds of
+\cite{BDLZ} are not challenged.
+\end{itemize}
+
+
+\section{A finite cover problem}
+
+Let $\q=(q_1,\ldots,q_r)$ be a list of positive integers. Put
+$P=P(\q)=\prod_{j=1}^r\{0,\ldots,q_j-1\}$,
+$h=(q_1-1,\ldots,q_r-1)$, and $N=|P|=\prod q_j$. Define
+\begin{equation}\label{e:g}
+ g_d(\q)=
+ \min\left\{\sum_{i=1}^d\sum_{a\in P}w_i(a):
+ w_i\ge0,\quad \sum_i w_i(a_i)\ge1
+ \ \text{if }\sum_i a_i\le h\right\}.
+\end{equation}
+Vector inequalities are coordinatewise. This is the fractional
+cover of a $d$-partite hypergraph on $d$ copies of a box. Importantly,
+the support constraint is a \emph{down-set}, not just the top
+layer. We can take a rational optimizer, values at most one, with
+each $w_i$ decreasing in the weak coordinatewise sense. Indeed
+replace $w_i(a)$ by $\min_{b\le a}w_i(b)$, choosing minimizers
+independently; feasibility follows from the down-set property.
+Equivalently $g_d$ is the largest mass on the allowed tuples
+having mass at most one at each point of each marginal, by finite
+linear programming duality.
+
+\begin{prop}[Leading coefficients]\label{p:upper}
+Suppose $F=K(\al_1,\ldots,\al_r)$ is a tower with successive
+degrees $q_1,\ldots,q_r$. Then
+\[
+ \D_d(F/K)\le N/g_d(\q).
+\]
+\end{prop}
+\begin{proof}
+Order the power monomials $\al^a$, $a\in P$, lexicographically
+with the last generator most significant. They are a basis by the
+tower law. In multiplying polynomials, reduction of an out-of-box
+monomial by a minimal polynomial only produces smaller monomials
+in this order, since its coefficients involve earlier generators.
+Thus if the exponents of the leading terms of several inputs add
+to an element of $P$, the coefficient at their sum in the product
+is the product of the leading coefficients. No other tuple can
+contribute there: the order is translation-invariant and every
+reduction decreases it.
+
+Take a minimizing zero box $U_i\le F\otimes_K V_i$. For $a\in P$
+let $W_i(a)\le V_i$ be the space of coefficients at $a$ of
+elements of $U_i$ supported at indices $\le_{\rm lex}a$. The
+successive quotients of this filtration are those coefficient
+spaces. In particular, with $z_i(a)=\cod_{V_i}W_i(a)$,
+\[
+ \sum_{a\in P} z_i(a)=N\cod_{F\otimes V_i}U_i .
+\]
+Whenever $\sum_i a_i\le h$, take arbitrary lifts of elements of
+the $W_i(a_i)$ and extract the coefficient at $\sum_i a_i$ in the
+vanishing equation for $T_F$. The leading-coefficient rule gives
+$T|_{\prod W_i(a_i)}=0$, even if the coefficient being read is
+zero. Hence $\sum_i z_i(a_i)\ge\SR_K(T)$. Dividing by $\SR_K(T)$
+gives a cover of cost $N\SR_F(T_F)/\SR_K(T)$ as required.
+\end{proof}
+
+We need one family of tensors of full rank. Indices in a level
+coordinate always start at zero.
+
+\begin{lem}[Twisted levels]\label{l:levels}
+Let $B$ be a $K$-space of dimension $b$, and let $n\ge1$.
+For each $d$-tuple $j$ of nonnegative levels with $\sum_i j_i=n-1$,
+choose a $d$-linear form $A_j$ on $B^d$. Suppose that fixing
+nonzero vectors in slots $3,\ldots,d$ of each $A_j$ gives a perfect
+pairing on the first two slots. Then the form on $d$ copies of
+$B^n$ given by
+\begin{equation}\label{e:levels}
+ S(x_1,\ldots,x_d)
+ =\sum_{\sum j_i=n-1} A_j(x_{1,j_1},\ldots,x_{d,j_d})
+\end{equation}
+has slice rank $nb$.
+\end{lem}
+\begin{proof}
+In any zero box take leading coefficients at level $t$, with
+higher levels zero, giving spaces $W_i(t)\le B$ as above. Write
+$z_i(t)=\cod_B W_i(t)$; all these costs sum to the cost of the box.
+For each $j$ on the indicated layer, $A_j$ vanishes on
+$\prod_i W_i(j_i)$: all other tuples in \eqref{e:levels} exceed
+$j$ somewhere. For $i\ge3$ take the first nonzero level $k_i$ of
+$W_i$, or $n$ if none. Set $k=\sum_{i\ge3}k_i$. Already $kb$ is
+paid before those levels. If $k<n$, fix nonzero elements of these
+$W_i(k_i)$ and pair levels $t$ and $n-1-k-t$ of the first two
+slots for $0\le t<n-k$. Their two costs sum to at least $b$ by
+perfection, giving another $(n-k)b$. The opposite bound is trivial.
+\end{proof}
+
+\section{Exact descent for purely inseparable extensions}
+
+\begin{thm}\label{t:pure}
+Let $F/K$ be finite purely inseparable. Choose $\al_i$ successively
+of largest possible degree over $K_{i-1}$, where
+$K_0=K$ and $K_i=K_{i-1}(\al_i)$, stopping at $K_r=F$.
+If $q_i=[K_i:K_{i-1}]$, then
+\[
+ \D_d(F/K)=\frac{\prod_i q_i}{g_d(\q)}.
+\]
+The optimum is attained by a form of type \eqref{e:levels} with
+the same field-product form in every block.
+\end{thm}
+
+The key point is that the algebra need not split over $F$ itself.
+One is free to use an auxiliary finite field extension in designing a
+tensor \emph{over $K$}. We recall the needed property of Pickert
+generators (see \cite{RS}) with a proof.
+
+\begin{lem}\label{l:pick}
+For the above generators in characteristic $p$,
+$\al_i^{q_i}\in K(\al_1^{q_i},\ldots,\al_{i-1}^{q_i})$.
+Consequently there is a finite extension $M/K$ such that, as
+$M$-algebras,
+\begin{equation}\label{e:pick}
+ M\otimes_K F \simeq M[u_1,\ldots,u_r]/(u_1^{q_1},\ldots,u_r^{q_r}).
+\end{equation}
+\end{lem}
+\begin{proof}
+Each $q_i$ is a power of $p$, $F^{q_i}\subseteq K_{i-1}$
+by maximality, and $q_1\ge\cdots\ge q_r$. Put $q=q_i$.
+Starting with $\al_i^q\in K_{i-1}$, suppose by descending induction
+that it belongs to $K_j(\al_{j+1}^q,\ldots,\al_{i-1}^q)$, $1\le j<i$.
+Set $C=K_{j-1}(\al_j^q,\ldots,\al_{i-1}^q)$. Write
+$\al_i^q=\sum_{a=0}^{q-1} c_a\al_j^a$ with $c_a\in C$.
+Raising to $q_j/q$ sends all $c_a$ to $K_{j-1}$ and the left
+side there as well. Independence of the powers
+$\al_j^{a q_j/q}$ over $K_{j-1}$ forces $c_a=0$ for $a>0$,
+proving the induction step.
+
+Write each such relation as a polynomial in the earlier
+$\al_j^{q_i}$ (the algebra generated by finitely many algebraic
+elements in a field is a field). Adjoin to $K$ all required $q_i$th
+roots of the coefficients, obtaining $M$. In $M\otimes_K F$,
+subtract the corresponding polynomial in $1\otimes\al_j$ with
+these rooted coefficients from $1\otimes\al_i$ to obtain $u_i$.
+Frobenius gives $u_i^{q_i}=0$. The triangular substitutions
+generate the algebra, so dimension gives \eqref{e:pick}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:pure}]
+The upper bound is Proposition~\ref{p:upper}. Write $N=[F:K]$,
+$b=[M:K]$, and take nonnegative integral weights $c_i(a)$
+such that $w_i(a)=c_i(a)/n$ optimizes \eqref{e:g}, with
+$c_i(a)\le n$. In \eqref{e:levels} take $B=M$ as a $K$-space,
+and $A_j=\mu_M$ for a fixed nonzero $K$-linear functional.
+Lemma~\ref{l:levels} gives ground rank $nb$.
+
+After scalar extension to $F$, use \eqref{e:pick}. In each slot
+$i$ and level $j$, discard the coefficient of $u^a$ if $j<c_i(a)$.
+This initially defines only a $K$-subspace, but it is an
+$M\otimes_K F$-submodule in each level: the retained exponents
+form an up-set by monotonicity of the weights. In particular it is
+an $F$-space. Its codimension over $F$ is calculated by counting
+discarded coefficients over $M$, multiplying by $b$ and dividing by
+$N$. Every product contributing to \eqref{e:levels} vanishes:
+if its exponents sum to at most $h$ and all factors survive, then
+$n-1=\sum j_i\ge\sum c_i(a_i)\ge n$. The total cost over $F$ is
+$(b/N)ng_d(\q)$, as desired.
+\end{proof}
+
+
+\section{Uniform boxes and a determinant coupling}\label{s:couple}
+
+Here $q_1=\cdots=q_r=q$ and $r<d$. Write $g_d(q^{[r]})$
+for the optimum on this box. We need a higher-dimensional version
+of the two-column rounding law of \cite{CC}.
+
+\begin{lem}\label{l:singlet}
+Let $1\le k\le d$, $m\ge0$, and let $0\le\ell_i\le m$ be
+integers with $\sum_{i=1}^d\ell_i=km$. There is a random
+nonnegative integral $d$-by-$k$ matrix with row sums $\ell_i$ and
+all column sums $m$ such that row $i$ is uniform among all weak
+compositions of $\ell_i$ into $k$ parts.
+\end{lem}
+\begin{proof}
+Take $m$ subsets of $k$ distinct rows with row multiplicities
+$\ell_i$, allowing repeated subsets. To do this, repeatedly take
+the $k$ largest remaining counts and decrement them: at a stage of
+sum $km'$ and maximum at most $m'>0$, at least $k$ counts
+are positive and at most $k$ equal $m'$.
+
+In a matrix of independent real variables $X=(x_{ia})$ form
+the product $P$ of the corresponding $k$-row minors, in increasing
+row order. This nonzero polynomial has the required row and column
+degrees. Write $P=\sum_A f(A) X^A$ and give $A$ probability
+proportional to
+\[
+                      f(A)^2\prod_{i,a} A_{ia}!.
+\]
+To check the marginals, fix a row, call its variables $x_1,\ldots,x_k$,
+and write $P=\sum_u x^u P_u$ in that row. Use the inner product on
+polynomials in the other rows making monomials orthogonal with
+squared norms the products of the factorials of their exponents.
+On these rows put $E_{ab}=\sum_{j}x_{ja}\partial_{jb}$.
+Then $E_{ab}^*=E_{ba}$, by inspection on monomials.
+For $a\ne b$, $(E_{ab}+x_a\partial_b)P=0$ by invariance of the
+minors under column addition. If $u_b>0$ and
+$v=u+e_a-e_b$, comparison of coefficients gives
+\[
+ E_{ab}P_v=-u_b P_u,\qquad E_{ba}P_u=-v_a P_v .
+\]
+Taking inner products gives
+$u_b\|P_u\|^2=v_a\|P_v\|^2$, so
+$(\prod u_a!)\|P_u\|^2=(\prod v_a!)\|P_v\|^2$.
+These are precisely the unnormalized row masses. Unit transfers
+connect all compositions, proving the claim.
+\end{proof}
+
+\begin{prop}\label{p:equal}
+For $1\le r\le d-1$, set $m=q-1$,
+$L=\lfloor (r+1)m/d\rfloor+1$. Then
+\begin{equation}\label{e:uniform}
+ g_d(q^{[r]})=\frac{d\binom{L+r}{r+1}}{dL-rm}.
+\end{equation}
+\end{prop}
+\begin{proof}
+The weights $w_i(a)=(L-|a|)_+/(dL-rm)$ are feasible.
+Since $L-1\le m$, summing by stars and bars gives exactly the
+right side.
+
+Write $(r+1)m=d(L-1)+b$, $0\le b<d$. Apply
+Lemma~\ref{l:singlet} with $k=r+1$, $b$ row sums equal to $L$
+and the rest $L-1$ (if $b>0$ then $L\le m$).
+Permute rows uniformly at random, then forget the last column.
+The resulting tuple is allowed. The largest mass in any one
+marginal is
+\[
+ \rho=\frac{d-b}{d\binom{L-1+r}r}
+          +\frac b{d\binom{L+r}r}
+      =\frac{dL-rm}{d\binom{L+r}{r+1}},
+\]
+attained at zero. Taking expectations in the covering constraint
+gives $1\le\rho\sum_{i,a}w_i(a)$ for every cover, proving equality.
+\end{proof}
+
+In particular $N/g_d(N)=\cN$ for a single coordinate. With
+Proposition~\ref{p:upper} and Theorem~\ref{t:pure} this proves
+the bound and the purely inseparable equality in
+Theorem~\ref{t:simple}.
+
+\section{Cyclic Galois extensions attain the bound}\label{s:cyclic}
+
+Take a cyclic Galois extension $F/K$ of degree $N$ with generator
+$\sigma$ of its Galois group. Use $L$ from \eqref{e:cost} and put
+$n=dL-N+1$. Then $1\le L\le N$ and $n\ge L$ (since
+$dL>2(N-1)$ and $d\ge2$). In \eqref{e:levels} use $B=F$
+and for each tuple of levels use
+\[
+ A_j(y_1,\ldots,y_d)=
+      \Tr_{F/K}\left(\prod_{i=1}^d\sigma^{b_i(j)}y_i\right).
+\]
+For fixed nonzero vectors in the last $d-2$ slots the pairing
+is perfect: the automorphisms are bijective and the trace is not
+identically zero by separability. Thus \emph{every} choice of
+shifts gives ground rank $nN$ by Lemma~\ref{l:levels}.
+
+Over $F$ the split coordinates of $F\otimes_K F$ are
+$x\otimes y\mapsto x\sigma^t(y)$, $t\in\Z/N$. The extended block
+is the sum of products picking coordinates $t+b_i(j)$ in slots $i$,
+one product for each $t$. In every slot at level $u$, discard
+coordinates $0,\ldots,a(u)-1$ where $a(u)=(L-u)_+$. For each
+tuple $j$ one has $\sum a(j_i)\ge dL-(n-1)=N$. Consequently the
+shifts $b_i(j)=-\sum_{k<i}a(j_k)$ work: the discarded intervals
+translated back by these shifts cover the cyclic group, as they
+are consecutive intervals of total length at least $N$.
+This gives a zero box of cost $dL(L+1)/2$. Its ratio to $nN$
+is $1/\cN$, so equality holds. This completes
+Theorem~\ref{t:simple}.
+
+In particular, $\D_d(K)\le d/2$ for every perfect field. Indeed
+a zero box over $\K$ is defined over some finite extension, which
+is simple by separability, and $\cN\le d/2$ since
+$d^2L(L+1)-4N(dL-N+1)=(dL-2N)^2+d^2 L-4N$,
+or more directly
+\[
+ d^2L(L+1)-4N(dL-N+1)
+  =(dL+1-2N)^2+d(d-2)L-1 .
+\]
+For $d\ge3$ this is nonnegative; for $d=2$ the bound is equality
+directly. Finite fields have cyclic extensions of every degree, so
+$\D_d(K)=d/2$ for them by the limit in \eqref{e:cost}.
+
+
+\section{The exact field criterion}\label{s:fixed}
+
+Let $I=[0,1]^r$ and let $\mathcal M$ consist of positive finite
+Borel measures on $I^d$ supported on $\sum_i x_i\le (1,\ldots,1)$
+whose $d$ marginals are each dominated by $r$-dimensional Lebesgue
+measure. Set
+\begin{equation}\label{e:packing}
+ \gamma_{d,r}=\max_{\nu\in\mathcal M}\nu(I^d).
+\end{equation}
+The maximum exists by weak compactness on the compact cube;
+support on a closed set and marginal domination are closed
+conditions (test with nonnegative continuous functions).
+It is at least $d^{-r}$ by taking all slots equal on
+$[0,1/d]^r$, with the unnormalized Lebesgue measure there.
+
+\begin{lem}\label{l:grid}
+For any $\q$ of length $r$ with product $N$,
+\[
+ \frac{g_d(\q)}{N}\ge\gamma_{d,r},\qquad
+ \lim_{q\to\infty}\frac{g_d(q^{[r]})}{q^r}=\gamma_{d,r}.
+\]
+\end{lem}
+\begin{proof}
+Round each coordinate $x_{ij}$ down to $\lfloor q_j x_{ij}\rfloor$.
+No coordinate hits a grid endpoint except on a null set, by the
+marginal condition. Thus for each column the rounded sum is
+strictly less than $q_j$ almost everywhere. Multiplying the
+resulting measure by $N$ gives a feasible finite packing.
+
+Conversely put an optimal finite packing on points
+$(a_{ij}/q)_{ij}$ and divide its mass by $q^r$. Its marginals
+are dominated by the uniform grid probability measures, which
+converge weakly to Lebesgue measure. Any weak limit along a
+subsequence of these bounded packings lies in $\mathcal M$.
+Taking a subsequence realizing the limsup gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:fixed}]
+Only the case of $[K:K^p]=p^r$ with $1\le r<\infty$ remains.
+Choose $t_1,\ldots,t_r$ as in Section~\ref{s:neg}, so
+$K=K^p(t_1,\ldots,t_r)$. For $q=p^e$, iteration gives
+$K=K^q(t_1,\ldots,t_r)$ and $[K:K^q]=q^r$. Consequently
+\[
+ K^{1/q}=K(t_1^{1/q},\ldots,t_r^{1/q})
+\]
+has successive degrees $q,\ldots,q$. Theorem~\ref{t:pure} and
+Lemma~\ref{l:grid} give $\D_d(K)\ge1/\gamma_{d,r}$ by letting
+$e\to\infty$.
+
+For the reverse inequality let a minimizing box over $\K$ be
+defined over a finite extension $H/K$. Some $q=p^e$ has
+$H^q$ contained in a finite separable extension $E/K$; take
+the exponent sufficiently large for finitely many generators
+of $H$. Thus $H\subset E^{1/q}$. Write $E=K(\beta)$, $a=[E:K]$.
+Then $E=K(\beta^q)$ by separability, and
+$E^{1/q}=K^{1/q}(\beta)$: one inclusion is immediate, the other
+follows by taking $q$th roots of $E=K(\beta^q)$. Moreover
+\[
+ E^{1/q}=K(\beta+t_1^{1/q},t_2^{1/q},\ldots,t_r^{1/q}),
+\]
+since the $q$th power of the first element recovers $\beta^q$
+after subtracting $t_1$. The successive degrees are at most
+$aq,q,\ldots,q$ and hence equal to them by the total degree
+$aq^r$ (apply Frobenius to $E^{1/q}/K^{1/q}$). Now apply
+Proposition~\ref{p:upper} and Lemma~\ref{l:grid} to this
+$r$-generator tower. This proves exactness of \eqref{e:packing}.
+For $r\le d-1$ formula \eqref{e:fixed} follows by taking the limit
+in \eqref{e:uniform}, since $L/q\to(r+1)/d$.
+\end{proof}
+
+This proof gives finite approximation with an explicit error:
+for $q>1$ place the grid cells at $a/(q+d-1)$ with side
+$1/(q+d-1)$, and replace each atom of a finite packing by
+uniform mass on the associated product of half-open cells.
+Each column sum stays below $(q-1+d)/(q+d-1)=1$. Dividing
+by $(q+d-1)^r$ therefore yields
+\[
+ \frac{g_d(q^{[r]})}{(q+d-1)^r}\le\gamma_{d,r}
+             \le\frac{g_d(q^{[r]})}{q^r}.
+\]
+For $r>d-1$ we leave open a comparably simple closed formula.
+
+
+\section{A product interpretation}\label{s:product}
+
+Let $\boxtimes$ group like slots in a tensor product. There are
+two natural ways to measure a descent cost using a second tensor.
+They distinguish field extensions from nilpotent thickenings.
+
+For a finite-dimensional commutative unital $K$-algebra $A$ and
+$\lambda:A\to K$ with $(x,y)\mapsto\lambda(xy)$ nondegenerate,
+write $\mu_A=\lambda(\prod x_i)$ as before. The multiplication
+identity
+\[
+ T\boxtimes\mu_A=\lambda\circ T_A
+\]
+holds on the spaces $A\otimes V_i$, where $T_A$ is the scalar
+extension with values in $A$.
+
+\begin{lem}\label{l:balance}
+A minimum in \eqref{e:box} for $T\boxtimes\mu_A$ is achieved
+by $A$-submodules on which $T_A$ vanishes.
+\end{lem}
+\begin{proof}
+Among optimal boxes $U$ maximize $\dim_K U_1$. Fix $a\in A$.
+For any distinct $i,j$ replace
+$U_i$ by $U_i+aU_i$ and $U_j$ by $U_j\cap a^{-1}U_j$, using
+preimage under multiplication. The result still vanishes since
+one can transfer the factor $a$ from $i$ to $j$. The gain in
+dimension is $e_i-e_j$, where $e_i$ is the rank of multiplication
+by $a$ from $U_i$ into $(A\otimes V_i)/U_i$. By optimality and
+symmetry all $e_i$ are equal; by maximality of the first dimension
+they are zero. This holds for each $a$. Multiplying one input
+by arbitrary $a$ and using nondegeneracy now gives $T_A=0$ on
+the box.
+\end{proof}
+
+In particular, for every finite field extension $F/K$,
+\begin{equation}\label{e:product}
+ \SR_K(T\boxtimes\mu_F)=[F:K]\,\SR_F(T_F).
+\end{equation}
+This follows by computing codimensions in Lemma~\ref{l:balance}
+over $F$; conversely every $F$-box gives a $K$-box.
+Thus for fixed field-product second factor, the sharp ratio
+$\inf_{T\ne0}\SR_K(T\boxtimes\mu_F)/(\SR_K(T)\SR_K(\mu_F))$
+is exactly $1/\D_d(F/K)$.
+
+Now put $A=K[t]/(t^N)$ and take $\lambda$ to extract the
+coefficient at $t^{N-1}$, so $\mu_A$ is the tensor $E_N$
+supported with ones on $\sum j_i=N-1$. For bases $\B_i$ of
+the $V_i$, let $\tau_N(T;\B)$ be the minimum total weight of
+nonnegative integer weights on the basis vectors with sum at
+least $N$ on every nonzero coefficient tuple of $T$.
+
+\begin{prop}\label{p:flag}
+For every field and $N\ge1$,
+\[
+ \SR_K(T\boxtimes E_N)=\min_{\B}\tau_N(T;\B).
+\]
+After division by $N$ the limit is the minimum fractional cover
+of the support over $K$-bases, the ground-field flag cost in
+\cite{Barez} at unit weights.
+\end{prop}
+\begin{proof}
+Weights $w_i(v)$, capped at $N$, give an $A$-box by retaining
+$t^h v$ for $h\ge w_i(v)$; each potentially nonzero product
+has total degree at least $N$. Conversely choose the box from
+Lemma~\ref{l:balance}. Read the \emph{lowest} coefficients:
+$W_i(h)$ is the space of coefficients at $t^h$ in elements of
+$U_i$ with all lower terms zero. These spaces are increasing
+by multiplication by $t$; set $W_i(N)=V_i$. Choose a basis
+adapted to this flag and charge each basis vector its first
+level of appearance. The cost equals $\sum_{i,h<N}\cod W_i(h)$,
+precisely the codimension sum by the filtration. If a tuple's
+charge sums to less than $N$, take lifts of its entries at their
+first levels. The coefficient of that total degree in $T_A$ shows
+the tuple has zero coefficient in $T$. This proves equality.
+The limit follows by rounding up $N$ times an optimal fractional
+cover, at a cost of at most one extra unit per basis vector.
+\end{proof}
+
+The distinction is that the field factor measures true descent,
+while the truncated factor measures support in ground-field
+flags. The latter cost after division by $N$ is always at least
+$2\SR_K(T)/d$ by the multipartite covering bound \cite{CC}, but
+by Theorem~\ref{t:negative} no positive constant works in
+\eqref{e:product} after normalization by $[F:K]\SR_K(T)$ when
+finite extensions of a field of infinite $p$-rank are allowed
+and $d\ge3$.
+
+\section{Formal scope and checks}
+
+In the accompanying Lean~4 development, \texttt{SliceDescent.sr}
+is \eqref{e:box} on equal-size input spaces, \texttt{form} is
+contraction of a coefficient array and \texttt{extend} is contraction
+of that same array after scalar extension. Within that namespace:
+\begin{itemize}
+\item \texttt{simple} proves the bound \eqref{e:cost} with
+denominators cleared for any power basis. It reuses the
+two-column threshold law from \texttt{CyclicCovers}.
+\item \texttt{twist\_rank} proves the full-rank calculation for
+twisted field products. \texttt{trace\_extension} checks the
+scalar-extended expansion and \texttt{cyclic\_sharp} proves
+existence of an array with both exact ranks for every finite
+cyclic Galois extension, including when the characteristic
+divides the degree.
+\item \texttt{independent\_rat}, \texttt{cube\_full} and
+\texttt{cube\_drop} handle the square-root example.
+\texttt{exponential} and \texttt{unbounded} give the binary
+certificate and the unbounded ratio over the single rational
+function field, with its actual algebraic closure.
+\end{itemize}
+The general-prime construction, consequences for other ranks and
+literature, multidimensional coupling, exact purely inseparable
+and fixed-field formulae, and product interpretation are manuscript
+proofs. Small independent finite checks are in
+\texttt{tools/check\_slice\_descent.py}.
+
+\begin{thebibliography}{10}
+\bibitem{AKZ} K.~Adiprasito, D.~Kazhdan and T.~Ziegler,
+\emph{On the Schmidt and analytic ranks for trilinear forms},
+\href{https://arxiv.org/abs/2102.03659v1}{arXiv:2102.03659v1}.
+\bibitem{CC} AxelHu, with Dot, \emph{The exact cost of symmetry in
+multipartite covers}, preprint (2026),
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/cyclic-covers}{paper and source}.
+\bibitem{BL} B.~Baily and A.~Lampert,
+\emph{Strength is bounded linearly by Birch rank},
+\href{https://arxiv.org/abs/2410.00248v3}{arXiv:2410.00248v3}.
+\bibitem{Barez} S.~Barez (contributor),
+\emph{Tensor semistability and asymptotic slice rank over arbitrary fields},
+\href{https://hexagonmath.org/2612.01299v1}{Hexagon:2612.01299v1}
+(December 11, 2026; AI-generated preprint).
+\bibitem{BDLZ} A.~Bik, J.~Draisma, A.~Lampert and T.~Ziegler,
+\emph{Strength and partition rank under limits and field extensions},
+\href{https://arxiv.org/abs/2502.10007v2}{arXiv:2502.10007v2}.
+\bibitem{CY} Q.~Chen and K.~Ye,
+\emph{Stability of ranks under field extensions},
+Discrete Analysis 2025:27,
+\href{https://arxiv.org/abs/2409.04034v4}{arXiv:2409.04034v4}.
+\bibitem{CYG} Q.~Chen and K.~Ye,
+\emph{Geometry of multilinear varieties over infinite fields and its applications},
+\href{https://arxiv.org/abs/2605.04859v1}{arXiv:2605.04859v1}.
+\bibitem{CYF} Q.~Chen and K.~Ye,
+\emph{Partition rank is linearly equivalent to analytic rank over finite fields},
+\href{https://arxiv.org/abs/2611.30721v2}{arXiv:2611.30721v2}.
+\bibitem{Der} H.~Derksen, \emph{The $G$-stable rank for tensors},
+\href{https://arxiv.org/abs/2002.08435v1}{arXiv:2002.08435v1}.
+\bibitem{LZ} A.~Lampert and T.~Ziegler,
+\emph{On rank in algebraic closure},
+\href{https://arxiv.org/abs/2205.05329}{arXiv:2205.05329}.
+\bibitem{RS} Z.~Reichstein and A.~K.~Shukla,
+\emph{Essential dimension of inseparable field extensions},
+Algebra \& Number Theory \textbf{13} (2019),
+\href{https://doi.org/10.2140/ant.2019.13.513}{doi:10.2140/ant.2019.13.513}.
+\end{thebibliography}
+
+\end{document}
