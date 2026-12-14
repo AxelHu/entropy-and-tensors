@@ -61,3 +61,4 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 31 | [Packing the torsion layers of trilinear maps](layer-packing/) | [PDF](layer-packing/paper.pdf) · [TeX](layer-packing/paper.tex) · [Lean](../formal/LayerPacking.lean) |
 | 32 | [Sharp height shifts and sliding pencils for trilinear maps](sliding-pencil/) | [PDF](sliding-pencil/paper.pdf) · [TeX](sliding-pencil/paper.tex) · [Lean](../formal/SlidingPencil.lean) |
 | 33 | [Mixed substitution for trilinear maps on finite abelian groups](mixed-substitution/) | [PDF](mixed-substitution/paper.pdf) · [TeX](mixed-substitution/paper.tex) · [Lean](../formal/MixedSubstitution.lean) |
+| 34 | [Quasilinear refinement of zero boxes for multilinear maps](twin-filtration/) | [PDF](twin-filtration/paper.pdf) · [TeX](twin-filtration/paper.tex) · [Lean](../formal/TwinFiltration.lean) |

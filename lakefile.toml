@@ -1,7 +1,7 @@
 name = "EntropyAndTensors"
 version = "0.1.0"
 srcDir = "formal"
-defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree", "OddCyclic", "LocalTriple", "QuadraticTPP", "DigitTPP", "PowerCover", "NeumannGap", "FlagPacking", "MatchTPP", "PriceDigits", "CharacterProfile", "SpectralFlags", "CatalyticCodes", "ReplicaBounds", "PolarSigns", "FourCopies", "WireMoments", "DyadicLift", "GroupCompression", "CyclicCovers", "SliceDescent", "BiasCompression", "LayerCriterion", "CountableCorner", "QuotientBaer", "LayerPacking", "SlidingPencil", "MixedSubstitution"]
+defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree", "OddCyclic", "LocalTriple", "QuadraticTPP", "DigitTPP", "PowerCover", "NeumannGap", "FlagPacking", "MatchTPP", "PriceDigits", "CharacterProfile", "SpectralFlags", "CatalyticCodes", "ReplicaBounds", "PolarSigns", "FourCopies", "WireMoments", "DyadicLift", "GroupCompression", "CyclicCovers", "SliceDescent", "BiasCompression", "LayerCriterion", "CountableCorner", "QuotientBaer", "LayerPacking", "SlidingPencil", "MixedSubstitution", "TwinFiltration"]
 
 [[require]]
 name = "mathlib"
@@ -106,3 +106,6 @@ name = "SlidingPencil"
 
 [[lean_lib]]
 name = "MixedSubstitution"
+
+[[lean_lib]]
+name = "TwinFiltration"

@@ -1,0 +1,514 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Quasilinear refinement of zero boxes for multilinear maps},
+pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\len}{\ell}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\wt}{\omega}
+\title{\vspace{-11mm}Quasilinear refinement of zero boxes\\for multilinear maps}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs:
+\url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a multilinear map of abelian groups vanishes on a product of
+subgroups of finite index. In each input refine the given quotient, of
+size $2^b$, to one of size at most $2^{O(k^2 b\log(2+b))}$, where $k$
+is the arity. The same refinements work for every target and every
+such map: each becomes a sum of maps that descend through one of the
+refined quotients. In tensor language, a single decoder recovers the
+quotient by the image of the original box. We prove the bound by
+following two filtrations in opposite directions and exchanging
+representatives at successively larger scales. For trilinear phases
+of bias $2^{-\alpha}$ on finite abelian groups, the total bit cost of
+the prime-power denominators in an Eberhard expansion is
+$O(\alpha\log(2+\alpha))$, repetitions included.
+\end{abstract}
+
+\section{The universal refinement problem}
+
+Let $X_1,\ldots,X_k$ be abelian groups, $k\ge1$, and $U_i\le X_i$
+subgroups of finite index. Call $\prod_i U_i$ a \emph{zero box} of a
+multilinear map $T:\prod_iX_i\to D$ if $T$ vanishes there. Over a
+field, choosing complements lets one write $T$ as a sum in which the
+$i$th summand descends through $X_i/U_i$ in slot $i$. This may fail
+over $\Z$. For instance, multiplication on $\Z/p^2$ vanishes when
+both inputs are multiples of $p$, but every summand descending
+through reduction modulo $p$ in either slot is killed by $p$.
+How much extra information in each slot suffices?
+
+\begin{thm}\label{t:all}
+Set $b_i=\log_2[X_i:U_i]$. Take positive integer $u$ with $k\le2u$,
+and nonnegative integers $q_i$ with $b_i\le2^{q_i}$.
+There are finite-index subgroups $K_i\le U_i$ with
+\begin{equation}\label{eq:loss}
+ \log_2[X_i:K_i]\le
+ \big(1+(256+5600q_i)u^2\big)b_i
+\end{equation}
+such that for every abelian group $D$ and every multilinear
+$T:\prod_i X_i\to D$ with this zero box,
+\[
+ T(x)=\sum_{i=1}^k T_i(x_1,\ldots,x_i+K_i,\ldots,x_k)
+\]
+for multilinear $T_i$. Neither the ambient groups nor $D$ need be
+finite.
+\end{thm}
+
+Take $u=\lceil k/2\rceil$ and the smallest possible $q_i$.
+In particular, the cost of the $i$th refinement is bounded in terms
+of $k$ and $b_i$ alone. The theorem concerns abstract groups; no
+continuity of the resulting maps is asserted.
+
+\paragraph{A single decoder.}
+Write $P=\bigotimes_i X_i$ over $\Z$, and let $B(U)$ be the
+\emph{image} of $\bigotimes_i U_i$ in $P$. Put
+$P_i(K_i)=X_1\otimes\cdots\otimes(X_i/K_i)\otimes\cdots\otimes X_k$.
+Equivalently, there is a homomorphism $L$ making
+\begin{equation}\label{eq:corner}
+ P \xrightarrow{\;\gamma_K\;} \bigoplus_i P_i(K_i)
+   \xrightarrow{\;L\;} P/B(U)
+\end{equation}
+the canonical projection. Here $\gamma_K$ takes the quotient in
+each of the indicated slots separately. Apply the theorem to the
+universal multilinear map into $P/B(U)$ to get $L$. Conversely,
+postcompose $L$ by the homomorphism out of $P/B(U)$ induced by $T$.
+This supplies decompositions compatible with postcomposition in
+the target. The factorization is not a claim that $\gamma_K$
+vanishes on $B(U)$.
+
+\paragraph{Criterion used.}
+For a given tuple $K_i$ of finite-index subgroups, the required
+decomposition of $T$ is equivalent to
+\begin{equation}\label{eq:layers}
+ \text{for every integer }r,\qquad
+ \bigl(\forall i,\ r x_i\in K_i\bigr)\ \Longrightarrow\ rT(x)=0 .
+\end{equation}
+Necessity follows by moving $r$ into the selected slot of each
+summand. Sufficiency is the arithmetical layer criterion of
+\cite{LC}, applied over $\Z$ to the quotient maps. Its presentation
+hypothesis is on the quotients, which here are finite. Our task is
+to arrange all these conditions at once, using only the zero box.
+For finite abelian $p$-groups it suffices to treat $r=p^t$,
+$t\ge0$, since factors prime to $p$ act invertibly on each quotient.
+
+\paragraph{Route of the proof.}
+At power $p^t$ a representative can always be changed by an element
+killed by $p^t$. Reaching the zero box this way at \emph{all} powers
+can be expensive. Instead we move some of the scalar $p^t$ into
+every input, doubling the amount moved at successive stages.
+One filtration makes each input short modulo a deep multiple.
+The other gives enough exact divisibility \emph{inside the original
+subgroup} to deal with all short inputs together. This lets us keep
+changing representatives, even after the outside scalar shrinks.
+Each stage costs just one rank charge. We sum these charges before
+passing to arbitrary groups. Section~\ref{sec:bias} gives the
+trilinear application.
+
+\section{A bound for many tests on one group}
+
+Work first in a finite abelian $p$-group $X$. Write
+\[
+ \len M=\log_p|M|,\quad \rk M=\len M[p],\quad
+ c(U)=\len(X/U),\quad U_t=p^{-t}U=\{x:p^t x\in U\}.
+\]
+Here $M[p^s]$ denotes the kernel of multiplication by $p^s$. Rank is
+the number of cyclic factors and does not increase on subquotients.
+For subgroups of a fixed $B$, the cost $\len(B/K)$ is subadditive
+under intersection.
+
+\begin{lem}[Interception]\label{l:trap}
+Let $M\le R$ and $E,B\le X$, and let $h,n\ge0$. Suppose
+\[
+ E\cap R\cap X[p^h]\le M,\quad p^hM\le B,\quad
+ p^nB\le p^h(E\cap M).
+\]
+There is $K\le B$ with
+\[
+ E\cap R\cap K_h\le M,\qquad
+ \len(B/K)\le n\,\rk(R/M).
+\]
+\end{lem}
+\begin{proof}
+Put $I=p^h(E\cap R)$ and $J=p^h(E\cap M)$. Choose $K\le B$
+maximal subject to $K\cap I=J$; the choice $J$ is admissible.
+If $x\in E\cap R$ and $p^h x\in K$, then $p^h x\in J$.
+Subtracting a suitable element of $E\cap M$ leaves an element of
+$E\cap R\cap X[p^h]$, proving the inclusion.
+Every order-$p$ subgroup of $B/K$ lies in the image of $B\cap I$:
+otherwise its preimage contradicts maximality. Thus
+$\rk(B/K)\le\rk(I/J)\le\rk(R/M)$. As $p^nB\le K$, the length
+bound follows.
+\end{proof}
+
+A useful special case takes $E=R=X$, $n=h$ and
+$B+X[p^h]\le M\le B_h$. It gives
+\begin{equation}\label{eq:launch}
+ K\le B,\qquad K_h\le M,\qquad
+ \len(B/K)\le h\,\rk(X/M).
+\end{equation}
+
+\begin{lem}[Sweep]\label{l:sweep}
+Fix $A\le R$ in $X$, a subgroup $B$, and integers $n,j\ge0$.
+Let $(E_i,h_i)$ be a finite list, with both the subgroups $E_i$
+and the nonnegative integers $h_i$ nonincreasing. Suppose
+\[
+ p^{h_i}R\le B,\qquad p^nB\le p^{h_i}(E_i\cap A)
+ \quad\text{for each }i .
+\]
+There is one $K\le B$ such that
+\begin{align}
+ (j+1)\len(B/K)&\le n\len(R/A),\label{eq:cost}\\
+ p^j(E_i\cap R\cap K_{h_i})&\le A+(E_i\cap X[p^{h_i}])
+ \quad\text{for every }i.\label{eq:sweep}
+\end{align}
+\end{lem}
+\begin{proof}
+Start with $R_0=R$ and maintain $A\le R_i$. At test $i$ put
+$L_i=A+(E_i\cap X[p^{h_i}])$. In $R_i/(R_i\cap L_i)$ keep
+the cyclic factors of length at most $j$, and let $R_{i+1}$ be
+their preimage. Thus
+\[
+ R_i\cap L_i\le R_{i+1},\quad p^jR_{i+1}\le L_i,\quad
+ (j+1)\rk(R_i/R_{i+1})\le\len(R_i/R_{i+1}).
+\]
+Lemma~\ref{l:trap} with $R_i,R_{i+1}$ in place of $R,M$ gives
+$K^{(i)}\le B$ with $E_i\cap R_i\cap (K^{(i)})_{h_i}\le R_{i+1}$
+at cost at most $n\rk(R_i/R_{i+1})$. Intersect the $K^{(i)}$.
+The cost bound telescopes. A point in $E_i\cap R\cap K_{h_i}$
+passes all preceding tests, by monotonicity, so it lies in
+$R_{i+1}$. This proves~\eqref{eq:sweep}.
+\end{proof}
+
+
+\section{Two filtrations in a band}
+
+Fix positive integers $m=2^s$ and $u$. Set
+\[
+ M=um,\qquad N=32M,\qquad 16M\le t\le N.
+\]
+For now work in one slot. Write $A=U_m$ and $r=\rk(X/A)$.
+For each scale $e=1,2,4,\ldots,m$, use the parameters
+\[
+ j=e-1,\quad a=2j,\qquad d=32ue,\quad b=12ue .
+\]
+An element of $A$ is short: multiplying by $p^m$ puts it in $U$.
+
+\begin{lem}[Two filtrations]\label{l:pair}
+There is a subgroup $K\le U$, independent of $t$, with
+\[
+ \len(U/K)\le 2800(s+1)u^2mr,
+\]
+such that if $p^tx\in K$ then for every scale $e$ there exists $q_e$
+satisfying
+\begin{equation}\label{eq:rep}
+ p^tq_e=p^t(p^a x),\quad
+ q_e\in A+p^dX,\quad p^{t-b}q_e\in p^{2M}U.
+\end{equation}
+Moreover $p^Nx\in p^N A$.
+\end{lem}
+
+\begin{proof}
+We construct a common cut by intersection. Fix a scale $e$ and put
+$H=A+p^dX$. First run Lemma~\ref{l:sweep} with
+$H$ in place of $A$, $R=B=E_i=X$, and $h_i$ decreasing from $N$
+to $0$. We may take $n=N+d$ since $p^dX\le H$. The resulting
+cut, of cost relative to $X$ at most
+\[
+ (N+d)c(H)/e\le (N+d)dr/e\le 2048u^2mr,
+\]
+ensures that for $x$ passing the test at $t$ we may take $y\in H$
+with $p^ty=p^t(p^jx)$. The first inequality uses that $X/H$ is a
+quotient of $X/A$ killed by $p^d$.
+
+Next put
+\[
+ J=p^{-3M}(p^{2M}U),\qquad R=J_b,\qquad h=3M+b.
+\]
+We have $J\ge A$ since $M\ge m$. Thus $\len(R/J)\le br$,
+as $R/J=(X/J)[p^b]$. Also $U+X[p^h]\le R\le U_h$.
+Apply~\eqref{eq:launch} to $B=U$ and $R$ in place of its $M$.
+At an additional cost of at most $hr\le15umr$, this ensures
+that $p^h v$ belonging to the new cut forces $v\in R$.
+
+Now run Lemma~\ref{l:sweep} with $J$ in place of $A$, this $R$,
+$B=U$, $E_i=p^iH$ for $i=0,\ldots,N$, $h_i=h$ and $n=N+h$.
+Indeed $p^NU\le E_i\cap J$. This costs at most
+\[
+ (N+h)\len(R/J)/e\le564u^2mr.
+\]
+If $p^tx$ belongs to all three cuts, take $y$ as above.
+Then $v=p^{t-h}y$ belongs to $R$ by the launch cut, since
+$p^hv=p^{t+j}x$. It belongs to $E_{t-h}$ as well. Thus the second
+sweep gives
+\[
+ p^jv=c+p^{t-h}z,\qquad c\in J,\quad z\in H,\quad p^tz=0.
+\]
+Consequently $q_e=p^jy-z$ belongs to $H$, agrees with $p^{2j}x$
+after multiplication by $p^t$, and satisfies $p^{t-h}q_e=c\in J$.
+This is~\eqref{eq:rep}. The second filtration is important here:
+the correction $z$ remains in $H$, preserving the first approximation.
+
+The total per scale is at most $2700u^2mr$. Finally use
+\eqref{eq:launch} at $N$ with $B=U$ and $A+X[p^N]$ in place of
+its $M$. This costs at most $32umr$ and ensures $p^Nx\in p^N A$,
+since $p^t x$ in the cut implies that $p^N x$ is in it too.
+Intersecting proves the lemma.
+\end{proof}
+
+\section{Exchanging representatives}
+
+Restore the slot subscripts; let $T$ vanish on the box $\prod U_i$.
+For the band argument we permit $k\le 2u+1$, in particular $k=3$
+and $u=1$. For $\lambda\ge 3M$ and $d\ge0$ define
+\[
+ G_i(\lambda,d)=(A_i+p^d X_i)\cap p^{-\lambda}(p^{2M}U_i).
+\]
+This contains $A_i$.
+\begin{lem}[Exchange]\label{l:swap}
+On $\prod G_i(\lambda,d)$ the value of $p^\lambda T$ does not
+change when the $i$th entry changes by an element killed by
+$p^{\lambda+d}$, with both tuples still in that product.
+\end{lem}
+\begin{proof}
+Write $z$ for the change in slot $i$. Expand each other entry
+as a short element plus a multiple of $p^d$. Every term with a
+multiple vanishes by $p^{\lambda+d}z=0$. In the remaining term
+$p^\lambda z\in p^{2M}U_i$, and $2M\ge (k-1)m$, so we can put
+$p^m$ into every other slot and use the original zero box.
+\end{proof}
+
+Suppose $p^t x_i$ belongs to the subgroup of Lemma~\ref{l:pair}
+in every slot. Choose representatives $q_{e,i}$ as there and set
+\[
+ P_e=p^{t-ka} T(q_{e,1},\ldots,q_{e,k}).
+\]
+We have $P_1=p^t T(x)$ simply by replacing each input modulo
+$X_i[p^t]$. For $e<m$, take $a'=2(2e-1)$ and $\lambda=t-ka'$.
+Then
+\[
+ ka'\le12ue=b\le d,\qquad \lambda\ge3M,\qquad \lambda+d\ge t.
+\]
+By~\eqref{eq:rep}, both $p^{a'-a}q_{e,i}$ and $q_{2e,i}$
+belong to $G_i(\lambda,d)$ and agree after multiplication by
+$p^t$. Move $p^{a'-a}$ into every input of $P_e$ and apply
+Lemma~\ref{l:swap} one slot at a time. This proves $P_e=P_{2e}$.
+
+At $e=m$ we have $d=N$ and $\lambda=t-ka\ge3M$.
+In each slot choose $z_i\in A_i$ with $p^N z_i=p^N x_i$.
+The representatives $q_{m,i}$ and $p^a z_i$ both belong to
+$G_i(\lambda,N)$ and agree after multiplication by $p^N$.
+Exchanging again yields
+\[
+ p^t T(x)=P_m=p^t T(z_1,\ldots,z_k)=0 ,
+\]
+since $t\ge km$. This is the desired layer condition in the band.
+
+\section{Summation and arbitrary abelian groups}
+
+\begin{proof}[Proof of Theorem~\ref{t:all}]
+First take finite abelian $p$-groups as inputs. Continue to work
+slot by slot, suppressing the index $i$. For $s<q_i$ take the cut
+of Lemma~\ref{l:pair}, with $m=2^s$. In the cyclic decomposition of
+$X/U$, $r_m=\rk(X/U_m)$ counts factors of length $>m$. Therefore
+\[
+ m r_m\le 2\big(c(U_{\lfloor m/2\rfloor})-c(U_m)\big).
+\]
+The additional costs of these bands total at most
+$5600q_i u^2 c(U)$ by telescoping. For $s\ge q_i$ we have $U_m=X$
+since $c(U)\le b_i\le2^{q_i}$. Here the lemma holds for $K=U$ at
+no additional cost. Thus the exchange argument works even if the
+different slots end their paying bands at different times.
+
+For each $0\le t<16u$, use~\eqref{eq:launch} with $B=U$ and
+$U+X[p^t]$ in place of $M$. The additional cost is at most $tc(U)$;
+summed over these $t$ this is at most $256u^2c(U)$. Membership of
+$p^t x$ in this cut allows replacement of $x$ by an element of
+$U$ modulo $X[p^t]$, enough to prove the layer condition directly
+on making the replacements in all slots. Intersect all the cuts with
+$U$. This proves~\eqref{eq:loss} and~\eqref{eq:layers} for these groups.
+
+For general finite groups decompose each input and its subgroup
+into primary parts and use the same $q_i$ in every part. Take direct
+sums of the cuts: bit costs add and the mixed-prime terms vanish
+by multilinearity and coprimality. This gives the integer test
+\eqref{eq:layers} for finite abelian inputs, with no finiteness
+assumption on the target.
+
+For arbitrary inputs put $D_0=\prod_i[X_i:U_i]$. Then $D_0 T=0$
+for every $T$ under consideration, by moving each index into the
+corresponding slot. Thus it suffices to work with $X_i/D_0 X_i$
+and $U_i/D_0 X_i$ and take inverse images at the end. Now the
+ambient groups have bounded exponent, so every finite subset
+generates a finite subgroup.
+
+Direct the tuples $S=(S_i)_i$ of finite subgroups by inclusion
+and choose an ultrafilter containing all tails. Apply the finite
+construction on each tuple to $S_i\cap U_i\le S_i$, whose index
+is at most $[X_i:U_i]$. Let $K_i$ consist of elements belonging
+to the resulting local subgroup for ultrafilter-almost all $S$.
+This is a subgroup of $U_i$. Every finite set of pairwise distinct
+cosets of $K_i$ can be witnessed simultaneously in some $S_i$:
+take representatives and require that they all lie in $S_i$ and
+that none of their pairwise differences lie in the local subgroup.
+The index bound thus passes to $K_i$. For~\eqref{eq:layers}, choose
+a tuple $S$ containing all $x_i$ with all $rx_i$ in the local
+subgroups. Apply the finite statement to the restriction of $T$.
+The criterion of \cite{LC} completes the proof.
+\end{proof}
+
+\section{Trilinear bias and cyclic cost}\label{sec:bias}
+
+Let $T:X\times Y\times Z\to\T=\mathbb R/\Z$ be trilinear with
+finite abelian inputs. Write
+\[
+ \alpha=-\log_2\Pr_{x,y}[T(x,y,-)=0],\qquad
+ \beta=\min_{T(U,V,W)=0}\log_2\big([X:U][Y:V][Z:W]\big).
+\]
+By character orthogonality $2^{-\alpha}$ is the average of
+$\exp(2\pi i T)$ under independent uniform sampling. As in
+\cite[Theorem 1.2]{E}, expand $T$ into terms
+$a(x)b(y,z)/r\bmod 1$ and permutations, where $r>1$ is a prime
+power and $a,b$ are additive and biadditive into $\Z/r$.
+Write $\wt(T)$ for the minimum of $\sum\log_2 r$ over expansions,
+counting each term separately.
+
+\begin{thm}\label{t:alpha}
+Write $C(s)=65+5600\min\{q\in\Z_{\ge0}:s\le16\cdot2^q\}$.
+Then
+\[
+ \alpha\le\beta\le\wt(T)\le C(\beta)\beta\le C(5\alpha)5\alpha .
+\]
+In particular $\wt(T)=O(\alpha\log(2+\alpha))$.
+\end{thm}
+
+\begin{proof}
+For $x\in U$ the homomorphism $V\to\widehat Z$,
+$y\mapsto T(x,y,-)$, has image in $\widehat{Z/W}$, giving
+$\alpha\le\beta$. Intersect kernels of the singleton factors in
+each slot to see $\beta\le\wt(T)$. We use $\beta\le5\alpha$ from
+\cite{BC}. To deduce the remaining inequality use the preceding
+construction with the following changes.
+
+Take $u=1$ and $q$ minimal with $\beta\le16\cdot2^q$. In each
+primary component take the cuts of Lemma~\ref{l:pair} for $s<q$.
+These work for $k=3$ by the exchange argument. For
+$t\ge16\cdot2^q$ the sum of the three $p$-lengths of the input
+quotients is at most $\beta\le t$; distributing $p^t$ among the
+slots gives zero directly. For $t<16$ use~\eqref{eq:launch}
+with $B=U$ and $U_{\lfloor t/3\rfloor}+X[p^t]$ in place of $M$,
+and analogously in the other two slots. After replacing each input
+modulo $p^t$-torsion, one can spend $\lfloor t/3\rfloor$ powers in
+each slot. The total cost per slot per such $t$, including $c(U)$,
+is at most $4c(U)$, since $t r_{\lfloor t/3\rfloor}\le3c(U)$.
+This gives the factor $1+5600q+16\cdot4$.
+
+Finally decompose each refined quotient as a direct sum of cyclic
+prime-power factors. The map on each cyclic factor evaluated at
+its generator gives a biadditive map into $\T[r]\simeq\Z/r$,
+which yields the claimed expansion at cost at most the sum of the
+bit lengths of the refined quotients; see also \cite{LP}.
+\end{proof}
+
+This improves the power bounds of \cite{LP,SP,MS}. We do not know
+whether the logarithmic loss can be removed. Already for $k=4$ the
+zero-box hypothesis in Theorem~\ref{t:all} is distinct from high
+bias: the product of two independent dot products on
+$\mathbb F_p^n$ has bias at least $1/p$, yet one of the two dot
+products must vanish on its pair of subspaces in any zero box.
+This costs at least $n\log_2 p$ bits by nondegeneracy.
+
+\paragraph{A bilinear formulation.}
+If $F:X\times Y\to B$ is biadditive between finite abelian groups
+and $\alpha=-\log_2\Pr[F=0]$, one can write
+\[
+ F(x,y)=G_1(a_1(x),y)+G_2(x,a_2(y))+G_3(a_3(x,y)),
+ \qquad \sum_{i=1}^3\log_2 |A_i|\le C(5\alpha)5\alpha,
+\]
+where $a_i$ take values in finite abelian groups $A_i$, and all maps
+are additive in each argument. Indeed apply Theorem~\ref{t:alpha}
+to $T(x,y,\chi)=\chi(F(x,y))$. Group the cyclic terms by singleton
+slot, taking $A_i$ to be the product of the corresponding cyclic
+groups. If the singleton slot is $\chi$, put the two-variable factors
+into $a_3$. Evaluation against characters identifies the outputs
+with elements of $B$. This gives a product bound in the bilinear
+case of \cite[Corollary 1.3]{E}.
+
+\section{What happens for diagonal embeddings?}
+
+For comparison, suppose every input is a finite direct sum of
+cyclic $p$-groups $X_i=\bigoplus_j C_{ij}$ and
+$U_i=\bigoplus_j p^{b_{ij}} C_{ij}$ in these same coordinates,
+where $0\le b_{ij}\le\len C_{ij}$. Then one can take
+\[
+ K_i=\bigoplus_j p^{k b_{ij}} C_{ij},\qquad
+ \log_2[X_i:K_i]\le k\log_2[X_i:U_i].
+\]
+Indeed expand the map by multilinearity over the choices of one
+coordinate from each slot. In each resulting term let $i$ be a
+slot with largest selected $b_{ij}$. The term is killed by $p$ to
+the sum of all the selected exponents, by the box condition. Hence
+it descends through the indicated quotient in slot $i$. Group the
+terms by this slot.
+
+The factor $k$ here is best possible as a simultaneous per-slot
+bound. For any integer $b>0$ take all $X_i=\Z/p^{kb}$,
+$U_i=p^b X_i$ and take $T$ to be ordinary multiplication of the $k$
+inputs in this ring. If all the $K_i$ are nonzero, every summand
+would be killed by $p^{kb-1}$, whereas $T(1,\ldots,1)=1$.
+At least one $K_i$ must be zero. This example concerns the largest
+\emph{individual} inflation, not a lower bound growing with $k$
+for the ratio of total costs. For general embeddings the issue is
+that a decomposition of the quotient need not lift to compatible
+cyclic coordinates of the ambient group.
+
+\paragraph{Formal scope.}
+The Lean development \texttt{TwinFiltration} proves the two sweeps,
+the exchange, the summation, the passage to arbitrary abelian groups,
+Theorem~\ref{t:all} and the single decoder~\eqref{eq:corner}.
+A separate trilinear specialization proves the weighted upper bounds
+in Theorem~\ref{t:alpha} for finite cyclic targets, using natural
+logarithms and the zero probability into the dual. The circle
+identification, character average, bilinear formulation and
+comparisons in the text, including the diagonal case, are
+manuscript arguments.
+
+\begin{thebibliography}{9}
+\bibitem{BC}
+AxelHu, with Dot, \emph{Compression and bias on finite modules},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/bias-compression}
+{companion note}.
+\bibitem{LC}
+AxelHu, with Dot, \emph{Scalar layers in tensor products: when does
+the corner split?},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/layer-criterion}
+{companion note}.
+\bibitem{LP}
+AxelHu, with Dot, \emph{Packing the torsion layers of trilinear maps},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/layer-packing}
+{companion note}.
+\bibitem{SP}
+AxelHu, with Dot, \emph{Sharp height shifts and sliding pencils for trilinear maps},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/sliding-pencil}
+{companion note}.
+\bibitem{MS}
+AxelHu, with Dot, \emph{Mixed substitution for trilinear maps on finite abelian groups},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/mixed-substitution}
+{companion note}.
+\bibitem{E}
+S. Eberhard, \emph{Biased multilinear maps of abelian groups},
+\href{https://arxiv.org/abs/2108.01580}{arXiv:2108.01580}.
+\end{thebibliography}
+\end{document}

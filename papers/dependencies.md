@@ -127,3 +127,10 @@ formalization.
   them the module and tensor results of [27](bias-compression/)
   and [28](layer-criterion/). Neither the sharpness examples nor
   the sliding-pencil estimate of 32 are required.
+- [34](twin-filtration/) uses the arithmetic layer criterion and the
+  corner factorization of [28](layer-criterion/) for the universal theorem.
+  The trilinear application also uses compression from [27](bias-compression/)
+  and the cyclic conversion of [31](layer-packing/). The Lean proof reuses
+  subgroup and numerical lemmas from [31](layer-packing/),
+  [32](sliding-pencil/) and [33](mixed-substitution/), not their power
+  estimates or the sharpness constructions.
