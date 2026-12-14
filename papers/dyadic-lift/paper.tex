@@ -1,0 +1,1240 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Dyadic lifting and ordered isometry},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\T}{(\mathbb Q/\mathbb Z)}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\U}{\mathcal U}
+\newcommand{\I}{\mathcal I}
+\newcommand{\op}{\operatorname}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\End}{\op{End}}
+\newcommand{\Hom}{\op{Hom}}
+\newcommand{\im}{\op{im}}
+\newcommand{\Sym}{\op{Sym}}
+\newcommand{\GL}{\op{GL}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lie}{\mathfrak u}
+\newcommand{\Syl}{\Z/2^s\Z}
+\newcommand{\dD}{\delta_D}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\vv}{\vphantom{\bigl|}}
+\title{\vspace{-10mm}Dyadic lifting and ordered isometry\\[3pt]
+\large Quadratic functions on finite abelian groups and a density formula over $\Z_2$}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give deterministic polynomial-time algorithms for simultaneous
+congruence of ordered matrices over $\Z/2^s\Z$ and for ordered quadratic
+functions on arbitrary finite abelian $2$-groups under affine changes
+of variables. They decide existence, find a comparison, count all of
+them and produce generators in the self case. They allow singular
+forms, linear constraints from diagrams and mixed cyclic orders.
+One application is comparison of central extensions of abelian
+$2$-groups with a prescribed identification of their central kernels.
+
+We extend the symmetrized-error method of the characteristic-two
+preprint contributed by D.~Ganz. We work relative to the augmentation
+ideal, not over a field. Beyond the first lift the \emph{full} attainable
+errors form additive cosets with elementary binary obstruction, even
+though individual layers can have arbitrarily large exponent.
+For integral diagrams we give a sharp precision guarantee from Smith
+data, topological generators over $\Z_2$, and a formula for the eventual
+counts of raw comparisons modulo $2^k$, including those that do not lift.
+\end{abstract}
+
+\section{What is fixed}
+
+For an ordered list of matrices the congruence problem is to solve
+\[
+                g^t B'_i g=B_i\qquad(1\le i\le m)
+\]
+with one invertible $g$. The matrices need not be symmetric, and
+no invertible linear combination is assumed. The output coordinates
+$i$ do not move. For a finite abelian group $M$ a quadratic function
+$q:M\to\T$ means that
+\[
+ P(x,y)=q(x+y)-q(x)-q(y)+q(0)
+\]
+is biadditive. Only dyadic values will be needed. Equivalently,
+one may specify values in a fixed finite abelian $2$-group and work
+coordinate by coordinate. We distinguish functions from formal
+polynomials when the distinction matters.
+
+\begin{thm}\label{main}
+For ordered lists of quadratic functions on finite abelian $2$-groups,
+the following tasks have deterministic polynomial bit complexity:
+\begin{enumerate}
+\item find an affine isomorphism $x\mapsto Ax+t$ carrying one list to
+the other, or certify that none exists;
+\item count these maps exactly;
+\item generate the self-comparison group.
+\end{enumerate}
+The same holds for linear comparisons, for ordered lists of bilinear
+forms and for the marked diagrams of Section~\ref{diagrams}.
+In particular it holds for simultaneous matrix congruence over
+$\Syl$. On free vertices over such rings we can also decide, count
+and find comparisons subject to any list of determinant prescriptions.
+\end{thm}
+
+The input gives cyclic decompositions, moduli in ordinary binary
+(not a succinct exponent notation), and explicit coordinates on the
+generators. A quadratic function is given by its constant, values on
+the generators and polar matrix, or equivalent dense data. We assume
+valid inputs. There is no algorithmic factoring assumption. All counts
+are binary integers. The polynomial bound includes $s$, not $2^s$.
+The abstract input of the lifting theorem will have similar size:
+additive groups in cyclic coordinates with structure constants.
+
+\begin{thm}\label{padic_intro}
+For integral diagrams of free modules with binary integer coefficients,
+one can decide existence of a comparison over $\Z_2$ and construct it
+to any requested precision. One can compute topological generators
+and the generating series of counts of comparisons modulo $2^k$.
+The bounds are deterministic polynomial in input length and requested
+precision. The series has an explicitly bounded transient followed by a
+geometric tail.
+\end{thm}
+
+Section~\ref{adic} specifies the diagrams, computes the tail and
+explains the distinction between solving modulo $8$ in the
+\emph{exact morphism lattices} and solving the original equations
+modulo $8$. The latter test alone can fail at arbitrarily high precision.
+
+\paragraph{Provenance and scope.}
+The odd-characteristic adjoint-algebra approach is developed in
+Ivanyos--Qiao~\cite{IQ}; for odd prime-power rings see also
+Grochow--Qiao--Stange--Sun~\cite{GQSS}. In the alternating case over
+$\Syl$, Sun~\cite[Theorem 2.1]{Sun} gives the bound
+$2^{O(sn^{7/4}\log(sn))}\operatorname{poly}(m)$ for decision and
+automorphism generators, as a step in a much more general
+group-isomorphism algorithm. Our theorem gives a polynomial bound for
+that \emph{ordered} subproblem. It does not give a polynomial bound
+for general class-two group isomorphism or for changes of basis on
+a space of forms.
+
+The most direct starting point is the recent AI-generated preprint
+contributed by Ganz~\cite[\S\S2--8]{Ganz}, and the notes it cites.
+It treats fields of characteristic two, explicitly distinguishing
+characteristic four. We use its refinement strategy, corner analysis,
+residual transvection argument and two exceptional layers. We
+reprove what we use. In particular these parts are not claimed as
+independent discoveries. The changes here include a relative
+filtration that does not divide by two, an integral treatment of the
+diagonal quotient, the exact error-orbit theorem, a homogenization
+for arbitrary quadratic functions, and the integral counting argument.
+The source and this article are preprints; our formal checks cover
+the statements listed in Section~\ref{formal}, not the entire algorithm.
+
+\section{A relative algebra of comparisons}
+
+Consider two objects of a preadditive category: morphisms are finite
+abelian $2$-groups, composition is biadditive and there is an additive
+contravariant involution $x\mapsto x^*$ fixing the objects.
+A comparison is an arrow $x$ with $x^*x=1$, $xx^*=1$ and
+$\eps(x)=1$. Here $\eps$ is an additive scalar coordinate respecting
+composition, identities and $*$ (trivial on scalars), with values in
+$C=\Z/2^m\Z$ annihilating all morphism groups. If no scalar coordinate
+is wanted, append an independent one to each morphism group with
+componentwise composition. The same argument works for a finite
+commutative local scalar ring of residue characteristic two given a
+$C$-linear category and $C$-linear augmentation and involution.
+
+Write $R_i=\End(i)$, $I_i=\ker(\eps:R_i\to C)$,
+$[z]=z+z^*$, $[V]=\{[z]:z\in V\}$. We first shrink all morphism
+groups simultaneously. For $x:i\to j$ retain just those with
+\begin{equation}\label{refine}
+ x^*x-\eps(x)^2 1_i\in[I_i],\qquad
+ xx^*-\eps(x)^2 1_j\in[I_j].
+\end{equation}
+Repeat with the smaller groups and their new $I_i$'s until stable.
+
+\begin{lem}
+This is a polynomial-time refinement by subcategories preserving all
+comparisons.
+\end{lem}
+\begin{proof}
+Modulo $[I_i]$ the first test is additive: the cross term is
+$[x^*y-\eps(x)\eps(y)1_i]$. Scaling multiplies the error by the
+square of the scalar. The second test is the first on the adjoint.
+For a composite $yx$ the first error is the first error of $y$
+sandwiched by $x^*,x$, plus $\eps(y)^2$ times the first error of $x$.
+Sandwiching a bracket transfers its witness into the appropriate
+augmentation kernel. This gives composition, including between
+different objects. Identities and comparisons pass every test. Each
+strict round decreases the sum of the binary logarithms of the four
+group orders by at least one.
+\end{proof}
+
+Here and below, subgroup membership with witnesses, sums,
+intersections, kernels, images and quotients are ordinary finite
+abelian calculations by Smith or Hermite reduction~\cite{KB}.
+For example an additive map defined only modulo a subgroup is
+evaluated on cyclic generators and solved with extra slack columns for
+that subgroup and the ambient modulus lattice. Re-coordinate results
+in reduced cyclic coordinates after each operation. This keeps bit
+lengths polynomial: coordinates are bounded by the original group
+orders and each integer linear calculation has polynomial input
+length. Bilinear spans use products on generators.
+
+\subsection{Finding a reference arrow}
+
+In the stable category write $R=R_i$, $I=I_i$,
+$M=\Hom(i,j)$ and $J=\op{Jac}R$. We use the following elementary
+computational version of reduction modulo $J$. Since $2R$ is
+nilpotent, $J$ is the inverse image of the radical of $R/2R$.
+Use the left regular representation of that binary algebra and
+the explicit decomposition algorithm in~\cite[Theorem 18]{IQ}
+(characteristic fixed at two). It gives quotient maps, lifts and
+\[
+                 R/J=\prod_\nu M_{d_\nu}(E_\nu)
+\]
+with $E_\nu$ finite binary fields. No multiplicative section is
+needed. Throughout, $J$ is nilpotent of index at most
+$1+\log_2|R|$ by the descending powers and Nakayama's lemma.
+
+If the objects are isomorphic, $M$ is a free right $R$-module of
+rank one. To exploit this, test $M/MJ$ against the right regular
+module of $R/J$. On a factor $M_d(E)$ the space $(M/MJ)e_{11}$
+must have $E$-dimension $d$; use the matrix units of that factor.
+For a basis $v_1,\ldots,v_d$ take $\sum v_i e_{1i}$, and sum over
+the factors. This generates the quotient, so any lift $Q$ generates
+$M$. Check by linear equations that $Q$ has a two-sided inverse;
+reject if any test fails. Indeed, in the presence of an isomorphism
+a generator is an isomorphism, since in a finite ring a one-sided
+unit is a unit. Scale $Q$ to augmentation one using its invertible
+scalar. The task becomes
+\begin{equation}\label{norm}
+ y^*Dy=1,\qquad \eps(y)=1,\qquad D=Q^*Q.
+\end{equation}
+The original comparison is $Qy$. In particular $D$ is a symmetric
+unit. The properties needed below are
+\begin{equation}\label{admissible}
+             D-1\in[I],\qquad x^*x\in[I]\quad(x\in I).
+\end{equation}
+They follow from~\eqref{refine}. This reduction also applies to
+self-comparison with $D=1$.
+
+\subsection{The filtration}
+
+The ideal of corrections is
+\[
+          K=I\cap J,\qquad A_0=[I],\qquad
+          A_i=[K^i]\quad(i\ge1).
+\]
+In general $2\notin K$, $J\not\subset I$ and $A_i$ is not the
+symmetric part of $K^i$. Write
+\[
+ \dD(y)=y^*Dy-1,\qquad\delta=\delta_1,\qquad
+ \tau(x)=[x]+x^*x.
+\]
+At augmentation one $\dD(y)\in A_0$ by~\eqref{admissible}, using
+$y=1+(y-1)$. We have
+\begin{align}
+ \dD(yg)&=g^*\dD(y)g+\delta(g),\label{cocycle}\\
+ \dD(y(1+x))&=a+\tau(x)+[ax]+x^*ax,\qquad a=\dD(y).\label{increment}
+\end{align}
+The sign of a correction will matter.
+
+\begin{lem}\label{idem}
+There are computable symmetric idempotents $e,f$ summing to one such
+that $e$ lifts the identity of the residue-field component given by
+$\eps$, and
+\[
+ f\in[I],\quad eIe=eKe,\quad fIf=fRf,\quad
+ eRf+fRe\subset K,\quad 2f\in K.
+\]
+\end{lem}
+\begin{proof}
+The composite to the residue field of $C$ singles out one factor of
+$R/J$, fixed by $*$. Lift the complementary identity to $u\in I$:
+from an arbitrary lift subtract $\eps(u)1$, which lies in $J$ since
+it is a nilpotent central scalar. Start at $u^*u$ and iterate
+$t\mapsto 3t^2-2t^3$. This preserves self-adjointness and the residue;
+the new idempotency error is divisible by $(t^2-t)^2$. Nilpotence
+gives $f$ after logarithmically many iterations. Now $f=f^*f\in[I]$.
+The other assertions follow by reduction and augmentation,
+including $2f\in J\cap I$.
+\end{proof}
+
+\begin{lem}[Depth]\label{depth}
+For $i\ge1$,
+\[
+ x\in K^i\Longrightarrow x^*x\in A_{2i-2},\qquad
+ x\in fK^i\Longrightarrow x^*x\in A_{2i}.
+\]
+For $i\ge1$, $\tau$ gives an additive map
+\[
+ K^i/K^{i+1}\ \longrightarrow\ A_0/A_{i+1};
+\]
+for $i\ge2$ its image lies in $A_i/A_{i+1}$.
+\end{lem}
+\begin{proof}
+Write $x$ as a sum of $uv$ with $u\in K$ and $v\in K^{i-1}$,
+$K^0=R$. Cross terms are in $A_{2i}$. In a diagonal term
+$v^*u^*uv$ use a bracket witness for $u^*u$ in $I$, and sandwich
+it by $v^*,v$. For $x=fx$ use $x^*x=x^*fx$ and
+Lemma~\ref{idem}. For additivity the cross bracket of two inputs is
+in $A_{2i}$, and for an input in $K^{i+1}$ the norm is in $A_{2i}$.
+\end{proof}
+
+\begin{lem}[Moving to a specified error]\label{high}
+If $a=\dD(y)$, $b\in A_2$ and $a-b\in A_i$ for $i\ge3$, we can
+find $x\in K^i$ with $\dD(y(1+x))=b$. For $a,b\in A_2$ the same
+holds with $x\in K^2$ if $e(a-b)e\in A_3$.
+\end{lem}
+\begin{proof}
+For the first assertion choose $x_i\in K^i$ with $[x_i]=b-a$.
+In~\eqref{increment} the other terms are in
+$A_{2i-2},A_{i+2},A_{2i+2}$, respectively, since $a\in A_2$.
+All are in $A_{i+1}$. Iterate until zero and multiply the
+corrections. For the second assertion write $a-b=[v]$, $v\in K^2$,
+and first use $x=-f(v+v^*e)$. Then
+\[
+                 a-b+[x]=e(a-b)e.
+\]
+The norm of $x$ is in $A_4$ by Lemma~\ref{depth}; the two remaining
+terms are also in $A_4$. Apply the first assertion at depth three.
+\end{proof}
+
+\section{The first comparison}\label{first}
+
+Reduce~\eqref{norm} modulo $J$, using a bar for reduction.
+The distinguished residue must be one. For any solution of
+$\bar y^*\bar D\bar y=1$ with that property take a block lift
+$y=e+y_f$, $y_f\in fRf$. This is an augmentation-one unit and
+$a=\dD(y)\in A_0\cap K$. Every other augmentation-one lift of that
+residue is $y(1+x)$ with $x\in K$. We call a lift \emph{approximate}
+if its error is in $A_2$. By~\eqref{increment}, we need
+\begin{equation}\label{tau}
+              \tau(x)\equiv-a\pmod{A_2},\qquad x\in K/K^2.
+\end{equation}
+Indeed $[ax]\in A_2$ and $x^*ax\in A_2$. This is a finite abelian
+linear system. To choose a residue without enumerating a classical
+group we separate its two diagonal conditions.
+
+\begin{lem}\label{split}
+Equation~\eqref{tau} is soluble precisely when
+\begin{enumerate}
+\item $eDe-e+\tau(u)\in eA_2e$ for some $u\in eKe$;
+\item $faf+v^*v\in fA_1f$ for some $v\in eKf$.
+\end{enumerate}
+The first condition is independent of the residue choice.
+\end{lem}
+\begin{proof}
+Modulo $A_2$ split $x$ into four corners. The two terms in
+$fK$ have norms in $A_2$. Projecting thus gives the conditions,
+using $eae=eDe-e$. Conversely, start with $x=u+v$. The remaining
+error $z=a+\tau(x)$ is symmetric in $K$ with $eze\in eA_2e$
+and $fzf\in fA_1f$. Therefore $z\in A_1$, since the cross part is
+$[fze]$. As in Lemma~\ref{high}, write $z=[w]$ with $w\in K$
+and add $-f(w+w^*e)$ to $x$. Its norm is in $A_2$ and its
+bracket removes $z-eze$.
+\end{proof}
+
+\subsection{The integral diagonal calculation}
+
+Set $S=fRf/fKf$ and
+\[
+ B=(fA_0f\cap K)/fA_1f,\qquad
+ B_0=\{v^*v+fA_1f:v\in eKf\}\subset B.
+\]
+This is a subgroup by additivity modulo $A_1$ and finiteness.
+It is stable under congruence by arbitrary elements of $fRf$:
+replace $v$ by its right multiple. The important map is
+\begin{equation}\label{rho}
+ \rho:\Sym(S)/[S]\longrightarrow B/B_0,\qquad
+     s\longmapsto [\widetilde s]\bmod(fA_1f,B_0),
+\end{equation}
+where $\Sym$ denotes fixed points of $*$ and the lift is in $fRf$.
+
+\begin{lem}\label{diagonal}
+The map~\eqref{rho} is an additive surjection. Its kernel is a
+sum of whole diagonal spaces on individual simple factors.
+\end{lem}
+\begin{proof}
+Since $S$ has characteristic two, a lift of a symmetric element
+has bracket in $K$. Changing the lift changes the bracket by an
+element of $fA_1f$. For an element $[w]$ of $S$ choose the lift
+$[\widetilde w]$. Its bracket need \emph{not} vanish: it equals
+$[2\widetilde w]$, which belongs to $fA_1f$ because $2f\in K$.
+Surjectivity uses $fA_0f=[fRf]$ and reduction of a bracket witness.
+The kernel is stable under every congruence $s\mapsto z^*sz$ in $S$
+by lifting $z$.
+
+The involution permutes the matrix factors. On an exchanged pair every
+symmetric element is a bracket. On a fixed $M_d(E)$ it is
+\[
+                 Z^*=H^{-1}Z^{\sigma t}H
+\]
+for the induced field involution $\sigma$. Indeed, composing with
+field action and transpose gives an $E$-linear automorphism; a change
+of basis aligning matrix units realizes this automorphism. One obtains
+the basis by applying the new first column of units to a nonzero
+vector in the image of the new first diagonal unit. Involutivity gives
+$H^{\sigma t}=cH$, $c^\sigma c=1$. For $\sigma=1$, $c=1$; otherwise
+rescale to a Hermitian $H$ by solving $d=c d^\sigma$ linearly for
+nonzero $d$. Such a $d$ exists by cyclicity of $E^\times$.
+
+For $\sigma\ne1$, a central element of relative trace one times a
+symmetric element is a bracket witness. For $\sigma=1$, $H$ is
+alternating: the identity of this factor is a bracket by
+Lemma~\ref{idem}. The quotient on the factor is the column of
+diagonal entries of $Hs$, since symmetric zero-diagonal matrices are
+exactly sums of a matrix and its transpose. Under congruence this
+column transforms by $Z^t$ with all entries squared. A nonzero column
+can be sent to every column since $E$ is perfect. Applying first the
+central projections proves the lemma, with no scalar-linearity
+assumption on the kernel.
+\end{proof}
+
+Choose $h_D,h\in fRf$ with $[h_D]=fDf$ and $[h]=f$, possible by
+\eqref{admissible} and Lemma~\ref{idem}. For a residual solution,
+$\bar y_f^*\bar h_D\bar y_f-\bar h$ is symmetric in $S$ and its
+image under $\rho$ is the class of $faf$. Thus the second test of
+Lemma~\ref{split} on a surviving diagonal space is precisely
+\begin{equation}\label{quadratic}
+            Q_D(\bar y_f w)=Q_1(w),\quad
+ Q_D(w)=w^tH\bar h_Dw,\quad Q_1(w)=w^tH\bar h w.
+\end{equation}
+The polars are $H\bar D,H$ and are nonsingular. Equality
+in~\eqref{quadratic} includes their comparison. On a killed diagonal
+space just compare the alternating polars. On the other fixed factors
+compare Hermitian forms. On an exchanged pair choose one invertible
+matrix freely; its companion is uniquely determined by the first
+component of the equation, and the other follows by taking adjoints.
+Testing which spaces survive takes only additive linear algebra in
+\eqref{rho}. In the self case use $h_D=h$.
+
+\begin{prop}\label{residual}
+The residues admitting approximate lifts are determined by one fixed
+additive test and independent ordered comparisons of nonsingular
+quadratic, alternating and Hermitian forms, with one general linear
+choice per exchanged pair. In the self case they form the full
+product $L$ of the indicated groups. Given a passing residue we
+construct an approximate lift by~\eqref{tau}.
+\end{prop}
+
+\subsection{Classical computations including generators}\label{classical}
+
+We detail how to avoid both enumerating a field and assuming a
+primitive-element oracle. In a finite field $E$ of characteristic two
+we can generate $E^\times$ by a polynomial-size deterministic list
+using Shoup's primitive-root-containing set~\cite{Shoup}. Discard zero;
+there is no need to identify the primitive root. If a power basis is
+needed, construct a generator of the field extension as follows.
+For $[E:\F_2]>1$ and every maximal prime power $\ell^a$ in $[E:\F_2]$, choose an element
+of $\F_{2^{\ell^a}}$ outside $\F_{2^{\ell^{a-1}}}$ by Frobenius
+kernels. Sum these chosen elements. For any maximal
+subfield the Frobenius raised to its binary degree fixes every
+summand except the corresponding one and changes that one.
+This proves the sum has full degree. The same list method gives
+generators of the norm-one group in a quadratic extension by
+$z\mapsto z/z^\sigma$.
+
+General linear groups use elementary matrices with additive-basis
+entries and diagonal scalings from the list. Their order counts ordered
+bases. For the other groups first split hyperbolic planes:
+\begin{itemize}
+\item Alternating forms split by ordinary symplectic elimination.
+For Hermitian forms diagonalize, finding a nonzero value on a basis
+vector or a two-coordinate combination (relative trace is onto).
+Scale values to one by square roots in the fixed field. Two such
+vectors give an isotropic sum. Pair with a vector of pairing one
+and adjust that partner by a relative trace equation. The final
+anisotropic line has its norm-one scalings.
+\item For a quadratic form with nonsingular polar first split the
+polar into planes. On a plane, normalize a vector of nonzero value
+to value one by a square root, choose a partner of pairing one and
+obtain $x^2+xy+by^2$. Isotropy is the binary linear equation
+$z^2+z=b$. If insoluble, the plane is the norm of the field obtained
+by adjoining a root of $X^2+X+b$. Any two such anisotropic planes
+are equivalent, since the two $b$'s differ by $z^2+z$ (the image
+has index two). The plane group consists of norm-one scalings and
+their compositions with conjugation: after fixing $1$, the image
+of the second basis vector has prescribed trace and norm.
+Two anisotropic planes together give an isotropic vector by adding
+two vectors of value one. Split off a hyperbolic plane, adjusting
+the partner by its value, then continue. Nonsingular spaces with
+different final anisotropic dimensions are distinct by their zero
+counts, as also follows from the recursion below.
+\end{itemize}
+
+Here are explicit generators and orders for the recursive step. Write
+a split space as $Ee\oplus V\oplus Ef$ with $e,f$ a hyperbolic pair
+and $H$ the pairing linear in its second variable (the polar in the
+quadratic case). For this paragraph $e,f$ denote vectors and
+$q=|E|$. In addition to the group on $V$, the stabilizer of $e$
+has the transformations
+\[
+ x\mapsto x+H(u,x)e\quad(x\in V),\qquad
+ f\mapsto f+u+ce,\qquad u\in V.
+\]
+For alternating forms $c$ is arbitrary, for Hermitian forms
+$c+c^\sigma=H(u,u)$, and for quadratic forms $c=Q(u)$.
+These formulas follow by pairing the images with $e,f,V$ and, when
+needed, evaluating the quadratic form. They exhaust the kernel on
+$e^\perp/Ee$. The $u$-coordinates add, so lift an additive basis
+and include generators at $u=0$. If $v$ is the number of choices
+of $c$ at $u=0$, the stabilizer has order
+$|\op{Iso}V|\,|V|v$.
+
+Adjoin the swap of $e,f$ and scalings
+$(e,f)\mapsto (ae,(a^\sigma)^{-1}f)$ from the multiplicative list.
+They give transitivity on nonzero isotropic vectors: with nonzero
+$f$-coefficient normalize it, remove the $V$ component by a shear,
+then remove the remaining admissible $e$ component. Otherwise swap
+first, creating a nonzero $e$ component by a shear if necessary.
+The number of isotropic vectors including zero is
+\[
+              N=(q-1)|V|v+q N_V .
+\]
+This follows by separating nonzero and zero $f$-coefficient.
+Multiply the stabilizer order by $N-1$. These constructions are
+polynomial, including formation of comparison matrices by matching
+the split bases. They apply also in the small binary cases.
+
+\section{The full error orbit}\label{orbit_sec}
+
+The other exceptional layer has different behavior. After passage
+to it \emph{all} attainable errors, not just their projections, have
+an additive description. This also gives a direct order formula.
+
+Put
+\[
+ \Gamma=\{g\in R^\times:\eps(g)=1,\ \delta(g)\in A_2\},\quad
+ U=\{g\in\Gamma:\delta(g)=0\},\quad
+ K_0=\Gamma\cap(1+K).
+\]
+By~\eqref{cocycle} and invariance of $A_2$ under unit congruence,
+$\Gamma$ is a group and any one approximate solution $y$ gives all
+of them as $y\Gamma$. The group $\Gamma$ maps onto $L$ with kernel
+$K_0$. Moreover
+\begin{equation}\label{size}
+          |\Gamma|=|L|\,|\ker(\tau:K/K^2\to A_0/A_2)|\,|K^2|.
+\end{equation}
+Indeed on $1+K$ the error is $\tau$ and all of $1+K^2$ passes.
+Generate $K_0$ by lifting additive generators of this kernel by
+$x\mapsto 1+x$, then taking $1+x$ on representatives of additive
+generators of $K^i/K^{i+1}$ for $i\ge2$. This works by successive
+elimination since multiplication adds leading coordinates. Include
+approximate lifts of generators of $L$ for generators of $\Gamma$.
+
+\begin{thm}[Exact error orbits]\label{orbit}
+Let
+\[
+  B_2=\{a\in A_2:eae\in A_3\},\qquad
+  \E=\{\delta(g):g\in\Gamma\}.
+\]
+Then $\E$ is an additive subgroup with
+$B_2+2A_2\subseteq\E\subseteq A_2$. For $a\in A_2$ the orbit of
+$1+a$ under congruence by $\Gamma$ is exactly
+\[
+                        1+a+\E .
+\]
+For any generating set $\mathcal S$ of $\Gamma$,
+\[
+                 \E=B_2+\sum_{g\in\mathcal S}\Z\,\delta(g).
+\]
+In particular the actual orbit obstruction $A_2/\E$ is elementary
+abelian. For any approximate solution $y$ the full error set is
+$\dD(y)+\E$. If it contains zero then the number of exact solutions is
+\begin{equation}\label{count}
+                           |U|=|\Gamma|/|\E|.
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Every $g\in\Gamma$ has $ge=e+r$ with $r\in K$. For $a\in A_2$,
+\[
+              eg^*age-eae=[ear]+r^*ar\in A_3.
+\]
+Thus for $W=eA_2e/eA_3e$ the map
+$\beta(g)=e\delta(g)e\bmod eA_3e$ is a homomorphism $\Gamma\to W$;
+on arbitrary $1+a$ the compressed error is translated by $\beta(g)$.
+The compression map $A_2\to W$ has kernel $B_2$.
+
+Conversely if the compressed change from $a$ to $b$ is $\beta(g)$,
+then $\delta_{1+a}(g)$ and $b$ agree after compression.
+Lemma~\ref{high} moves the former to $b$ exactly by right
+multiplication by $1+x$, $x\in K^2$. This belongs to $K_0$.
+Taking $a=0$ proves that $\E$ is the full inverse image of
+$\beta(\Gamma)$, giving the subgroup and generating formulas.
+Applying the same argument for general $a$ proves the orbit assertion.
+
+If $a=[v]$ with $v\in K^2$, then
+$\delta(1+2v)=2a+4v^*v$ and $4v^*v=[2v^*v]\in A_4$.
+This proves $2a\in\E$. The statement about $y$ follows from
+\eqref{cocycle}. Finally $U$ is the stabilizer of $1$ and the exact
+solutions, if any, are a right $U$-torsor.
+\end{proof}
+
+For construction express the negative compressed error of $y$ in the
+images of the generators by an additive solve in $W$. Multiply $y$
+on the right by the specified product of powers, using binary powering;
+only the images need commute. Finish with Lemma~\ref{high}.
+This gives an exact solution or a negative test without choosing
+bases over a field for the layers.
+
+\subsection{Generators for exact comparisons}
+
+We include the residual lifting argument from~\cite[\S7]{Ganz} in
+the relative setting so that a kernel computation in a potentially
+large quotient group is not required.
+
+\begin{lem}\label{alllift}
+$\beta(\Gamma)=\beta(K_0)$, $\E=\delta(K_0)$ and every
+member of $L$ has a constructible exact lift.
+\end{lem}
+\begin{proof}
+Modulo $\beta(K_0)$ the homomorphism factors through $L$. If a
+residue is supported on a general linear, Hermitian or selected
+quadratic factor, then $\bar y_f^*\bar h\bar y_f-\bar h$ vanishes
+in $\Sym(S)/[S]$ before applying $\rho$. Thus
+$y_f^*y_f-f\in fA_1f$. For the lift $e+y_f$ correct this error
+modulo $A_2$ with $x\in fKf$ alone, by Lemma~\ref{depth}. The
+approximate lift still fixes $e$ and has $\beta=0$.
+
+On a remaining symplectic factor the argument just given applies to
+the subgroup preserving $Q_1$ in~\eqref{quadratic}. Choose a vector
+$w$ of value one by scaling a nonzero value. The transvection
+$x\mapsto x+H(x,w)w$ preserves $Q_1$. The nontrivial symplectic
+transvections are all conjugate and generate. Indeed, directions can
+be rescaled to absorb any nonzero scalar parameter by perfectness.
+Vectors pairing nontrivially can be matched by a transvection along
+their sum with parameter inverse to their pairing. For orthogonal
+nonzero vectors first use a vector pairing nontrivially with both,
+since two proper hyperplanes cannot cover the space. Having fixed the
+first vector $u$ of a pair, match partners $v,w$ the same way along
+$v+w$, which fixes $u$; if $H(v,w)=0$, pass through $v+u$.
+Induct on the orthogonal complement. This proves the assertion and
+hence vanishing on each factor since the target is abelian.
+Adjust any approximate lift by the generators of $K_0$, then apply
+Lemma~\ref{high}; neither correction alters the residue.
+Thus $\Gamma=U K_0$ and $\delta(\Gamma)=\delta(K_0)$
+by~\eqref{cocycle}.
+\end{proof}
+
+It remains to generate $U\cap(1+K)$. First take the subgroup of
+$(K/K^2)\oplus W$ generated by the pairs
+\[
+            (g-1\bmod K^2,\ \beta(g)),\qquad g
+                 \text{ a generator of } K_0.
+\]
+Both entries are homomorphisms. Intersect with $(K/K^2)\oplus0$.
+These are exactly the first coordinates of exact lifts: realize
+the pair by a word and apply Lemma~\ref{high}, which preserves the
+first coordinate. At $i\ge2$ take simply the kernel of
+\[
+              \tau:K^i/K^{i+1}\longrightarrow A_i/A_{i+1}.
+\]
+A kernel representative $x$ gives $1+x$ with error in $A_{i+1}$,
+so again lifts without changing its leading coordinate. Necessity
+follows by reduction. Lift generators at each step and use successive
+elimination. Together with Lemma~\ref{alllift} this proves:
+
+\begin{thm}\label{abstract}
+For an explicit finite augmented category as above, decision,
+construction, exact counting and self-group generation for unitary
+comparisons are deterministic polynomial-time tasks.
+\end{thm}
+
+Only polynomially many ideal powers and subgroup generators occur.
+All intermediate groups of arrows fit in the original additive
+coordinates and all orders have polynomial bit length.
+In particular no abelian quotient computation here calls a general
+matrix-group algorithm.
+
+\section{Diagrams and quadratic functions}\label{diagrams}
+
+A linear diagram has finite abelian $2$-groups at named vertices,
+homomorphisms between them, marked elements and characters, and
+bilinear pairings valued in $\T$ between specified vertices,
+including loops. We can use the dual $M\dual=\Hom(M,\T)$ as well
+as $M$ in specifying any arrow or mark. Comparison uses the
+contragredient action on the dual. For example, write a pairing
+as an arrow to a dual. Include the dual of every arrow and
+identify double duals; all added arrows are forced. A vector is
+an arrow from a scalar vertex $C=\Z/2^m\Z$ with prescribed image
+of $1$, and a character is an arrow to that vertex using
+$C\simeq\T[2^m]$. Take $m$ large enough for all orders occurring.
+
+A morphism between two diagrams consists of maps $a_i$ on the
+primal vertices, $b_i$ on the dual vertices, and a common scalar
+$\eps$ on the fixed scalar vertices and their duals, commuting with
+every arrow. The involution exchanges $a_i,b_i$ and dualizes.
+Composition is componentwise, and the morphism groups are given by
+linear equations. A unitary of scalar one is exactly a comparison,
+since $b_i=(a_i^{-1})\dual$. For example, a pairing arrow $B$
+gives $b_i B=B'a_j$; its dual supplies the other equation needed for
+closure under the involution.
+
+This permits specified subgroups by inclusions, quotients by
+projections, and repeated occurrences of the same map on a direct
+sum by the individual projections. Fixed auxiliary vertices may
+be marked on generators to force a prescribed identification. Each
+of these extensions is unique on actual comparisons. This already
+proves the bilinear assertions of Theorem~\ref{main}, including
+mixed cyclic orders and the ring case by the identification
+$\Syl\simeq\T[2^s]$.
+
+\subsection{Homogeneous forms and their multiplicities}\label{free}
+
+Let $Q:M\to\T$ be reduced ($Q(0)=0$) and homogeneous quadratic,
+so $Q(nx)=n^2Q(x)$; equivalently $2Q(x)=P(x,x)$.
+We show how to add this constraint without requiring a bilinear
+diagonal representative on $M$ itself.
+
+Use a free presentation $F=(\Z/2^s\Z)^d\to M$ on a minimal number
+of generators, choosing $s$ large enough to annihilate $M$ and the
+values of $Q$. In particular $s$ may exceed the exponent valuation
+of $M$. For a target presentation use the same $s,d$; reject
+incompatible underlying groups first. An isomorphism of $M$ has
+exactly $|\ker(F\to M)|^d$ comparison lifts on $F$, by lifting each
+column. All are invertible by reduction modulo two since the generators
+are minimal. On $F$ choose a matrix $B$ with $Q(x)=x^t Bx$ for the
+pullback: take generator values on the diagonal and polar entries
+strictly above it. Read entries in $\T[2^s]$.
+
+Add $F\oplus F\dual$, its projection to $F$, and the bilinear form
+with block matrix
+\[
+                 \begin{pmatrix}B&1\\-1&0\end{pmatrix},
+\]
+where the unit blocks mean evaluation. Over a comparison $a$ on $F$
+the isometry must be
+$\left(\begin{smallmatrix}a&0\\T&a^{-t}\end{smallmatrix}\right)$,
+and the remaining equation is
+\[
+                  a^t B'a-B+a^tT-T^t a=0.
+\]
+This is soluble precisely when $a^t B'a-B$ is alternating
+(skew with zero diagonal), equivalently when its diagonal polynomial
+vanishes on every vector, by testing generators and pair sums.
+There are $2^{s d(d+1)/2}$ choices, corresponding to symmetric
+differences of $a^tT$. Thus we can impose the condition with a
+known constant multiplicity. Use separate auxiliaries for separate
+conditions. Multiply the multiplicities for counts, or simply
+project the generators for self-comparisons. If a free module of
+suitable exponent is already given, the presentation may be omitted.
+
+\subsection{A double cover for affine functions}\label{cover}
+
+For $q:M\to\T$ reduced, not necessarily homogeneous, put
+\[
+ L(x)=2q(x)-P(x,x),\qquad
+ E_q=\{(x,r):2r=L(x)\},\qquad Q(x,r)=q(x)-r.
+\]
+The first map is additive, $E_q$ is a finite abelian group mapping
+onto $M$ with kernel of size two, and $Q$ is homogeneous quadratic
+with polar pulled back from $P$. Coordinates $r$ need at most one
+extra binary digit relative to the values of $L$. The cover avoids
+any requirement to choose compatible linear halves.
+
+To compare $q+c$ with $q'+c'$ under $x\mapsto Ax+t$, first
+homogenize the affine map on $M\oplus C$ as
+$(x,k)\mapsto(Ax+kt,k)$, by fixing projection to $C$.
+Use $C$ large enough to kill the groups and the values in all the
+following expressions. Add $E_q\oplus C$, its natural projection
+to $M\oplus C$, and the homogeneous quadratic form
+\begin{equation}\label{wide}
+              \widetilde Q(x,r,k)=q(x)-r+kr+ck^2 .
+\end{equation}
+No condition fixes the last generator of the domain: only its
+projection to $C$ is fixed.
+
+\begin{lem}\label{coverlemma}
+An affine comparison has exactly two comparison lifts to this
+additional vertex; any comparison upstairs induces one downstairs.
+\end{lem}
+\begin{proof}
+Evaluating at $k=1$ proves necessity for the downstairs map.
+Conversely, an affine comparison implies
+\[
+ q'(t)+c'=c,\qquad q'(Ax)+P'(Ax,t)=q(x),\qquad
+ P'(Ax,Ay)=P(x,y).
+\]
+Thus $L'(Ax)=L(x)-2P'(Ax,t)$. On $k=0$, preservation of the
+projection and of~\eqref{wide} forces
+\[
+                    (x,r)\mapsto (Ax,r-P'(Ax,t)).
+\]
+It is an isomorphism of the covers and preserves their homogeneous
+forms. Send $(0,0,1)$ to $(t,s,1)$ with $2s=L'(t)$. Both choices
+are allowed. The value at this generator is correct by the first
+identity, and the cross polarization against the kernel is
+$P'(Ax,t)+r-P'(Ax,t)=r$. This proves equality for every $k$,
+and exhausts the possibilities.
+\end{proof}
+
+For a linear comparison also fix $(0,1)$ on $M\oplus C$.
+For a list use a single affine vertex and a separate double cover
+per coordinate. When linear constraints refer to $A$, identify $M$
+with the kernel at $k=0$. Use Section~\ref{free} for~\eqref{wide};
+enlarge the ambient augmentation modulus after choosing all auxiliary
+groups if necessary. The formulas require polynomially many binary
+digits: a reduced homogeneous quadratic on a group killed by $2^s$
+has values killed by $2^{s+1}$ by polarization. For general reduced
+functions use the supplied values and polar data. The constant factors
+just found are removed by exact division. The projection of the
+upstairs self group is surjective and carries generators to
+generators. This proves the quadratic assertions of
+Theorem~\ref{main}.
+
+\paragraph{Determinants.}
+For any number of specified free vertices, take determinants of
+the projected self generators. For $s\ge3$ the units modulo $2^s$
+are the independent product of $\langle-1\rangle$ and
+$\langle5\rangle$ of orders $2$ and $2^{s-2}$. Indeed the valuation
+of $5^{2^j}-1$ is $j+2$ by successive squaring. Remove the sign
+modulo four and recover the exponent of $5$ bit by bit modulo
+$2^{j+3}$. The two smaller moduli are immediate. The joint
+determinant image is now an explicit abelian subgroup. Divide the
+desired tuple by the determinants of one comparison, solve in this
+subgroup and multiply by the indicated word. Each feasible count
+is the unrestricted count divided by the order of the image. This
+concludes Theorem~\ref{main}.
+
+\section{Two applications with fixed labels}
+
+\subsection{Class-two groups}
+
+Consider central extensions $1\to C\to G\to M\to1$ with $C,M$
+finite abelian $2$-groups. The letter $C$ here denotes the given
+central kernel, not the auxiliary scalar ring. Give two such
+extensions with a prescribed isomorphism of kernels and use it to
+identify the kernels. Compressed input consists of the cyclic orders,
+commutators of lifted generators and their powers at the corresponding
+quotient orders. This is the standard presentation data used
+in~\cite[\S\S1.3,3]{Sun}. The kernel need not be the whole center.
+
+\begin{cor}\label{central}
+In deterministic polynomial time in this compressed length one can
+decide, find and count isomorphisms inducing the prescribed central
+map. In the self case one can generate the group fixing the central
+kernel pointwise.
+\end{cor}
+\begin{proof}
+Use the commutator $b:M\times M\to C$ and for each cyclic order
+$n$ occurring in $M$ the function
+\[
+              q_n:M[n]\longrightarrow C/nC,\qquad
+                        x\longmapsto \widetilde x^n\bmod nC.
+\]
+It is well defined: another lift changes the power by an element
+of $nC$. With $[g,h]=ghg^{-1}h^{-1}$ the polar is
+$\binom n2 b(y,x)\bmod nC$, by commuting the factors of a power.
+Evaluation is polynomial by the same collection formula or by
+squaring in normal coordinates. Include $M[n]\hookrightarrow M$ in
+the diagram, and require preservation of $b$ and of all coordinates
+of the $q_n$'s. Theorem~\ref{main} computes the quotient comparisons.
+
+These conditions are necessary. Conversely, lift the images of the
+cyclic generators. For a generator of order $n$, adjust the lift by
+a central element to match its $n$-th power; solvability is exactly
+the equality modulo $nC$. These adjustments are independent and do
+not change commutators. Commutators, centrality and the power
+relations suffice since every word collects to a central element
+times an ordered product with exponents in range, uniquely by the
+quotient. Thus we get an isomorphism. For cyclic orders $n_i$ with
+multiplicity, every quotient comparison has precisely
+$\prod_i|C[n_i]|=|\Hom(M,C)|$ lifts. Lift self generators and append
+the central translations by generators of this last additive group.
+\end{proof}
+
+For example, for the characteristic choice $C=Z(G)$ this gives
+a direct parameter bound for \emph{unrestricted} comparison by
+enumerating central identifications and summing disjoint counts.
+For center order $2^b$ the extra factor is at most $2^{b^2}$.
+No small-center hypothesis is needed for Corollary~\ref{central}
+itself.
+
+\subsection{Local transformations of tensors}
+
+For a stabilizer code over finite abelian $2$-group alphabets, take
+at party $i$ the group $A_i\oplus A_i\dual$ with its standard
+perfect alternating commutation pairing. Add the isotropic subgroup
+of labels as a vertex and its component projections. Our theorem
+tests party-local Clifford equivalence and counts and generates the
+corresponding \emph{label} maps. Here Clifford refers to normalizing
+the Paulis including scalar phases. The identification with isometry
+uses the usual rephasing argument, recalled in~\cite{Four}: a
+pairing-preserving map changes the multiplication cocycle by a
+symmetric bicharacter, a coboundary by lifting cyclic generators and
+adjusting orders by scalar roots. The resulting matrix $*$-algebra
+isomorphism is unitarily implemented. Characters on the isotropic
+subgroup extend and are realized by Pauli corrections. Conversely the
+Pauli expansion of the projector detects the subgroup.
+
+For the graph tensors of~\cite{Cat}, assume the same labelled simple
+graph of minimum degree at least two and girth at least five.
+Put one finite abelian $2$-group at each vertex and a perfect
+bicharacter on each edge. The tensor entries are proportional to
+the product of edge phases. By the rigidity theorem there, arbitrary
+local invertible equivalence, local unitary equivalence and isometry
+of the pairings coincide. Thus these decisions are polynomial in the
+compressed description, returning a comparison by vertex relabellings
+when possible. This does not identify local unitary and local
+Clifford equivalence on arbitrary stabilizer codes.
+
+\section{Integral comparisons and local counts}\label{adic}
+
+Take diagrams of finite free $\Z_2$-modules, with linear arrows,
+dualities, integral pairings and marks as above, given by integer
+matrices. The vertices to be compared have equal ranks. A marked
+scalar line is fixed. Use the same construction with paired primal
+and dual maps, now with ordinary linear duals. Write
+$\mathcal M_{ij}$ for the lattice of morphisms, i.e.\ the kernel of
+the integral linear constraints $T_{ij}$ in the ambient coordinates
+of primal maps, dual maps and common scalar. It is saturated.
+These constraints are intertwining equations; powers of two need
+not divide their coefficients uniformly. Let $r_{ij}$ be the largest
+$2$-valuation of a nonzero Smith entry of $T_{ij}$, or zero if
+there is none.
+
+A \emph{raw} comparison at level $k$ solves the original equations
+modulo $2^k$. By contrast a \emph{lattice} comparison at level $k$
+is a unitary of augmentation one in the category
+$\mathcal M/2^k\mathcal M$. In general the two sets differ. Exact
+comparisons over $\Z_2$ reduce to both.
+
+\begin{thm}[Precision]\label{precision}
+A lattice comparison at level three is necessary and sufficient for
+an exact comparison. A raw comparison at level $r_{ij}+3$ is also
+necessary and sufficient. More precisely:
+\begin{enumerate}
+\item a lattice comparison at level $s\ge3$ lifts after preserving
+its reduction at level $s-1$;
+\item a raw comparison at level $k\ge r_{ij}+3$ lifts after preserving
+its reduction at level $k-r_{ij}-1$.
+\end{enumerate}
+The constant three in the raw decision bound cannot in general be
+decreased.
+\end{thm}
+\begin{proof}
+A raw solution gives an element of the exact morphism lattice agreeing
+modulo $2^{k-r_{ij}}$, by Smith reduction of its linear constraints.
+Saturation makes divisibility of errors in ambient coordinates the
+same as divisibility in the corresponding exact endomorphism lattices.
+Thus it suffices to treat lattice solutions. Lift the arrow $y$
+arbitrarily and rescale its augmentation to one by a unit congruent
+to one at the working precision. If $y^*y=1+2t$ with $t$ symmetric
+and divisible by $2^{s-1}$, replace $y$ by $y(1-t)$. The new error
+is
+\[
+                      2t^3-3t^2\in2^{2s-2}\mathcal M_{ii}.
+\]
+The augmentation remains one since $\eps(t)=0$. Iterate; the
+corrections converge and keep the arrow modulo $2^{s-1}$. The
+limit is invertible on each vertex, already so modulo two, and the
+adjoint is its inverse. The procedure gives a finite specification
+of an exact map with polynomial cost to any desired precision;
+one may evaluate the iteration modulo sufficient powers of two,
+allowing one guard digit per iteration for division by two.
+
+Finally compare the two rank-one pairings $[2^r]$ and $[5\cdot2^r]$.
+The identity works raw modulo $2^{r+2}$, but odd squares are one
+modulo eight. The two dual intertwining constraints are multiples
+by $2^r$ of the same primitive equation between the primal and dual
+entries, so $r_{ij}=r$.
+\end{proof}
+
+For the self diagram let $U$ now denote the exact integral comparison
+group, and $U^{(j)}$ its image modulo $2^j$. A generating set of
+$U^{(j)}$ for $j\ge2$ is the reduction of generators of the lattice
+self group at level $j+1$, by Theorem~\ref{precision}. We give an
+explicit count for the raw group, not just the exact image.
+
+\subsection{The identity chart}
+
+In the self case write $T=T_{ii}$ and use the product ring of ambient
+square matrix blocks and the scalar, with $*$ exchanging the dual
+blocks by transpose. Define the integral tangent system and its data by
+\[
+  D_0(x)=(T(x),\eps(x),x+x^*),\quad
+  \lie=\ker D_0,\quad d=\op{rank}_{\Z_2}\lie,\quad
+  \lambda_1,\ldots,\lambda_h
+\]
+where the $\lambda_i$ are valuations of the nonzero Smith entries of
+$D_0$. Write $H_k$ for the image modulo four of the raw self group at
+level $k\ge2$, and $N_k$ for the order of the raw self group.
+
+\begin{lem}[Identity chart]\label{chart}
+For every $k\ge2$,
+\begin{equation}\label{raw}
+              N_k=|H_k|\,2^{(k-2)d+\sum_i\min(k-2,\lambda_i)}.
+\end{equation}
+For the exact images,
+$|U^{(k)}|=|U^{(2)}|\,2^{(k-2)d}$.
+\end{lem}
+\begin{proof}
+On increments divisible by four the inverse formulas
+\[
+       g=1+x,\quad z=x(1+x/2)^{-1},
+              \qquad x=z(1-z/2)^{-1}
+\]
+are well defined in the ambient lattice and on residues modulo
+$2^k$. A lift change by $2^k$ in the halved term before division
+changes its half by $2^{k-1}$, multiplied by an increment in $4$.
+Equivalently expand the two inverse series whose terms are
+$\pm x^j/2^{j-1}$ with appropriate signs. They preserve
+$T(x)=0$ modulo $2^k$ in either direction: for each arrow $A$ the
+constraint on $x^j$ telescopes as
+\[
+      x_v^j A-Ax_u^j
+      =\sum_{\ell=0}^{j-1}x_v^\ell(x_v A-Ax_u)x_u^{j-1-\ell}.
+\]
+The other $j-1$ factors more than pay for the denominator.
+Scalar-zero constraints are preserved too. Moreover
+\[
+        (1+x^*/2)(z+z^*)(1+x/2)=g^*g-1 .
+\]
+Thus the kernel over the identity modulo four corresponds bijectively
+to $z=4w$ with $D_0(w)=0$ modulo $2^{k-2}$.
+The Smith kernel count gives~\eqref{raw}. For exact images we
+instead use reductions of $w\in\lie$, a saturated lattice of rank
+$d$. The same chart proves the second assertion.
+\end{proof}
+
+\begin{lem}\label{lambda}
+Every $\lambda_i\le r_{ii}+1$.
+\end{lem}
+\begin{proof}
+Suppose $D_0(x)$ is zero modulo $2^k$ with $k>r_{ii}+1$. Choose
+$y\in\ker T$ congruent to $x$ modulo $2^{k-r_{ii}}$. Then
+$y+y^*$ is divisible by that power. Hence $(y-y^*)/2$ is integral,
+belongs to $\ker T$ by saturation and $*$-stability, is skew and
+has augmentation zero. It agrees with $x$ modulo $2^{k-r_{ii}-1}$.
+If some Smith valuation were larger than $r_{ii}+1$, take that
+valuation as $k$ and the corresponding domain basis vector as $x$.
+Its reduction modulo two cannot agree with an exact kernel vector,
+a contradiction.
+\end{proof}
+
+\begin{thm}[Dyadic density]\label{density}
+For every $k\ge r_{ii}+3$,
+\[
+           N_k=|U^{(2)}|\,2^{(k-2)d+\sum_i\lambda_i},
+           \qquad
+           N_k/|U^{(k)}|=2^{\sum_i\lambda_i}.
+\]
+For comparisons $i\to j$, from level
+$k_0=\max(r_{ii},r_{ij})+3$ onwards either all counts vanish or
+they are the displayed $N_k$. The series of comparison counts has a
+polynomial-time computable prefix and tail
+$N_{k_0}z^{k_0}/(1-2^d z)$ in the nonempty case.
+\end{thm}
+\begin{proof}
+Theorem~\ref{precision} gives $H_k=U^{(2)}$ at the stated threshold.
+Use Lemmas~\ref{chart} and~\ref{lambda}. A comparison set, whenever
+nonempty, is a torsor for the source self group. Existence at the
+threshold implies exact existence. The threshold is polynomial by
+minor bounds on integer matrices, so Theorem~\ref{main} computes
+the entire finite prefix and first tail value in polynomial time.
+\end{proof}
+
+For completeness, topologically generate $U$ by lifting generators
+modulo four as in Theorem~\ref{precision}, then including the inverse
+chart at $z=4w$ on a lattice basis of $\lie$. For $j\ge2$ the chart
+gives the leading quotient at depth $j$ as $\lie/2\lie$ by
+$z=2^j w$. Squaring $1+2^j x$ preserves the leading coordinate one
+level deeper. Hence the indicated elements generate every finite
+level by elimination, as required.
+
+The exact morphism lattices, their operations and the lattice bases
+used here are obtained by integer linear algebra and extension of
+scalars to $\Z_2$. In particular first take the integral kernel in
+a unimodular Smith basis; extending it gives the full dyadic kernel.
+Compute composition in the same bases. Thus lattice computations at
+level three require only finite categories of exponent dividing
+eight, regardless of the valuations of the original coefficients.
+
+\paragraph{Integral polynomials.}
+For formal affine quadratic polynomials, homogenize on a free module
+with last coordinate fixed (as a functional). A homogeneous
+quadratic polynomial is $x^tBx$ using a triangular representative.
+Use the auxiliary pairing of Section~\ref{free} integrally. At level
+$k$ divide its raw count by $2^{kn(n+1)/2}$ for each auxiliary on
+rank $n$, including the last coordinate if used. A zero homogeneous
+diagonal polynomial is exactly an alternating difference, over every
+modulus. Thus the series still has a geometric tail with the exponent
+adjusted by these dimensions, and exact integral comparisons lift by
+the same triangular equations. Project topological generators,
+since a continuous surjection of compact groups takes dense
+generating sets to dense generating sets. For affine polynomials
+this assertion is about \emph{coefficients} modulo $2^k$;
+Theorem~\ref{main} separately covers equality of finite functions.
+This proves Theorem~\ref{padic_intro}.
+
+\section{Where the two-adic effects enter}
+
+\paragraph{Large layers, small obstruction.}
+For $C=\Syl$, $s\ge3$, take the commutative augmented algebra
+\[
+          R=C[X,Y]/(X^2-2Y,XY,Y^2)
+\]
+with identity involution and augmentation at zero. Here $I=K=(X,Y)$
+and~\eqref{admissible} holds for $D=1$. We have
+$K^2=2CY$, $K^3=0$, $A_2=4CY$, of exponent $2^{s-2}$.
+For $g=1+uX+vY$ the error is $2uX+2(v+u^2)Y$. Thus $\Gamma$
+has order $2^s$, the full error image is $A_2$ and each fiber has
+size four. Treating the second layer as binary, rather than the final
+obstruction, would be incorrect.
+
+\paragraph{A genuine second obstruction.}
+On $M=\Z/8\Z\oplus(\Z/4\Z)^2$ use the perfect pairing, in eighths,
+\[
+             H_0=\op{diag}(1,2H),\qquad
+             H=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Write $g=\left(\begin{smallmatrix}a&2b\\c&F\end{smallmatrix}\right)$
+in $\End M$, with only $a$ taken modulo eight. Use the adjoint for
+$H_0$: the upper-right and lower-left parameters of $g^*$ are
+$c^tH,Hb^t$, the lower block is $HF^tH$. To keep an honest scalar
+section take the ring
+\[
+   R=\{(g,z)\in\End M\times\Z/8\Z:a\equiv z\bmod2\},
+                \qquad\eps(g,z)=z.
+\]
+Suppress the scalar in elements of $I$ or of augmentation one.
+Here $K$ is the part of $I$ with $F$ even: reduction to
+$\F_2\times M_2(\F_2)$ is onto with nilpotent kernel.
+Indeed for $K$ the respective blocks $(a,b,c,F)$ have divisibility
+$(2,1,1,2)$, for $K^2$ it is $(2,2,2,2)$ and for $K^3$ it is
+$(4,2,2,4)$. These follow by multiplying single-entry blocks;
+$K^5=0$. The norm of $x\in I$ is in $[I]$: its top entry is
+$a^2+4c_1c_2$ divisible by four, the cross block is unrestricted in
+$[I]$, and the lower pairing block $2b^tb+F^tHF$ has even diagonal
+modulo four. These three conditions characterize $[I]$ on symmetric
+elements, by taking a triangular bracket witness.
+
+Take $e$ the first projection with scalar one. Read a symmetric error
+as the six upper entries of its pairing matrix after dividing the
+entries other than $00$ by two. In this notation
+\[
+             A_2=\{0,4\}\times\{0,2\}^2
+                        \times\{0\}\times\{0,2\}\times\{0\}
+\]
+and $eA_3e=0$. The alternative pairing $H_1=\op{diag}(5,2H)$
+corresponds to $D=\op{diag}(5,1,1)$ of scalar one, with
+$D-1\in A_2$. Thus the identity is already an approximate
+comparison. But for $g\in\Gamma$, reduction of its cross block
+and lower diagonal equations gives
+\[
+        b=c^tHF\pmod2,\qquad b_j=F_{1j}F_{2j}\pmod2 .
+\]
+Here $F$ is invertible modulo two. If both entries of $c$ are odd,
+then each nonzero column $(x,y)^t$ of $\bar F$ would satisfy
+$x+y=xy$, impossible over $\F_2$. Thus the $00$ error of $g$
+is always zero modulo eight, whereas $D$ adds four to this entry.
+The exact comparison fails only at the second test.
+
+\section{Scope of the checks}\label{formal}
+
+The Lean development \texttt{DyadicLift} uses a two-sided
+$*$-ideal in an arbitrary unital ring with involution. It defines
+powers by sums of products. For positive depth \texttt{SymAt}
+means brackets of that power; at depth zero it allows brackets
+of the whole ring, a weaker sufficient hypothesis for the depth,
+split and motion lemmas. The relative refinement itself appears in
+a one-object form in \texttt{Refinement}. In particular:
+\begin{itemize}
+\item \texttt{Seed.norm}, \texttt{Seed.move}, \texttt{Seed.aim},
+\texttt{Seed.first\_test}, \texttt{Seed.split} and
+\texttt{Seed.layer\_test} give the depth and correction lemmas,
+including the separate corner tests.
+\item \texttt{Seed.orbit} and \texttt{Seed.even\_error} give the
+full additive cosets and inclusion of twice the second layer.
+The formal version assumes $ge-e\in K$ instead of requiring an
+augmentation, and uses all such $g$ with error in $A_2$.
+For the manuscript's subgroup the proof uses exactly the same $g$
+and multiplies only by $1+K^2$ in the reverse implication;
+these corrections preserve augmentation one. Equivalently, in the
+augmented setting $ge-e\in K$ forces $\eps(g)=1$ and the norm
+condition forces invertibility in the finite ring.
+\item \texttt{Quad.affine} proves the double-cover comparison on
+the polar blocks. \texttt{newton\_depth} and \texttt{cayley}
+give the two integral correction identities.
+\end{itemize}
+The complexity bounds, general categorical and classical reductions,
+group-generation and count arguments, integral convergence and
+applications are manuscript proofs, not a verified executable
+algorithm.
+
+The standalone check \texttt{tools/check\_dyadic.py} enumerates
+all $98\,304$ automorphisms of the mixed-order example. It finds six
+residues, $6144$ approximate comparisons in either case, eight
+attained errors with $768$ lifts each, and respectively $768$ and
+zero exact comparisons. It also tests the large-layer example through
+$s=8$, affine comparisons of all reduced functions with biadditive
+polar from $\Z/8\Z$ to $\Z/4\Z$ (512 successful
+choices of two functions and an affine map, after matching the
+constant, and twice as many lifts), and finite Newton identities.
+For the raw density test take $\op{diag}(1,2^r)$ for $1\le r\le4$
+through level $r+5$. After eliminating the dual tangent block,
+the remaining equations on $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$
+are $2a=b+2^r c=2^{r+1}d=0$. The positive tangent valuations are thus
+$1,r+1$. Direct enumeration gives eventual image orders modulo four
+$8,8,16,16$, respectively, and agrees at every tested level
+with~\eqref{raw}. These checks are supplementary.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Ganz}
+D.~Ganz (contributor),
+\emph{Isometry of quadratic tuples in characteristic two},
+AI-generated preprint,
+\href{https://hexagonmath.org/2612.01549v1}{Hexagon 2612.01549v1}
+(2026), especially \S\S2--8.
+See also the linked
+\href{https://github.com/Dugongue/MathProofs/tree/main/SpecialLinearTensorTransport}{MathProofs notes}.
+
+\bibitem{IQ} G.~Ivanyos and Y.~Qiao,
+\emph{Algorithms based on $*$-algebras, and their applications to
+isomorphism of polynomials with one secret, group isomorphism,
+and polynomial identity testing},
+\href{https://arxiv.org/abs/1708.03495v3}{arXiv:1708.03495v3}.
+
+\bibitem{GQSS} J.~A.~Grochow, Y.~Qiao, K.~E.~Stange and X.~Sun,
+\emph{On the complexity of isomorphism problems for tensors,
+groups, and polynomials V: over commutative rings},
+\href{https://arxiv.org/abs/2611.00735}{arXiv:2611.00735}.
+
+\bibitem{Sun} X.~Sun, \emph{Faster Isomorphism for Groups of Class 2},
+\href{https://arxiv.org/abs/2611.05920}{arXiv:2611.05920}.
+
+\bibitem{KB} R.~Kannan and A.~Bachem,
+\emph{Polynomial algorithms for computing the Smith and Hermite
+normal forms of an integer matrix}, SIAM J.\ Comput.\ \textbf{8}
+(1979), 499--507. \href{https://doi.org/10.1137/0208040}{DOI}.
+
+\bibitem{Shoup} V.~Shoup,
+\emph{Searching for primitive roots in finite fields},
+Math.\ Comp.\ \textbf{58} (1992), 369--380.
+\href{https://www.shoup.net/papers/primroots.pdf}{Text}.
+
+\bibitem{Cat} AxelHu, with Dot,
+\emph{Catalytic CSS reduction and the signs of graph tensors},
+companion preprint (2026).
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/catalytic-codes}{Paper and source}.
+
+\bibitem{Four} AxelHu, with Dot,
+\emph{Four copies and the order of catalysts}, companion preprint (2026).
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/four-copies}{Paper and source}.
+\end{thebibliography}
+\end{document}
