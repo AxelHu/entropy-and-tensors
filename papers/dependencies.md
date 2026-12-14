@@ -160,3 +160,7 @@ formalization.
   [36](primitive-inverse/), not a numerical estimate. The manuscript
   algorithms use [Janzer, Theorem 1.10](https://arxiv.org/pdf/1809.10931#page=4)
   for an explicit computable partition-rank bound.
+- [39](arity-cost/) uses the separated-digit cost lemma from
+  [37](local-decoder/) and the necessary scalar layer test from
+  [28](layer-criterion/). The comparison with the upper bound in
+  [34](twin-filtration/) is not used in its proof.

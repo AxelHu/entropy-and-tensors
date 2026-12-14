@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A quadratic arity obstruction for a single scalar map},
+pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\ord}{v_p}
+\title{\vspace{-11mm}A quadratic arity obstruction\\for a single scalar map}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs:
+\url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A multilinear map over $\Z$ vanishes on the product of the kernels
+of $k$ observations, each of $B$ bits. To write it as a sum of maps
+each factoring through a label in one slot, how many bits must the
+labels carry? For every multiple $k\ge8$ of four and all sufficiently
+large multiples $B$ of four, the average cost per slot can be at least
+$k^2B/64$. The example is a single symmetric map to a cyclic group,
+with the same cyclic observation in all slots. The labels can be
+different, need not refine the observations, and can depend on the
+map. An integer sieve removes the monomials obstructing descent, and
+a diagonal pairing on auxiliary coordinates packs all the tests into
+one scalar.
+\end{abstract}
+
+\section{The cost of a single instance}
+
+Write $C_d=\Z/p^d\Z$ for a fixed prime $p$. Let $X$ be a finite
+abelian $p$-group with an observation $\alpha:X\twoheadrightarrow C_B$
+and kernel $U$. Fix a multilinear map $T:X^k\to C_M$ vanishing on
+$U^k$. A collection of subgroups $K_s\le X$ \emph{serves} $T$ if
+\begin{equation}\label{eq:split}
+ T(x_1,\ldots,x_k)=
+ \sum_{s=1}^k T_s(x_1,\ldots,x_s+K_s,\ldots,x_k)
+\end{equation}
+with each $T_s$ multilinear on the indicated groups. Only one slot of
+each term must factor. Write $\cost(K_s)=\log_p[X:K_s]$ and count
+digits in base $p$. We do not require $K_s\le U$.
+
+\begin{thm}\label{t:main}
+Let $n,m,b$ be positive integers with $m\ge\max(4,2n)$ and
+$b\ge(2m)^n$. There are $X,\alpha,T$ as above, with
+$k=2m$, $B=4b$, $M=2mb$, and $T$ symmetric, such that
+\begin{equation}\label{eq:cost}
+ \sum_s \cost(K_s) \ \ge\ (mb)(mn)
+\end{equation}
+for every collection serving $T$. In particular, setting $m=2n$,
+$n\ge2$, gives an average cost of at least $k^2B/64$.
+\end{thm}
+
+Over a field, choosing complements and telescoping would give
+\eqref{eq:split} with $K_s=U$. Over $\Z$ an upper bound of
+$O(k^2B\log(2+B))$ bits per slot is known for $p=2$, even
+simultaneously for every map and target on the tuple~\cite{TF}.
+The logarithmic lower bound in~\cite{RD} requires using the same
+labels against many partners. Here there are no partners to choose:
+we prescribe one tuple and one map, then let the labels respond.
+This rules out a uniform $o(k^2)B$ bound, not an improvement
+trading some dependence on $k$ for a dependence on $B$. Our construction
+requires $B\ge 4k^{k/4}$ in the displayed quadratic regime. It does
+not settle the fixed-arity logarithm.
+
+We use only the easy direction of the scalar layer criterion~\cite{LC}:
+\begin{equation}\label{eq:test}
+ \big(\forall s,\ p^t x_s\in K_s\big)\quad\Longrightarrow\quad
+ p^t T(x)=0.
+\end{equation}
+Indeed move the scalar to slot $s$ in the $s$th term
+of~\eqref{eq:split}. Consequently the lower bound applies also when
+the right side of~\eqref{eq:split} takes values in $\T=\mathbb R/\Z$
+and $T$ is embedded there by $z\mapsto z/p^M$. This is a bound for
+one-slot factorizations, not for arbitrary bipartitions of the slots.
+
+\section{The observed rows}
+
+Put $L=mb$, $R=mn$ and $M=2L$. Index colors by $0\le i<n$. Set
+\[
+ c_i=(2m)^{n-1-i},\qquad A_i=c_i-1,\qquad
+ a_i=M-c_i,\qquad N_i=a_i-A_i,\qquad t_i=a_i-mc_i.
+\]
+We have $a_i\ge B$, $t_i\ge L$ since $(m+1)c_i\le b\le L$.
+For $j<i$ we have
+\begin{equation}\label{eq:separate}
+ N_j+A_j=a_j<t_i+c_i=M-mc_i,\qquad A_j\ge mc_i .
+\end{equation}
+Take
+\[
+ Y=\bigoplus_{j<n} C_{N_j},\qquad
+ X=Y\oplus\bigoplus_{i<n} C_M^R,\qquad
+ \alpha(y,z)=P(y)\bmod p^B,\quad P(y)=\sum_{j<n} p^{A_j} y_j.
+\]
+Integer expressions in the coordinates use integer lifts. The
+observation is well defined and onto because $a_j\ge B$ and
+$A_{n-1}=0$.
+
+Say $K\le X$ \emph{pays} color $i$ if
+\[
+ p^{t_i}(y,0)\in K\quad\Longrightarrow\quad p^{c_i}\mid P(y).
+\]
+Here $c_i\le B$, so the choice of lift does not matter.
+The following special case of the staircase argument~\cite{RD}
+explains why mixing different rows cannot save the cost.
+
+\begin{lem}\label{l:paid}
+A subgroup paying the colors in $I$ has cost at least $L|I|$.
+\end{lem}
+\begin{proof}
+Representatives supported on $I$ in the observed block, each with
+digits in $[0,p^L)$, are distinct modulo $K$. Indeed suppose that
+a nonzero difference $y$ belongs to $K$ in this block. Choose $i$
+minimizing $\nu=\ord(p^{A_i}y_i)$, breaking ties in favor of the
+largest $i$. Set $d=t_i+c_i-1-\nu\ge0$. In $p^dy$ all rows $j<i$
+vanish in their cyclic groups by~\eqref{eq:separate}. The remaining
+rows have valuation at least $t_i+c_i-1-A_j\ge t_i$. Divide those
+rows by $p^{t_i}$ and zero the earlier rows to get $y'$. Then
+$p^{t_i}(y',0)\in K$, but $P(y')$ has valuation $c_i-1$ because the
+$i$th term alone has this valuation. This contradicts payment.
+\end{proof}
+
+\section{A sieve costing one slot per marked row}
+
+Write $D=\{1,\ldots,2m\}$. For a color $i$ and $S\subset D$ with
+$|S|=m$, use the observed blocks $y_s$ in slots $s\in S$ to form
+the integer
+\begin{equation}\label{eq:front}
+ F_{i,S}=\sum_{w:S\to\{0,\ldots,n-1\}}
+ \prod_{j<i}\big(1-|w^{-1}(j)|\big)
+ \prod_{s\in S}p^{A_{w(s)}} y_{s,w(s)} .
+\end{equation}
+
+\newpage
+\begin{lem}\label{l:sieve}
+The integer $F_{i,S}$ has these three properties.
+\begin{enumerate}
+\item Its residue in $C_{a_i}$ is a well-defined multilinear map.
+\item If $y_s$ is in the observation kernel for every $s\in S$,
+then $p^{a_i}\mid F_{i,S}$.
+\item Modulo $p^{mc_i}$ it equals $\prod_{s\in S}P(y_s)$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+A row $j\ge i$ already has weighted period $p^{a_j}$ divisible by
+$p^{a_i}$. In a surviving word every used row $j<i$ occurs at least
+twice. Changing one lift on that row contributes a multiple of
+$p^{a_j+A_j}=p^{M-1}$, which suffices. Each surviving monomial thus
+descends separately.
+
+For the second property expand each count as
+$\sum_{s\in S}1_{w(s)=j}$. In any term of the expansion the letters
+of at most $i$ slots are prescribed; conflicting prescriptions give
+zero. Summing unrestricted slots leaves at least $m-i$ full factors
+$P(y_s)$. These contribute at least $(m-i)B\ge 2mb\ge a_i$ digits.
+Finally, words on unmarked letters have coefficient one, and each
+marked letter contributes at least $mc_i$ digits
+by~\eqref{eq:separate}.
+\end{proof}
+
+For $x_s=(y_s,z_s)$, write $z_{s,i,r}$ for coordinate $r$ of the
+$i$th spare block and set
+\[
+ G_{i,S}=\sum_{r=1}^R\ \prod_{s\notin S} z_{s,i,r},\qquad
+ T(x)=\sum_{i<n} p^{M-a_i}\sum_{|S|=m} F_{i,S}G_{i,S}\pmod{p^M}.
+\]
+The first two parts of Lemma~\ref{l:sieve} show that $T$ descends
+and vanishes on $U^{2m}$. It is symmetric by relabeling the slots
+and the words. No division by a factorial is needed.
+
+\section{Forcing a unit on the spare diagonal}
+
+Fix $K\le X$, a color $i$ and an orientation, left or right. A
+position $r$ is a \emph{pivot} if some integral vector $z$ supported
+on the $i$th spare block satisfies
+\[
+ p^{t_i}z\in K,\qquad p\nmid z_r,\qquad
+ p\mid z_j \text{ for every }j<r \quad\text{(left orientation)}.
+\]
+Use $j>r$ instead for the right orientation.
+
+\begin{lem}\label{l:pivot}
+If $J$ is the set of nonpivots, then $\cost(K)\ge L|J|$.
+\end{lem}
+\begin{proof}
+For $z$ supported on $J$ with $p^{t_i}z\in K$ every coordinate is
+divisible by $p$: the first or last exception would be a pivot.
+Consequently if $z$ is supported on $J$ and $z\in K$, all its
+coordinates are divisible by $p^L$. Indeed, given $z=p^d z'$ with
+$d<L$, multiply $p^d z'\in K$ by $p^{t_i-d}$ and apply the preceding
+observation. The $p^{L|J|}$ vectors supported on $J$ with entries
+in $[0,p^L)$ are therefore distinct modulo $K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Suppose the total cost is less than $LR$. By Lemma~\ref{l:paid}
+fewer than $mn$ slot-color pairs pay. Some color $i$ is paid by
+fewer than $m$ slots. Choose $m$ nonpaying slots as $S$. In each
+$s\in S$ take a witness $x_s=(y_s,0)$ to nonpayment. Thus
+$p^{t_i}x_s\in K_s$ and $p^{c_i}\nmid P(y_s)$. The third property
+of Lemma~\ref{l:sieve} gives $\ord(F_{i,S})<mc_i$.
+
+Give the remaining $m$ slots both orientations, with at least one
+of each. By Lemma~\ref{l:pivot} fewer than $R$ positions are blocked
+in total, counting multiplicities. Choose a common pivot $r$ and
+take a witnessing vector in each remaining slot, supported on the
+$i$th spare block. Then $p^{t_i}x_s\in K_s$ for every $s$, and
+$G_{i,S}$ is a unit: the term at $r$ is nonzero modulo $p$, and
+every other term vanishes by one of the two orientations.
+
+All terms except $(i,S)$ vanish identically. A different subset
+would read a spare block from a slot with only an observed block,
+and a different color would read an unused spare block. Thus
+$p^{t_i}T(x)\ne0$, since $a_i=t_i+mc_i$. This contradicts
+\eqref{eq:test}.
+\end{proof}
+
+\paragraph{Interpretation.}
+Suppose, more particularly, that each term of a decomposition of
+$T$ into $\T$-valued maps factors in one position through a finite
+abelian group $D_j$ via a homomorphism. Intersect the kernels of
+the homomorphisms assigned to each slot. The resulting label
+embeds in the product of the groups assigned to that slot, and the
+same layer test applies. Thus $\sum_j\log_p |D_j|\ge LR$, including
+repetitions. This holds even for labels tailored to individual
+terms; the large spare dimension in the construction does not
+appear in the observation cost.
+
+\paragraph{Formal scope.}
+The Lean development proves the cyclic observation, vanishing,
+witness and product bound
+$\prod_s[X:K_s]\ge p^{LR}$ for the explicit scalar map.
+Its word sum uses all slots with a dummy unmarked letter $i$ in
+the spare positions; factoring these out gives \eqref{eq:front}.
+Permutation symmetry and the specialization $m=2n$ are also checked.
+The conversion to logarithms and the comments
+about circle-valued maps are manuscript observations.
+
+\begin{thebibliography}{9}
+\bibitem{TF}
+AxelHu, with Dot, \emph{Quasilinear refinement of zero boxes
+for multilinear maps},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/twin-filtration}
+{companion note}.
+\bibitem{RD}
+AxelHu, with Dot, \emph{The sharp cost of reusable quotients
+for multilinear maps},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/local-decoder}
+{companion note}.
+\bibitem{LC}
+AxelHu, with Dot, \emph{Scalar layers in tensor products: when does
+the corner split?},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/layer-criterion}
+{companion note}.
+\end{thebibliography}
+\end{document}

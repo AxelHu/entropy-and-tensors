@@ -1,7 +1,7 @@
 name = "EntropyAndTensors"
 version = "0.1.0"
 srcDir = "formal"
-defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree", "OddCyclic", "LocalTriple", "QuadraticTPP", "DigitTPP", "PowerCover", "NeumannGap", "FlagPacking", "MatchTPP", "PriceDigits", "CharacterProfile", "SpectralFlags", "CatalyticCodes", "ReplicaBounds", "PolarSigns", "FourCopies", "WireMoments", "DyadicLift", "GroupCompression", "CyclicCovers", "SliceDescent", "BiasCompression", "LayerCriterion", "CountableCorner", "QuotientBaer", "LayerPacking", "SlidingPencil", "MixedSubstitution", "TwinFiltration", "BiasSpectrum", "PrimitiveInverse", "LocalDecoder", "BiasRigidity"]
+defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree", "OddCyclic", "LocalTriple", "QuadraticTPP", "DigitTPP", "PowerCover", "NeumannGap", "FlagPacking", "MatchTPP", "PriceDigits", "CharacterProfile", "SpectralFlags", "CatalyticCodes", "ReplicaBounds", "PolarSigns", "FourCopies", "WireMoments", "DyadicLift", "GroupCompression", "CyclicCovers", "SliceDescent", "BiasCompression", "LayerCriterion", "CountableCorner", "QuotientBaer", "LayerPacking", "SlidingPencil", "MixedSubstitution", "TwinFiltration", "BiasSpectrum", "PrimitiveInverse", "LocalDecoder", "BiasRigidity", "ArityCost"]
 
 [[require]]
 name = "mathlib"
@@ -121,3 +121,6 @@ name = "LocalDecoder"
 
 [[lean_lib]]
 name = "BiasRigidity"
+
+[[lean_lib]]
+name = "ArityCost"
