@@ -1,6 +1,6 @@
 name = "EntropyAndTensors"
 version = "0.1.0"
-defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree", "OddCyclic", "LocalTriple", "QuadraticTPP", "DigitTPP", "PowerCover", "NeumannGap", "FlagPacking", "MatchTPP", "PriceDigits", "CharacterProfile", "SpectralFlags", "CatalyticCodes", "ReplicaBounds"]
+defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree", "OddCyclic", "LocalTriple", "QuadraticTPP", "DigitTPP", "PowerCover", "NeumannGap", "FlagPacking", "MatchTPP", "PriceDigits", "CharacterProfile", "SpectralFlags", "CatalyticCodes", "ReplicaBounds", "PolarSigns"]
 
 [[require]]
 name = "mathlib"
@@ -63,3 +63,6 @@ name = "CatalyticCodes"
 
 [[lean_lib]]
 name = "ReplicaBounds"
+
+[[lean_lib]]
+name = "PolarSigns"

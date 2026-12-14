@@ -1,0 +1,787 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Seven parties detect polarizations of finite systems},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\Q/\Z}
+\newcommand{\op}{\operatorname}
+\newcommand{\End}{\op{End}}
+\newcommand{\Hom}{\op{Hom}}
+\newcommand{\im}{\op{im}}
+\newcommand{\Tr}{\op{Tr}}
+\newcommand{\id}{\op{id}}
+\newcommand{\radl}{\op{rad}}
+\newcommand{\tens}{\mathcal G}
+\newcommand{\CSS}{\mathrm{CSS}}
+\newcommand{\cl}{\mathcal P}
+\newcommand{\ann}{\op{ann}}
+\newcommand{\sz}{\op{size}}
+\title{\vspace{-10mm}Seven parties detect polarizations of finite systems\\[3pt]
+\large Copy periods, stabilizer codes and finite rings with involution}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A fixed seven-vertex graph suffices to encode all finite rings with
+involution as adjoint rings of perfect edge pairings. We give a
+fully faithful additive encoding of stabilizer codes on any number
+of labelled parties, over arbitrary finite abelian alphabets, as
+systems on this graph. For every $k$, the code on $k$ grouped copies
+is party-local Clifford equivalent to a CSS code if and only if
+the associated seven-party pure state on $k$ grouped copies
+has nonnegative coefficients in some product orthonormal basis.
+The reduction preserves isometries and uses optimal worst-case order
+of label length among such additive encodings.
+
+For either problem, the successful copy numbers are all positive
+multiples of $1$, $2$ or $4$, or there are none. A single linear
+equation decides existence at any power. For the exact period we
+give a residue test: one must reduce the \emph{solutions} of the
+linear equation, retaining a possible binary quadratic obstruction.
+A cubic polynomial lifts the resulting projectors. We give
+algorithms and examples where forgetting the extra data gives
+the wrong answer.
+\end{abstract}
+
+\section{The two problems}
+
+Let $A_i$ be finite abelian groups, called the alphabets, at labelled
+parties $1,\ldots,m$. All groups of characters have values in $\T$,
+written additively. The space at party $i$ is $\C^{A_i}$.
+For a stabilizer code on these spaces we ask:
+\begin{enumerate}
+\item For which $k\ge1$ can a product of Clifford operations make
+the $k$-fold tensor power a Calderbank--Shor--Steane (CSS) code?
+\end{enumerate}
+There is one operation per party, allowed to mix all its copies.
+For certain pure states we ask a seemingly different question:
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item For which $k\ge1$ can a product of \emph{arbitrary unitaries}
+make the $k$-fold tensor power entrywise nonnegative?
+\end{enumerate}
+Here the output need not be a code. A phase can be put in one
+local operation. In both questions it is the number of copies,
+not the number of parties, that varies.
+
+Our pure states in question 2 come from finite perfect pairings
+on the edges of a graph of minimum degree two and girth at least five.
+In previous work \cite{Cat} we recovered their polarizations from
+arbitrary nonnegative bases, and solved the period problem on an
+odd cycle with the \emph{same symmetric pairing} everywhere.
+Already the graph
+\[
+ \Theta:\qquad
+ 0\!-\!1\!-\!2,\qquad 0\!-\!3\!-\!4\!-\!2,\qquad
+ 0\!-\!5\!-\!6\!-\!2
+\]
+permits far more general behavior at the level of the underlying
+algebra. Nevertheless the list of possible periods stays the same.
+
+\begin{thm}\label{t:main}
+For question 1 on all stabilizer codes as above, and question 2 on
+all the indicated graph states, the successful copy numbers form
+$\varnothing$, $\Z_{>0}$, $2\Z_{>0}$ or $4\Z_{>0}$.
+There is an explicit finite ring with involution $R$ in each case.
+The set is nonempty precisely when
+\begin{equation}\label{e:balance}
+             a+a^*=1\qquad(a\in R)
+\end{equation}
+is soluble. Its period, if finite, is given in
+Theorem~\ref{t:residue}.
+\end{thm}
+
+\begin{thm}\label{t:encoding}
+There is a fully faithful additive functor preserving adjoints
+from the category of stabilizer label systems on $m$ parties
+to that of pairing systems on $\Theta$. For every code and every
+$k$, question 1 for the code and question 2 for its image state
+have the same answer. Party-local Clifford equivalence of codes
+corresponds to local invertible equivalence of the image states.
+The largest local alphabet of the image has logarithmic size
+$O(\sqrt{\log(m+1)}\sum_i\log |A_i|)$, sharp in worst-case order
+for fully faithful additive encodings on a fixed graph.
+\end{thm}
+
+\begin{thm}\label{t:all}
+Every finite unital ring with involution occurs, with its given
+involution, as the endomorphism ring of a pairing system on
+$\Theta$. No graph with fewer vertices satisfying the same
+degree and girth hypotheses has this property.
+\end{thm}
+
+In Theorem~\ref{t:encoding} fullness concerns additive label maps
+with adjoints, not all linear maps of Hilbert spaces. We do not
+replace Clifford equivalence by unitary equivalence on the
+\emph{input} code, nor treat arbitrary states in question 2.
+All reductions work on succinct descriptions, without listing
+state entries.
+
+\paragraph{Context.}
+Party-local Clifford transformations and the associated decomposition
+problem were studied by Englbrecht, Kraft and Kraus \cite{EKK}.
+Wang and Krastanov \cite{WK} use projectors and linear systems for
+single-qubit local Clifford conversion to CSS. Wang \cite{W} treats
+the further question of local-unitary equivalence of qubit codes.
+Here we allow arbitrary blocks at each party, unrelated finite
+abelian groups, and grouped powers. The quadratic obstruction below
+is related to form parameters in algebraic theory of quadratic spaces
+\cite{First}. The use of algebras with involution and classical groups
+in isometry algorithms has a substantial literature; see Ivanyos
+and Qiao \cite{IQ}. A recent AI-generated manuscript
+\cite{HG} studies radical lifting for isometry of quadratic tuples
+in characteristic two and also encounters residual quadratic tests.
+We do not need its results. Our linear reduction is specifically
+for polarization; we make no assertion here about general isometry
+testing in even characteristic.
+
+
+\section{Passing to a ring}
+
+A ring with involution is an associative unital ring with an
+additive anti-automorphism $*$ of square one. On matrices the
+involution includes transposition. Call an element \emph{balanced}
+if it solves \eqref{e:balance} and a balanced idempotent a
+\emph{polarization}. Write
+\[
+   \cl(R)=\{k\ge1:M_k(R)\text{ has a polarization}\}.
+\]
+We use additive categories with an involution on morphisms,
+identity on objects, denoted $\dagger$. A morphism $f$ is an
+isometry if $f^\dagger f=1$ and $ff^\dagger=1$.
+Direct sums are orthogonal, so on $k$ copies the endomorphism
+ring is $M_k(R)$ with the stated involution. All adjoints in what
+follows are adjoints of \emph{additive label maps}.
+
+\subsection{Stabilizer codes}
+
+Write $A=\bigoplus_i A_i$, $P_i=A_i\oplus\widehat A_i$ and
+$P=\bigoplus_i P_i$. The perfect alternating pairing on $P_i$ is
+\[
+ \omega((x,z),(y,w))=z(y)-w(x).
+\]
+The same notation denotes its orthogonal sum on $P$.
+The code labels are an isotropic subgroup $L\le P$, not necessarily
+maximal. Indeed the operators
+\[
+ D_{x,z}|y\rangle=\exp(2\pi i z(y))|x+y\rangle
+\]
+have this commutator pairing, and the code is a nonzero simultaneous
+eigenspace for the labels in $L$. Phases on these labels will not matter.
+
+Objects are the labelled systems $(P_i,L)$ just described. Morphisms
+to $(P_i',L')$ are sitewise additive maps $f=\bigoplus_i f_i$ satisfying
+\[
+    fL\subseteq L',\qquad f^\dagger L'\subseteq L.
+\]
+Here $\omega'(f x,y)=\omega(x,f^\dagger y)$ defines the adjoint.
+Such maps are closed under addition, composition and adjoint.
+The ring for question 1 is the endomorphism ring of this object.
+Equivalently one requires preservation of $L$ and $L^\perp$ by
+a sitewise endomorphism.
+
+For clarity, Clifford operations here normalize Pauli operators
+including arbitrary scalar phases. For different alphabets the operation
+must identify the two Pauli structures. A local isometry of the label
+pairings is implemented by a product of Clifford operations.
+One verification is to compare the two multiplication cocycles of
+the Pauli bases under the label map. Their ratio is a symmetric
+bicharacter and hence a coboundary: the associated abelian extension
+by the circle splits by lifting cyclic generators and adjusting their
+orders by scalar roots. After rephasing, the map therefore identifies the
+multiplication and adjoint tables of unitary matrix bases; the resulting
+$*$-isomorphism of full matrix algebras is spatially unitary.
+Apply this argument at each site. Two phase choices on $L$
+differ by a character, which extends to $P$ and is implemented by
+Pauli conjugation. Conversely the labels can be read off from the
+Pauli expansion of the normalized code projector: all labels of $L$,
+and no others, occur, by the character projection formula.
+Thus isometry of objects is exactly party-local Clifford equivalence.
+
+A CSS label group is the sum of its pure shift and pure character
+parts. Such a group is preserved by the shift projection, which is
+a balanced idempotent. Conversely suppose $e^2=e$ and
+$e+e^\dagger=1$ in the endomorphism ring. At each site
+$P_i=\im e_i\oplus\ker e_i$, and both summands are isotropic,
+since $e_i^\dagger e_i=(1-e_i)e_i=0$ and similarly for the
+complement. Thus they pair perfectly with each other and are dual.
+The finite abelian group $\im e_i$ is isomorphic to $A_i$:
+two copies of either are abstractly isomorphic to $P_i$, and the
+cyclic prime-power multiplicities cancel. Choose an isomorphism and
+its dual to put the summands on the shift and character axes.
+The subgroup $L$ splits along these axes because $eL\subseteq L$.
+This proves that the answer set to question 1 is precisely $\cl(R)$.
+
+\subsection{Graph tensors}
+
+For each vertex $i$ fix a finite abelian group $V_i$, and on each
+ordered edge a perfect additive pairing
+$B_{ij}:V_i\times V_j\longrightarrow\T$, with
+$B_{ji}(y,x)=B_{ij}(x,y)$. The corresponding state has entries
+\[
+    \tens(B)(x)=\prod_i |V_i|^{-1/2}\,
+         \exp\left(2\pi i\sum_{\{i,j\}} B_{ij}(x_i,x_j)\right).
+\]
+Morphisms to $B'$ are sitewise additive maps $f$ admitting a
+sitewise $g$ with
+\begin{equation}\label{e:adj}
+   B'_{ij}(f_i x,y)=B_{ij}(x,g_j y)
+                 \qquad\text{for every ordered edge}.
+\end{equation}
+By perfection and absence of isolated vertices $g$ is unique, and
+$g^\dagger=f$ when $f^\dagger=g$. Isometries are exactly vertexwise
+group isomorphisms preserving the pairings. Take the endomorphism
+ring in this category for question 2.
+
+We use the rigidity and positivity theorems of \cite[\S\S5--6]{Cat}.
+For the specified degree and girth, the states are equivalent under
+local invertibles precisely when the systems are isometric.
+A state has a nonnegative product basis precisely when there are
+decompositions $V_i=U_i\oplus W_i$ with
+$B_{ij}(U_i,U_j)=B_{ij}(W_i,W_j)=0$ on every edge.
+The latter condition is exactly that the projections $e_i$ onto
+$U_i$ along $W_i$ satisfy
+\[
+  B_{ij}(e_i x,y)+B_{ij}(x,e_j y)=B_{ij}(x,y).
+\]
+Indeed expand in the direct summands, or substitute pairs in
+each of the two matching summands. Thus $e$ is a polarization
+and the converse follows by taking images and kernels.
+Orthogonal sum maps to grouped tensor product. This proves the
+description by $\cl(R)$, including when independent copies are mixed
+by the proposed local unitaries.
+
+
+\section{Four copies from one linear equation}
+
+All of this section works directly in rings, without computing a radical.
+
+\begin{lem}[Cubic lifting]\label{l:cubic}
+Let $\pi:R\to S$ be a ring homomorphism with nil kernel.
+An idempotent $b\in S$ lifts to a polarization of $R$ if and only
+if it lifts to a balanced element of $R$.
+\end{lem}
+
+\begin{proof}
+For $d(x)=x^2-x$, $p(x)=3x^2-2x^3$, one has
+\[
+  p(1-x)=1-p(x),\qquad
+  d(p(x))=d(x)^2(4d(x)-3).
+\]
+Hence $p$ preserves balance and fixes every idempotent. Starting
+from a balanced lift $a$, iteration preserves the residue and
+squares the nilpotent error up to a commuting factor. After at most
+$\lceil\log_2 s\rceil$ steps it is zero if $d(a)^s=0$.
+\end{proof}
+
+\begin{prop}\label{p:four}
+Let $R$ be finite. Then $\cl(R)$ is nonempty if and only if
+\eqref{e:balance} is soluble, in which case $4\in\cl(R)$.
+If $2$ is nilpotent, $2\in\cl(R)$ already.
+\end{prop}
+
+\begin{proof}
+A diagonal entry of any polarization in a positive matrix size
+is balanced. Conversely suppose $a$ is balanced and $u=u^*$
+commutes with $a$. Then $u$ commutes with $a^*=1-a$ too. Put
+\[
+ F=\begin{pmatrix}a&au\\ -u a^*&a^*\end{pmatrix}.
+\]
+Direct multiplication gives
+\[
+ F+F^*=1,\qquad F^2-F=
+ \begin{pmatrix}d(a)(1+u^2)&0\\0&d(a)(1+u^2)\end{pmatrix}.
+\]
+For the dyadic assertion use $u=1$. Otherwise first replace $a$
+by $a I_2$, and take
+\[
+    u=\begin{pmatrix}x&y\\y&-x\end{pmatrix}
+       \quad\text{with }x,y\in\Z,\qquad u^2=(x^2+y^2)I_2.
+\]
+Choose $x^2+y^2=-1$ modulo every prime dividing the characteristic,
+using the Chinese remainder theorem. Modulo any prime, the set of
+squares and its reflection about the equation sum to more than the
+field size in cardinality, so intersect. Thus $1+u^2$ is nilpotent.
+In either construction apply the cubic until the defect vanishes.
+\end{proof}
+
+In particular one does not have to know the characteristic factorization
+to decide \emph{existence}: the additive equation alone suffices.
+For exact periods there is more information to keep.
+
+\section{Which residue forms survive?}
+
+Put $J=\radl R$ and $\bar R=R/J$. The radical is stable under $*$
+and nilpotent. Suppose $t+t^*=1$. Let
+\[
+ \Lambda=\{\bar z:z\in R,\ z+z^*=0\}\subseteq\bar R.
+\]
+This is an additive subgroup with
+\begin{equation}\label{e:param}
+ \{x-x^*:x\in\bar R\}\ \subseteq\ \Lambda\
+       \subseteq\ \{x:x+x^*=0\},\qquad
+ s^*\Lambda s\subseteq\Lambda\quad(s\in\bar R).
+\end{equation}
+To see the first inclusion, subtract the adjoint of an arbitrary
+lift; for the congruence property, lift $s$ and use the same formula.
+The reductions of all balanced elements are exactly $\bar t+\Lambda$.
+
+\begin{lem}\label{l:matrix}
+A residue matrix $b\in M_k(\bar R)$ lifts to a polarization in
+$M_k(R)$ precisely when
+\[
+      b^2=b,\qquad b+b^*=1,\qquad
+      b_{ii}-\bar t\in\Lambda\quad(1\le i\le k).
+\]
+\end{lem}
+\begin{proof}
+Choose a balanced lift of each indicated diagonal entry and
+arbitrary lifts above the diagonal. Fill the lower entries by
+negative adjoints. Apply Lemma~\ref{l:cubic} since $M_k(J)$ is
+nilpotent. The reverse implication follows by reduction.
+\end{proof}
+
+The semisimple quotient is a product of full matrix rings over finite
+fields, by Artin--Wedderburn and the finite division ring theorem.
+Group its factors into orbits under $*$. By congruence with the
+self-adjoint central idempotent of each orbit,
+$\Lambda$ splits across these orbits. A two-factor orbit presents no
+obstruction: the central idempotent of one component gives a balanced
+projection, and every skew element is a difference $x-x^*$ there.
+
+On a fixed simple factor the involution is adjoint to an invertible
+matrix $B$:
+\[
+            M^*=B^{-1}M^{\sigma t}B,\qquad M\in M_d(F),
+\]
+where $\sigma$ is the induced field involution, possibly trivial.
+Indeed removing the field action and transpose gives an inner
+automorphism; involutivity gives $B^{\sigma t}=c B$ with
+$c^\sigma c=1$. Rescale $B$ to make $c=1$ for a nontrivial
+$\sigma$, by cyclicity of the multiplicative group. For $\sigma=1$
+in odd characteristic the possibilities are symmetric and
+skew-symmetric. In characteristic two with $\sigma=1$, $B$ is
+symmetric and must in fact be alternating since
+$B=B\bar t+\bar t^t B$. We write $B$ both for the matrix and for the
+pairing on $F^d$, linear in the second variable.
+
+In odd characteristic the two extremes in \eqref{e:param} coincide.
+For nontrivial $\sigma$ they also coincide: multiply a skew element
+by a central scalar with field trace one before subtracting its adjoint.
+In the remaining case, multiplication by $B$ identifies the extremes
+with alternating and symmetric matrices, respectively. There are only
+two possibilities for $B\Lambda$:
+\begin{itemize}
+\item it consists of all symmetric matrices;
+\item it consists of just the alternating ones.
+\end{itemize}
+Indeed, given any nonzero diagonal entry, elementary rank-one
+congruences and surjectivity of squaring give any desired entry
+on a single diagonal position and zero elsewhere. Subtract the
+diagonal to obtain an alternating matrix.
+
+In the second case attach the quadratic form
+\begin{equation}\label{e:q}
+           q(v)= B(v,\bar t v).
+\end{equation}
+It is independent of the choice of $t$, and has polar form $B$ by
+balance. On $k$ copies the same construction gives $q^{\perp k}$:
+the off-diagonal blocks of a balanced difference are paired by
+adjoint and contribute nothing. Consequently the last condition of
+Lemma~\ref{l:matrix} on this factor is
+\[
+      B^{\perp k}(v,bv)=q^{\perp k}(v)\quad\text{for all }v.
+\]
+A balanced projection has left and right summands totally isotropic
+for $B^{\perp k}$. This additional identity says precisely that
+these summands are totally singular for $q^{\perp k}$. In fact
+the left hand side vanishes on either summand and has the same
+polar form; conversely a quadratic form with those properties is
+determined by its cross terms.
+
+
+Call a form \emph{split} if its space is the direct sum of
+two totally isotropic subspaces, totally singular for a quadratic
+form. In our nondegenerate cases the two dimensions are necessarily
+equal. We give the resulting numerical test in full.
+
+\begin{thm}\label{t:residue}
+If there is no balanced element then $\cl(R)=\varnothing$.
+Otherwise $k$ belongs to $\cl(R)$ exactly when the following
+tests hold simultaneously on the fixed simple factors. Exchanged
+pairs impose no condition.
+\begin{enumerate}
+\item For $\sigma\ne1$, require $kd$ even.
+\item For $\sigma=1$ in odd characteristic, impose no condition
+on alternating $B$. For symmetric $B$ require $kd$ even and
+\[
+                  (-1)^{kd/2}(\det B)^k\in (F^\times)^2.
+\]
+\item For $\sigma=1$ in characteristic two, impose no condition
+if $B\Lambda$ is the full symmetric space. Otherwise require
+$k$ even or
+\[
+             \op{Tr}_{F/\F_2}
+                  \left(\sum_j q(u_j)q(v_j)\right)=0
+\]
+for a symplectic basis of pairs $(u_j,v_j)$ for $B$, with $q$
+as in \eqref{e:q}.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+With no additional condition on the diagonal lifts, an admissible
+projection is the projection along a splitting of $B^{\perp k}$.
+Indeed its kernel and image are totally isotropic as in Section~2;
+the converse follows by expanding in such a decomposition.
+Alternating forms split in symplectic pairs. A Hermitian form
+over a finite field diagonalizes with diagonal entries one:
+there is a vector of nonzero norm by nontriviality of the involution
+and the field trace pairing, and the norm map on scalars is onto.
+Each pair of entries splits, by representing $-1$ as a norm,
+and then adjusting a dual vector by a trace. This gives the
+first test. For odd symmetric forms, a split plane has determinant
+$-1$ up to squares, and this condition suffices for a plane by
+diagonalization. In dimension at least three the form is isotropic:
+$a x^2+b y^2$ represents any fixed scalar when $ab\ne0$, by
+the same cardinality argument as in Proposition~\ref{p:four}.
+Remove a hyperbolic plane and induct.
+
+The last case reduces to splitting the quadratic form, as proved
+above. Here are details of the sign test. Write $s=|F|$ and
+$\chi(z)=(-1)^{\Tr_{F/\F_2}(z)}$. On a plane with form
+$a x^2+xy+b y^2$ the sum of $\chi$ of the form over $x,y$
+is $s\chi(ab)$: the sum in $x$ vanishes unless $y=\sqrt a$,
+by $\Tr(a x^2)=\Tr(\sqrt a\,x)$. Hence the sum on a space
+of dimension $2h$ is $s^h$ times the displayed sign.
+A plane splits exactly for positive sign: if $a\ne0$,
+the equation $z^2+z=ab$ is soluble exactly for trace zero,
+and if $a=0$ one axis is singular. In either case a nonzero
+singular vector extends to a split plane by choosing a dual vector
+and adjusting its norm. In dimension at least four find a nonzero
+singular vector using two planes: each plane represents every scalar
+by scaling a nonsingular vector. Remove the resulting split plane
+and induct. The sign multiplies under orthogonal sum, giving
+the condition for $k$ copies.
+\end{proof}
+
+The second test when $d$ is odd and $k$ even only distinguishes
+$k$ modulo four. For $d$ even it distinguishes at most parity.
+The remaining tests also distinguish at most parity. This proves
+Theorem~\ref{t:main}, including the trivial ring (no simple factors).
+
+\subsection{What can go wrong on reduction}
+
+Consider $R=M_2(\Z/4)$ with involution adjoint to
+\[
+       B=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+\]
+Writing $C=Bt$, balance is $C+C^t=B$, which is soluble.
+All such $C$ have diagonal entries odd. Modulo two, $B$ is
+alternating, but the allowed differences of $C$ reduce exactly
+to alternating matrices. The refinement is $q(x,y)=x^2+xy+y^2$,
+anisotropic, giving period two. Changing both $2$'s in $B$
+to zero gives period one, with the \emph{same} residue ring
+and residue involution. Over $\F_2[\epsilon]/(\epsilon^2)$ instead,
+take $B$ with diagonal $(\epsilon,0)$ and both off-diagonals one.
+Now $C+C^t=B$ is impossible, despite the same symplectic residue.
+The obstruction can thus occur before or after the linear test.
+The identity involution on $\F_3$ gives period four, and on
+$\F_5$ period two.
+
+\subsection{Computation}
+
+One may work on each additive primary component separately. Given
+the additive presentation of the ring, multiplication table on
+generators and additive involution, the linear test is just a system
+of congruences. Smith reduction gives a particular solution and
+generators of the homogeneous solution group. Retain their images
+in $R/J$; the latter generators are what distinguish the two binary
+possibilities. For a $p$-primary ring the ideal $pR$ is nilpotent,
+so $R/J$ can be computed from the algebra $R/pR$ over $\F_p$.
+Use the regular representation and the algorithms of
+\cite[Theorem~18]{IQ} for radical and semisimple decomposition.
+The induced involution permutes the central factors; on a fixed
+factor compute the field action on a generator of the center,
+then solve the linear adjoint equations for $B$ (unique up to
+scalar). A nonzero diagonal in the image generators detects the
+unrestricted binary case. The tests use only field arithmetic,
+including square testing by powering and the absolute trace.
+
+For the systems of Section~2, take presentations by cyclic summands,
+pairing matrices, and generators of $L$ for codes. Sitewise maps
+and their proposed adjoints are determined by generator images.
+Order constraints, adjoint equations and membership of images
+in subgroups are linear congruences, the last by using auxiliary
+coefficients. Project the solution group to the map coordinates.
+Smith reduction gives an additive presentation and coordinates
+for compositions and adjoints. Thus, given the primary decompositions,
+the decision algorithm is Las Vegas polynomial time in the presentation
+size, or deterministic polynomial time for fixed primes. The claim
+does not include factoring arbitrary integers. For the
+existence question alone, no decomposition into primes is needed.
+
+
+\section{Encoding tuples by a single twist}
+
+Throughout this section let $M$ be a finite abelian group with
+a perfect bilinear pairing $B:M\times M\to\T$ of prescribed sign,
+$B(y,x)=\delta B(x,y)$, $\delta=\pm1$ fixed in the category.
+Adjoin an ordered tuple $D_1,\ldots,D_d$ of additive endomorphisms.
+A morphism between two such objects is an additive $f:M\to M'$
+with adjoint $g:M'\to M$ for which
+\[
+      fD_i=D'_i f,\qquad gD'_i=D_i g\qquad (1\le i\le d).
+\]
+In particular this condition is closed under taking adjoints.
+The point is to put a whole tuple, of unbounded length, on just
+one edge of the fixed graph.
+
+Choose $\ell\ge2$ with
+$(\ell-1)(\ell-2)/2\ge d$. On $W=M^\ell$ take the orthogonal
+sum pairing $B_0=B^{\perp\ell}$. Define a strictly upper block
+triangular matrix $N$ as follows:
+\begin{enumerate}
+\item Put identities on the first superdiagonal.
+\item In distinct fixed slots strictly above that superdiagonal
+put the $D_i$, and put zero in all other slots.
+\end{enumerate}
+Write $S=1+N$, an automorphism by nilpotence.
+Give all seven vertices of $\Theta$ the group $W$. On every
+edge except $6$--$2$ put $B_0$ in one fixed orientation.
+On the last edge put
+\[
+               B_{62}(x,y)=B_0(Sx,y).
+\]
+Reverse pairings are always transposes, so the choice of orientation
+on a bare edge changes at most a common sign.
+
+\begin{lem}\label{l:twist}
+Taking $f$ to $\op{diag}(f,\ldots,f)$ at every vertex defines a
+fully faithful additive functor preserving adjoints from these tuples
+to pairing systems on $\Theta$.
+\end{lem}
+\begin{proof}
+For an arbitrary morphism of the graph systems with site maps $F_i$
+and adjoints $G_j$, the bare edges force $G_j=F_i^\dagger$ for
+every adjacent pair there. Thus vertices connected by an even
+walk carry the same map $F_i$. The bare graph is connected and
+contains the odd cycle $0,1,2,4,3,0$, so all $F_i$ equal a single
+$F$ and all $G_j$ equal $G=F^\dagger$.
+The twisted edge in its two orientations requires precisely
+\[
+          FN=N'F,\qquad GN'=NG.
+\]
+Indeed one orientation compares $S'F$ with $FS$ by perfection,
+and the other compares $SG$ with $GS'$.
+
+For $0\le r\le\ell$, $\ker N^r$ consists of exactly the first
+$r$ blocks: the last nonzero coordinate of a nonzero vector
+moves one place to the left until it disappears. The same holds
+for $N'$. Hence both $F$ and $G$ are upper triangular.
+By adjointness and orthogonality of the blocks both are block
+diagonal. The first superdiagonal equations force all diagonal
+blocks of $F$ equal to one $f$, and similarly for $G$.
+The remaining entries give precisely the tuple conditions, which
+conversely suffice. This bijection on morphisms preserves addition,
+composition and adjoints, and the direct sum identification just
+regroups coordinates.
+\end{proof}
+
+\subsection{Stabilizer codes as tuples}
+
+For an object of question 1 use the alternating space
+\[
+          M=P\oplus L\oplus\widehat L,\qquad
+ B((x,a,\chi),(y,b,\psi))=\omega(x,y)+\chi(b)-\psi(a).
+\]
+There are $m+2$ distinguished summands: all $P_i$, then $L$
+and $\widehat L$. Give them distinct binary strings of length
+$s=\lceil\log_2(m+2)\rceil$, fixed independently of the object.
+For each bit take the projection onto the sum of those summands
+whose bit is one, and as the last operator take
+\[
+                   D_{s+1}(x,a,\chi)=(a,0,0)
+\]
+using the inclusion $L\hookrightarrow P$.
+
+An intertwiner of the bit projections preserves every summand:
+products of projections and their complements recover the individual
+tags. Let $f$ denote the induced sitewise map $P\to P'$.
+The last operator forces $fL\subseteq L'$ and the second block
+to equal $f|_L$. Applying the same reasoning to the adjoint forces
+$f^\dagger L'\subseteq L$ and determines the last block by duality.
+In full, the map must be
+\[
+        f\oplus (f|_L)\oplus (f^\dagger|_{L'})^\vee ,
+\]
+where $\vee$ denotes character pullback. Conversely this formula and
+its adjoint satisfy every equation. These mutually inverse
+descriptions preserve sums, composition and adjoints.
+Composing with Lemma~\ref{l:twist} therefore identifies the two
+endomorphism rings with involution, and also the isometries.
+Section~2 now gives both assertions on states in
+Theorem~\ref{t:encoding}.
+
+Isotropy gives $|L|\le |A|$, so the common output alphabet has
+logarithmic size
+\[
+        \log |W|=\ell(\log |P|+2\log |L|)
+              \le 4\ell\sum_i\log |A_i|.
+\]
+Use the least permitted $\ell$ to get the stated upper bound.
+
+\subsection{Cost of preserving all maps}
+
+Here is a matching lower bound for any fully faithful additive
+functor to perfect pairing systems on a fixed graph, with at least
+one vertex, in the same label model. For each $i$ take an input
+$X_i$ with $A_i=\Z/2$, all other alphabets trivial and $L=0$.
+These $m$ objects are pairwise nonisomorphic and $2\,\id_{X_i}=0$.
+The images are therefore pairwise nonisomorphic systems on elementary
+abelian $2$-groups. If every vertex has binary dimension at most $r$,
+there are at most
+\[
+                 (r+1)^v\,2^{e r^2}
+\]
+possibilities up to isomorphism, by choosing dimensions and pairing
+matrices on the $v$ vertices and $e$ edges. Hence for sufficiently
+large $m$ at least half the images have a vertex of dimension
+$\ge c\sqrt{\log m}$, for some $c>0$ depending only on the graph.
+In their direct sum some vertex has dimension
+$\ge c m\sqrt{\log m}/(2v)$. This also holds for the image of
+$\bigoplus_{i=1}^m X_i$, since an additive functor preserves
+biproducts. The input logarithmic size there is $m\log 2$,
+proving the claimed sharp order. This is a cost of retaining
+morphism spaces, not a lower bound for a decision reduction.
+
+\section{Realizing every ring, and why seven}
+
+For a finite ring $R$ with involution, take the additive group
+$M=R\oplus\widehat R$ with the perfect symmetric pairing
+\[
+        B((x,\chi),(y,\psi))=\chi(y)+\psi(x).
+\]
+Writing $L_a$ for left multiplication on $R$, define
+\[
+        \rho(a)(x,\chi)=(a x,\chi\circ L_{a^*}).
+\]
+This is a faithful unital ring action with $\rho(a)^\dagger=\rho(a^*)$,
+by associativity and the two reversals on characters.
+Let $\pi:M\to R$ be the first projection and choose a tuple
+of additive generators $z$ of $M$. Use as tuple operators
+\[
+                       P_z(v)=\rho(\pi v)z.
+\]
+They are additive, and $\rho(a)$ commutes with each one.
+Conversely any additive $f$ commuting with them satisfies
+\[
+      f(z)=f(P_z(1,0))=P_z(f(1,0))=\rho(\pi f(1,0))z.
+\]
+This determines $f$ on all of $M$. As $\rho(R)$ is already
+adjoint-closed, the tuple endomorphism ring is exactly $R$
+with its involution. Lemma~\ref{l:twist} proves realizability.
+
+For minimality, a vertex of degree at least three in such a simple
+graph has three distinct neighbors and at least three more
+vertices at distance two, since triangles and quadrangles are
+forbidden. With at most six vertices only a single cycle of length
+five or six can give a nonempty graph. The six-cycle is bipartite,
+so always has a polarization (identity on one side and zero on
+the other). It cannot realize $\F_2$ with identity involution.
+
+For the five-cycle suppose the endomorphism ring has characteristic
+two. Its identity doubles to zero, so all vertex groups are binary
+vector spaces of common dimension. Choose bases successively along
+a path of four edges to make those pairing matrices identities,
+identifying the order-two subgroup of $\T$ with $\F_2$.
+Write $B$ for the nonsingular closing matrix. Then the morphism
+and adjoint on even vertices have common matrices $F,G$, respectively,
+and on odd vertices are $G^t,F^t$. The closing equations read
+\[
+                 F^t B=B G,\qquad G^t B=B F.
+\]
+Thus $F$ commutes with $U=B^{-1}B^t$, and conversely any such
+$F$ extends uniquely by $G=B^{-1}F^tB$. The ring is the full
+centralizer of $U$. In particular $U$ is a central unit.
+The upper triangular ring $T_2(\F_2)$, endowed with transpose
+across the antidiagonal, has only the identity as central unit.
+Realizing it would force $U=1$ and hence a full matrix algebra,
+impossible since $T_2(\F_2)$ has a nonzero radical.
+This proves Theorem~\ref{t:all}.
+
+
+\section{Verification and scope}
+
+The Lean 4 library \texttt{PolarSigns} accompanying this paper checks
+the cubic lift, the existence theorem for arbitrary finite rings
+with involution (using nested two-by-two matrices), the additive
+matrix lifting criterion, the binary parameter dichotomy in matrix
+coordinates, and the relation between splitting and the quadratic
+refinement. For the encoding it checks the flag and block recovery,
+the seven-site adjoint propagation and twist equations, the
+extraction and extension identities with a marked subgroup, and
+the faithful regular action and probe commutant.
+These are component results: the complete categorical and quantum
+statements, semisimple reduction and finite-field form classification,
+complexity, and lower bounds are paper arguments. In particular we
+use the graph-state results of \cite{Cat} as paper theorems.
+
+As a separate check, \texttt{python3 tools/check\_polar.py} tests
+eight binary-plane lifts over $\Z/4$, solves all fourteen map
+matrices in the seven-site equations for the example $T_2(\F_2)$,
+and compares graph morphisms with direct enumeration on 25
+ordered pairs of small code systems. These finite tests are not
+used as proofs of the general statements.
+
+\begin{thebibliography}{99}
+\bibitem{Cat}
+AxelHu, with Dot,
+\emph{Catalytic CSS reduction and the signs of graph tensors},
+companion preprint (2026).
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/catalytic-codes}{Paper and source}.
+
+\bibitem{EKK}
+M. Englbrecht, T. Kraft and B. Kraus,
+\emph{Transformations of stabilizer states in quantum networks},
+\href{https://arxiv.org/abs/2203.04202}{arXiv:2203.04202}.
+
+\bibitem{First}
+U. A. First, \emph{Witt's extension theorem for quadratic spaces
+over semiperfect rings},
+\href{https://arxiv.org/abs/1408.0522}{arXiv:1408.0522}.
+
+\bibitem{HG}
+\emph{Isometry of quadratic tuples in characteristic two},
+contributed by D. Ganz, AI-generated manuscript (2026),
+\href{https://hexagonmath.org/pdf/2612.01549v1}{Hexagon:2612.01549v1}.
+
+\bibitem{IQ}
+G. Ivanyos and Y. Qiao, \emph{Algorithms based on $*$-algebras,
+and their applications to isomorphism of polynomials with one
+secret, group isomorphism, and polynomial identity testing},
+\href{https://arxiv.org/abs/1708.03495}{arXiv:1708.03495}.
+
+\bibitem{W}
+M. Wang, \emph{Local-unitary equivalence and CSS representatives
+of stabilizer codes},
+\href{https://arxiv.org/abs/2612.11944}{arXiv:2612.11944}.
+
+\bibitem{WK}
+M. Wang and S. Krastanov, \emph{Local Clifford equivalence to CSS
+codes: Polynomial-time classification and conversion},
+\href{https://arxiv.org/abs/2610.28737}{arXiv:2610.28737}.
+\end{thebibliography}
+\end{document}
