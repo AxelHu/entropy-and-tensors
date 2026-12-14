@@ -560,6 +560,32 @@ The complete classification, graph and algorithmic conclusions are
 paper proofs. Run `python3 tools/check_polar.py` for independent
 finite checks.
 
+## Four copies and the order of catalysts
+
+[Paper (PDF)](papers/four-copies/paper.pdf) · [LaTeX source](papers/four-copies/paper.tex) · [Lean entry point](FourCopies.lean)
+
+In an additive dagger category with finite morphism groups and orthogonal
+sums, if the same positive number of copies of two objects are isometric,
+**four copies suffice**. This is sharp already on lines over Z/4Z.
+The existence test is ordinary isomorphism and mutual representation
+modulo additive traces. The same one-way linear test classifies which
+catalysts can replace which others, in categories with the indicated twists.
+
+For stabilizer codes this gives a common-power criterion and exact catalyst
+order for party-local Clifford operations. For perfect edge-pairing states
+on a fixed simple graph of minimum degree two and girth at least five,
+it compares two catalysts under **local unitaries even on arbitrary tests**.
+The pentagon already contains an infinite antichain.
+
+[Period](FourCopies/Period.lean) and [Sharp](FourCopies/Sharp.lean) formalize
+the finite-ring criterion, gcd and period theorem, binary refinement and sharp
+example, with [Absolute](FourCopies/Absolute.lean) proving the constructive
+four-copy bound in all characteristics. [Cancellation](FourCopies/Cancellation.lean)
+handles dominated block cancellation. The category transfer, general catalyst
+order, phase evaluation, algorithms and quantum applications are manuscript
+arguments. [Exact examples](tools/check_four.py) include 360 dyadic congruence
+constructions and eight pentagon permutation tests.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -567,7 +593,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP PriceDigits CharacterProfile SpectralFlags CatalyticCodes ReplicaBounds PolarSigns
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP PriceDigits CharacterProfile SpectralFlags CatalyticCodes ReplicaBounds PolarSigns FourCopies
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -588,6 +614,7 @@ lake env leanchecker -v SpectralFlags
 lake env leanchecker -v CatalyticCodes
 lake env leanchecker -v ReplicaBounds
 lake env leanchecker -v PolarSigns
+lake env leanchecker -v FourCopies
 ```
 
 The formalized statements were checked with at most the standard axioms

@@ -1,0 +1,927 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Four copies and the order of catalysts},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\Q/\Z}
+\newcommand{\op}{\operatorname}
+\newcommand{\End}{\op{End}}
+\newcommand{\Hom}{\op{Hom}}
+\newcommand{\im}{\op{im}}
+\newcommand{\Sym}{\op{Sym}}
+\newcommand{\Tr}{\op{Tr}}
+\newcommand{\id}{\op{id}}
+\newcommand{\Aut}{\op{Aut}}
+\newcommand{\LU}{\mathrm{LU}}
+\newcommand{\LC}{\mathrm{LC}}
+\newcommand{\nr}{\mathcal N}
+\newcommand{\Ker}{\op{ker}}
+\newcommand{\radl}{\op{rad}}
+\newcommand{\hyp}{\mathsf H}
+\newcommand{\tens}{\mathcal G}
+\newcommand{\CSS}{\mathrm{CSS}}
+\newcommand{\uiso}{\simeq}
+\newcommand{\ord}{\preceq}
+\newcommand{\ex}{\mathrm e}
+\title{\vspace{-10mm}Four copies and the order of catalysts\\[3pt]
+\large Isometries in finite-hom dagger categories and applications to stabilizer codes}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+If two objects of an additive dagger category with orthogonal sums
+and finite morphism groups become isometric after taking the same
+positive number of copies, four copies suffice. In particular,
+for every finite ring with involution, two invertible Hermitian
+forms on the same free module agree at some power precisely when
+they represent one another modulo additive traces. These are
+linear tests. We give two proofs, one using finite Fourier probes
+and one by direct congruences over the ring, including its entire
+dyadic radical. The bound four is sharp.
+
+The same trace invariant classifies catalysts: it determines when
+every equality obtained by adding one common summand is obtained
+by adding another. On systems of perfect edge pairings this yields a
+linear test for comparing two pure-state catalysts under local
+unitaries, even when the states being transformed are arbitrary.
+For stabilizer codes the trace test characterizes catalytic strength
+under party-local Clifford equivalence and gives a sufficient
+condition under local unitaries. The finite-ring power theorem,
+sharpness and parts of the cancellation proof are formalized in Lean.
+\end{abstract}
+
+\section{Two questions about copies}
+
+An isometry is an isomorphism whose inverse is its adjoint.
+Write $X\uiso Y$ for isometry; write $X\cong Y$ for isomorphism
+without this requirement. Denote the orthogonal direct sum of $n$
+copies by $nX$. We ask:
+\begin{enumerate}
+\item Can $nX\uiso nY$ for some $n>0$? For which $n$?
+\item Say $C$ can catalyze the pair $(X,Y)$ if
+  $X\oplus C\uiso Y\oplus C$. When can $D$ catalyze every pair
+  that $C$ can?
+\end{enumerate}
+In a category of stabilizer labels $\oplus$ corresponds to taking
+tensor products, grouped at each party. In a category of forms over
+a ring, it just means block sum. Nothing here requires cancellation,
+a Krull--Schmidt theorem for isometries, or invertibility of two.
+
+Our setting is an additive category with a contravariant additive
+involution $\dagger$ fixing the objects, finite morphism groups and
+orthogonal biproducts (projections are adjoints of inclusions).
+Define a preorder by
+\begin{equation}\label{e:order}
+ C\ord D\quad\Longleftrightarrow\quad
+ \exists f:C\longrightarrow D,\quad 1_C=f^\dagger f+t+t^\dagger,
+ \qquad t\in\End(C).
+\end{equation}
+The direction matters: $D$ represents $C$. This is a linear test:
+modulo traces $t+t^\dagger$, the map $f\mapsto f^\dagger f$ is
+additive, since its cross term is a trace. We use the notation
+$X\asymp Y$ for both $X\ord Y$ and $Y\ord X$.
+
+\begin{thm}[Power theorem]\label{t:powers}
+The following are equivalent.
+\begin{enumerate}
+\item $nX\uiso nY$ for some $n\ge1$.
+\item $X\cong Y$ and $X\asymp Y$.
+\item $4X\uiso 4Y$.
+\end{enumerate}
+When nonempty, the set of such positive $n$ consists of all
+multiples of $1$, $2$ or $4$. If $2=0$ or $2$ is invertible
+on $X$, period $4$ cannot occur. All three periods occur.
+\end{thm}
+
+For the converse direction of our catalyst theorem we require
+the customary negative $-C$ and hyperbolic double $\hyp(C)$.
+These are $C$ and $C\oplus C$ with forms twisted by $-1$ and by
+$\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$,
+respectively; a precise formulation is in Section~\ref{s:cat}.
+
+\begin{thm}[Catalyst theorem]\label{t:cat}
+In the presence of these twists the following are equivalent:
+\begin{enumerate}
+\item $C\ord D$.
+\item For every $X,Y$, if $X\oplus C\uiso Y\oplus C$, then
+      $X\oplus D\uiso Y\oplus D$.
+\item $(C\oplus(-C))\oplus D\uiso \hyp(C)\oplus D$.
+\end{enumerate}
+The implication $1\Rightarrow2$ needs no twists. A summand $C$
+cancels universally exactly when $1_C$ is a trace. More generally,
+$X\oplus C\uiso Y\oplus C$ implies $X\uiso Y$ whenever
+$C\ord X$ and $C\ord Y$.
+\end{thm}
+
+Thus catalyst classes form a join semilattice, with $\oplus$
+as join. A catalyst gains nothing by taking more identical
+copies. A system and its negative have identical catalytic strength.
+
+\paragraph{Motivation and context.}
+The distinction between adding a summand and taking a power is
+particularly important at two. Even for ordinary symmetric forms
+over $\F_2$, an alternating plane and a nonalternating plane can
+become isometric after adding one line, but no equal powers of
+the two planes are isometric. Classical cancellation and extension
+results for quadratic spaces need care when applied to bilinear
+forms; see First~\cite{First}. For finite abelian linking pairings
+a close predecessor is the classification by ranks and Gauss-sum
+invariants of Kawauchi and Kojima~\cite{KK}. Our probes vary both
+the testing object and the character, not only the scale.
+They allow arbitrary interactions encoded in a finite endomorphism
+ring. The possibility of passing from one problem on a ring to
+another on a diagram of label groups is central here.
+
+The stabilizer interpretation builds on the grouped-party
+perspective of Englbrecht, Kraft and Kraus~\cite{EKK} and on the
+explicit catalytic identities and rigidity proved in
+\cite{Cat,Polar}. The period theorem in \cite{Polar} concerns
+making \emph{one} system polarized. Here we compare \emph{two}
+systems for isometry and determine the preorder on catalysts.
+In particular $4X\uiso4Y$ does not require $4X$ to be polarized.
+
+\section{Norm images and Fourier probes}
+
+Put
+\[
+ W(P)=\{a\in\End(P):a^\dagger=a\}/\{t+t^\dagger:t\in\End(P)\},
+ \quad \nr_X(P)=\{[f^\dagger f]: f:P\to X\}.
+\]
+Each $W(P)$ is an $\F_2$-vector space. Precomposition by $u:Q\to P$
+acts by $[a]\mapsto[u^\dagger a u]$; this is additive also in $u$.
+So $W$ is a contravariant additive functor and $\nr_X$ is the
+image of the natural map from $\Hom(-,X)$ given by $[1_X]$.
+In particular
+\begin{align}
+ C\ord D &\quad\Longleftrightarrow\quad \nr_C\subseteq\nr_D,
+   \label{e:nr}\\
+ \nr_{X\oplus Y}&=\nr_X+\nr_Y.\label{e:sum}
+\end{align}
+Indeed the first assertion is tested on $[1_C]$, the second
+follows by writing a map as a column. The necessity of $X\asymp Y$
+in Theorem~\ref{t:powers} follows already.
+
+\begin{lem}\label{l:forget}
+If $nX\cong nY$ for $n\ge1$, then $X\cong Y$.
+\end{lem}
+\begin{proof}
+Take $U=X\oplus Y$ and $R=\End(U)$. The functor $\Hom(U,-)$
+is fully faithful on summands of $U$: maps between two such
+right modules are just the corresponding corners of $R$.
+Write $M,N$ for the modules of $X,Y$. For any finite right
+$R$-module $L$, the numbers of maps from $L$ to $M,N$ have
+equal $n$th powers, hence are equal. Subtracting the counts
+with nonzero kernel, by induction on $|L|$ and summation over
+exact kernels, gives equal numbers of injections. Use $L=M,N$
+to obtain an isomorphism.
+\end{proof}
+
+For each $P$ and additive character $\chi:\End(P)\to\C^\times$
+take the probe
+\[
+ g_X(P,\chi)=\sum_{f:P\to X} \chi(f^\dagger f).
+\]
+It multiplies under orthogonal sums. The family separates isometries:
+Fourier inversion recovers the count at each value of $f^\dagger f$.
+For equal families, probing at $P=X$ and the identity gives a map
+$u:X\to Y$ with $u^\dagger u=1_X$. Reversal gives a split injection back.
+For example the two injections on $\Hom(Y,-)$ between finite sets
+are bijections, so $u$ has a right inverse too. Its inverse is
+$u^\dagger$. In fact $P=X,Y$ suffice in this argument.
+
+\begin{lem}[Silence on the radical]\label{l:rad}
+Write $M_X=\Hom(P,X)$, $q_X(f)=\chi(f^\dagger f)$,
+\[
+ B_X(f,h)=\chi(f^\dagger h+h^\dagger f),
+ \qquad D_X=\{f:B_X(f,-)=1\}.
+\]
+Then $q_X$ has polar bicharacter $B_X$. The sum $g_X$ is zero
+unless $q_X|_{D_X}=1$, in which case
+\begin{equation}\label{e:size}
+              |g_X|^2=|M_X|\cdot |D_X|.
+\end{equation}
+All maps $u:X\to Y$ send $D_X$ into $D_Y$ by composition, whether
+or not they are isometries.
+\end{lem}
+\begin{proof}
+Expanding the square of the modulus and writing the two indices
+as $z+h,h$ gives $\sum_z q_X(z)\sum_h B_X(z,h)$.
+Only $z\in D_X$ contribute; there $q_X$ is a character.
+For the last assertion use $B_Y(uz,h)=B_X(z,u^\dagger h)$.
+\end{proof}
+
+\begin{prop}[Zero-set order]\label{p:support}
+For all systems,
+\[
+ C\ord D
+ \quad\Longleftrightarrow\quad
+ \text{for all } P,\chi,\qquad g_C(P,\chi)=0\Rightarrow g_D(P,\chi)=0 .
+\]
+\end{prop}
+\begin{proof}
+With $1_C=f^\dagger f+t+t^\dagger$, for $z\in D_C$ one has
+$fz\in D_D$ and
+\[
+ q_C(z)=q_D(fz)\,B_C(z,tz)=q_D(fz).
+\]
+Use Lemma~\ref{l:rad}. Conversely, if $[1_C]\notin\nr_D(C)$ take a
+character on $W(C)$ trivial on this subspace but not on $[1_C]$.
+Lift it to symmetric elements and extend to the additive group
+of $\End(C)$ (characters of subgroups of finite abelian groups
+extend). It kills all traces, so all pairings $B_X$ at this probe
+are trivial. Thus $g_C=0$ but $g_D=|\Hom(C,D)|$.
+\end{proof}
+
+\section{Powers by finite quadratic sums}
+
+Here we give the short spectral proof of Theorem~\ref{t:powers}.
+Section~\ref{s:ring} gives a second, constructive proof of the
+four-copy implication, the one formalized in Lean.
+
+\begin{lem}[Fourth phase]\label{l:fourth}
+Let $M$ be a finite abelian group and $q:M\to\C^\times$ a
+homogeneous quadratic phase: $q(mx)=q(x)^{m^2}$ and
+$B(x,y)=q(x+y)/q(x)q(y)$ is a bicharacter. If $g=\sum_M q$ is
+nonzero and $D$ is the radical of $B$, then
+\begin{equation}\label{e:phase}
+       \left(g/|g|\right)^4=(-1)^{\dim_{\F_2} (M/D)[2]} .
+\end{equation}
+Moreover the square of the phase is the product of a sign determined
+by the odd part of $M/D$ and factors $i^a$ from the dyadic cyclic
+blocks specified below.
+\end{lem}
+\begin{proof}
+The argument of Lemma~\ref{l:rad} allows us to pass to $M/D$,
+with a positive scalar factor $|D|$. Distinct primary parts are
+orthogonal. Write $\ex(s)=\exp(2\pi i s)$.
+On a nonzero $p$-part of exponent $p^k$ take an element $x$ of
+maximal order and $y$ such that $B(x,y)$ has order $p^k$.
+Such $y$ exists by nondegeneracy, and has maximal order too.
+If a self-pairing has this order we split off that cyclic group.
+For odd $p$ this is always possible by testing $x,y,x+y$.
+Otherwise $p=2$, and $x,y$ give a binary plane with even diagonal
+and odd off-diagonal in the numerator matrix of the pairing modulo
+$2^k$. This matrix is invertible, so the plane is free of rank
+two over $\Z/2^k$ and splits off orthogonally. Iterate.
+These splittings follow by matching the character on the chosen
+block using nondegeneracy there.
+
+On an odd cyclic block the phase is $\ex(a x^2/p^k)$ with $p\nmid a$.
+For $k\ge2$ the sum is $p$ times the one for $k-2$: summing over
+translations by $p^{k-1}$ kills the terms with $p\nmid x$.
+The trivial block has sum 1. At $k=1$, conjugation multiplies the
+sum by the Legendre symbol $(-1/p)$, as is seen by counting square
+roots in $\F_p$ and changing variables by negation. Thus its
+normalized square on the general block is $(-1/p)^k$.
+
+On the dyadic cyclic block the phase is $\ex(a x^2/2^{k+1})$,
+$a$ odd, since $q(2x)=q(x)^4$ and $B(x,x)=q(x)^2$. The sums
+for $k=1,2$ are $1+i^a$ and $2\ex(a/8)$, respectively. For $k\ge3$
+translation by $2^{k-1}$ cancels the odd entries; the even ones
+give twice the sum at $k-2$. The normalized square is always $i^a$.
+The dyadic plane has phase
+$\ex((a x^2+bxy+c y^2)/2^k)$ with $b$ odd.
+Indeed even diagonals of $B$ allow this denominator for $q$ on
+both generators. Its sum is real: for $k\ge2$ the two top-bit
+translations kill all terms except when both coordinates are
+even, reducing to four times the sum at $k-2$, with real base
+cases $0,1$. Hence it contributes $1$ to the normalized square.
+Multiplication gives the statements.
+\end{proof}
+
+\begin{proof}[Spectral proof of Theorem~\ref{t:powers}]
+Necessity was proved in \eqref{e:sum} and Lemma~\ref{l:forget}.
+Given $X\cong Y$, corresponding $M_X,M_Y$ and $D_X,D_Y$ are
+isomorphic as groups, compatibly with the inclusions, by
+Lemma~\ref{l:rad} applied to both directions of an isomorphism.
+Given also $X\asymp Y$, the zero sets agree by
+Proposition~\ref{p:support}. The nonzero sums have equal modulus.
+Their phases have the same fourth power by Lemma~\ref{l:fourth}.
+Thus $g_X^4=g_Y^4$ at every probe, which proves the isometry.
+
+The least period is the least common multiple of the orders
+of the ratios of corresponding nonzero probes. It divides four.
+For odd groups the normalized square depends only on the underlying
+group $M_X/D_X$. If $2=0$ on $X$, then $-f=f$, and
+$f^\dagger f$ doubles to zero, so the probes are real. This
+excludes period four in both cases.
+
+For sharpness take free modules with nonsingular symmetric forms
+over $\Z/4$, with adjoints of all module maps. The lines $1,-1$
+represent one another modulo traces, yet no vector in the
+two-copy form of $1$ has norm $-1$: two squares cannot sum to 3
+modulo 4. Period two occurs for the lines $1,-1$ over $\F_3$;
+period one is immediate.
+\end{proof}
+
+The proof gives a finite, not necessarily efficient, exact period test.
+Use just $P=X,Y$ and all their characters. After the existence test,
+period at most two is equivalent to equality modulo four of the
+sums of the dyadic cyclic numerators $a$ at each surviving probe.
+Equality of the full probes detects period one. For the mixed pair,
+changing the sign conjugates the probes, so $X\oplus(-X)$ and
+$Y\oplus(-Y)$ are isometric exactly when the power test succeeds:
+one direction uses equality of moduli, and in the other direction
+forget the signs and use Lemma~\ref{l:forget} and \eqref{e:sum}.
+
+\section{Catalysts and twists}\label{s:cat}
+
+For a symmetric unit $a=a^\dagger\in\End(X)$, a twist $X[a]$
+means an object with an isomorphism $j:X\to X[a]$ satisfying
+$j^\dagger j=a$. Twists can always be adjoined formally by taking
+objects $(X,a)$, the original hom groups, and adjoint
+$f^\sharp=a^{-1}f^\dagger b$ for $f:(X,a)\to(Y,b)$.
+We use $-C=C[-1]$ and
+$\hyp(C)=(C\oplus C)[\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)]$.
+The negative has conjugated probes. The hyperbolic double has
+identically zero norm image, since the norm of $(u,v)$ in the
+hyperbolic double is $u^\dagger v+v^\dagger u$.
+In particular $\nr_{-C}=\nr_C$.
+
+\begin{proof}[Proof of Theorem~\ref{t:cat}]
+Suppose $g_X g_C=g_Y g_C$ pointwise. Where $g_C$ is nonzero,
+$g_X=g_Y$. Elsewhere $g_D=0$ by Proposition~\ref{p:support}
+when $C\ord D$. This proves $1\Rightarrow 2$. For $2\Rightarrow 3$,
+use the integral isometry
+\begin{equation}\label{e:rung}
+ C\oplus\hyp(C)\uiso C\oplus C\oplus(-C),\qquad
+ (w,u,v)\longmapsto(w+u,w-v,w+u-v).
+\end{equation}
+Its inverse follows by subtraction and the Gram identity is exact.
+Finally 3 implies $\nr_C+\nr_D=\nr_D$. This is 1.
+Universal cancellation means that 2 holds for $D=0$.
+For the relative assertion, wherever $g_C$ is zero both $g_X$
+and $g_Y$ must then be zero, again by Proposition~\ref{p:support}.
+\end{proof}
+
+The criterion is sharp also for relative cancellation. Given $A$,
+consider the class of systems $X$ with $A\ord X$. The summand $C$
+cancels throughout this class if and only if $C\ord A$.
+For necessity add $A$ on both sides of \eqref{e:rung}, cancel $C$,
+and compare norm images. For sufficiency use the theorem.
+
+\section{A direct construction over finite rings}\label{s:ring}
+
+Let $R$ be any finite ring with involution $*$. On matrices
+include transposition. Write $\Tr t=t+t^*$, $\Sym R=\{a:a^*=a\}$,
+and $a\equiv b$ for equality modulo $\Tr R$ in the additive sense.
+We write $a\sim b$ if $x^* a x=b$ for some unit $x$.
+When $b$ is a unit, invertibility of $x$ follows automatically by
+finiteness. For a matrix write $a^{\oplus n}$ for its diagonal
+$n$-fold sum.
+
+Fix $u:X\to Y$ an isomorphism before imposing isometry.
+With $R=\End X$ and $E=u^\dagger u$, the two coefficients on $X$
+are $1$ and the symmetric unit $E$. Then $nX\uiso nY$ means
+$1\sim E^{\oplus n}$ in $M_n(R)$, and the mutual norm test means
+\begin{equation}\label{e:mutual}
+   1\equiv x^* E x,\qquad E\equiv y^*y
+                  \qquad\text{for some }x,y\in R .
+\end{equation}
+Here $x,y$ need not be units. For the second equation transport
+along $u$ by congruence; the operation carries traces to traces.
+Conversely, for any ring $R$ and symmetric unit $E$ this is realized
+in the category of nonsingular Hermitian forms on finite free
+right $R$-modules, with all linear maps and their form adjoints.
+Taking a column of an isometry at any positive power gives one of
+\eqref{e:mutual} by summing its entries, since cross terms are
+traces. The reverse isometry gives the other equation.
+
+\begin{lem}[Normalization]\label{l:norm}
+Condition \eqref{e:mutual} gives a unit $v$ with $v^*Ev\equiv1$.
+\end{lem}
+\begin{proof}
+For every principal right ideal $I$ count the $z\in I$ satisfying
+$z^* E z\equiv a$, where $a=1,E$. Either both counts vanish, or
+both are positive: right multiplication by $x$ or $y$ takes
+solutions for one target to solutions for the other. The map
+$z\mapsto[z^* E z]$ is additive, so the counts are equal.
+Inductively subtract the counts for generators of every strictly
+smaller principal ideal. Thus the counts for $zR=I$ agree too.
+At $I=R$, $z=1$ works for $a=E$ and right generators are units.
+\end{proof}
+
+Reassign $E$ by congruence, so from now on
+\begin{equation}\label{e:norm}
+                         E=1+\Tr T .
+\end{equation}
+Already $1\oplus(-1)\sim E\oplus(-E)$: on the form
+$E\oplus(-E)$ the columns $(E^{-1},E^{-1})^t,(1,0)^t$ give
+Gram matrix $\bigl(\begin{smallmatrix}0&1\\1&E\end{smallmatrix}\bigr)$,
+whose bottom entry can be changed by a trace by adding a multiple
+of the first column to the second.
+
+Split $R$ by the central integer idempotents for its odd and
+dyadic parts. On the odd part all symmetric elements are traces.
+There $-1$ is a sum of two integer squares modulo the characteristic:
+solve at each odd prime by intersecting the sets of squares and
+negated squares shifted by $-1$, then lift a nonzero coordinate with
+invertible derivative and combine by the Chinese remainder theorem.
+Thus $1^{\oplus2}\sim(-1)^{\oplus2}$ via the two-square matrix,
+and similarly for $E$. Two mixed pairs suffice for four positive
+copies. The rest of the argument takes place in the dyadic part,
+so $2$ is nilpotent and $3$ is a unit.
+
+\subsection{An even plane without a residue hypothesis}
+
+Use the following two planes:
+\[
+ K(E)=\begin{pmatrix}4E&E\\ E&E\end{pmatrix},
+ \qquad
+ D(E)=\begin{pmatrix}2E&E\\ E&2E\end{pmatrix}.
+\]
+The four columns $\mathbf1,e_4,e_1-e_2,e_1-e_3$ in that order,
+where $\mathbf1$ is the all-ones column, have determinant $\pm3$.
+Their Gram matrix for $E^{\oplus4}$ is $K(E)\oplus D(E)$.
+
+\begin{lem}\label{l:even}
+For every symmetric unit $E$, even without \eqref{e:norm},
+$D(1)\sim D(E)$ over a finite dyadic ring.
+\end{lem}
+\begin{proof}
+Work in the commutative subring generated by $E$ and $1$, fixed
+pointwise by $*$. Factor the order of $E$ as $2^k(2m+1)$.
+Then $a=E^{2m+1}-1$ is nilpotent, since modulo 2 we have
+$a^{2^k}=0$ and 2 is nilpotent. Starting at $y=0$, iterate
+$y\gets a-y^2$. The successive differences gain a power of $a$
+at each step, so this terminates at $y+y^2=a$. The matrix
+\[
+                 U=\begin{pmatrix}y&-1\\1&1+y\end{pmatrix}
+\]
+satisfies $U^*D(1)U=D(1+y+y^2)$. Scale both columns by $E^{-m}$.
+This is an Eisenstein norm computation internal to the
+single-element subring; no factorization of the ambient
+endomorphism algebra is used.
+\end{proof}
+
+\subsection{The exceptional corner}
+
+The remaining plane contains the actual obstruction. We give
+the details because division by two or lifting an isometry
+naively through the radical would not suffice.
+
+\begin{lem}\label{l:art}
+Under \eqref{e:norm} there is a symmetric $W$ with
+\[
+                 E^{-1}-1\equiv W-W^2 .
+\]
+\end{lem}
+\begin{proof}
+In $\Sym R/\Tr R$ the images of $W-W^2$ form an additive
+subgroup, since $UV+VU=\Tr(UV)$ for symmetric $U,V$.
+Put $H=\Tr T$. Every odd power $H^{2j+1}=\Tr(H^j T H^j)$
+is a trace. Every even exponent reduces to its half by subtracting
+an image $H^j-H^{2j}$. Thus every positive power of $H$ belongs
+modulo traces to this subgroup. As $E^{-1}=E^s$ for some $s\ge0$,
+the assertion follows by expanding $(1+H)^s-1$.
+\end{proof}
+
+\begin{lem}\label{l:shear}
+Under \eqref{e:norm}, $K(1)\sim K(E)$.
+\end{lem}
+\begin{proof}
+Write $P(a,b)=\bigl(\begin{smallmatrix}a&1\\1&b\end{smallmatrix}\bigr)$.
+Every equation $z=z_0+2F(z,z^*)$ for a noncommutative polynomial
+$F$ is solvable by iteration here: if the input agrees modulo
+$2^kR$ then the output agrees modulo $2^{k+1}R$.
+Choose $t=-T/3+2t^*t$. Then
+\[
+  \begin{pmatrix}1&t\\0&1-4t\end{pmatrix}^{\!*}
+  K(1)
+  \begin{pmatrix}1&t\\0&1-4t\end{pmatrix}
+    = P(4,1-3\Tr t+12t^*t)=P(4,E).
+\]
+For $S=\bigl(\begin{smallmatrix}1-Es&0\\s&1\end{smallmatrix}\bigr)$
+and $Y=(1-4E)s$, a second shear gives
+\begin{equation}\label{e:shear}
+ S^* P(4,E)S=P(4+\Tr Y-Y^*CY,E),\qquad C=E(1-4E)^{-1}.
+\end{equation}
+This $C$ is symmetric and $C\equiv1$: the difference $C-E$
+is four times a symmetric element. With $V=E^{-1}-1$,
+Lemma~\ref{l:art} gives
+\[
+                  V=W-WCW+\Tr A
+\]
+for some $A$, since $W(C-1)W$ is a trace.
+Now solve
+\[
+ Z=A+2(WCZ+Z^*CZ),\qquad Y=2W+4Z,\qquad s=(1-4E)^{-1}Y .
+\]
+Taking the trace of the equation for $Z$ gives
+$\Tr Y-Y^*CY=4V$ by expansion, with no division. Thus
+\eqref{e:shear} has top left entry $4E^{-1}$.
+Finally scale the first column by $E$ and take its adjoint
+on the left. The result is $K(E)$. Both shear matrices are
+invertible since $2$ is nilpotent and $s$ is a multiple of two.
+\end{proof}
+
+Together the two planes prove the four-copy implication.
+The steps are valid for noncommutative endomorphism rings, even
+though the even plane used a commutative subring. For comparison,
+the Lean development also includes a lifting lemma for a trace
+form $G=g+g^*$ with explicit trace error $a+a^*$, $a$ in a
+nilpotent ideal preserved by $*$. If $G$ is invertible, solve
+$x=G^{-1}(a-x^*gx)$ in that ideal by iteration; then
+$(1+x)^*G(1+x)=G+a+a^*$. This applies to $D(E)$ when a
+one-copy congruence modulo the ideal is known. The proof above
+does not need such an input.
+
+\paragraph{Coprime cancellation without evaluating phases.}
+At the ring level set $g_a(\chi)=\sum_{z\in R}\chi(z^*az)$.
+A congruence $1\sim E^{\oplus n}$ gives $g_1^n=g_E^n$ by
+changing variables in $R^n$. Coprime working powers therefore
+give $g_1=g_E$, including at zeros. Fourier inversion at the
+value $E$ gives $x^*x=E$. Regrouping in $M_d(R)$ shows that
+any two working powers have working greatest common divisor $d$.
+This gives the period assertion directly from the congruence
+construction. The same probe with coefficient $A$ instead of $1$
+cancels a dominated summand by Lemma~\ref{l:rad}.
+
+\section{Quantum systems and the order under unrestricted tests}
+
+\subsection{A general comparison principle}
+
+At labelled parties, write $CD$ for the tensor product with registers
+regrouped by party. All equivalences respect these labels.
+For normalized density operators $\rho$ and permutations
+$\pi_i\in S_t$ define
+\[
+       p_{\boldsymbol\pi}(\rho)=
+        \Tr_{\rm mat}\left[(\bigotimes_i U_{\pi_i})\rho^{\otimes t}\right].
+\]
+Here $\Tr_{\rm mat}$ is ordinary matrix trace.
+Write $\mathcal Z(C)$ for the set of all such indices with zero
+value on $C$. A pure state stands for its rank-one density operator;
+a code stands for its orthogonal projector divided by its rank.
+The moments multiply under grouped products. In fixed local dimensions
+they separate local-unitary (LU) orbits: by polarization and Schur--Weyl
+duality products of permutations span the invariant contractions on
+each tensor degree, and the entries of a Hermitian matrix already
+include their conjugates. Invariant polynomials separate compact
+orbits by approximation on two distinct orbits followed by Haar
+averaging. See also \cite{V} for pure-state invariants.
+
+Write $C\ord_{\LU}D$ if for all pairs $\rho,\sigma$ of states
+of a common format, $\rho C\simeq_{\LU}\sigma C$ implies
+$\rho D\simeq_{\LU}\sigma D$. In this definition the systems being
+transformed need not themselves be stabilizer systems.
+For pure catalysts one may also restrict the tests to pure states;
+we will explicitly obtain the same order in our pure classes.
+
+\begin{lem}\label{l:compare}
+One always has
+\[
+ \mathcal Z(C)\subseteq\mathcal Z(D)\quad\Longrightarrow\quad C\ord_{\LU}D .
+\]
+If $C$ has a partner $C'$ and a system $H$ with no zero moments,
+with $CC'C\simeq_{\LU} HC$, the converse holds too. In fact
+\begin{equation}\label{e:master}
+ C\ord_{\LU}D\quad\Longleftrightarrow\quad
+          CC'D\simeq_{\LU}HD .
+\end{equation}
+\end{lem}
+\begin{proof}
+If the inclusion holds, cancel the nonzero moments of $C$;
+at the others, both transformed products with $D$ have zero
+moments. For the converse apply the definition to $CC'$ and $H$.
+A zero of $C$ must be a zero of $D$ because $H$ has none.
+This argument uses only pure tests if $C,C',H$ are pure.
+\end{proof}
+
+\subsection{Stabilizer codes}
+
+Let $A_i$ be finite abelian groups with character groups
+$\widehat A_i=\Hom(A_i,\T)$. On $V_i=A_i\oplus\widehat A_i$
+use the alternating pairing
+$\omega_i((x,z),(y,w))=z(y)-w(x)$.
+Take an isotropic subgroup $L\subseteq\bigoplus V_i$ for the sum
+pairing. The code is a nonzero joint eigenspace of the corresponding
+Paulis $D_{x,z}|y\rangle=\ex(z(y))|x+y\rangle$;
+$L$ need not be maximal. Morphisms between systems are sitewise
+additive maps taking $L$ into the target labels and whose adjoints
+take target labels back into $L$. Adjoints are with respect to
+the perfect alternating pairings at each party.
+
+As detailed in \cite[\S2]{Polar}, isometry here is precisely
+party-local Clifford (LC) equivalence, where a Clifford operator
+identifies the Pauli groups including scalar phases.
+Indeed an isometry of Pauli labels preserves the commutation
+pairing, so the two multiplication cocycles differ by a symmetric
+bicharacter. This is a coboundary by lifting cyclic generators in
+the corresponding abelian circle extension and correcting their
+orders by scalar roots. Rephasing gives an isomorphism of matrix
+$*$-algebras, implemented by a unitary. Characters on $L$ extend
+and are implemented by Pauli conjugations. Conversely the Pauli
+expansion of the projector detects exactly $L$. These arguments
+work at grouped parties.
+
+Negative and hyperbolic twists are present. Negate the character
+coordinate to identify $-C$ with the conjugate code. In the
+hyperbolic double interchange the two character coordinates;
+Fourier transform the second register to obtain independent
+pure shift and pure phase subgroups (a CSS code), as in
+\cite[\S2]{Cat}. Explicitly for $(a,z),(b,w)\in L$ the new
+shift label is $(a,z)$ and the phase label $(w,-b)$, with the two
+choices independent. After Pauli correction its projector is
+entrywise nonnegative: impose the diagonal phase constraints and
+average the allowed shifts. A nonzero nonnegative projector has
+strictly positive moments by repeating one positive diagonal
+entry at all replicas. Thus Lemma~\ref{l:compare} applies with
+$C'=-C$ and $H=\hyp(C)$ using \eqref{e:rung}.
+
+\begin{thm}\label{t:code}
+For stabilizer codes over finite abelian alphabets:
+\begin{enumerate}
+\item Common-power LC equivalence and its period are given by
+Theorem~\ref{t:powers}. LC catalyst order within stabilizer codes
+is exactly \eqref{e:order}.
+\item LU catalyst order on arbitrary state pairs is exactly inclusion
+of the sets $\mathcal Z$. It has the single-pair test
+\eqref{e:master}. For pure stabilizer catalysts the order does
+not change on restricting to arbitrary pure tests.
+\item $C\ord D$ implies $C\ord_{\LU}D$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+The first two statements now follow immediately. For the third
+we must still transfer the trace test to \emph{all} replica
+permutations. We give the details as the two kinds of probe are
+not identical.
+
+Choose a representation $W(v)$ on $L$ by rephased Paulis that
+acts trivially on the code; the normalized projector is
+$|\bigoplus_i A_i|^{-1}\sum_{v\in L} W(v)$. Expand the moment.
+Surviving tuples $z=(z_1,\ldots,z_t)\in L^t$ form the group $M_C$
+defined by
+\[
+         \sum_{j\in s} z_{j,i}=0
+           \quad\text{for every cycle }s\text{ of }\pi_i
+           \text{ and every }i.
+\]
+Indeed the permutation trace takes the product of the traces
+of local Pauli products around the cycles, which vanish unless
+each of the indicated label sums is zero. In particular
+$\sum_j z_j=0$, so the original ordered product of the $W(z_j)$
+is the identity. Reorder the factors at each site into successive
+cycles, using the order required by its trace. Each cycle product
+is scalar. All scalar changes from the original product are
+therefore commutation phases of the reordering. Thus, up to a
+strictly positive constant, the moment is
+\begin{equation}\label{e:cycle}
+ \sum_{z\in M_C} \ex(Q_C(z)),\qquad
+ Q_C(z)=\sum_i\sum_{j<k} c_{ijk}\,\omega_i(z_{j,i},z_{k,i})
+\end{equation}
+with signed inversion coefficients depending only on the
+permutations and chosen cycle lists. In particular the formula
+does not require choosing square roots of bicharacters at two.
+
+Let $b_C$ be the additive polar form of $Q_C$. Any morphism
+$f:C\to D$ takes $M_C$ into $M_D$ diagonally, as does its adjoint
+in the reverse direction. We have
+$b_D(fz,w)=b_C(z,f^\dagger w)$. If
+$1_C=f^\dagger f+t+t^\dagger$ (here $t$ denotes an endomorphism),
+then term by term in \eqref{e:cycle}
+\[
+                    Q_C(z)=Q_D(fz)+b_C(z,tz).
+\]
+A radical vector witnessing a zero on $C$ therefore maps to one
+witnessing a zero on $D$, by Lemma~\ref{l:rad} applied to these
+quadratic sums. This proves the inclusion.
+\end{proof}
+
+We do not infer that LC is necessary for LU equivalence of general
+codes, or that taking the particular pair in \eqref{e:master}
+gives an efficient LU algorithm.
+
+\subsection{Perfect edge pairings}
+
+Fix a finite simple graph of minimum degree two and girth at least
+five. A system has a finite abelian group $V_i$ at each vertex and
+a perfect bilinear pairing $B_{ij}:V_i\times V_j\to\T$ on every
+edge, with $B_{ji}$ the transpose pairing. Define
+\[
+ \tens(B)(x)=\prod_i |V_i|^{-1/2}\,
+            \ex\left(\sum_{\{i,j\}} B_{ij}(x_i,x_j)\right).
+\]
+Morphisms $f:B\to B'$ are sitewise additive maps for which
+there is a sitewise $g$ satisfying
+\[
+       B'_{ij}(f_i x,y)=B_{ij}(x,g_j y)
+       \qquad\text{on every ordered edge.}
+\]
+The adjoint $g$ is unique by perfection. Sums and twists act on
+pairings componentwise, and $\tens$ takes sums to grouped products.
+Negative and hyperbolic twists are perfect. Isometries are just
+sitewise group isomorphisms preserving the pairings, hence give
+permutation unitaries that are Clifford operators. Conversely by
+the graph rigidity theorem of \cite[\S5]{Cat} even local
+invertible equivalence of these states implies isometry.
+
+\begin{thm}[Comparing graph catalysts]\label{t:graph}
+Let $C,D$ be systems on this graph, and use the same letters for
+their states. The following conditions are equivalent:
+\begin{enumerate}
+\item $C\ord D$ in the pairing category;
+\item $C\ord_{\LU}D$ with arbitrary state pairs as tests;
+\item every pair of pure graph states on this graph catalyzed
+by $C$ under LU is also catalyzed by $D$;
+\item $\mathcal Z(C)\subseteq\mathcal Z(D)$.
+\end{enumerate}
+Equal-power equivalence under arbitrary local invertibles,
+LU or LC is the same on these states and is described by
+Theorem~\ref{t:powers}. In particular the universal bound four
+is attained even on a pentagon.
+\end{thm}
+\begin{proof}
+Condition 1 implies 4 directly. In the pure-state permutation
+contraction, the sum ranges over all $t$ replicas of the vertex
+labels. Its phase is the difference between the graph exponent
+after the site permutations and before. This difference is a sum
+of terms $\pm B_{ij}(z_{j',i},z_{k',j})$ for replica indices
+$j',k'$. As in \eqref{e:cycle}, adjoints preserve the polar
+identity, and $1_C=f^\dagger f+t+t^\dagger$ gives
+$Q_C(z)=Q_D(fz)+b_C(z,tz)$. Apply the same radical test.
+Now $4\Rightarrow 2\Rightarrow 3$ follows by
+Lemma~\ref{l:compare} and restriction. Conversely the pair
+$C\oplus(-C),\hyp(C)$ consists of graph systems; by rigidity
+and Theorem~\ref{t:cat}, condition 3 implies 1.
+The power assertion follows by rigidity. On an odd cycle with
+a common symmetric perfect pairing on every edge, both morphisms
+and adjoints repeat after two steps, hence are constant. The
+examples at the end of the spectral proof thus apply, using
+$B(x,y)=\pm xy/m$ on every edge for $m=3,4$.
+\end{proof}
+
+\paragraph{A five-party hierarchy.}
+For $j\ge1$, let $C_j$ be the pentagon with $B(x,y)=xy/2^j$
+on $\Z/2^j$. For finite sets $I,J$ of positive integers put
+$C_I=\prod_{j\in I} C_j$. Then
+\begin{equation}\label{e:hier}
+                 C_I\ord_{\LU} C_J\quad\Longleftrightarrow\quad I\subseteq J .
+\end{equation}
+Inclusion gives a direct summand. Conversely if $j\in I\setminus J$,
+a representation of $C_I$ by $C_J$ would represent $C_j$.
+Every round trip from the cyclic $2^j$ group through one
+of the other cyclic groups has even coefficient: going to a
+smaller exponent forces divisibility on the way back, and going
+to a larger one forces it on the way out. On $C_j$ all traces
+are even. Thus \eqref{e:order} is impossible.
+
+In particular there are infinite antichains under LU catalytic
+strength. There is also a finite separation statement for the
+moments: for any $j$ and any finite set of other levels there
+is a \emph{single} permutation tuple vanishing on $C_j$ and
+nonzero on all the prescribed levels, by taking their product
+as $C_J$ in Theorem~\ref{t:graph}.
+
+\begin{prop}[A cost for detecting levels]\label{p:cost}
+For any $t$-replica permutation tuple on the pentagon let $J$ be
+the levels $j\ge1$ at which its moment on $C_j$ vanishes. Then
+\[
+                           \sum_{j\in J} j\ \le\ 5(t-1).
+\]
+\end{prop}
+\begin{proof}
+The difference of the two graph exponents before division by $2^j$
+is an integral quadratic form $Q$ on $\Z^{5t}$, with
+$2Q(z)=z^t A z$ for a symmetric integer matrix $A$.
+Every row of $A$ is the difference of two permutation rows at
+each of two distinct neighbors, so has norm at most $2$.
+The constant vector on each vertex register belongs to the kernel,
+so the rational rank $r$ is at most $5(t-1)$.
+
+A zero at level $j$ requires an integer vector $z$ with
+$Az\equiv0\bmod 2^j$ but $z^t A z\not\equiv0\bmod 2^{j+1}$,
+by the radical test. Then a nonzero Smith invariant has valuation
+exactly $j$. Otherwise in Smith coordinates every constrained
+coordinate of valuation below $j$ has even input, and the
+remaining diagonals are divisible by $2^{j+1}$. Zeroing the
+former inputs gives $z'\equiv z\bmod2$ with
+$Az'\equiv0\bmod2^{j+1}$. Symmetry now gives
+$z^t A z\equiv (z')^t A z\equiv0\bmod2^{j+1}$, a contradiction.
+The product of the nonzero invariants divides any nonzero
+$r$-minor, bounded in modulus by $2^r$ by Hadamard's bound.
+Taking valuations proves the claim, including the empty case.
+\end{proof}
+
+The script \texttt{tools/check\_four.py} gives a single permutation
+tuple for each $1\le j\le8$ vanishing at level $j$ and at no other
+positive level, using respectively $4,6,7,10,10,11,14,18$ replicas.
+It tracks the column basis in elimination modulo $2^{5(t-1)+1}$;
+this precision suffices by the preceding bound. If $w$ is a tracked
+basis column whose pivot has valuation $s$, a radical generator at
+level $j$ is $2^{\max(0,j-s)}w$. The diagonal evaluation of $A$
+on this generator is divisible by $2^{j+1}$ unless $s=j$.
+It is therefore enough to check $w^t A w/2^s$ modulo two just at
+the positive pivot valuations. A zero pivot contributes nothing.
+No minimality is asserted.
+
+\section{Computation and scope of verification}
+
+For finite rings, \eqref{e:mutual} can be tested without listing
+elements. Given an additive presentation, structure constants
+and involution, form the images of additive generators under
+$x\mapsto x^* E x$ and add the subgroup of traces. Membership
+of $1$ is the first test; interchange the coefficients for the
+second. For a pair of systems the same calculation with generators
+of $\Hom(C,D)$ gives \eqref{e:order}. For codes and pairing
+systems these generators come from linear equations on site maps
+and their proposed adjoints, including order constraints and, for
+codes, auxiliary coefficients for membership in the label subgroups.
+Smith reduction suffices. In particular Theorem~\ref{t:graph} compares
+two catalysts in polynomial time on these presentations without
+having to generate the separating moments.
+
+For common powers one additionally needs an underlying
+isomorphism test unless one is given. In $R=\End(X\oplus Y)$
+let $p,q$ be the summand projectors. In the semisimple quotient
+by the Jacobson radical $J$, compare the ranks of the images of
+$p,q$ on each matrix factor. Equality of all ranks is necessary
+and sufficient: take mutually inverse maps on the images in each
+factor and lift in the corners $qRp,pRq$. Their two composites
+are the respective identities modulo $J$, hence invertible in
+their corners since $J$ is nilpotent. This gives an actual
+isomorphism. Given primary decompositions one can compute
+the quotient on each $\ell$-part by reducing modulo $\ell R$
+first (a nilpotent ideal), then using finite-field algebra
+algorithms as in \cite[Theorem~18]{IQ}. This yields a randomized
+polynomial-time existence test, deterministic for fixed primes;
+integer factoring is not included. Neither the elementary
+normalization by counting nor enumeration of the probes is
+asserted to be polynomial time.
+
+\paragraph{Formal verification.}
+The Lean 4 entry point is \texttt{FourCopies.lean}.
+For a finite ring with involution and symmetric unit $E$,
+\texttt{Works E n} means there is an $n$ by $n$ matrix $U$
+with $U^*U=E^{\oplus n}$, automatically a unit.
+The theorems \texttt{existence}, \texttt{four\_criterion},
+\texttt{gcd\_works}, \texttt{period} and \texttt{spectrum}
+give the mutual linear criterion, four-copy bound and period
+assertions in ring coordinates. \texttt{binary} proves the
+exponent-two refinement and \texttt{sharp} proves the exact
+period-four witness. \texttt{support}, \texttt{cancel\_probe}
+and \texttt{cancel\_dominated} cover the radical test, a
+Fourier cancellation principle and dominated cancellation for
+block congruences over one ring. The proof uses the scalar
+sum-of-squares lemma from \texttt{PolarSigns.Squares}.
+The finite-category transfer, general catalyst theorem, explicit
+phase evaluation (including the odd refinement), algorithms and
+quantum applications are manuscript proofs, not additional Lean
+claims. The accompanying Python script checks examples using
+integer arithmetic; it is not part of the proof.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Cat}
+AxelHu, with Dot,
+\emph{Catalytic CSS reduction and the signs of graph tensors},
+companion preprint (2026).
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/catalytic-codes}{Paper and source}.
+
+\bibitem{Polar}
+AxelHu, with Dot,
+\emph{Seven parties detect polarizations of finite systems},
+companion preprint (2026).
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/polar-signs}{Paper and source}.
+
+\bibitem{EKK}
+M. Englbrecht, T. Kraft and B. Kraus,
+\emph{Transformations of stabilizer states in quantum networks},
+\href{https://arxiv.org/abs/2203.04202}{arXiv:2203.04202}.
+
+\bibitem{First}
+U. A. First, \emph{Witt's extension theorem for quadratic spaces
+over semiperfect rings},
+\href{https://arxiv.org/abs/1408.0522}{arXiv:1408.0522}.
+
+\bibitem{IQ}
+G. Ivanyos and Y. Qiao, \emph{Algorithms based on $*$-algebras,
+and their applications to isomorphism of polynomials with one
+secret, group isomorphism, and polynomial identity testing},
+\href{https://arxiv.org/abs/1708.03495}{arXiv:1708.03495}.
+
+\bibitem{KK} A.~Kawauchi and S.~Kojima,
+\emph{Algebraic classification of linking pairings on 3-manifolds},
+Math.\ Ann.\ \textbf{253} (1980), 29--42.
+\href{https://www.maths.ed.ac.uk/~v1ranick/papers/kawauchikojima.pdf}{Text}.
+
+\bibitem{V} P.~Vrana, \emph{An algebraically independent generating
+set of the algebra of local unitary invariants},
+\href{https://arxiv.org/abs/1102.2861}{arXiv:1102.2861}.
+\end{thebibliography}
+\end{document}
