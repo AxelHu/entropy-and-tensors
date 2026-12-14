@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The sharp cost of reusable quotients for multilinear maps},
+pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\len}{\ell}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\wt}{\omega}
+\title{\vspace{-11mm}The sharp cost of reusable quotients\\for multilinear maps}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs:
+\url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A subgroup of index at most $2^b$ is given at each object of a
+family of abelian groups. We refine these subgroups once and for all.
+Every multilinear map on any tuple from the family, vanishing on the
+product of the original subgroups, should split into a sum of maps
+each descending through one refined quotient in its own slot.
+For any fixed arity cap at least two, the sharp worst-case bit cost
+per object is $\Theta(b\log(2+b))$. The lower bound already holds
+for cyclic quotients of finite abelian $2$-groups, one bilinear map
+per edge of a finite bipartite graph. If the length of the partner's
+cyclic quotient is prescribed, a linear bound suffices. Conversely,
+requiring the refinements to respect automorphisms makes any bound
+impossible, even for a pair of one-digit observations.
+\end{abstract}
+
+\section{Three kinds of uniformity}
+
+An object is a pair $(X,U)$ consisting of an abelian group and a
+subgroup of finite index. We view $X/U$ as an observation of $X$.
+A \emph{label} is a finer quotient $X/K$, with $K\le U$ also of
+finite index; the cost is $\log_2[X:K]$ bits. For a tuple
+$(X_i,U_i)_{i=1}^k$ a map $T:\prod_i X_i\to W$ to an abelian group
+is admissible if it is multilinear over $\Z$ and vanishes on
+$\prod_i U_i$. Labels \emph{serve} $T$ if
+\begin{equation}\label{eq:slice}
+ T(x_1,\ldots,x_k)=\sum_{i=1}^k
+ T_i(x_1,\ldots,x_i+K_i,\ldots,x_k)
+\end{equation}
+for multilinear maps on the indicated domains. Only one slot of
+each summand must factor. This is not the requirement that $T$
+itself factor through the product of the labels.
+
+There are three distinct problems:
+\begin{enumerate}
+\item Choose the labels after seeing a single tuple, but before
+seeing $T$ or $W$.
+\item Assign a label to each object of a family, to be reused on
+every tuple of bounded arity. The entire family may be inspected
+before any choices are made.
+\item Require, in addition, that the choices respect isomorphisms.
+\end{enumerate}
+The first problem has a quasilinear upper bound \cite{TF}.
+Here we determine the order of the second and exhibit an absolute
+obstruction to the third. No finiteness is imposed on the family.
+
+\begin{thm}\label{t:main}
+Fix a positive integer $u$. For any set-indexed family
+$(X_s,U_s)_{s\in S}$, put $b_s=\log_2[X_s:U_s]$ and choose integers
+$q_s\ge0$ with $b_s\le2^{q_s}$. There are labels with
+\begin{equation}\label{eq:upper}
+ \log_2[X_s:K_s]\le\big(1+(256+5600q_s)u^2\big)b_s
+\end{equation}
+serving all admissible maps on all tuples of length at most $2u$,
+including tuples with repeated entries.
+
+Conversely, for each prime $p$ and integer $b\ge96$ there is a
+finite family of finite abelian $p$-groups with cyclic observations
+of order at most $p^b$, and a list of bilinear maps to cyclic
+$p$-groups, such that any assignment serving the list satisfies
+\begin{equation}\label{eq:lower}
+ \max_s\log_p[X_s:K_s]\ \ge\
+ \frac{b\lfloor\log_{16}b\rfloor}{576}.
+\end{equation}
+In fact the average cost in $p$-digits satisfies the same inequality.
+\end{thm}
+
+Taking $p=2$ shows that the logarithm in~\eqref{eq:upper} cannot be
+removed for reusable labels. This does not show that it is necessary
+for a single tuple, or in the weighted trilinear factorization problem
+of \cite{TF,E}. The following distinction helps locate the source
+of the loss.
+
+\begin{prop}\label{p:partner}
+Let $X$ be a finite abelian $p$-group with cyclic observation of
+order $p^B$. Fix $D\ge0$. A single refinement on $X$ of cost at most
+$B+D$ digits, with \emph{no} refinement of the partner, serves all
+admissible bilinear maps against arbitrary abelian groups $Y$ with a
+cyclic observation of order $p^D$.
+\end{prop}
+
+Thus in the cyclic case one may use a linear total budget for each
+edge separately. The lower bound comes from simultaneously serving
+partners of different lengths. Even if the partner is fixed, making
+the label canonical in the stronger sense of (3) has no bounded cost;
+see Section~\ref{s:shear}.
+
+\section{The reusable upper bound}
+
+We give the quantifier argument since separate applications of a
+single-tuple theorem need not be consistent. With finite-index labels,
+\eqref{eq:slice} is equivalent by the scalar layer criterion
+\cite{LC} to
+\begin{equation}\label{eq:layer}
+ (a x_i\in K_i\ \text{for every }i)\quad\Longrightarrow\quad
+ aT(x)=0\qquad(a\in\mathbb N).
+\end{equation}
+Necessity follows by moving $a$ to the descending slot in each
+summand. Sufficiency applies because all labels are finite.
+
+For finite abelian $p$-groups the construction of \cite{TF} makes
+its choices one input at a time. More precisely, the one-slot
+estimates there give a subgroup of the cost in~\eqref{eq:upper},
+using only $(X_s,U_s),q_s,p,u$. The simultaneous exchange argument
+uses these estimates on each slot to give~\eqref{eq:layer} for
+$a=p^t$, the arity entering only through $k\le2u$. Nothing requires
+the choices in two slots to differ. This is the channel statement
+and its combination lemma in the accompanying formalization.
+A factor coprime to $p$ is invertible on the inputs and their
+quotients. Thus the same labels work for all $a$. For arbitrary
+finite groups here and below we stay in the abelian category: take
+the direct sums of these kernels over the primes in each object.
+The costs add, using the same $q_s$ in every primary component.
+A mixed-prime term of a multilinear map is killed by two coprime
+integers and is zero, so~\eqref{eq:layer} still holds.
+
+If a fixed positive integer kills all $X_s$, exhaust each by the
+finite subgroups generated by finite subsets. On the product of the
+directed sets of finite subsets choose an ultrafilter containing
+each final segment. At each stage make simultaneous choices for
+these finite groups with the subgroups $U_s$ restricted to them.
+The observation indices only decrease. Declare $x\in K_s$ exactly
+when it belongs to the chosen subgroup at ultrafilter-almost every
+stage. These are subgroups contained in $U_s$. An excessive index
+would be witnessed by finitely many pairwise distinct cosets, hence
+also at some finite stage. For~\eqref{eq:layer}, a given tuple and
+its finitely many membership conditions hold at some common stage;
+restrict $T$ there.
+
+Finally, at stage $r$ use the groups $X_s/r!X_s$ with the images
+of $U_s$, and pull back the resulting labels. Again take an
+ultrafilter limit, this time along the positive integers. Each
+pulled-back observation kernel eventually equals $U_s$, and the
+index argument is unchanged. For a given tuple, the product of its
+observation indices kills $T$ by multilinearity. For large $r$ this
+product divides $r!$, so $T$ descends to these groups and remains
+admissible there. This proves~\eqref{eq:layer} in the limit and
+establishes the upper bound.
+
+\section{One prescribed partner length}\label{s:one}
+
+Write $C_N=\Z/p^N\Z$ and use integral lifts on each coordinate.
+In suitable cyclic coordinates a surjection onto $C_B$ has the
+form
+\begin{equation}\label{eq:code}
+ X=\bigoplus_i C_{N_i},\qquad
+ \alpha(x)=P(x)\bmod p^B,\qquad P(x)=\sum_i p^{A_i}x_i,\qquad
+ N_i+A_i\ge B.
+\end{equation}
+Indeed one absorbs a unit into each nonzero coordinate and takes
+$A_i=B$ for a zero coefficient. If $B>0$ some $A_i=0$.
+Let $U=\ker\alpha$.
+
+\begin{proof}[Proof of Proposition~\ref{p:partner}]
+For $B=0$ the map already descends through the partner's observation.
+Otherwise set
+\[
+ e=\min\big(\{B\}\cup\{A_i+\max(0,N_i-D):i\}\big),\qquad
+ \phi(x)=\sum_{A_i<e}p^{A_i}x_i\bmod p^{D+e}.
+\]
+The retained periods satisfy $N_i+A_i\ge D+e$, and $\phi$ reduces
+to $\alpha$ modulo $p^e$. Thus $K=U\cap\ker\phi$ costs at most
+$B+D$ digits: $\phi(U)$ has order at most $p^D$.
+
+Take a partner $\beta:Y\twoheadrightarrow C_D$ with kernel $V$,
+an admissible $T$, and lifts $x_*,y_*$ of $1$ for the two
+observations. Write $F=T(-,y_*)$. Then $p^D F$ kills $U$. There is
+a $v\in X[p^D]$ with $\alpha(v)=p^e$: use $0$ for $e=B$ and
+otherwise take $p^{\max(0,N_i-D)}$ in a minimizing row. Applying
+$p^D F$ to $p^e x_*-v$ gives $p^{D+e} F(x_*)=0$. Consequently
+\[
+ \psi(x)=F(x)-\phi(x)F(x_*)
+\]
+is well defined and killed by $p^D$, since $p^D F$ factors through
+$\alpha$ and $\phi\equiv\alpha\bmod p^e$. The map
+$g(x,y)=\beta(y)\psi(x)$ is bilinear and descends in $Y$.
+On $K\times Y$, $T$ and $g$ agree: write $y$ as a multiple of $y_*$
+plus an element of $V$ and use $\phi(K)=0$. Hence $T-g$ descends
+in $X$ through $X/K$.
+\end{proof}
+
+\section{Separated digit tests}
+
+Fix a presentation~\eqref{eq:code}. A test $(t,C)$ is \emph{paid}
+by $K$ if, for every integral vector $x$,
+\begin{equation}\label{eq:paid}
+ p^t\bar x\in K\quad\Longrightarrow\quad p^C\mid P(x),
+\end{equation}
+where $\bar x$ denotes the point of $X$. The following lemma keeps
+a single label from cheaply paying many tests by using linear
+combinations of the rows.
+
+\begin{lem}\label{l:stair}
+Give each row $i$ a test $(t_i,C_i)$ and write $H_i=t_i+C_i$.
+Suppose $t_i\ge L$, $A_i<C_i$, $H_i\le N_i+A_i$, and the $H_i$
+are distinct. Suppose also that
+\[
+ H_j<H_i\quad\Longrightarrow\quad
+ N_j+A_j<H_i\quad\text{and}\quad A_j\ge A_i.
+\]
+If $K$ pays the tests in $I$, then $\log_p[X:K]\ge L|I|$.
+\end{lem}
+
+\begin{proof}
+Take vectors supported on $I$ with entries in $[0,p^L)$.
+Suppose the difference $x$ of two distinct vectors has $\bar x\in K$.
+Choose a row $i$ minimizing $\nu=v_p(p^{A_i}x_i)$, breaking ties in
+favor of the largest $H_i$; set $v_p(0)=+\infty$. We have
+$\nu<A_i+L<H_i$. Put $d=H_i-1-\nu$.
+
+In $p^d x$ all rows of height less than $H_i$ vanish in their cyclic
+groups, since their weighted valuations are at least $H_i-1$.
+In every remaining row $j$ the unweighted valuation is at least
+$H_i-1-A_j\ge H_i-1-A_i\ge t_i$. Form $y$ by dividing the latter
+entries by $p^{t_i}$ and setting the lower rows to zero. Then
+$p^{t_i}\bar y=p^d\bar x\in K$. But the $i$th term of $P(y)$
+has valuation $C_i-1$, and every higher row has valuation at
+least $C_i$ by the tie rule. This contradicts~\eqref{eq:paid}.
+\end{proof}
+
+\section{An edge that demands a payment}
+
+Take two presentations~\eqref{eq:code} of lengths $B,D$, with
+integral expressions $P,Q$, kernels $U,V$, and labels $X/K,Y/M$.
+Let $a$ lie between $\max(B,D)$ and $B+D$. Split the rows on each
+side into two sets, writing
+\[
+ P=H+J,\qquad Q=G+F.
+\]
+Suppose $H,G$ descend modulo $p^a$, and $J,F$ take values divisible
+by $p^{a-D},p^{a-B}$ respectively. Then
+\begin{equation}\label{eq:edge}
+ T=HG-JF=PQ-JQ-PF\pmod {p^a}
+\end{equation}
+defines an admissible bilinear map. Indeed $J,F$ descend modulo
+$p^B,p^D$, respectively, so the product $JF$ descends modulo
+$p^a$. On $U\times V$ each term in the last expression vanishes.
+
+\begin{lem}\label{l:or}
+If the two labels serve~\eqref{eq:edge} and $a=t+C+C'$, then
+$K$ pays $(t,C)$ or $M$ pays $(t,C')$.
+\end{lem}
+\begin{proof}
+Whenever $p^t\bar x\in K$ and $p^t\bar y\in M$,
+$p^tT(\bar x,\bar y)=0$ by~\eqref{eq:layer}. The terms
+$p^tJ(x)Q(y)$ and $p^tP(x)F(y)$ vanish modulo $p^a$ as well:
+$p^tP(x)$ is divisible by $p^B$ and $p^tQ(y)$ by $p^D$.
+Thus $p^{C+C'}$ divides $P(x)Q(y)$. Witnesses to a failed test
+on both sides could be paired, contradicting this divisibility.
+\end{proof}
+
+\section{Opposite staircases}
+
+Fix $n\ge1$. The scales and lengths are
+\[
+ E=4^n,\quad L=E^2,\quad B_r=2L+2Er,\qquad
+ h_i=E4^i,\quad c_i=4^{n-1-i}\quad(0\le i<n).
+\]
+Use $E$ objects $X_r$ for $0\le r<E$ and $2E$ objects $Y_j$
+for $0\le j<2E$, each with $n$ rows. The table specifies the
+weighted periods $N_i+A_i$, not the periods $N_i$ alone.
+\[
+\begin{array}{c|c|c|c|c|c|c}
+ &\text{length}&A_i&N_i+A_i&t_i&C_i&H_i\\ \hline
+ X_r&B_r& c_i-1 & B_r+2h_i+2c_i & B_r+h_i & c_i & B_r+h_i+c_i\\
+ Y_j&B_j& h_i-E & B_j+2c_i & B_j-h_i & h_i+c_i & B_j+c_i
+\end{array}
+\]
+These are cyclic observations: $A_{n-1}=0$ on the first side and
+$A_0=0$ on the second. All indices have length between $2L$ and
+$6L$. In both rows of the table $t_i\ge L$, since $h_i\le L$.
+For $i<k$,
+\[
+ 2h_i+2c_i<h_k,\qquad 2c_k<c_i,
+\]
+by the factor-four spacing and $c_i\le E/4\le h_i/4$.
+Thus the hypotheses of Lemma~\ref{l:stair} hold in the forward
+order on $X_r$ and in the reverse order on $Y_j$.
+
+Join $X_r$ to $Y_{r+4^i}$ by an edge of color $i$. Write
+$B=B_r$, $D=B_{r+4^i}=B+2h_i$, and set
+\[
+ t=B+h_i=D-h_i,\qquad
+ a=D+2c_i=t+c_i+(h_i+c_i).
+\]
+We have $a\le B+D$. For $H$ take the rows $k\ge i$ of $X_r$,
+and for $G$ the rows $k\le i$ of its partner. Their weighted
+periods are at least $a$. The omitted rows on the first side
+have $A_k=c_k-1\ge2c_i=a-D$. Those on the second side have
+$A_k=h_k-E\ge 2h_i+2c_i=a-B$. Thus~\eqref{eq:edge} applies.
+By Lemma~\ref{l:or}, at least one endpoint must pay test $i$.
+
+Each color is a matching. Hence across the $3E$ vertices at least
+$nE$ distinct vertex-test pairs are paid. Lemma~\ref{l:stair}
+bounds the total cost from below by $LnE$ digits. For $b\ge96$
+choose $n=\lfloor\log_{16}(b/6)\rfloor$. Then
+$6L\le b<96L$ and $\lfloor\log_{16} b\rfloor\le n+1\le 2n$.
+The average is at least $Ln/3$, proving~\eqref{eq:lower}.
+
+\section{Why invariance is different}\label{s:shear}
+
+Let $X=C_2\oplus C_1^m$ (still $C_j=\Z/p^j\Z$) and observe
+$(x,z)\mapsto x\bmod p$. Use this object in both slots and take
+the admissible map $T((x,z),(y,w))=xy\bmod p^2$.
+A label kernel invariant under every automorphism preserving
+the observation, if nonzero, must contain $(p,0)$. Indeed a
+nonzero element $(x,0)$ in the kernel generates this element;
+if there is an element with $z_i\ne0$, subtract it from its image
+under $(x,z)\mapsto(x+pcz_i,z)$ for $c=z_i^{-1}$ in $C_1$.
+
+If both kernels are nonzero,~\eqref{eq:layer} at $a=p$ evaluated
+on two copies of $(1,0)$ would give $p=0$ in $C_2$. Thus one
+of the two labels costs $m+2$ digits even if they need not be the
+same label. Without invariance, projecting the first input to $C_2$
+suffices. In categorical language, the obstruction already occurs
+on the automorphism group of one object, not in the compatibility
+of choices along noninvertible arrows.
+
+\begin{thebibliography}{9}
+\bibitem{TF}
+AxelHu, with Dot, \emph{Quasilinear refinement of zero boxes
+for multilinear maps},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/twin-filtration}
+{companion note}.
+\bibitem{LC}
+AxelHu, with Dot, \emph{Scalar layers in tensor products: when does
+the corner split?},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/layer-criterion}
+{companion note}.
+\bibitem{E}
+S. Eberhard, \emph{Biased multilinear maps of abelian groups},
+\href{https://arxiv.org/abs/2108.01580}{arXiv:2108.01580}.
+\end{thebibliography}
+\end{document}

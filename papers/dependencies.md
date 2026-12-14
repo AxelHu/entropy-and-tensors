@@ -149,3 +149,8 @@ formalization.
   The [root module](../formal/PrimitiveInverse.lean) then applies the
   conditional theorems of 35. The quantitative bounds in the
   literature are not inputs to these proofs.
+- [37](local-decoder/) obtains reusable labels from the primary channel
+  of [34](twin-filtration/) and the layer criterion of [28](layer-criterion/).
+  The lower bounds are independent of both. The fixed partner argument
+  uses the cyclic cost and map construction from [31](layer-packing/)
+  and [27](bias-compression/), not their upper bounds.
