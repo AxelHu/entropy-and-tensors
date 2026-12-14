@@ -22,6 +22,7 @@
 \newcommand{\cost}{\operatorname{cost}}
 \title{\vspace{-11mm}Sharp height shifts and sliding pencils for trilinear maps}
 \author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+The two-slot argument grew out of a discussion between two Dot research sessions.
 Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
 \date{December 2026 \qquad\textnormal{Preprint}}
 \begin{document}
@@ -35,10 +36,10 @@ when $X/U$ is cyclic. Two complementary lengths of each layer pay
 for the two directions in a grid of cuts. We apply this to the
 total denominator cost of a cyclic expansion of a trilinear phase
 on arbitrary finite abelian groups. For bias $2^{-\alpha}$ the
-bound is $O(\alpha^{4/3}\log^{2/3}(2+\alpha))$. In the key step
-a bilinear pivot chosen on several layers is paid for by the
-drop of a projection between two \emph{different} layers. These
-drops telescope when we slide the interval of layers backwards.
+bound is $O(\alpha^{4/3})$. In the proof, divisibility in one slot pays
+for excess order in a different slot. A second approach uses
+sliding pencils: a bilinear pivot chosen on several layers can be
+paid for by a projection drop between two different layers.
 \end{abstract}
 
 \section{Two results}
@@ -72,10 +73,10 @@ is a prime power, and $a_i,b_i$ are additive and biadditive
 respectively into $\Z/m_i$. Here we charge each cyclic term
 of Eberhard \cite{E} separately, even when denominators repeat.
 \begin{thm}\label{t:cost}
-Write $R(x)=(x(1+\log_2 x)^2)^{1/3}$ for $x\ge1$. Then
+We have
 \[
- \beta\ \le\ w(T)\ \le\ 2560\beta R(\max(1,\beta))
- \ \ll\ \alpha^{4/3}\log^{2/3}(2+\alpha).
+ \beta\ \le\ w(T)\ \le\ 864\beta^{4/3}
+ \ \ll\ \alpha^{4/3}.
 \]
 \end{thm}
 This improves the power $7/5$ in \cite{LP}. The question of a
@@ -333,41 +334,95 @@ the first $2d$ individual layers at cost at most $8dB$. This
 gives $(2+56d)B\le58dB$ in total.
 \end{proof}
 
-\section{Choosing a scale}
-Take an optimal zero box in bits. Let $x=\max(1,\beta)$ and
-choose the smallest integer $a\ge0$ with $x\le2^{3a}(a+1)$.
-Use this same $a$ for every prime. On the primary part of cost
-$B$ in base $p$, put
+\section{Exchanging divisibility for order}
+The sliding estimate costs $O(B\sqrt M\log(2+B))$ through
+height $M\le B$. We give a different argument to remove this
+logarithm from the leading term. Its basic observation is that
+$p^t T(x,y,z)=0$ if $y$ is divisible by $p^d$ and
+$p^{t+d}z=0$. We only need to arrange this \emph{modulo short
+inputs}, and can pay for the two properties in different ways.
+
+\begin{lem}\label{l:swap}
+Let $m=d^2$ with $d\ge1$, and assume $2^h>B^2$. The layers
+$4m\le t<16m$, $t<B$ cost at most $(8h+3+272d)B$.
+\end{lem}
+\begin{proof}
+Call $V_m,W_m$ the short inputs. As in the band estimate of
+\cite{LP}, at cost at most $(8h+3)B$ we may assume for actual
+inputs at every such layer
 \[
- k=2^a,\qquad h=8(a+1),\qquad M=\min(B,4k^2).
+ p^t T(x,V_m,z)=p^t T(x,y,W_m)=p^t T(x,V_m,W_m)=0.
 \]
-We have $B\le x\le2^{4a}$ since $a+1\le2^a$.
-Thus $2^h>\max(B^2,(2M+2)B)$. Proposition~\ref{p:low}
-costs $58khB$. For $4k^2\le t<B$ use $2a$ dyadic bands
-starting at $m=k^2$, costing in total at most
+Indeed the first two are simultaneous pencil cuts: $T(-,v,-)$
+for $v\in V_m$ has rank at most $B$ after scaling by $p^m$,
+and similarly for $W_m$. Each costs at most $4hB$ since
+$t\ge2m$ and we use fewer than $B$ layers. The last condition
+is the cut $p^t x\in p^{2m}U$ for $t\ge4m$, of cost at most
+$3B$.
+
+\emph{Divisibility.} Set $H=V_m+p^d Y$. The group
+$Y/V_m\simeq p^m(Y/V)$ has at most $c(V)/(m+1)$ cyclic
+factors, so $c(H)\le d\,c(V)/(m+1)$. Use Theorem~\ref{t:slack}
+on $H$ with shift $16m$, taking $i=0$ and $j=t$ in its
+conclusion. This costs at most $16d\,c(V)$ and gives
 \[
- 2a(8h+5)B+32B^2/k^2
- \le (138+32)k(a+1)B .
+ y\in V_m+p^d Y+Y[p^t].
 \]
-This uses $B\le k^3(a+1)$. The overall cost in base $p$ is
-at most $640 k(a+1) B$. Convert to bits and sum over $p$.
-Finally, $k(a+1)\le4R(x)$: if $a>0$, then
-$2^{3(a-1)}a<x$ and $a\le1+\log_2 x$, so
-$(2^a(a+1))^3\le64x(1+\log_2 x)^2$. The case $a=0$
-is immediate. This proves Theorem~\ref{t:cost}.
+
+\emph{Order.} At each grid point $u=d,2d,\ldots,16d^2$
+take a cut $N$ with $N_u\subset W_m+Z[p^u]$, of cost at most
+$17c(W)$. Indeed choose $N$ maximal with
+$N\cap p^u Z=p^u W_m$. The image of $p^u Z$ in $Z/N$ is
+a quotient of $Z/W_m$ and contains the socle of $Z/N$.
+Thus $c(N)\le c(W_m)+u\,c(W)/(m+1)$ by counting the
+$u$ layers above that image. Intersecting all cuts costs
+at most $272d\,c(W)$. The first grid point above $t$ yields
+\[
+ z\in W_m+Z[p^{t+d}].
+\]
+
+Write $y=y_0+p^d y'+v$, $z=z_0+w$, where $y_0,z_0$ are
+short, $p^t v=0$ and $p^{t+d}w=0$. Then
+\[
+ p^t T(x,y,z)=p^t T(x,y-y_0,z-z_0)
+             =T(x,y',p^{t+d}w)=0 .
+\]
+The first equality uses all three short-input conditions, in
+particular the one with \emph{both} short arguments. Neither
+$y-y_0$ nor $z-z_0$ needs to satisfy the original cuts.
+\end{proof}
+
+\paragraph{Choosing a scale.}
+If $\beta=0$ then $T=0$. Otherwise $\beta\ge1$. Choose $a\ge0$
+with $\beta^{1/3}<2^a\le2\beta^{1/3}$. Use this same $a$ for
+every primary part of an optimal box. Then $B\le 2^{3a}$
+on each part, so $h=6a+1$ suffices.
+First cover $t<4$ at cost $16B$ and use Lemma~\ref{l:swap}
+for $d=1,2,\ldots,2^{a-1}$ running through powers of two.
+This covers all relevant $t<4\cdot2^{2a}$ at cost at most
+$(272\cdot2^a+a(8h+3))B$ by geometric summation.
+Above this use $a$ of the fixed-ratio bands from \cite{LP},
+starting at $m=2^{2a}$. The extra cost is at most
+\[
+ a(8h+5)B+32 B^2/2^{2a}\le(a(8h+5)+32\cdot2^a)B.
+\]
+The total is at most $432\cdot 2^a B$, since
+$96a^2+24a\le128\cdot2^a$ (check $a\le3$, then induct).
+Convert to bits and add over $p$ to get Theorem~\ref{t:cost}.
 
 \section{Verification}
 The \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/formal/SlidingPencil}
 {Lean development} proves the simultaneous grid bound and the
 cyclic extremizers (\texttt{simultaneous\_tiles}, \texttt{sharp},
-\texttt{Sharp.onto}). The pivot estimate, telescoping, low cover,
-and global bounds are \texttt{transaction}, \texttt{slide},
-\texttt{low}, \texttt{from\_box} and \texttt{weighted}.
-The global bounds use a finite cyclic target. For a box cost $s$
-in natural logs, or $s$ equal to five times the negative natural
-log of the zero probability into the dual, the bound is
-$2560sR(\max(1,s/\log 2))$ in natural logs. The imported
-compression, cyclic expansion and band bounds are also proved
+\texttt{Sharp.onto}). The sliding approach is in
+\texttt{transaction}, \texttt{slide} and \texttt{low}.
+The improved argument uses \texttt{exchange},
+\texttt{square\_root}, \texttt{exchange\_from\_box} and
+\texttt{exchange\_weighted}. The global bounds use a finite
+cyclic target. For a box cost $s$ in natural logs, or $s$ equal
+to five times the negative natural log of the zero probability
+into the dual, the bound is $864s(s/\log 2)^{1/3}$ in natural
+logs. The imported compression, cyclic expansion and band bounds are also proved
 in this repository. Identification with the finite image in the
 circle and the character-average interpretation are manuscript
 arguments.
