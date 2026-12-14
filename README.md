@@ -365,6 +365,26 @@ force [alignment](DigitTPP/Align.lean). Lean verifies the
 for generalized dihedral groups. The direct-product and
 matrix-multiplication consequences are paper arguments.
 
+## Solvable covers and the two triple product ratios
+
+[Paper (PDF)](papers/power-cover/paper.pdf) · [LaTeX source](papers/power-cover/paper.tex) · [Lean entry point](PowerCover.lean)
+
+Every finite solvable group has a finite cover of the same derived
+length with abelian kernel in which **all subgroups of all finite
+powers** have subgroup TPP ratio one. A TPP gain from arbitrary
+subsets lifts with no loss in the ratio. A marked abelian normal
+subgroup can have abelian full preimage; one can even lift all
+mark-preserving maps on a finite family [functorially](PowerCover/Natural.lean).
+
+For any fixed solvable quotient of order `r`, the subset ratio can
+still approach **r²** with abelian kernel and this hereditary
+obstruction. Lean verifies the [finite construction](PowerCover/Sharp.lean),
+the [cover theorem](PowerCover/Solvable.lean), and an
+[exact criterion](PowerCover/Isoclinism.lean) for a stable cover
+with central kernel disjoint from the derived group. The paper adds
+the isoclinism and character consequences and a variant of the sharp
+index result in nilpotency class at most three.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -372,7 +392,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -383,6 +403,7 @@ lake env leanchecker -v OddCyclic
 lake env leanchecker -v LocalTriple
 lake env leanchecker -v QuadraticTPP
 lake env leanchecker -v DigitTPP
+lake env leanchecker -v PowerCover
 ```
 
 The main theorems were checked with the standard axioms

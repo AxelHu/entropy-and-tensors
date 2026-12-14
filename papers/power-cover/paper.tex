@@ -1,0 +1,500 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Solvable covers and the two triple product ratios},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}[1]{\widehat{#1}}
+\newcommand{\cl}{\mathcal S}
+\newcommand{\law}{\mathcal P}
+\title{\vspace{-11mm}Solvable covers and the two triple product ratios}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite solvable group is a quotient, by an abelian normal
+subgroup, of a finite group of the same derived length in which
+no subgroup triple beats the order of the group. This obstruction
+persists for all subgroups of all direct powers. Every gain from a
+triple of arbitrary subsets, however, lifts without loss in its
+ratio. The cover can preserve an abelian kernel by full preimage;
+it can even be made functorial on a finite family of marked groups.
+There is a precise extra condition for a cover within the same
+isoclinism class. For any prescribed finite solvable quotient of
+order $r$, the supremum of the subset ratio under the hereditary
+subgroup obstruction and the abelian-kernel condition is $r^2$.
+\end{abstract}
+
+\section{Introduction}
+
+Throughout, groups are finite. A triple of nonempty subsets
+$(X,Y,Z)$ of $G$ has the triple product property (TPP) if
+\[
+ xx'^{-1}yy'^{-1}zz'^{-1}=1
+ \quad\Longrightarrow\quad x=x',\quad y=y',\quad z=z'
+\]
+for $x,x'\in X$, $y,y'\in Y$, $z,z'\in Z$. Put $T=|X||Y||Z|$.
+The maximum of $T/|G|$ over TPP triples is $\rho(G)$; the
+maximum restricted to subgroup triples is $\rho_0(G)$.
+Both are at least one. On subgroups the condition reads
+$xyz=1\Rightarrow x=y=z=1$.
+
+These two parameters come from the group approach to matrix
+multiplication \cite{CU,CKSU}. The subgroup version admits
+especially concrete constructions and searches
+\cite{HM,MP,MC}. It is natural to ask how far the restriction
+to subgroups can reach if we also allow auxiliary copies, direct
+products and passage to smaller groups. Call $G$ \emph{stable} if
+\[
+ \rho_0(U)=1\qquad\text{for every }n\ge1,\quad U\le G^n .
+\]
+The denominator here is $|U|$, not $|G|^n$.
+
+\begin{thm}\label{intro}
+Every solvable group $H$ has a stable solvable cover
+$\pi:G\twoheadrightarrow H$ of the same derived length
+with abelian kernel. Given an abelian normal subgroup $M$ of $H$,
+one can instead require that $\pi^{-1}M$ be abelian, with derived
+length of $G$ at most $1+\operatorname{dl}(H/M)$.
+In either case $\rho(G)\ge\rho(H)$.
+\end{thm}
+
+For example, the three different reflection subgroups give
+$\rho_0(S_3)\ge4/3$. A cover as in Theorem~\ref{intro} has
+$\rho_0(G^n)=1$ for every $n$, while the quotient $S_3^n$ has
+subgroup ratio at least $(4/3)^n$ and the subsets upstairs can
+match this gain. Thus even hereditary bounds in all powers are
+not preserved by abelian-kernel quotients.
+
+We give three refinements. First, the groups can be covered as
+a diagram, not just individually, and the lifted arrows preserve
+surjectivity. Second, the isoclinism class of a group $H$ contains
+a stable group if and only if its derived group $H'$ is stable.
+Third, for fixed solvable $A$, even among stable groups mapping onto
+$A$ with abelian kernel, subset triples approach the square-index
+bound of Neumann~\cite{N}.
+
+\section{Powers which are homomorphisms}
+
+For a list $s$ of positive integers, let $\law_s$ be the following
+class of groups. For the empty list it consists of the abelian
+groups. For $s=(e,t)$, a first entry and a remaining list, require
+\begin{enumerate}
+\item the map $P_e:x\mapsto x^e$ to be a homomorphism with abelian image;
+\item $\ker P_e\in\law_t$.
+\end{enumerate}
+These are two-variable quasi-identities: the conditions on the
+remaining list need only be tested on $x,y$ with $x^e=y^e=1$.
+Consequently $\law_s$ is closed under subgroups and direct products.
+Its members have derived length at most $1+\operatorname{length}(s)$.
+No closure under quotients is presumed.
+
+\begin{lem}\label{bound}
+If $P_e:G\to G$ is a homomorphism and $N=\ker P_e$, then
+\[
+ \rho_0(G)\le\rho_0(P_eG)\rho_0(N).
+\]
+In particular every member of $\law_s$ is stable.
+\end{lem}
+\begin{proof}
+For a subgroup TPP triple, the three images are subgroups of
+the original three subgroups, hence are still a TPP triple;
+so are the intersections with $N$. Multiply the two bounds, using
+$|X|=|P_eX||X\cap N|$ and the analogous identities.
+In an abelian group multiplication is injective on any
+TPP triple. Induction on the list and closure under subgroups and
+powers give the result.
+\end{proof}
+
+The argument needs more than an arbitrary map to an abelian
+quotient. The point of the next step is to replace such a map by
+a power endomorphism after base change.
+
+\begin{lem}[Thickening]\label{thick}
+Suppose $f:B\to L$ has abelian target, and $e$ is a positive
+multiple of the exponent of $B$. There is an abelian group $D$
+and a surjection $g:D\to L$ killing $D[e]=\{u:u^e=1\}$, such that
+\[
+ E=B\times_LD=\{(b,u): f(b)=g(u)\}
+\]
+maps onto $B$ with central kernel disjoint from $E'$. On $E$ the
+$e$-th power is a homomorphism with abelian image and kernel
+$(\ker f)\times D[e]$. In particular if $\ker f\in\law_t$ then
+$E\in\law_{(e,t)}$.
+\end{lem}
+\begin{proof}
+Take one copy of $C_{e|L|}$ for each element of $L$ and map its
+generator to that element. In each cyclic coordinate $e$-torsion
+is killed. The projection kernel lies in $1\times D$ and $E'$
+lies in $B\times1$. The power map is $(b,u)\mapsto(1,u^e)$.
+Its kernel is as stated, and abelian groups satisfy every list.
+\end{proof}
+
+\section{Relative covers}
+
+\begin{thm}\label{relative}
+Let $F:H\twoheadrightarrow A$ have abelian kernel, and
+$A^{(d)}=1$ in the derived series starting at $A^{(0)}=A$.
+There is a surjection $\pi:G\twoheadrightarrow H$ and a list
+$s$ of length $d$ such that $G\in\law_s$ and $\ker(F\pi)$ is abelian.
+\end{thm}
+
+\begin{proof}
+For $d=0$, $H$ is abelian. Otherwise write $q:A\to L=A/A'$
+and $J=\ker(qF)$. Induction on $J\to A'$ gives
+$\theta:K\twoheadrightarrow J$ with $K\in\law_t$,
+$\operatorname{length}(t)=d-1$, and
+$\theta^{-1}(\ker F)$ abelian.
+
+Use the regular wreath product $J\wr L=J^L\rtimes L$ with
+$(a\cdot v)(r)=v(a^{-1}r)$. The classical
+Kaloujnine--Krasner embedding $\iota:H\hookrightarrow J\wr L$
+has right coordinate $a=qF(h)$ and left coordinate
+\[
+ v_h(r)=b_r^{-1}h\,b_{a^{-1}r},
+\]
+where $b:L\to H$ is a section of $qF$. The formula yields
+$v_{hk}(r)=v_h(r)v_k(a^{-1}r)$ and recovers $h$ from $a,v_h$.
+For $h\in\ker F$ we have $a=1$ and every $v_h(r)$ lies in $\ker F$.
+
+Now $B=K\wr L$ maps onto $J\wr L$ by $\theta$ on each
+coordinate. Apply Lemma~\ref{thick} to $B\to L$ with $e=|B|$;
+the kernel $K^L$ belongs to $\law_t$. We obtain a surjection
+\[
+ E=(K\wr L)\times_LD\twoheadrightarrow J\wr L
+\]
+with $E\in\law_{(e,t)}$. Take $G$ to be the full preimage of
+$\iota H$ and let $\pi$ be the induced surjection to $H$. For
+elements lying over $\ker F$, the right coordinate is trivial and
+all base coordinates lie in $\theta^{-1}(\ker F)$. Thus they lie in
+the abelian group $(\theta^{-1}(\ker F))^L\times D$.
+\end{proof}
+
+For the first assertion of Theorem~\ref{intro} take $M$ to be
+the last nontrivial term of the derived series (use the trivial
+cover if $H=1$). A quotient cannot have greater derived length.
+It follows also that the class of all quotients of groups lying in
+some $\law_s$ is \emph{exactly} the class of solvable groups.
+For the assertion about $\rho$, see Lemma~\ref{lift}.
+
+\section{A functorial version}
+
+Consider a finite family of surjections $F_i:H_i\to A_i$ as in
+Theorem~\ref{relative}, with the same bound $d$. Form the category
+whose objects are the family members and whose arrows $i\to j$ are
+all homomorphisms $u:H_i\to H_j$ carrying $\ker F_i$ into $\ker F_j$.
+The map on quotients is then determined.
+
+\begin{thm}\label{diagram}
+There is a covariant functor $i\mapsto G_i$ to finite groups and
+a natural transformation $\pi_i:G_i\twoheadrightarrow H_i$,
+such that $\ker(F_i\pi_i)$ is abelian and all the $G_i$ satisfy a
+single list $\law_s$ of length $d$. The functor takes surjective
+arrows to surjections.
+\end{thm}
+
+\begin{proof}
+Apply Theorem~\ref{relative} to $\prod_iF_i$ to obtain
+$\pi:G\twoheadrightarrow\prod_i H_i$ and a common list.
+Write $b_j$ for the coordinate injection $H_j\to\prod H_k$.
+For $O_i$ the set of all arrows out of $i$, define
+\[
+ G_i=\{(h,(x_u)_{u\in O_i})\in H_i\times G^{O_i}:
+       \pi(x_u)=b_j(u(h))\text{ for }u:i\to j\}.
+\]
+This pullback projects onto $H_i$; it embeds in $G^{O_i}$
+because $x_{\mathrm{id}_i}$ determines $h$. The full preimage of
+$\ker F_i$ embeds in a power of the abelian kernel of $(\prod F_i)\pi$.
+
+Lift $f:i\to j$ by sending $(h,(x_u))$ to $(f(h),(x_{vf})_{v\in O_j})$.
+Precomposition gives precisely the identity and composition laws,
+and the projections are natural. If $f$ is onto then $v\mapsto vf$
+is injective. Given an element at $j$, first lift its $H_j$
+coordinate, then retain the specified coordinates indexed by $vf$,
+and lift the remaining ones independently.
+\end{proof}
+
+In particular automorphisms preserving the mark act coherently on
+the chosen cover. There is no need to choose compatible sections in
+the wreath product proof. This is a construction for a finite family;
+it does not assert one finite universal group for arbitrarily large
+objects, or preservation of arbitrary inclusions.
+
+\section{Which isoclinism classes admit stable covers?}
+
+The basic operation in this section is adjoining an arbitrary
+abelian direct factor. Embedding a new factor of high exponent in
+powers of the original group need not work. A power map first
+removes just that obstruction.
+
+\begin{lem}\label{adjoin}
+If $K$ is stable and $D$ is abelian, $K\times D$ is stable.
+\end{lem}
+\begin{proof}
+Let $e$ be the exponent of $K$. Every abelian group of exponent
+dividing $e$ embeds into a power of $K$: decompose it into cyclic
+groups and observe that the element $(k)_{k\in K}$ of $K^K$
+has order $e$. Given $U\le(K\times D)^n$, the $e$-th power
+is a homomorphism on $U$, has abelian image and has kernel
+contained in $(K\times D[e])^n$. The kernel thus embeds in a power
+of $K$. Apply Lemma~\ref{bound}.
+\end{proof}
+
+We recall the definition: two groups are isoclinic if there are
+isomorphisms of their quotients by the center and of their derived
+groups, compatible with the commutator pairing.
+
+\begin{thm}\label{iso}
+The following conditions on $H$ are equivalent.
+\begin{enumerate}
+\item $H'$ is stable.
+\item There is a stable $G$ with a surjection $\pi:G\to H$
+whose kernel is central and intersects $G'$ trivially.
+\item $H$ is isoclinic to a stable group.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+For (1) to (2), apply Lemma~\ref{thick} to $H\to H/H'$.
+On the resulting $G$ the power map has abelian image and stable
+kernel by Lemma~\ref{adjoin}. For $U\le G^n$ the coordinatewise
+power map is an endomorphism of $U$ with abelian image and kernel
+inside a power of that stable kernel. Use Lemma~\ref{bound}.
+For (2) to (3), $\pi$ induces an isomorphism $G'\to H'$
+and $\pi^{-1}Z(H)=Z(G)$, since any commutator in $\ker\pi$
+is trivial. Finally (3) implies (1) by the isomorphism of derived
+groups and closure of stability under subgroups.
+\end{proof}
+
+In particular \emph{every metabelian group} has a stable
+representative in its isoclinism class. The stable property itself
+is not invariant under isoclinism, as $S_3$ shows. The proof with
+$H/H'$ also gives a one-entry list in the metabelian case.
+
+\section{Subset triples and central factors}
+
+\begin{lem}\label{lift}
+If $H$ is a quotient or a subgroup of $G$, then
+$\rho(H)\le\rho(G)$.
+\end{lem}
+\begin{proof}
+For a quotient lift $X$ by full preimage, $Y,Z$ by sections.
+The equation in the quotient forces equality of all three
+projected pairs. The latter two pairs are therefore equal
+upstairs, which forces equality of the first. The size increases
+by precisely the order of the kernel.
+For $H\le G$ take right coset representatives $R$ for $H$.
+Use $(XR,Y,Z)$. In a collision the first pair $xr,x'r'$
+has right quotient in $H$, so $r=r'$, reducing to the given TPP.
+The size increases by $[G:H]$.
+\end{proof}
+
+Set $\rho^{\ab}(G)=\sup_D\rho(G\times D)$, where $D$ varies over
+finite abelian groups. This is finite by Neumann's square-index
+bound applied to the abelian subgroup $1\times D$. Also put
+$D_s(G)=\sum_{\chi\in\Irr(G)}\chi(1)^s$ for irreducible complex
+characters and real $s$.
+
+\begin{prop}\label{abmom}
+Both $\rho^{\ab}$ and $D_s(G)/|G|$ are invariant under isoclinism.
+\end{prop}
+\begin{proof}
+First take $\pi:G\to H$ as in Theorem~\ref{iso}(2), dropping
+stability. We have a quotient in one direction and an embedding
+$G\hookrightarrow H\times G/G'$ in the other. Apply
+Lemma~\ref{lift} after multiplying by any abelian group.
+
+Write $N=\ker\pi$. Every character of $N$ extends to a linear
+character of $G$ since $N$ embeds in $G/G'$ and characters of a
+subgroup of a finite abelian group extend. The irreducibles
+restricting to any fixed central character on $N$ are precisely
+the inflations from $H$ twisted by a fixed extension of that
+character. Hence $D_s(G)=|N|D_s(H)$.
+For two isoclinic groups take their fiber product over the
+identified central quotients. Its derived subgroup is contained
+in the graph of the given isomorphism of derived groups. Both
+projections have central kernel disjoint from the derived group,
+so the two comparisons apply.
+\end{proof}
+
+Thus if any metabelian group has a subset triple with $T>D_3(H)$,
+a stable group in its own isoclinism class has such a triple too.
+This comparison is at the third moment: a change in group order
+matters at other exponents, so there is no assertion here of
+unchanged numerical bounds on the matrix multiplication exponent.
+
+\section{The sharp bound for each fixed quotient}
+
+Neumann~\cite[Corollary 4.2]{N} shows that $\rho(G)\le r^2$
+when $G$ has an abelian subgroup of index $r$: right-translate
+each set independently, putting at least a $1/r$ fraction in
+that subgroup, then use injectivity of the product there.
+Neumann points to the $C_2$ wreath product construction
+in~\cite[\S2]{CKSU} and its direct powers. A cyclic-by-cyclic
+construction for every index is in~\cite{D}. Here we prescribe
+the actual quotient, not only its order, and impose stability.
+
+\begin{thm}\label{sharp}
+Fix a group $A$ of order $r$ and a number $q\ge2$.
+There is a group $B$ mapping onto $A$ with abelian kernel and
+\[
+ \rho(B)\ge r^2(1-1/q)^{3(r-1)}.
+\]
+If $A$ is solvable, the same conclusion holds with a stable group
+of derived length at most $1+\operatorname{dl}(A)$. The supremum
+over groups with the indicated quotient and abelian kernel is
+$r^2$, with or without the stability condition when $A$ is solvable.
+\end{thm}
+\begin{proof}
+Let $V$ be an abelian group of order $q$, written additively, and
+$B=V^3\wr A$ with the regular action used above. In each of
+$X,Y,Z$ allow any right coordinate in $A$. Base words have one
+allowed axis in each position, as follows:
+\[
+\begin{array}{c|ccc|c}
+ t& X(t)&Y(t)&Z(t)&\text{allowed values on the axis}\\ \hline
+ 1&2&3&1&V\\
+ t\ne 1&1&2&3&V\setminus\{0\}.
+\end{array}
+\]
+The size of each set is $rq(q-1)^{r-1}$. In a collision let
+$a$ be the quotient coordinate of $xx'^{-1}$ and $b$ that of
+$xx'^{-1}yy'^{-1}$. For each $t$ the base equation reads, using
+the letters for the base words as well,
+\[
+ x(t)-x'(a^{-1}t)+y(a^{-1}t)-y'(b^{-1}t)+z(b^{-1}t)-z'(t)=0.
+\]
+Unless $1=a=b$, some entry of the list $(1,a,b)$ occurs just
+once. Take $t$ to be that entry. According as it occurs first,
+second or third, the third, first or second axis has a single
+nonzero contribution, impossible. With $1=a=b$ all quotient
+pairs agree, and the three separate axes recover every base
+coordinate. This proves the TPP, giving the claimed ratio since
+$|B|=rq^{3r}$. Now apply Theorem~\ref{relative} to $B\to A$,
+and Lemmas~\ref{bound} and~\ref{lift}. Let $q$ tend to infinity.
+\end{proof}
+
+An abelian subgroup of index $r$ bounds all irreducible degrees
+by $r$ by induction and reciprocity, so $D_3(G)\le r|G|$.
+Theorem~\ref{sharp} gives stable groups with $T/D_3(G)$
+greater than any prescribed number below
+$r$. The subgroup test misses an arbitrarily large factor even
+when measured against this representation-theoretic threshold.
+
+\subsection*{A bounded-class version}
+
+For each fixed index one can even keep nilpotency class at most
+three. We include a direct construction to avoid relying on the
+nilpotency class of a large wreath product.
+
+\begin{prop}\label{low}
+For every $r$ the supremum of $\rho(G)$ among stable nilpotent
+groups of class at most three with abelian normal subgroup of
+index $r$ is $r^2$. For $r$ a power of two, class at most two
+suffices.
+\end{prop}
+\begin{proof}
+It suffices to construct examples for $r=p^k$ a prime power
+with a \emph{single} power law given by a power of $p$. Direct
+products over distinct primes then work: choose the product of
+the exponents in the respective laws. The extra coprime powers
+are automorphisms on the abelian images, hence the new kernel is
+the product of the old abelian kernels. TPP ratios multiply as
+lower bounds by taking product triples. The case $r=1$ is clear.
+
+Use $A=(\F_r,+)$ acting on the space $P$ of formal polynomials of
+degree at most two with coefficients in the vector space
+$V=\F_r^j$, $q=r^j$, by $T_aP(t)=P(t+a)$. This is an action on
+coefficients, also when $r=2$. Use a direct sum $W$ of copies of
+this space and the group $B=W\rtimes A$. Each $T_a-1$ lowers
+degree; when $p=2$ it sends quadratic polynomials to constants.
+As $W$ and $A$ are abelian, $B$ has class at most three, or at most
+two in characteristic two.
+
+Allow all right coordinates in the three sets. For each pair
+$(a,b)\in A^2$ with $a\ne0$ and $a\ne b$, reserve a block in $W$
+with choices
+\[
+ X=\{P:P(a)=0,\ P(0)\ne0\},\quad Y=\{0\},\quad
+ Z=\{t(t-b)v:v\in V\}.
+\]
+Before the nonzero restriction these spaces are complementary:
+evaluation at $a$ is an isomorphism on the third space.
+Use two more copies of the entire collection of blocks, with
+cyclically permuted roles. Put $m=(r-1)^2$.
+
+In a collision the quotient differences sum to zero. Unless all
+are zero, two successive differences in cyclic order are nonzero.
+Start with those two, calling their first value $a$ and their sum
+$b$; cyclic permutation of the group equation is legitimate.
+On the matching block we must have
+\[
+ x -T_ax' +T_ay -T_by' +T_bz -z'=0 .
+\]
+Evaluating at zero leaves just $x(0)\ne0$, impossible. If all
+differences are zero, complementarity gives equality throughout.
+The product of the three set sizes is $r^3|W|(1-1/q)^{3m}$:
+each block loses just a fraction $1/q$, as evaluation at zero
+on the space $P(a)=0$ is onto. The resulting ratio tends to $r^2$.
+
+Finally $B$ has exponent dividing $p^2$. Thicken $B\to A$ by
+Lemma~\ref{thick} with $e=p^2$, giving a subgroup of $B\times D$
+with abelian kernel over $A$, a single power law, and the same
+class bound. Lemma~\ref{lift} preserves the ratio as a lower bound.
+\end{proof}
+
+\paragraph{Verification.}
+The Lean entry point is \texttt{PowerCover.lean}.
+It proves the power-law obstruction and solvability, the relative
+and absolute cover results, the common-law functorial construction
+including surjectivity of lifted surjections, the closure under
+adjoining abelian factors and the equivalence of (1) and (2)
+in Theorem~\ref{iso}. It also proves the subset lifting formula,
+padding for the thickening comparison, the square-index bound for
+an abelian kernel, and the exact finite construction and ratio in
+Theorem~\ref{sharp} (by cross multiplication). The isoclinism
+translation, general subgroup comparison, character consequences,
+asymptotic interpretation and Proposition~\ref{low} are paper
+arguments. The Lean recursion allows natural entries, including
+zero; the witnesses in the construction use group orders.
+
+\begin{thebibliography}{9}
+\bibitem{D}
+AxelHu, with Dot, Sharp triple product ratios for cyclic-by-cyclic groups
+(2026), \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/digit-tpp}{preprint and Lean source}.
+\bibitem{CU}
+H.~Cohn and C.~Umans, A group-theoretic approach to fast matrix
+multiplication (2003), \href{https://arxiv.org/abs/math/0307321}{arXiv:math/0307321}.
+\bibitem{CKSU}
+H.~Cohn, R.~Kleinberg, B.~Szegedy and C.~Umans, Group-theoretic
+algorithms for matrix multiplication (2005),
+\href{https://arxiv.org/abs/math/0511460}{arXiv:math/0511460}.
+\bibitem{HM}
+I.~Hedtke and S.~Murthy, Search and test algorithms for triple product
+property triples, Groups Complexity Cryptology \textbf{4} (2012),
+111--133, \href{https://doi.org/10.1515/gcc-2012-0006}{doi:10.1515/gcc-2012-0006}.
+\bibitem{MP}
+S.~R.~Murthy, A note on the triple product property for finite groups
+with abelian normal subgroups of prime index (2026),
+\href{https://arxiv.org/abs/2512.16730v7}{arXiv:2512.16730v7}.
+\bibitem{MC}
+S.~R.~Murthy, On the triple product property for subgroups of finite
+groups of nilpotency class $2$ (2026),
+\href{https://arxiv.org/abs/2602.15796v3}{arXiv:2602.15796v3}.
+\bibitem{N}
+P.~M.~Neumann, A note on the triple product property for subsets of
+finite groups, LMS J. Comput. Math. \textbf{14} (2011),
+\href{https://doi.org/10.1112/S1461157010000288}{doi:10.1112/S1461157010000288}.
+\end{thebibliography}
+\end{document}

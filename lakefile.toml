@@ -1,6 +1,6 @@
 name = "EntropyAndTensors"
 version = "0.1.0"
-defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree", "OddCyclic", "LocalTriple", "QuadraticTPP", "DigitTPP"]
+defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree", "OddCyclic", "LocalTriple", "QuadraticTPP", "DigitTPP", "PowerCover"]
 
 [[require]]
 name = "mathlib"
@@ -36,3 +36,6 @@ name = "QuadraticTPP"
 
 [[lean_lib]]
 name = "DigitTPP"
+
+[[lean_lib]]
+name = "PowerCover"
