@@ -385,6 +385,22 @@ with central kernel disjoint from the derived group. The paper adds
 the isoclinism and character consequences and a variant of the sharp
 index result in nilpotency class at most three.
 
+## Near-tilings and the triple product property
+
+[Paper (PDF)](papers/neumann-gap/paper.pdf) · [LaTeX source](papers/neumann-gap/paper.tex) · [Lean entry point](NeumannGap.lean)
+
+For TPP subset sizes `a,b,c` in a group of order `n`, failure of
+`a(b+c) ≤ n` with `b ≥ c ≥ 2` forces both
+**n ≥ 1 + b²(c−1)** and **n > (1 + √(b/c))ᶜ**.
+These answer the [questions on p. 236 of Neumann (2011)](https://doi.org/10.1112/S1461157010000288):
+[all three strengthened inequalities](NeumannGap/Log.lean) hold for
+proper triples if `abc ≥ n ln n`, and
+[8β(G)² ≤ n³](NeumannGap/Capacity.lean) holds at every order **n ≥ 21**.
+This cutoff is exact: the [affine group of order 20](NeumannGap/Example.lean)
+realizes (4,4,2). The finite bounds use [weighted transfers](NeumannGap/Flow.lean)
+and a [second-neighborhood count](NeumannGap/Cubic.lean), not the
+[asymptotic removal bound](https://arxiv.org/abs/2309.03878) or a small-group database.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -392,7 +408,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -404,6 +420,7 @@ lake env leanchecker -v LocalTriple
 lake env leanchecker -v QuadraticTPP
 lake env leanchecker -v DigitTPP
 lake env leanchecker -v PowerCover
+lake env leanchecker -v NeumannGap
 ```
 
 The main theorems were checked with the standard axioms

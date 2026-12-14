@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Near-tilings and the triple product property},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\title{\vspace{-10mm}Near-tilings and the triple product property}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a triple of subsets of a group of order $n$ with the triple
+product property, let $a,b,c$ be the three sizes. If $a(b+c)>n$ and
+$b\ge c\ge2$, we show that $n\ge 1+b^2(c-1)$ and
+$n>(1+\sqrt{b/c})^c$. Thus $abc\ge n\ln n$ forces all three of
+Neumann's proposed strengthened packing inequalities for proper
+triples. We also prove $\beta(G)\le(n/2)^{3/2}$ for the TPP capacity
+of every group of order $n\ge21$. The order threshold is sharp.
+The arguments use transfers of weight along edges of a bipartite
+graph of translates, without a removal lemma or an enumeration of
+finite groups. The claims are verified in Lean.
+\end{abstract}
+
+\section{Two questions of Neumann}
+Let $S,T,U$ be nonempty subsets of a finite group $G$. They have the
+\emph{triple product property} (TPP) of Cohn and Umans~\cite{CU} if
+\[
+ ss'^{-1}tt'^{-1}uu'^{-1}=1\quad\Longrightarrow\quad
+ s=s',\quad t=t',\quad u=u'
+\]
+for $s,s'\in S$, $t,t'\in T$, $u,u'\in U$. This condition is
+invariant under permuting the subsets: cyclically permute the
+factors, or invert and reverse them. Write
+\[
+ n=|G|,\qquad a=|S|,\quad b=|T|,\quad c=|U|,\qquad
+ \beta(G)=\max_{\rm TPP} abc .
+\]
+A triple is \emph{proper} if all three sizes are at least two.
+
+Neumann's packing inequality~\cite[Observation 3.1]{N} gives
+$a(b+c-1)\le n$. The minus one cannot be removed even for triples
+of arbitrarily large minimum size. Indeed, the symmetric-group
+examples on pp.~235--236 of~\cite{N} with parameters
+$((m-1)!,k,m-k+1)$ attain equality. On p.~236 Neumann proposed
+trying the additional hypothesis $abc>n\log n$ and suggested a
+bound on capacity that might hold already for $n>30$.
+We use natural logarithms.
+
+\begin{thm}\label{th:log}
+For every proper TPP triple such that $abc\ge n\ln n$,
+\[
+ a(b+c)\le n,\qquad b(c+a)\le n,\qquad c(a+b)\le n.
+\]
+\end{thm}
+\begin{thm}\label{th:cap}
+Every finite group of order $n\ge21$ satisfies
+\[
+                         8\beta(G)^2\le n^3 .
+\]
+There is a counterexample of order $20$.
+\end{thm}
+
+These are finite statements. In particular the asymptotic implication
+for capacity is not new: the bound $\beta(G)=o(n^{3/2})$ follows
+from the more general results of Pratt~\cite[Propositions 3.3 and
+3.7]{P} using removal. And the order-$20$ parameters already appear
+in Hedtke and Murthy~\cite[Table 1 of the preprint]{HM}.
+Here we give one argument leading to an explicit sharp cutoff and a
+different, size-sensitive bound that applies even when the triple
+is very unbalanced. Neither theorem gives a constant improvement
+in the exponent $3/2$.
+
+\section{An edge has one common cell}
+Set $W=S^{-1}$, and place two copies of $G$ on opposite sides of a
+bipartite graph. At $g$ on the left place $X_g=WUg$, and at $h$ on
+the right place $Y_h=WTh$. These sets are partitioned into cells
+$Wug$ and $Wth$ of size $a$, respectively. Indeed $(s,u)\mapsto
+s^{-1}u$ is injective by the TPP, and likewise for any ordered pair
+of the three subsets.
+
+Draw an edge when $ug=th$ for some $(u,t)\in U\times T$. Each
+vertex has degree $bc$, with no repetitions since $(t,u)\mapsto
+t^{-1}u$ is injective. On an edge we have exactly
+\begin{equation}\label{eq:cell}
+                  X_g\cap Y_h=Wug=Wth .
+\end{equation}
+To see this, $s^{-1}u'g=s'^{-1}t'h$ implies
+$ss'^{-1}t't^{-1}uu'^{-1}=1$. Hence $s=s'$, $u=u'$ and $t=t'$.
+In particular the number of uncovered points on every edge is
+\[
+            k=n-a(b+c-1)\ge0 .
+\]
+The regime of interest is $a(b+c)>n$, or equivalently $k<a$.
+
+Fix $D=X_1$ and write
+\[
+ p_g=|X_g\setminus D|=|D\setminus X_g|,\qquad q_h=|Y_h\cap D|.
+\]
+On an edge the $q_h$ points lie in $D\setminus X_g$ or in the
+common cell. Conversely the points of $D\setminus X_g$ lie in
+$Y_h$ or in the uncovered part. Therefore
+\begin{equation}\label{eq:close}
+                    q_h\le p_g+a,\qquad p_g\le q_h+k .
+\end{equation}
+
+\begin{lem}[Second neighborhood]\label{lem:cubic}
+If $k<a$, there are at least $c^2(b-1)$ distinct $g\ne1$ with
+$p_g\le a+k$. Consequently
+\[
+              n\ge 1+\max\{c^2(b-1),b^2(c-1)\}.
+\]
+\end{lem}
+\begin{proof}
+There are $bc$ choices of $h=t_0^{-1}u_0$ adjacent to $1$.
+For each choose $t\ne t_0$ and $u\in U$ to reach $g=u^{-1}th$.
+The cell $Wug=Wth$ misses $D$ completely, by~\eqref{eq:cell}
+at the first edge and disjointness of cells. Thus $g\ne1$ and,
+as $q_h=a$, we have $p_g\le a+k<2a$. There cannot be two
+completely missing cells at $g$. Hence $g$ determines $u$,
+and $(g,t)$ then determines $h$ and so the whole path.
+At most $b$ paths lead to each endpoint. Divide the
+$bc(b-1)c$ paths by $b$ and repeat with $T,U$ interchanged.
+\end{proof}
+
+\section{Two transfers and the logarithmic condition}
+Let $M_i$ count those $g$ with $p_g\le ia$, and $N_i$ those $h$
+with $q_h\le ia$. By~\eqref{eq:close}, for $k<a$, every edge from
+either prefix lands in the next prefix on the other side.
+
+\begin{lem}\label{lem:transfer}
+For $k<a$ and integers $0\le i\le\min\{b,c\}$,
+\[
+ c(i+1)N_{i+1}\ge b(c-i)M_i,\qquad
+ b(i+1)M_{i+1}\ge c(b-i)N_i .
+\]
+\end{lem}
+\begin{proof}
+Give an edge weight $v=|Wug\cap D|$. At $g$ its sum over incident
+edges is $b(ac-p_g)$, since each cell is used $b$ times.
+At $h$ the sum is $cq_h$. The mass leaving the left prefix is
+at most the mass entering the next right prefix, so
+$b(ac-ia)M_i\le ca(i+1)N_{i+1}$. Now give the edge weight $a-v$.
+At $h$ the total is $c(ab-q_h)$ and at $g$ it is $bp_g$.
+Transfer in the opposite direction and cancel $a$ as before.
+\end{proof}
+
+\begin{prop}\label{prop:exp}
+If $k<a$ and $b\ge c\ge2$, then $n>(1+\sqrt{b/c})^c$.
+\end{prop}
+\begin{proof}
+Put $r=\sqrt{b/c}$ and $w_i=c\binom ci r^i$. For $1\le i\le c$
+we have
+\[
+       N_i\ge r w_i\quad(i\text{ odd}),\qquad
+       M_i\ge w_i\quad(i\text{ even}).
+\]
+Indeed $N_1\ge bc=rw_1$. The even-to-odd step uses
+$b/c=r^2$ in the first transfer. For the odd-to-even step
+use $c(b-i)/b\ge c-i$ in the second. In both cases use
+$(i+1)w_{i+1}=r(c-i)w_i$. Since $r\ge1$, each $w_i$ with
+$i\ge1$ is at most $n$.
+
+There is enough room at $i=2$ to pay also for $i=0$:
+\[
+       w_0+w_2=c+\tfrac12bc(c-1)\le bc(c-1)
+                   \le c^2(b-1)<n ,
+\]
+where the strict inequality is Lemma~\ref{lem:cubic}.
+Thus $\sum_{i=0}^c w_i<cn$ as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:log}]
+Suppose $a(b+c)>n$ and interchange $T,U$ if needed to make
+$b\ge c$. With $r$ as above,
+\[
+   \ln n>c\ln(1+r)\ge \frac{2cr}{r+2}
+        \ge \frac{bc}{b+c-1}\ge\frac{abc}{n}.
+\]
+The first weak inequality follows by differentiating the
+difference (its derivative is $r^2/((1+r)(r+2)^2)$).
+With $b=cr^2$ the next reduces to $c(r-1)^2+c-2\ge0$;
+the last is the packing bound. This contradicts the hypothesis.
+Permute the triple to obtain the other inequalities.
+\end{proof}
+
+\section{The exact order cutoff}
+We first rule out the one small nonabelian case that survives
+the numerical inequalities.
+\begin{lem}\label{lem:21}
+No group of order $21$ has a TPP triple of sizes $(4,3,3)$.
+\end{lem}
+\begin{proof}
+Here $k=1$ and $|D|=12$. Lemma~\ref{lem:cubic} gives at least
+$18$ nonidentity $g$ with $p_g\le5$. Always $p_g\le n-|D|=9$.
+As $X_g=Dg$, summing the losses gives
+\[
+         \sum_g p_g=|D|(n-|D|)=108=18\cdot5+2\cdot9 .
+\]
+Indeed each point of $D$ is sent outside $D$ by $n-|D|$
+right multipliers. Since $p_1=0$, every bound must be attained:
+the nonidentity losses are eighteen fives and two nines.
+But the three sets
+\[
+              Dg\setminus D,\qquad Dg^2\setminus Dg,\qquad
+              D\setminus Dg^2
+\]
+are pairwise disjoint. Hence $2p_g+p_{g^2}\le21$.
+A nine would require $p_{g^2}\le3$, although $g^2\ne1$ by
+odd order. This is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:cap}]
+Suppose $8(abc)^2>n^3$ and $a\ge b\ge c\ge1$. For every positive
+integer $s$ with $as\le n$ we must have
+\begin{equation}\label{eq:numerical}
+                         ns^2<8b^2c^2 .
+\end{equation}
+We cannot take $s=b+c$: otherwise $n\ge b(b+c)$, whereas
+$b(b+c)^3\ge8b^2c^2$ by $(b+c)^2\ge4bc$ and $b+c\ge2c$.
+So $k<a$. We can take $s=b+c-1$ by packing.
+Combining~\eqref{eq:numerical} with $n\ge1+b^2(c-1)$ gives
+\[
+                  (c-1)(b+c-1)^2<8c^2 .
+\]
+This forces $c\le3$: for $c\ge4$ we would have $c-1\ge3$
+and $b+c-1\ge7c/4$.
+
+If $c=1$ then~\eqref{eq:numerical} gives $n<8$. If $c=2$ then
+$(b+1)^2<32$, so $b\le4$ and $n<32b^2/(b+1)^2\le512/25<21$.
+If $c=3$ then $2(b+2)^2<72$, so $b=3$ and $25n<648$.
+Order $25$ is excluded because every group of that order is
+abelian, and in abelian groups the product map on a TPP triple
+is injective. For $21\le n\le24$, packing gives $5a\le n$,
+hence $a\le4$. As $8\cdot36^2<22^3$ and $8\cdot27^2<21^3$,
+only $n=21$ and $a=4$ remain. Apply Lemma~\ref{lem:21}.
+
+Finally let $G$ consist of the maps $x\mapsto ux+v$ of
+$\F_5$ with $u\ne0$. Use the stabilizers of $0$ and $1$ as
+$S$ and $T$, and $U=\{1,\tau\}$ where $\tau(x)=1-x$.
+A product $st$ cannot equal $\tau$, since $st(1)=s(1)\ne0$,
+and $S\cap T$ is trivial. These subgroups have the TPP.
+Their sizes give $8(4\cdot4\cdot2)^2=8192>8000=20^3$.
+\end{proof}
+
+\section*{Formal verification}
+The Lean 4.29.0 development uses Mathlib v4.29.0. The file
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/main/NeumannGap.lean}
+{\texttt{NeumannGap.lean}} imports the proofs. In the namespace
+\texttt{NeumannGap}, the statements are \texttt{logarithmic},
+\texttt{capacity}, and \texttt{Affine.counterexample}.
+The two neighborhood bounds are \texttt{shell} and \texttt{cubic},
+the transfers are \texttt{forward} and \texttt{backward}, and the
+binomial estimate is \texttt{exponential}. The formalization uses
+indexed subsets and proves the capacity upper bound pointwise
+for every triple, avoiding maximization. It uses no database of
+groups or search oracle.
+
+\begin{thebibliography}{9}
+\bibitem{CU}
+H.~Cohn and C.~Umans, A group-theoretic approach to fast matrix
+multiplication (2003), \href{https://arxiv.org/abs/math/0307321}{arXiv:math/0307321}.
+\bibitem{HM}
+I.~Hedtke and S.~Murthy, Search and test algorithms for triple product
+property triples, Groups Complexity Cryptology \textbf{4} (2012),
+111--133, \href{https://doi.org/10.1515/gcc-2012-0006}{doi:10.1515/gcc-2012-0006};
+\href{https://arxiv.org/abs/1104.5097}{preprint}.
+\bibitem{N}
+P.~M.~Neumann, A note on the triple product property for subsets of
+finite groups, LMS J. Comput. Math. \textbf{14} (2011), 232--237,
+\href{https://doi.org/10.1112/S1461157010000288}{doi:10.1112/S1461157010000288}.
+\bibitem{P}
+K.~Pratt, On generalized corners and matrix multiplication (2023),
+\href{https://arxiv.org/abs/2309.03878}{arXiv:2309.03878}.
+\end{thebibliography}
+\end{document}
