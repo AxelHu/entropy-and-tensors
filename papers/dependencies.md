@@ -121,3 +121,9 @@ formalization.
   single-layer, fixed-band and cyclic expansion estimates of 31.
   The new grid theorem and its sharpness are purely about subgroups.
   The interpolation by bisection in 31 is not needed for the new bound.
+- [33](mixed-substitution/) uses the simultaneous grid of
+  [32](sliding-pencil/), the pencil, large-band estimates and
+  cyclic expansion machinery of [31](layer-packing/), and through
+  them the module and tensor results of [27](bias-compression/)
+  and [28](layer-criterion/). Neither the sharpness examples nor
+  the sliding-pencil estimate of 32 are required.

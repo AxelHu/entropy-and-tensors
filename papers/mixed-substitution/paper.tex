@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Mixed substitution for trilinear maps on finite abelian groups},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\len}{\ell}
+\newcommand{\oo}{\omega}
+\title{\vspace{-11mm}Mixed substitution for trilinear maps\\on finite abelian groups}
+\author{AxelHu, with Dot\thanks{Research and formalization in two collaborating Dot sessions.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a cyclic expansion of a trilinear phase, charge each term the
+logarithm of its prime-power denominator, including repeats.
+For bias $2^{-\alpha}$ we prove that the total cost can be taken
+to be $O(\alpha^{5/4})$ bits. The key substitution uses three
+different kinds of information. Two arguments each admit an
+approximation after multiplication by $p^w$, with an uncontrolled
+high multiple left over. The third admits a representative of
+bounded order whose multiple has an exact short lift. The lift
+eliminates both errors at once. Two nested grids give the required
+approximations at a cost controlled by the cube root of the layer
+height.
+\end{abstract}
+
+\section{The bound}
+
+Let $T:X\times Y\times Z\to\T=\mathbb R/\Z$ be trilinear, with
+$X,Y,Z$ finite abelian. Use independent uniform inputs and set
+\[
+ \alpha=-\log_2\Pr_{x,y}[T(x,y,-)=0],\qquad
+ \beta=\min_{T(U,V,W)=0}\log_2\big([X:U][Y:V][Z:W]\big).
+\]
+The probability equals the average of $\exp(2\pi i T)$ by
+character orthogonality. The minimum is over triples of subgroups;
+we call such a triple a zero box. Following Eberhard
+\cite[Theorem 1.2]{E}, consider expansions of $T$ into terms
+\[
+ (x,y,z)\longmapsto a(x)b(y,z)/q\pmod 1
+\]
+and their permutations, where $q>1$ is a prime power and
+$a,b$ are additive and biadditive into $\Z/q$. Let $\oo(T)$ be the
+minimum of $\sum_i\log_2 q_i$ over such expansions. The sum counts
+each term separately.
+\begin{thm}\label{t:main}
+For every such $T$,
+\[
+ \alpha\ \le\ \beta\ \le\ \oo(T)\ \le\ 5000\,\beta^{5/4}
+ \ \le\ 5000\,(5\alpha)^{5/4}.
+\]
+\end{thm}
+For $x\in U$, the map $V\to\widehat Z$, $y\mapsto T(x,y,-)$,
+has image in $\widehat{Z/W}$. This gives $\alpha\le\beta$.
+Intersecting the kernels of the one-variable factors in each
+slot gives $\beta\le\oo(T)$. The compression bound
+$\beta\le5\alpha$ is from \cite{BC}. We prove the remaining
+inequality. It improves the exponents $7/5$ in \cite{LP} and
+$4/3$ in \cite{SP}. A linear bound remains open in this argument.
+
+\paragraph{A bilinear formulation.}
+For a biadditive map $F:X\times Y\to B_0$ into a finite abelian
+group let $\alpha=-\log_2\Pr[F=0]$. There are finite abelian
+groups $A_1,A_2,A_3$ with
+\[
+ \log_2\bigl(|A_1||A_2||A_3|\bigr)\le 5000(5\alpha)^{5/4},
+ \qquad
+ F(x,y)=G_1(a_1(x),y)+G_2(x,a_2(y))+G_3(a_3(x,y)).
+\]
+Here $a_i$ take values in $A_i$ and all maps are additive in
+each argument. Indeed apply Theorem~\ref{t:main} to
+$T(x,y,\chi)=\chi(F(x,y))$. Group the terms according to their
+singleton slot, taking $A_i$ to be the product of the corresponding
+cyclic groups. If the singleton slot is $\chi$, put the two-variable
+factors into $a_3$. Evaluation against characters identifies the
+outputs with elements of $B_0$. This gives a product bound in the
+bilinear case of \cite[Corollary 1.3]{E}.
+
+\section{The layer problem and the substitution}
+
+Fix a prime $p$ and work in finite abelian $p$-groups. Write
+\[
+ \len M=\log_p|M|,\quad \rk M=\len M[p],\quad
+ c(U)=\len(X/U),\quad U_t=\{x:p^t x\in U\}.
+\]
+Here $M[p^s]$ denotes the kernel of multiplication by $p^s$.
+Write $p^{-s}U=U_s$ for a preimage. The rank is the number of
+cyclic factors; it does not increase on subquotients. In particular
+\begin{equation}\label{eq:rank}
+ (m+1)\rk(X/U_m)=(m+1)\rk(p^m(X/U))\le c(U).
+\end{equation}
+Fix a zero box $(U,V,W)$ of cost $B=c(U)+c(V)+c(W)$.
+By the layer criterion and cyclic expansion of \cite{LC,LP}
+it suffices to find subgroups $I,J,K$ of small total cost with
+\begin{equation}\label{eq:cover}
+ p^t T(I_t,J_t,K_t)=0\qquad\text{for every integer }t\ge0 .
+\end{equation}
+The resulting expansion costs at most $(c(I)+c(J)+c(K))\log_2 p$
+bits. A cut means a subgroup imposed in one slot. Independent
+cuts can be intersected, at a cost at most their sum. An
+\emph{actual} argument at layer $t$ is an element of the
+$t$-th preimage of the combined cut in its slot.
+
+For $t\ge B$, \eqref{eq:cover} holds without cuts: multiply each
+argument by the index of its zero-box subgroup. We will work at
+$4m\le t<32m$ and use the short subgroups
+\[
+ A=U_m,\qquad D=V_m,\qquad C=W_m .
+\]
+Then $p^{3m}T(A,D,C)=0$. The next lemma uses only this vanishing
+and no assumptions on how the arguments were selected.
+
+\begin{lem}[Mixed substitution]\label{l:mixed}
+Suppose $t-5w\ge3m$, $w\ge1$, and
+\begin{align*}
+ p^w x&\in A+X[p^{t-5w}]+p^{4w}X,\\
+ p^w y&\in D+Y[p^{t-5w}]+p^{4w}Y,\\
+ p^{t+w}z&=0,\qquad p^t z\in p^{t-3w} C .
+\end{align*}
+Then $p^t T(x,y,z)=0$.
+\end{lem}
+\begin{proof}
+Write $p^t z=p^{t-3w}c$ with $c\in C$. The order condition
+gives $p^{t-2w}c=0$. Now
+\[
+ p^t T(x,y,z)=p^{t-5w} T(p^w x,p^w y,c).
+\]
+Low-order errors vanish under the outside multiplier. An error
+in $p^{4w}X$ or $p^{4w}Y$ vanishes because $t-5w+4w\ge t-2w$.
+The remaining term vanishes on the short box.
+\end{proof}
+
+The high multiples in this lemma cost nothing to evaluate.
+This permits a truncation at $4w$ when constructing cuts for the
+first two slots. Their other errors, of excess order at most $v$,
+will instead be paired with a divisibility condition at scale $v$.
+
+\section{Two grids for one argument}
+
+We first record a local form of the subgroup cut. Its cost is
+charged only to an interval of a filtration.
+\begin{lem}\label{l:rel}
+Let $Q\le E\le X$, $E\cap X[p^u]\le Q$, and $p^n X\le Q$.
+There exists $I\le X$ with
+\[
+ E\cap I_u\le Q,\qquad c(I)\le(u+n)\rk(E/Q).
+\]
+\end{lem}
+\begin{proof}
+Take $I$ maximal among subgroups containing $p^u Q$ with
+$I\cap p^u E=p^u Q$. This gives the first assertion since
+$E\cap X[p^u]\le Q$. In $X/I$ the image of $p^u E$ is
+isomorphic to $E/Q$ and meets every nonzero subgroup, by
+maximality. In particular it contains every subgroup of order
+$p$, hence the whole socle. The exponent of $X/I$ divides
+$p^{u+n}$, so its length is at most $(u+n)\rk(E/Q)$.
+\end{proof}
+
+\begin{prop}\label{p:slot}
+Let $m=v^3$, $w=v^2$, $v\ge5$. At cost at most $2048v\,c(U)$
+one cut $I$ ensures that, simultaneously for $4m\le t<32m$,
+each $x\in I_t$ satisfies
+\begin{align}
+ x&\in A+p^v X+X[p^t],\label{eq:near}\\
+ x&\equiv x_s+x_g\pmod {X[p^t]},\label{eq:pieces}\\
+ x_s&\in (A+p^v X)\cap X[p^{t+v}],\qquad
+ p^w x_g\in A+X[p^{t-5w}]+p^{4w}X.\notag
+\end{align}
+\end{prop}
+\begin{proof}
+Put
+\[
+ H=A+p^v X,\quad R=A+p^{4w}X,\quad
+ P_s=R+(H\cap X[p^s]),\quad r=\rk(X/A).
+\]
+The groups $P_s$ increase from $R$ to $H$.
+By \eqref{eq:rank}, $(m+1)r\le c(U)$; also $c(H)\le vr$
+and $c(R)\le4wr$. The simultaneous height-shift bound
+\cite[Theorem 1.1]{SP} applied to $H$ with shift $32m$ gives
+\eqref{eq:near} at cost at most $(32m+1)vr\le32v\,c(U)$.
+Choose $x'\in H$ with $p^t x'=p^t x$. Any further cut at
+height $t$ is therefore inherited by $x'$.
+
+Use coarse blocks $kw\le t<(k+1)w$, $0\le k<32v$, and put
+\[
+ a=\max(0,k-5)w,\qquad b=(k+1)w.
+\]
+First apply Lemma~\ref{l:rel} at $u=b$ to $P_b\le H$ with
+$n=4w$. This forces $x'\in P_b$ throughout the block, since
+$t\le b$, at cost at most $36mr$. Next, for each
+$u=kw+jv$, $1\le j\le v$, apply the same lemma at height $u$
+to
+\[
+ Q=P_u+(P_b\cap p^{-w}P_a)\ \le\ P_b.
+\]
+Indeed $P_b\cap X[p^u]\le P_u$, and $p^{4w}X\le Q$.
+As $P_b/Q$ is a quotient of $p^w(P_b/P_a)$, the cost is at most
+\[
+ (u+4w)\rk(P_b/Q)\ \le\ \frac{36m}{w}\len(P_b/P_a).
+\]
+For the first fine endpoint $u>t$ in the block, the cut
+forces $x'\in Q$. Since $u\le t+v$ and $a\le t-5w$ in the
+band, this gives
+\[
+ x'\in P_{t+v}+p^{-w}P_{t-5w}.
+\]
+Write the first summand as $x_s$ plus an element of $R$.
+Absorb this element into the other summand to get $x_g$.
+This proves \eqref{eq:pieces}.
+
+The intervals $(a,b]$ overlap at most six times. Thus the sum of
+$\len(P_b/P_a)$ over the blocks is at most $6\len(H/R)\le24wr$.
+Together the costs are bounded by
+\[
+ 32v\,c(U)+36mr\cdot32v+\frac{36mv}{w}\,24wr
+ \ \le\ 2048v\,c(U).
+\]
+\end{proof}
+
+\section{The coarse argument and the three pencils}
+
+\begin{lem}\label{l:third}
+For $m=v^3$, $w=v^2$, $v\ge5$, one cut $K$ of cost at most
+$2112v\,c(W)$ ensures the following. At every $4m\le t<32m$,
+each $z\in K_t$ has a representative $\tilde z\equiv z\bmod C$
+satisfying
+\[
+ p^{t+w}\tilde z=0,\qquad p^t\tilde z\in p^{t-3w} C .
+\]
+\end{lem}
+\begin{proof}
+For $0\le f\le e\le32m$ we can impose
+$K\cap p^e Z\subset p^f C$ at cost at most $33c(W)$.
+Indeed the single-depth cut of \cite[Lemma 2.1]{LP} costs at most
+$\len M+e\rk M$ for $M=p^e(Z/p^f C)$. This is a quotient of
+$Z/C$, so \eqref{eq:rank} gives the claimed bound.
+
+For each coarse block $a\le t<b=a+w$ as above, impose this
+twice, at $(e,f)=(b,b)$ and $(a,\max(0,a-2w))$. As
+$p^b z\in K$, the first cut gives $c\in C$ with $p^b z=p^b c$.
+Take $\tilde z=z-c$. Its order divides $p^{t+w}$.
+The second cut gives
+$p^t z\in p^{\max(0,a-2w)}C\subset p^{t-3w} C$,
+and subtracting $c$ preserves the conclusion. There are $32v$
+blocks, so the total cost is at most $32v\cdot66c(W)$.
+\end{proof}
+
+\begin{prop}\label{p:band}
+If $m=v^3$, $w=v^2$, $v\ge5$ and $2^h>B^2$, then all layers
+$4m\le t<32m$, $t<B$, can be covered at total cost at most
+\[
+ (2112v+12h+3)B .
+\]
+\end{prop}
+\begin{proof}
+Apply Proposition~\ref{p:slot} in $X,Y$ and Lemma~\ref{l:third}
+in $Z$. Use the simultaneous pencil of \cite[\S3]{LP} in
+each of the three orientations. It gives cuts at total cost
+at most $12hB$ ensuring, for actual arguments,
+\[
+ p^tT(A,y,z)=p^tT(x,D,z)=p^tT(x,y,C)=0.
+\]
+For instance $p^mT(a,-,-)$ for $a\in A$ vanishes on
+$V\times W$. The family is additive, the scaled ranks are at
+most $B$, each layer has $t\ge2m$, and there are at most $B$
+layers. Thus the $4hB$ pencil estimate applies.
+Also use the short--short corrections of \cite[\S4]{LP} in
+$X,Y$. They impose $p^t x\in p^{2m}U$ and $p^t y\in p^{2m}V$
+at cost at most $3(c(U)+c(V))$, and give
+\[
+ p^tT(x,D,C)=p^tT(A,y,C)=0 .
+\]
+Consequently, with $\tilde z$ as in Lemma~\ref{l:third}, the
+biadditive form $S(r,s)=p^tT(r,s,\tilde z)$ satisfies
+\[
+ S(x,y)=p^tT(x,y,z),\qquad S(A,y)=S(x,D)=0.
+\]
+
+Take the decompositions \eqref{eq:pieces} in $X,Y$. Terms in
+$X[p^t]$ or $Y[p^t]$ are invisible to $S$. As $5w\le m$,
+Lemma~\ref{l:mixed} applies and gives
+\[
+ S(x_g,y_g)=S(x_g,D)=S(A,y_g)=0 .
+\]
+Subtracting gives $S(x_s,D)=S(A,y_s)=0$.
+Now $S(x_s,y)=0$ by \eqref{eq:near} for $y$ and the order of
+$x_s$. Also $x_g\in A+p^v X+X[p^t]$ by \eqref{eq:near} and
+\eqref{eq:pieces}, so $S(x_g,y_s)=0$ by the order of $y_s$.
+These equalities give $S(x,y)=0$. This uses no assumption that
+the separate pieces of $x$ or $y$ satisfy the original cuts.
+\end{proof}
+
+\newpage
+\section{Summing the bands}
+
+The two grid widths balance three costs: $v$ for the height
+shift, $w/v$ fine steps per block, and $m/w$ coarse blocks,
+up to absolute factors. They agree for $v=m^{1/3}$ and
+$w=m^{2/3}$. The saving from this choice persists until
+$m^{1/3}B$ reaches the large-band cost scale $B^2/m$,
+that is, until $m$ is of order $B^{3/4}$.
+
+On a primary part of box cost $B$, take any integer $d\ge0$
+with $B\le2^{4d}$ and put $h=8d+1$.
+The layers $t<4\cdot2^{3d}$ with $t<B$ cost at most
+\[
+ \bigl(2112\cdot2^d+d(12h+3)\bigr)B .
+\]
+Indeed for $d\le3$ this follows from the single-layer bound
+$4B$ of \cite{LP}. For each step from $i$ to $i+1$, $i\ge3$,
+add Proposition~\ref{p:band} with $v=2^i$.
+For the remaining layers use the large-band estimate
+of \cite[\S4]{LP} with $m=2^{3d+j}$, $0\le j<d$.
+Each interval $4m\le t<8m$, $t<B$, costs at most
+$(8h+5)B+16B^2/m$. Their sum is at most
+\[
+ d(8h+5)B+32B^2/2^{3d}\le\bigl(d(8h+5)+32\cdot2^d\bigr)B.
+\]
+Since $160d^2+28d\le192\cdot2^d$ (check $d\le3$, then induct),
+all cuts together cost at most $2500\cdot2^d B$.
+
+Finally, the zero phase is immediate. Otherwise $\beta\ge1$.
+Choose $d$ with $\beta^{1/4}<2^d\le2\beta^{1/4}$.
+Mixed-prime evaluations vanish, and every subgroup splits into
+its primary parts. On an optimal box the primary costs $B_p$
+therefore satisfy $\sum_p B_p\log_2 p=\beta$. In particular
+$B_p\le2^{4d}$. Convert the separate expansions to bits and
+add them to obtain Theorem~\ref{t:main}. Choosing $d$ separately
+for each nonzero primary part gives the refinement
+$\oo(T)\le5000\sum_p B_p^{5/4}\log_2 p$.
+
+\section{Verification}
+
+The \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/formal/MixedSubstitution}
+{Lean development} proves the relative subgroup cut and two grids
+(\texttt{prefix\_cut}, \texttt{slot\_tight}), the substitution
+and cancellation (\texttt{mixed}, \texttt{combine}), the coarse
+argument (\texttt{high\_windows}) and the band and sum
+(\texttt{octave}, \texttt{all\_depths}). The final theorems
+\texttt{mixed\_from\_box} and \texttt{mixed\_weighted} construct
+cyclic expansions for a finite cyclic target. They give cost at
+most $5000s(s/\log 2)^{1/4}$ in natural logarithms for a zero-box
+cost $s$, or for $s$ equal to five times the negative natural
+logarithm of the zero probability into the dual. The compression,
+layer criterion, cyclic expansion and earlier band estimates are
+imported from the companion developments. The elementary passage
+to the finite subgroup of the circle generated by the values,
+the character interpretation, the separate-prime refinement and
+the bilinear formulation are manuscript arguments.
+
+\begin{thebibliography}{9}
+\bibitem{BC}
+AxelHu, with Dot, \emph{Compression and bias on finite modules},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/bias-compression}
+{companion note}.
+\bibitem{LC}
+AxelHu, with Dot, \emph{Scalar layers in tensor products: when does
+the corner split?},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/layer-criterion}
+{companion note}.
+\bibitem{LP}
+AxelHu, with Dot, \emph{Packing the torsion layers of trilinear maps},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/layer-packing}
+{companion note}.
+\bibitem{SP}
+AxelHu, with Dot, \emph{Sharp height shifts and sliding pencils for trilinear maps},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/sliding-pencil}
+{companion note}.
+\bibitem{E}
+S. Eberhard, \emph{Biased multilinear maps of abelian groups},
+\href{https://arxiv.org/abs/2108.01580}{arXiv:2108.01580}.
+\end{thebibliography}
+\end{document}
