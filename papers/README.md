@@ -68,3 +68,4 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 37 | [The sharp cost of reusable quotients for multilinear maps](local-decoder/) | [PDF](local-decoder/paper.pdf) · [TeX](local-decoder/paper.tex) · [Lean](../formal/LocalDecoder.lean) |
 | 38 | [Rigidity at a fixed multilinear bias](bias-rigidity/) | [PDF](bias-rigidity/paper.pdf) · [TeX](bias-rigidity/paper.tex) · [Lean](../formal/BiasRigidity.lean) |
 | 39 | [A quadratic arity obstruction for a single scalar map](arity-cost/) | [PDF](arity-cost/paper.pdf) · [TeX](arity-cost/paper.tex) · [Lean](../formal/ArityCost.lean) |
+| 41 | [Triangular cost for multilinear descent through finite observations](layer-tree/) | [PDF](layer-tree/paper.pdf) · [TeX](layer-tree/paper.tex) · [Lean](../formal/LayerTree.lean) |

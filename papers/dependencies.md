@@ -171,3 +171,9 @@ formalization.
   inequality. The compact-group interpretation uses the structure
   theorems of [Hofmann–Russo](https://arxiv.org/abs/1001.4856) and
   [Abdollahi–Soleimani Malekan](https://arxiv.org/abs/2103.11336).
+- [41](layer-tree/) uses the layer criterion of
+  [28](layer-criterion/) and single-depth inspection, arithmetic
+  gluing and finite-fragment machinery from [34](twin-filtration/).
+  Its upper bounds do not use those of [34](twin-filtration/).
+  [37](local-decoder/) and [39](arity-cost/) give lower bounds in
+  the respective settings described in the introduction.
