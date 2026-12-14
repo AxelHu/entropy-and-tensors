@@ -1,0 +1,1035 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sharp characteristic subgroup bounds and polynomial commuting probability},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\cp}{\operatorname{cp}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ga}{\gamma}
+\newcommand{\en}{\mathsf H}
+\newcommand{\1}{\mathbf1}
+\title{\vspace{-10mm}Sharp characteristic subgroup bounds\\and polynomial commuting probability}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+If a group has a nilpotent subgroup of class at most $d-1$ and index $n$,
+it has a characteristic one of index at most $n^d$. No normality,
+finiteness or finite generation is required. The exponent is sharp
+even for normal subgroups of finite $p$-groups. We obtain the same
+bound for any outer commutator of weight $d$ when the given subgroup
+is normal, and a factor $d$ on codimension for multilinear identities
+of algebras. The replacements are invariant under surjective
+endomorphisms.
+
+Our tools are a random filtration on modular lattices, an entropy
+argument for cosets of nonnormal subgroups, and a fixed-space bound for
+coprime actions. Separately we extend a rank-compression argument to
+nonlinear commutators. If two independent uniform elements of a finite
+group $G$ commute with probability $\eps$, we obtain a class-at-most-two
+subgroup $B$ with $[G:B]|B'|\le\eps^{-6}$, or a characteristic one
+with $[G:B]|B'|\le\eps^{-16}$. For nilpotent groups the exponents are
+$5$ and $15$. Only the index and codimension exponents in the first
+paragraph are asserted to be sharp.
+\end{abstract}
+
+\section{Statements and method}
+
+Use natural logarithms. Write $\ga_1(G)=G$ and
+$\ga_{j+1}(G)=[\ga_j(G),G]$. An outer commutator $w$ of weight $d$
+is a binary bracketing of $d$ \emph{distinct} variables, with the
+commutator at each internal node. We use $w(A_1,\ldots,A_d)$ for the
+corresponding subgroup expression, and $w(A)$ on the diagonal. For
+a single subgroup this is the verbal subgroup: in the recursion,
+word values are closed under simultaneous conjugation by that
+subgroup, and commutators of products reduce to products of conjugates.
+For algebras, possibly nonassociative, we use multilinear polynomials,
+linear in each slot, and take the span of the values. Invariance below
+means $\sigma^{-1}U=U$ for every surjective endomorphism $\sigma$;
+equivalently $\sigma U=U$ for a cofinite subobject. This is stronger
+than characteristicity.
+
+\begin{thm}[Cost of symmetry]\label{t:sym}
+Let $d\ge 1$.
+\begin{enumerate}
+\item If $H\le G$ has finite index $n$ and $\ga_d(H)=1$, there
+is an invariant $U\le G$ with $\ga_d(U)=1$ and $[G:U]\le n^d$.
+\item If $H\lhd G$ has finite index $n$ and $w(H)=1$ for an outer
+commutator of weight $d$, there is an invariant $U$ satisfying that
+identity with $[G:U]\le n^d$.
+\item If a subspace of finite codimension $a$ in an algebra over a field
+satisfies a multilinear identity of degree $d$, there is an invariant
+one of codimension at most $da$. If the original subspace is a left,
+right or two-sided ideal, the replacement may be taken of the same kind.
+\end{enumerate}
+In each statement the constant $d$ on log index or codimension is best
+possible as a function of $d$.
+\end{thm}
+
+The point in the first assertion is not to pass to the core. Already
+for the second and third assertions the bounds in
+Khukhro--Klyachko--Makarenko--Melnikova \cite[Theorems 1--2]{KKMM}
+iterate $x\mapsto x(x+1)$ a total of $d-1$ times on $\log_2 n$
+or $a$. Passing to the core in the second assertion still gives
+$(n!)^d$ for an arbitrary subgroup, but does not give the first
+assertion. See also Bruno--Napolitani \cite{BN}, Khukhro--Makarenko
+\cite{KM} and Klyachko--Milentyeva \cite{KMl}.
+
+\begin{thm}[Commuting probability]\label{t:cp}
+Let $G$ be finite and $\eps=\cp(G)$ its commuting probability.
+Each row gives a bound $[G:B]|B'|\le\eps^{-b}$ for some
+$B\le G$ with $\ga_3(B)=1$:
+\[
+\begin{array}{c|cc}
+ & B\text{ arbitrary} & B\text{ characteristic}\\ \hline
+G\text{ nilpotent} & b=5 & b=15\\
+G\text{ arbitrary} & b=6 & b=16 .
+\end{array}
+\]
+\end{thm}
+
+This is a polynomial version of P.\,M.~Neumann's structural theorem
+\cite{N,E}. The product, not just the maximum, is bounded. It is
+$|G|/|B/B'|$. The reverse implication $\cp(G)\ge [G:B]^{-2}|B'|^{-1}$
+follows by restricting both inputs to $B$ and bounding conjugacy class
+sizes there by $|B'|$. We prove the nilpotent case without classification;
+the general row uses a theorem of Guralnick--Robinson \cite{GR}.
+
+\paragraph{Outline.}
+The common device is an estimate on how much of a quotient a family
+of subobjects sees on average. A filtration built from repeated
+intersections and joins converts this estimate into identities, with
+one unit of critical slope per slot. No measure invariant under an
+infinite endomorphism monoid is needed. For nonnormal subgroups one
+lacks the modular lattice calculation; we recover the required
+inequality by optimizing over all probability distributions. A
+separate argument rules out a nonnilpotent quotient of the optimizer.
+For Theorem~\ref{t:cp} we first compress a family of centralizers modulo
+a moving normal subgroup, then use a character pairing to pay for
+class two, and finally apply the filtration.
+
+The methods have parallels with tensor products of filtrations
+\cite{C}, entropy proofs of Brascamp--Lieb inequalities \cite{CCE},
+and the cost of making a hypergraph cover invariant \cite{KL,KT}.
+We give the filtration and entropy arguments here. The complementary
+roles of the two tools matter: the lattice need not have coordinates or
+be distributive; the entropy step does not make a nonnormal commutator
+a join-preserving operation.
+
+\section{Quotient widths and filtration speed}\label{s:width}
+
+Let $[z,a]$ be a lattice interval with a strictly increasing real
+valuation $s$ of finite range:
+\[
+ s(A\vee B)+s(A\wedge B)=s(A)+s(B).
+\]
+Translate $s$ to take value zero at $z$. We allow infinitely many
+elements, but only finitely many lengths in the interval. For instance
+one can take subspaces between a cofinite subspace and its ambient
+space, or normal subgroups above a fixed finite-index normal subgroup;
+length means dimension or log order in the quotient. A random element
+$X$ is $r$-wide in the interval if
+\begin{equation}\label{e:wide}
+ \E\big(s(X)-s(X\wedge Y)\big)\ \ge\ r\big(s(a)-s(Y)\big)
+ \qquad(z\le Y\le a).
+\end{equation}
+All random indices used to sample the subobjects below have finite support.
+The variables used in different slots of one operation may be completely
+dependent.
+
+\begin{lem}[Speed]\label{l:speed}
+Start at $F_0=a$, $F_j=z$ for $j>0$. With an independent sample of
+$X$ at each step, update the descending filtration simultaneously by
+\[
+ F'_0=a,\qquad F'_{j+1}=F_{j+1}\vee(F_j\wedge X)\quad(j\ge0).
+\]
+If $X$ is $r$-wide and $r\le1$, then after $n$ steps, with
+$k_n=\max\{j\le n:F_j=a\}$, we have
+$\liminf_{n\to\infty}\E k_n/n\ge r$.
+\end{lem}
+\begin{proof}
+Only $a>z$ needs proof. The update preserves descent and $F_j=z$
+for $j>n$ after $n$ steps. Fix $0<t<1$. Put
+\[
+ P(F)=\sum_{j\ge0}t^j(s(F_j)-s(F_{j+1}))
+ =s(a)-(1-t)\sum_{j\ge1}t^{j-1}s(F_j).
+\]
+Define $P(F\wedge X)$ by the same first expression with every term
+of the flag intersected with $X$. The valuation identity gives
+\[
+ P(F')=P(F)-(1-t)P(F\wedge X).
+\]
+By the second expression, conditional on $F$ we have
+\[
+ \E P(F\wedge X)
+ =(1-t)\sum_{j\ge1} t^{j-1}\E(s(X)-s(X\wedge F_j))
+ \ge rP(F).
+\]
+Thus $\E\log P(F')\le\log P(F)-(1-t)r$ by $\log u\le u-1$.
+Let $g>0$ be the smallest positive difference from $s(a)$. The first
+strict drop contributes at least $g t^{k_n}$. Consequently
+\[
+ (-\log t)\E k_n\ge n(1-t)r-\log(s(a)/g).
+\]
+First let $n$ tend to infinity and then let $t$ increase to one.
+\end{proof}
+
+We often start with cofinite inputs $X_i\le a$ from a finite list,
+and $z=\bigwedge X_i$. It suffices to apply the rule to indices
+$0,\ldots,n$ at stage $n$: the new last term is $F_n\wedge X$, with
+no other summand. This convention also covers a trivial interval.
+
+\begin{lem}[Multilinear transfer]\label{l:transfer}
+In each of $d$ intervals let $X_j$ be $r_j$-wide, $0\le r_j\le1$.
+Let $\mathscr P$ be a predicate on tuples, preserved on decreasing
+any entry, and closed under binary joins separately in each entry.
+If $\mathscr P(X_1,\ldots,X_d)$ holds surely and $\sum r_j>d-1$,
+then $\mathscr P(a_1,\ldots,a_d)$ holds at the tops.
+\end{lem}
+\begin{proof}
+Run the filters with the same sampled tuple at each time. Inductively
+after $n$ steps the predicate holds on
+$(F^{(1)}_{b_1},\ldots,F^{(d)}_{b_d})$ whenever $0\le b_j\le n$ and
+$\sum b_j>(d-1)n$. This is vacuous at time zero. Expand each updated
+entry as a join according to its defining rule. In a term using at
+most $d-1$ new intersections the old indices still have sum
+$>(d-1)n$; if all $d$ are new, every entry lies below the corresponding
+sample. Apply the two assumptions on the predicate. By
+Lemma~\ref{l:speed} some realization has the sum of its top indices
+larger than $(d-1)n$ for all sufficiently large $n$ (existence
+separately for each $n$). This proves the assertion.
+\end{proof}
+
+Here is the numerical form. In particular it gives an additive rule
+for defects $1-r$.
+
+\begin{lem}[Tensorization]\label{l:tensor}
+Let $f$ be a map preserving binary joins separately, on $d$ input
+intervals as above, with values in another interval $[w,c]$, top
+$c=f(a_1,\ldots,a_d)$. If the output length is $s$, then
+\[
+ \E\big[s(f(X_1,\ldots,X_d))-s(w)\big]
+ \ \ge\ \big(\textstyle\sum r_j-d+1\big)(s(c)-s(w)).
+\]
+The output is itself $(\sum r_j-d+1)$-wide.
+\end{lem}
+\begin{proof}
+Translate $s(w)$ to zero. Use the input filters as before. Keep a
+descending output flag $J$ with $J_0=c$ and $J_b=w$ initially for
+$b>0$. On sampling $Z=f(X_1,\ldots,X_d)$, set
+\[
+ J'_b=c\ (0\le b<d),\qquad
+ J'_{j+d}=J_{j+1}\vee (J_j\wedge Z)\quad (j\ge0).
+\]
+At time $n$, for $0\le b_j\le n$,
+\[
+ f(F^{(1)}_{b_1},\ldots,F^{(d)}_{b_d})\le J_{\sum b_j}.
+\]
+Indeed, on expanding one update, if $m<d$ slots use new intersections,
+the old sum of indices decreases by $m$ from the prescribed sum.
+The old output bound then lies below the first summand (or the new
+bound is $c$). If all slots use intersections we have both the old
+bound at the index smaller by $d$ and the bound $Z$. This induction
+does not require the bottom of any input interval to annihilate $f$.
+The area $\sum_{b>0}s(J_b)$ increases by exactly
+$(d-1)s(c)+s(Z)$, by the valuation identity and telescoping.
+On the other hand it is at least $\sum k_n^{(j)}\,s(c)$ at time $n$.
+Take expectations, divide by $n$ and use Lemma~\ref{l:speed}.
+For width, apply the inequality just proved to $f\vee Y$ with
+bottom $Y$ in the output, and use
+$s(f\vee Y)-s(Y)=s(f)-s(f\wedge Y)$.
+\end{proof}
+
+The hypotheses are natural for images of tensors. In an abelian
+category, for example, take finite-length objects and a
+multiadditive functor right exact in each variable, followed by a map
+to a fixed object. On subobjects take the image of the induced map.
+This preserves joins: use the epimorphism from the direct sum to a sum
+of two subobjects. No semisimplicity or field is required. For another
+example, on normal subgroups of a group, the commutator preserves joins
+separately: $[AB,C]=[A,C][B,C]$ follows from normality and the
+commutator product formula. These observations explain why the same
+filtration works in the two settings.
+
+\section{An invariant optimizer, including infinite objects}\label{s:opt}
+
+We use a monoid $\Sigma$ of surjective endomorphisms including the
+identity. Work with all cofinite subspaces, ideals of a fixed kind, or
+finite-index normal subgroups; $c(Y)$ denotes codimension or log index.
+Meets and joins in these cases satisfy
+$c(Y\vee W)+c(Y\wedge W)=c(Y)+c(W)$. For the moment also allow
+arbitrary finite-index subgroups, without this equality; there we
+assume $\Sigma$ contains all inner automorphisms.
+
+Fix a cofinite $H$ and put $C=c(H)$. Let $\lambda$ be a finitely
+supported probability distribution of images $X=\sigma H$,
+$\sigma\in\Sigma$. In the nonnormal case require invariance under
+conjugation; this is possible by averaging over a finite conjugacy
+class. Surjectivity preserves this requirement on pushing forward.
+For $0<\delta\le1$ use the score
+\begin{equation}\label{e:score}
+ F_\lambda(Y)=\E_\lambda c(Y+X)-\delta c(Y).
+\end{equation}
+For groups $Y+X$ denotes the product set, not necessarily a subgroup,
+and
+\[
+ c(Y+X)=\log[G:X]-\log[Y:Y\cap X].
+\]
+This is the negative log density of the set, computed in any
+sufficiently fine finite quotient. It is between zero and
+$\min(c(Y),c(X))$. In all settings,
+\begin{equation}\label{e:shift}
+ F_\lambda(\mathrm{top})=0,\quad
+ F_\lambda(Y)\le C-\delta c(Y),\qquad
+ F_{\sigma_*\lambda}(Y)=F_\lambda(\sigma^{-1}Y).
+\end{equation}
+Indeed $\sigma^{-1}(Y+\sigma X)=\sigma^{-1}(Y)+X$, and pulling back
+a cofinite subobject or product set along an epimorphism preserves
+codimension or density.
+
+Set $M_\lambda=\max_Y F_\lambda(Y)$; the maximum exists, since among
+$c(Y)$ bounded above both $c(Y)$ and the individual $c(Y+X)$ have
+only finitely many possible values for fixed finite support. The
+inequality we need is
+\begin{equation}\label{e:opt}
+ F_\lambda(Y)+F_\lambda(W)
+ \le M_\lambda+F_\lambda(Y\cap W).
+\end{equation}
+In the modular cases this is immediate: in fact we may replace
+$M_\lambda$ by $F_\lambda(Y\vee W)$, since
+$(Y\cap W)+X\le(Y+X)\cap(W+X)$. We prove \eqref{e:opt} for the
+nonnormal case in Section~\ref{s:entropy}.
+
+\begin{lem}[Finite profiles]\label{l:min}
+Assume \eqref{e:opt}. There exist $\lambda$ as above and a cofinite
+$U$ such that
+\[
+ \sigma^{-1}U=U\quad(\sigma\in\Sigma),\qquad c(U)\le C/\delta,
+ \qquad F_\lambda(W)<F_\lambda(U)\quad(W<U).
+\]
+For any fixed finite list of problems with a common monoid, including
+different parameters, we can use one finite distribution on simultaneous
+images. In this last assertion take the same object for group slots
+requiring inner averaging, or more generally assume an admissible
+simultaneous initial distribution whose admissibility is preserved by
+the monoid and by finite mixtures.
+\end{lem}
+\begin{proof}
+First consider one problem. For realized costs $j\le(C+1)/\delta$,
+form the finite vector
+\[
+ v_j(\lambda)=\max_{c(Y)=j}F_\lambda(Y).
+\]
+No omitted cost has score at least $-1$. The closure of these
+bounded vectors is compact. For a vector $v$ let $m(v)$ be its largest
+entry and $j(v)$ the largest cost at which that entry occurs. Choose
+$v$ in the closure minimizing $m(v)$, then minimizing $j(v)$ subject
+to that. This second choice is possible because there are finitely
+many costs. Write $m=m(v)$, $j_0=j(v)$ and take a sequence
+$v(\lambda_n)\to v$. Choose $U_n$ attaining the entry at $j_0$.
+In particular $j_0\le C/\delta$ by $m\ge0$.
+
+Any sequence $W_n$ with $c(W_n)=j_0$ and
+$F_{\lambda_n}(W_n)\to m$ must agree eventually with $U_n$:
+otherwise the intersection has strictly larger cost along a
+subsequence and still has score tending to $m$ by \eqref{e:opt}.
+This contradicts the choice of the \emph{largest} maximizing cost
+within $v$. Similarly the strict inequality against every proper
+cofinite subobject of $U_n$ holds for all sufficiently large $n$.
+
+For an arbitrary sequence $\sigma_n\in\Sigma$, form
+$\mu_n=(\lambda_n+(\sigma_n)_*\lambda_n)/2$. Its profile is
+coordinatewise at most that of $\lambda_n$ by \eqref{e:shift}.
+Any cluster vector $v'$ therefore satisfies $v'\le v$, hence its
+maximum is $m$ by minimality, and its set of maximizing costs is a
+subset of the old one. It must still maximize at $j_0$ by the
+\emph{minimality} of $j(v)$ among optimal vectors. Thus the
+$j_0$ entry tends to $m$. If $W_n$ attains that entry for $\mu_n$,
+both $W_n$ and $\sigma_n^{-1}W_n$ have score tending to $m$ for
+$\lambda_n$, since their average does and neither exceeds
+$M_{\lambda_n}\to m$. They have cost $j_0$, so eventually both equal
+$U_n$. This is uniform in $\sigma$: a counterexample at infinitely
+many $n$ would provide a contrary sequence.
+
+For several problems concatenate their profiles. Minimize the sum
+of their maxima, then the sum of their largest maximizing costs.
+Coordinatewise domination under mixing first forces equality of
+every maximum and then of every largest maximizing cost. The same
+proof now works simultaneously.
+\end{proof}
+
+For the full endomorphism problem in finite groups one can instead take $\lambda$ uniform over the
+automorphism orbit and $U$ the least maximizer: \eqref{e:opt} closes
+the maximizers under intersection. For an arbitrary group one must
+not assume that the endomorphism action admits invariant averaging.
+
+\begin{cor}[What the optimizer sees]\label{c:see}
+For $U$ in Lemma~\ref{l:min}, every proper cofinite $W<U$ in the
+chosen class satisfies
+\begin{equation}\label{e:see}
+ \E\log[U\cap X:W\cap X]>(1-\delta)\log[U:W]
+\end{equation}
+in the group case, and similarly for dimensions of the two quotients
+in the linear case.
+\end{cor}
+\begin{proof}
+Subtract the scores. No product in this subtraction needs to be a
+subgroup.
+\end{proof}
+
+In a modular case $U\cap X$ is thus $r$-wide with $r>1-\delta$
+in the interval from the common intersection up to $U$. Indeed,
+there are only finitely many relevant ratios, even for an infinite
+field, because the codimensions are bounded and the support is finite.
+A trivial interval allows $r=1$. With $\delta=1/d$,
+Lemma~\ref{l:transfer} yields the last two assertions of
+Theorem~\ref{t:sym}, except sharpness. For groups use normal subgroups
+of $G$ in the interval; for ideals we stay in the lattice of ideals
+of the prescribed kind. The predicate that the word or polynomial
+vanishes is closed under joins in each slot.
+
+\paragraph{More than one law.}
+The optimizer is independent of the particular identity. Every
+downward, separately join-closed predicate of arity at most $d$
+holding on the diagonal throughout the orbit holds at $U$. This is
+the multilinear-predicate point of view of \cite{KMl} with a linear
+price for the modular costs above. For example for normal $H$ and
+an outer word $w$, the predicate
+$w(Y_1,\ldots,Y_d)\le J$ with $J=\prod_{X\in\mathrm{supp}\lambda}w(X)$
+gives $w(U)\le J$; one may choose this predicate after finding
+$\lambda$. In particular local finiteness of $w(H)$ transfers, since
+images and finite products of normal locally finite subgroups are
+locally finite. If $|w(H)|$ is finite, using $0<\delta<1/d$ gives
+\[
+ [G:U]\le n^{1/\delta},\qquad
+ |w(U)|\le |w(H)|^{1/(1-d\delta)} .
+\]
+Indeed $w(U)$ is finite by the containment, and applying
+Lemma~\ref{l:tensor} to the output interval $[1,w(U)]$ gives the
+second estimate.
+
+\section{Doubling on a family of coset spaces}\label{s:entropy}
+
+Here is why \eqref{e:opt} survives even though the subgroup lattice
+need no longer be modular. For $Y,W$ and the support of $\lambda$,
+pass to a common finite quotient by a finite-index normal subgroup
+contained in them all. The scores are unchanged there, and any
+subgroup in the quotient has the score of its preimage. Write $P,Q$
+for independent random elements in this finite group $A$, $C=PQ$,
+and write $PX$ for the random left coset at a fixed $X$. Use Shannon
+entropy with natural logarithms and set
+\[
+ \Phi(P)=\delta\en(P)-\E_{X\sim\lambda}\en(PX).
+\]
+For uniform $P$ on $Y$ this equals
+$F_\lambda(Y)+\delta\log|A|-\E\log[A:X]$. The functional is unchanged
+by left or right translation of $P$, using conjugacy invariance for
+the latter.
+
+\begin{lem}[Product inequality]\label{l:double}
+We have
+\[
+ \Phi(P)+\Phi(Q)\le\Phi(C)+\E_c\Phi(Q\mid C=c).
+\]
+The maximum of $\Phi$ on all laws is attained at the uniform law on
+a subgroup.
+\end{lem}
+\begin{proof}
+The full entropies satisfy
+$\en(P)+\en(Q)=\en(C)+\en(Q\mid C)$. For cosets,
+\[
+ \en(CX)+\en(QX\mid C)
+ \le\en(CX,QX)=\en(QX)+\en(CX\mid QX).
+\]
+Given $QX=qX$, the coset $CX=PqX$ is, up to relabelling,
+$P(qXq^{-1})$. Thus
+$\en(CX\mid QX)=\E_q\en(P(qXq^{-1}))$, where $q$ runs with the
+unconditional law of $Q$. Averaging in $X$ proves the inequality.
+
+By compactness choose a maximizer of least entropy. Translate its
+support to contain $1$ and take $P,Q$ independent with this same law.
+All terms on the right with positive weight are maximizers. Hence
+$\en(Q\mid C)\ge\en(Q)$, so $C$ is independent of $Q$. The laws
+of $Pq$ for $q$ in the support are therefore all equal to the law of
+$P$. This is invariance under the subgroup generated by the support,
+which proves the assertion.
+\end{proof}
+
+Take $P,Q$ uniform on $Y,W$ respectively. For $c=yw$ in the product
+set the conditional $Q\mid C=c$ is uniform on $(Y\cap W)w$.
+Bounding $\Phi(C)$ by the subgroup maximum gives \eqref{e:opt}.
+In particular no closure under products of the original subgroups
+is being assumed.
+
+\paragraph{A shorter finite nilpotent argument.}
+For the formal proof it suffices here to consider finite nilpotent
+$G$ with $\lambda$ the uniform automorphism orbit. If $Y,W$ permute,
+then \eqref{e:opt} holds with $F_\lambda(YW)$ in place of $M_\lambda$.
+Indeed $\log|Y|+\log|W|=\log|YW|+\log|Y\cap W|$, while
+\[
+ |Y\cap X|\,|W\cap X|\le |YW\cap X|\,|Y\cap W\cap X|.
+\]
+Take a smallest maximizer $U$. Every maximizer inside $N_G(U)$
+therefore contains $U$. If $N_G(U)$ were proper, the normalizer
+condition gives $g\in N_G(N_G(U))\setminus N_G(U)$, and $U^g$ is
+a maximizer inside $N_G(U)$ of the same order as $U$, a contradiction.
+Thus $U$ is normal and is the least maximizer, hence characteristic.
+
+
+\section{Nilpotence from wide subgroups}\label{s:nil}
+
+The score for an arbitrary subgroup need not give a family of
+\emph{normal} subgroups to which the filtration applies. We first show
+that the optimizer must be nilpotent. We use two elementary facts about
+coprime actions, detailed here to make the constants explicit.
+
+\begin{lem}[Fixed spaces]\label{l:fixed}
+Let a finite nilpotent group $D$ of order prime to $p$ act on a
+nonzero $\F_p$-space $V$ of finite dimension without a nonzero common
+fixed vector. Suppose that a random subgroup $S\le D$ satisfies
+\[
+ \E\log[S:S\cap Y]\ge(1-\delta)\log[D:Y]\qquad(Y\le D).
+\]
+Then $\E\dim\Fix_V S\le\delta\dim V$.
+\end{lem}
+\begin{proof}
+Extend scalars to an algebraic closure and decompose into irreducible
+summands. Fixed dimensions are unchanged by scalar extension; no
+summand is trivial. Each summand has a basis of lines transitively
+permuted by $D$. To see this, pass to the faithful image. If abelian,
+there is one line. Otherwise choose $x$ representing a nonidentity
+central element modulo the centre $Z$. The abelian normal subgroup
+$\langle Z,x\rangle$ is not scalar, so it has several simultaneous
+eigenspaces, permuted transitively. A stabilizer acts irreducibly
+on its eigenspace, since translates of any proper nonzero invariant
+subspace would give such a subspace of the original representation.
+Induct on dimension, and transport the resulting lines.
+
+Fix such a summand of dimension $t$. A nonzero vector on any basis line
+has orbit size $tf$, where $f$ is the order of the scalar image on that
+line of its line stabilizer. Here $f\ge2$: the nontrivial nilpotent
+image has a nonidentity central element, acting by a nonidentity
+scalar. For an $S$-orbit of $s$ lines write $f_S$ for the corresponding
+scalar order. The vector orbit size is $sf_S$. The contribution of
+this orbit to the fixed dimension is one if $f_S=1$ and zero otherwise,
+since the coefficient on one line determines all the others. Thus the
+fixed dimension divided by $t$ averages over the $t$ lines the quantity
+\[
+ \frac{\1_{f_S=1}}s\ \le\ 1-\frac{\log(sf_S)}{\log(tf)}.
+\]
+For $f_S=1$ this uses $s\log s\le(s-1)\log(tf)$, a consequence of
+$s\le t$ and $s\le2^{s-1}$. For each line apply the hypothesis with
+$Y$ the stabilizer in $D$ of a nonzero \emph{vector} on it. This bounds
+the expected right side by $\delta$. Sum over the summands.
+\end{proof}
+
+\begin{lem}[Order]\label{l:order}
+A nilpotent $p'$-subgroup $L$ of $\mathrm{GL}_m(\F_p)$ has
+$|L|\le p^{2m}$. If it has class at most two, $|L|\le p^m$.
+\end{lem}
+\begin{proof}
+For $m>0$ the basis just constructed on each absolute summand maps
+$L$ to a nilpotent permutation group on $m$ letters with abelian
+kernel. The kernel has order at most $p^m$: decompose its rational
+module over $\F_p$ into irreducibles, on each of which its image is
+in the multiplicative group of a field of size $p^{\dim}$. A
+nilpotent permutation group on $m$ letters has order at most $2^{m-1}$.
+Indeed one may multiply bounds over orbits. In a transitive action of
+degree $m>1$ take a central element of prime order $q$. Its $m/q$
+cycles have length $q$ and are blocks; the kernel on the blocks has
+order at most $q^{m/q}$ by centralization. Induction and $q\le2^{q-1}$
+give the bound. This proves the first assertion.
+
+For the second assertion one may multiply bounds for the images on
+irreducible $\F_p$-summands. Suppose then $L\ne1$ acts irreducibly.
+Its centre $Z$ generates a field of scalars of size $Q=p^e$, by
+Schur's lemma (the commutative finite domain generated by $Z$ is a
+field). Then $|Z|\le Q-1$ and $Q\ge3$. Regard the space over this field
+and take an absolute irreducible constituent of degree $t\le m/e$.
+Its central character on $Z$ is faithful. Matrices of representatives
+of $L/Z$ are linearly independent on this constituent: they are nonzero
+eigenvectors for conjugation with pairwise distinct characters
+$g\mapsto\chi([g,x])$, since $[L,L]\le Z$. Hence $[L:Z]\le t^2$.
+Now $(Q-1)t^2\le Q^t$ for $Q\ge3$, as is seen at $t=1,2$ and then
+by ratios. This gives the second bound, including the vacuous case.
+\end{proof}
+
+
+\begin{prop}[Finite obstruction]\label{p:finite}
+Let $d\ge3$, $\delta=1/d$. Suppose a finite group $A$ has a random
+subgroup $K$ of class at most $d-1$ such that
+\[
+ \E\log[K:K\cap Y]>(1-\delta)\log[A:Y]\qquad(Y<A).
+\]
+Then $A$ is nilpotent.
+\end{prop}
+\begin{proof}
+The hypotheses descend to quotients by taking preimages of test
+subgroups. Otherwise take a smallest nonnilpotent quotient $B$,
+retaining the letter $K$ for the images. It has a unique minimal
+nontrivial normal subgroup $V$, since otherwise it embeds in a product
+of two nilpotent proper quotients.
+
+If $V$ is nonabelian, the Fitting subgroup is trivial. By Zenkov's
+three-conjugates theorem \cite{Z,BH} three conjugates of each
+nilpotent $K$ have trivial intersection. Thus $|B|\le[B:K]^3$,
+contrary to the strict inequality at $Y=1$.
+
+Otherwise $V$ is elementary abelian of order a power of $p$. It is
+not contained in the Frattini subgroup: if it were, every Sylow
+subgroup $R$ of $B$ would be normal since $RV\lhd B$ and
+$B=RVN_B(R)=VN_B(R)$ by the Frattini argument. Choose a maximal
+subgroup $D$ not containing $V$. Then $B=VD$, $V\cap D=1$ since
+the intersection is normal in $B$. Thus $D$ is nilpotent and acts
+faithfully and irreducibly on $V$: the action kernel would be normal
+in $B$ and disjoint from $V$. Its normal Sylow $p$-subgroup fixes
+a nonzero subspace, hence all of $V$. So $D$ is a $p'$-group and
+nontrivial; there are no common nonzero fixed vectors.
+
+Write $S$ for the projection of $K$ to $D$, and let
+\[
+ v=\log|V|,\quad z=\log|D|,\quad b=\log|\Fix_V S|.
+\]
+The Hall $p'$-subgroup of $K$ maps onto $S$ and centralizes
+$K\cap V$, so $|K|\le e^b|S|$. Lemma~\ref{l:fixed} applies to
+$S$ by quotient descent and gives $\E b\le\delta v$. Therefore
+\[
+ (1-\delta)(v+z)<\E\log |K|\le\delta v+z,\qquad
+ z>(d-2)v.
+\]
+On a complement to $\Fix_V S$ the group $S$ acts faithfully. For
+$d=3$ it has class at most two, so Lemma~\ref{l:order} gives
+$\log|S|\le v-b$ and $\log|K|\le v$, impossible as $z>v$. For
+$d\ge4$ the general estimate gives $\log|K|\le 2v$ whereas
+$(1-\delta)(v+z)>(d-1)^2v/d>2v$. This excludes the last case.
+\end{proof}
+
+\begin{lem}[Lifting past a common core]\label{l:lift}
+Let $U$ be generated by subgroups $L_i$ of class at most $d-1$
+containing a common normal subgroup $C\lhd U$, with $P=U/C$ finite
+nilpotent. Then $U$ is nilpotent.
+\end{lem}
+\begin{proof}
+For every nonzero abelian layer $W=\ga_j(C)/\ga_{j+1}(C)$ the
+conjugation action factors through $P$. Put $M=|P|$. For each $g$
+in the union of the images of the $L_i$, the operator $T=g-1$
+satisfies $T^{d-1}=0$, by repeated commutation inside $L_i$. Since
+$(1+T)^M=1$, we have $MTW\subset T^2W$. Thus $M^{d-1}$ kills
+$[W,P]=\sum_g(g-1)W$, as the union generates $P$.
+
+Split this bounded-exponent module into primary components. On the
+$p$-component every Sylow $q$-subgroup of $P$, $q\ne p$, acts
+trivially: it is generated by the $q$-parts of those same generators,
+which are powers of them and so still unipotent. Apply the previous
+binomial calculation with a $q$-power in place of $M$. A finite
+$p$-group acts nilpotently on any abelian group of bounded $p$-power
+exponent. Indeed its augmentation ideal modulo $p$ is nilpotent, by
+induction factoring out a central element of order $p$ (its difference
+from $1$ is central with $p$-th power zero), and one iterates through
+the powers of $p$ in the module. Thus repeated commutation with $U$
+annihilates each $W$ in a bounded number of steps. There are only
+finitely many layers, and $U/C$ is nilpotent, as required.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{t:sym}(1), except sharpness]
+For $d=1$ take $U=1$. For $d=2$ the Chermak--Delgado argument
+\cite{CD} is short. Minimize $c(Y)+c(C_G(Y))$ over subgroups for which
+both terms are finite. This is possible by discreteness and $H$ gives
+an upper bound $2\log n$. Minimizers are closed under intersections:
+use $[G:Y\cap W][G:Y\vee W]\le[G:Y][G:W]$ and the companion inequality
+for the centralizers, since $C_G(Y\vee W)=C_G(Y)\cap C_G(W)$ and
+$C_G(Y\cap W)\ge C_G(Y)\vee C_G(W)$. There is a least minimizer $U$
+by the bound on indices. Its centralizer is a minimizer as well by
+double centralization, so $U$ is abelian. Every epimorphic image
+$\sigma U$ in $G$ is a minimizer of index no larger, hence the same
+index since neither term of the minimized sum increases. Thus
+$\sigma U=U$.
+
+Now let $d\ge3$. Take $U$ from Lemma~\ref{l:min} with $\delta=1/d$
+and all surjective endomorphisms, in the lattice of \emph{all}
+cofinite subgroups. Put $L_i=U\cap X_i$ for the support of $\lambda$,
+with its given weights. The $L_i$ generate $U$ by \eqref{e:see}:
+their join is cofinite. They contain a common finite-index normal
+subgroup $C$ of $U$ (take the core of their intersection). The images
+in $U/C$ satisfy Proposition~\ref{p:finite} by testing preimages in
+\eqref{e:see}. Thus $U/C$, and then by Lemma~\ref{l:lift} also $U$,
+is nilpotent.
+
+Finally $A_i=L_i U'$ are normal in $U$ and still satisfy
+\eqref{e:see} with $L_i$ replaced by $A_i$, since quotient images
+only grow. In the lattice of normal subgroups of $U$ above their
+common intersection they are $r$-wide for some $r>1-1/d$.
+For every $k\ge1$,
+\begin{equation}\label{e:enlarge}
+ \ga_k(A_i)\le\ga_k(L_i)\ga_{k+1}(U).
+\end{equation}
+Indeed the $k$-fold bracket modulo $\ga_{k+1}(U)$ is multilinear on
+$U/U'$ by the commutator identities and
+$[\ga_j(U),U']\le\ga_{j+2}(U)$. Use Lemma~\ref{l:transfer} for the
+$d$-fold left-normed commutator taking values in $\ga_{d+1}(U)$.
+It gives $\ga_d(U)\le\ga_{d+1}(U)$, whence $\ga_d(U)=1$. The more
+general outer words for normal input were treated in Section~\ref{s:opt}.
+\end{proof}
+
+\begin{cor}[Cost on the lower layers]\label{c:layer}
+For $d\ge3$, the same $U$ satisfies, whenever $1\le k<d$ and
+$\ga_k(H)$ is finite,
+\[
+ \log|\ga_k(U)/\ga_{k+1}(U)|\le\frac{d}{d-k}\log|\ga_k(H)|.
+\]
+In particular for $d=3$, $|U'|\le|H'|^3$.
+\end{cor}
+\begin{proof}
+The images of $\ga_k(A_i)$ in the layer have order at most
+$|\ga_k(H)|$ by \eqref{e:enlarge}. Their finite product is the entire
+layer by Lemma~\ref{l:transfer} (test containment in the preimage of
+this product). Thus the output layer is finite. Apply
+Lemma~\ref{l:tensor} to the $k$-fold commutator followed by projection,
+noting $kr-k+1>1-k/d$.
+\end{proof}
+
+For a finite nilpotent ambient group the reduction to nilpotence of
+$U$ is unnecessary. The shorter argument in Section~\ref{s:entropy},
+\eqref{e:enlarge} and the filtration suffice, with no structural
+theorems on finite simple groups.
+
+
+\section{Sharp examples and independent slots}\label{s:sharp}
+
+\paragraph{One invariant subobject.}
+Take $d\ge2$, an odd prime $p$, and the directed $d$-cycle. Let $R$
+over $\F_p$ have basis the directed paths of lengths $1$ to $d$,
+with concatenation, defined as zero when impossible or too long.
+Consider also the finite $p$-group $G=1+R$ in the unitization.
+Deleting one fixed arrow from the degree-one space (retaining all
+longer paths) gives a codimension-one ideal $I$ and a normal subgroup
+$H=1+I$ of index $p$. Every product of $d$ elements of $I$ vanishes,
+since any length-$d$ path uses every arrow. Thus $H$ has class at most
+$d-1$.
+
+Rotations and independent nonzero rescalings of the arrows act by
+automorphisms in both problems. A characteristic subgroup of $G$
+projects in $G/(1+R^2)$ either to zero or onto the full space: in the
+presence of a nonzero coefficient, subtract a rescaling and rotate.
+In the latter case lift the $d$ successive arrows around the cycle and
+form any outer commutator with the variables in that order. In the
+associated graded algebra it has degree-$d$ term the difference of
+two distinct length-$d$ cycles. Indeed $[1+x,1+y]$ has leading bracket
+$xy-yx$ modulo higher degrees, and each proper consecutive segment
+of the arrows concatenates in just one of the two orders at every
+node. At the root both orders occur. So every characteristic subgroup
+satisfying the word has index at least $p^d$. The same projection
+argument with the associative product $x_1\cdots x_d$ gives codimension
+at least $d$ for the algebra problem. Taking direct products of copies,
+with the automorphisms above acting independently in each, gives the
+same sharp exponent at arbitrarily large input costs. For $d=1$
+the assertion is immediate.
+
+\paragraph{Separate replacements.}
+If it is permissible to choose a different invariant replacement in
+each slot the cost drops. Here and below a common action on different
+slots means a monoid of tuples of epimorphisms, with preservation of
+the predicate under simultaneous images assumed.
+
+\begin{thm}[Separate slots]\label{t:many}
+Let $d\ge2$ and work in the modular settings of Section~\ref{s:opt}.
+If a downward, separately join-closed predicate holds on the
+simultaneous orbit of $(H_1,\ldots,H_d)$, it holds on invariant
+$U_1,\ldots,U_d$ with
+\[
+ \sum_i c(U_i)\le\frac d2\sum_i c(H_i).
+\]
+In particular this applies to vanishing of a multilinear map with
+compatible symmetries, and to vanishing of an outer word on a tuple
+of finite-index normal subgroups.
+\end{thm}
+
+\begin{proof}
+Take $N=2m+1$ and $\delta_j=2(j+1)/(d(N+1))$ for
+$0\le j<N$. Use Lemma~\ref{l:min} on all $dN$ problems simultaneously.
+For each marginal at parameter $\delta_j$ write the optimizer
+$U_{i,j}$ and its maximum score $M_{i,j}$; we may have
+$F(U_{i,j})\ge M_{i,j}-\eta$ instead of exact optimality, with
+$\eta$ arbitrarily small, by the sequence in that proof. For fixed
+$i$ these scores use the same underlying distribution for all $j$.
+Comparing the score at the preceding parameter, taking
+$\delta_{-1}=0$ and $M_{i,-1}\le c(H_i)$, gives
+\[
+ \frac{2}{d(N+1)}c(U_{i,j})\le M_{i,j-1}-M_{i,j}+\eta.
+\]
+In particular the average cost over $j$ is at most
+$d(N+1)(c(H_i)+N\eta)/(2N)$.
+
+Couple $d$ uniform indices $j_i$ so that $\sum_i j_i=dm$,
+hence $\sum_i\delta_{j_i}=1$. Pair indices as $j,2m-j$. For odd
+$d$, first take the triple $j,k,3m-j-k$ where
+$k=(j+m)\bmod N$; the third index runs once through the even values
+then once through the odd ones. For every such tuple,
+Corollary~\ref{c:see} and Lemma~\ref{l:transfer} transfer the predicate:
+the widths are strictly greater than $1-\delta_{j_i}$ and the samples
+of the $d$ slots are simultaneous. Choose a tuple of cost at most
+the average, then use discreteness of the bounded costs as $\eta$
+decreases to zero and $N$ increases.
+\end{proof}
+
+This is a subobject version of the symmetric multipartite cover
+bound of Klyachko--Terekhov \cite{KT}. The freedom to make different
+choices in different slots is essential: the cycle example has no
+such freedom in the diagonal problem.
+
+
+\section{Compressing a nonlinear commutator}\label{s:cp}
+
+We turn to Theorem~\ref{t:cp}. The analogy now is with slice rank
+of a trilinear tensor: the first cut is a special fibre and the
+successive cuts are kernel and image of one pivot. Here we have no
+linearization of the full commutator, even in a finite $p$-group.
+We linearize only the chosen pivot. Write $[x,b]=xbx^{-1}b^{-1}$.
+
+\begin{lem}[A cheap fibre]\label{l:fibre}
+In any finite group $G$ there is $A=C_G(y)$ such that
+\[
+ \log[G:A]+4\,\E_{x\in A}\log[A:C_A(x)]\le5\log(1/\cp(G)).
+\]
+\end{lem}
+\begin{proof}
+This is the conditioned-fibre idea of Moshkovitz--Zhu
+\cite[Lemma 6.2]{MZ}, here for groups. Take $(y,x)$ uniform on
+commuting ordered pairs. The expectation of $[G:C_G(y)]$ is
+$1/\cp(G)$, by summing the sizes of the fibres times their indices.
+Thus the expectation of $\log[G:C_G(y)]$ is at most
+$\log(1/\cp(G))$, and similarly for $x$. Condition on $y$ in the
+weighted sum with coefficients $1,4$ and use
+$[A:C_A(x)]\le[G:C_G(x)]$.
+\end{proof}
+
+Let $A$ be finite nilpotent. For $B,K\lhd A$ put
+\[
+ V_{B,K}(y)=\{b\in B:[y,b]\in K\},\quad
+ r_{B,K}(y)=\log[B:V_{B,K}(y)],\quad
+ m(B,K)=\E_{y\in A} r_{B,K}(y).
+\]
+These are subgroup indices since $V$ is defined by centralization
+in a quotient. Throughout the iteration the averaging group is
+\emph{the same} $A$.
+
+\begin{lem}[Central pivot]\label{l:pivot}
+Unless $[A,B]\le K$, there are $T,L\lhd A$, $T<B$, $K<L$, with
+\[
+ \log[B:T]=\log[L:K]\le2(m(B,K)-m(T,L)).
+\]
+\end{lem}
+\begin{proof}
+Consider the conjugation image of $A$ on $BK/K$. It is a nontrivial
+nilpotent group, so choose $x\in A$ acting by a nonidentity element
+of its centre. Then $[x,A]$ centralizes $B$ modulo $K$. It follows that
+\[
+ B\longrightarrow A/K,\qquad b\longmapsto[x,b]K
+\]
+is a homomorphism, since in the product rule the conjugation by an
+element of $B$ has no effect on the other factor. It is equivariant
+for $A$: conjugating $x$ by any element of $A$ leaves its action on
+$BK/K$ unchanged. Thus the kernel $T=V_{B,K}(x)$ and the preimage
+$L$ of the image are normal. Their index and order ratios both have
+logarithm $r_{B,K}(x)>0$.
+
+For fixed $y\in A$ write
+\[
+ V=V_{B,K}(y),\qquad W=V_{B,K}(yx),\qquad
+ D=V_{B,L}(y),\qquad E=V_{T,L}(y)=D\cap T.
+\]
+Then $V,W\le D$, since $x$ centralizes $B$ modulo $L$, and
+$V\cap W\le E$, since common fixed points modulo $K$ are fixed
+by $x$ there. Applying the product-set size formula twice,
+\[
+ |V||W|\le |D||E|,\qquad |D||T|\le|B||E|.
+\]
+Equivalently,
+\[
+ r_{B,K}(y)+r_{B,K}(yx)\ge r_{B,K}(x)+2r_{T,L}(y).
+\]
+Average over $y$.
+\end{proof}
+
+Starting at $B=A,K=1$, replace $(B,K)$ by $(T,L)$ until
+$[A,B]\le K$. Termination follows from strict descent of $B$.
+With $m=m(A,1)$ we have
+\[
+ \log[A:B]=\log|K|\le2m,\qquad
+ \log[A:B]+\log|B'|\le4m.
+\]
+In particular with the choice of $A$ in Lemma~\ref{l:fibre}, for
+nilpotent $G$ we find $[G:B]|B'|\le\cp(G)^{-5}$. The subgroup $B$
+is normal in $A$, not necessarily in $G$.
+
+
+\section{Paying for class two and for symmetry}\label{s:finish}
+
+\begin{lem}[No loss for class two]\label{l:three}
+Every finite nilpotent $B$ has a subgroup $J$ of class at most two
+with $[B:J]|J'|\le|B'|$.
+\end{lem}
+\begin{proof}
+If $\ga_3(B)=1$ take $J=B$. Otherwise
+$\ga_3(B)/\ga_4(B)\ne1$ by nilpotence. In $B/\ga_4(B)$ take a
+character of the centre nontrivial on that layer. It gives a
+nontrivial biadditive pairing
+\[
+ B'\times B\longrightarrow\mathbb C^\times,\qquad
+ (x,y)\longmapsto\chi([x,y]\bmod\ga_4(B)).
+\]
+Biadditivity follows from centrality of the commutators in this
+quotient. Let $D,K$ be its left and right kernels. Then $K<B$ and
+$[B:K]\le[B':D]$ by embedding into the character group of $B'/D$.
+Moreover $K'\le D$. Indeed, modulo the preimage of $\ker\chi$,
+$[B',K]$ vanishes. Thus both $[[B,K],K]$ and $[[K,B],K]$ vanish,
+so $[[K,K],B]$ vanishes by the three subgroups lemma. Consequently
+$[B:K]|K'|\le |B'|$, and induction on order finishes.
+\end{proof}
+
+Equivalently, a largest abelian section of a finite nilpotent group
+can be realized as an abelianization of a class-at-most-two subgroup,
+where largest refers to order: apply the lemma to a subgroup
+maximizing its abelianization order.
+
+\begin{proof}[Proof of Theorem~\ref{t:cp}]
+For nilpotent $G$ apply Lemma~\ref{l:three} to the subgroup $B$
+from Section~\ref{s:cp}. This gives $J$ with $[G:J]|J'|\le\eps^{-5}$.
+Now Theorem~\ref{t:sym}(1) and Corollary~\ref{c:layer}, with $d=3$,
+give a characteristic class-at-most-two $U$ with
+\[
+ [G:U]|U'|\le\big([G:J]|J'|\big)^3\le\eps^{-15}.
+\]
+
+For arbitrary $G$ let $F$ be its Fitting subgroup and $f=\cp(F)$.
+Then $f\ge\eps$: restricting either input of a uniform pair to
+a subgroup increases the probability of commuting weakly, since
+for each fixed other input $x$ one has $[F:C_F(x)]\le[G:C_G(x)]$.
+Use the Guralnick--Robinson inequality \cite{GR}
+\[
+ \cp(G)\le\cp(F)^{1/2}[G:F]^{-1/2}.
+\]
+For either nilpotent bound with exponent $b$ we thus have cost in
+$G$ at most $[G:F]f^{-b}\le\eps^{-2}f^{1-b}\le\eps^{-1-b}$.
+Characteristicity passes through $F$.
+\end{proof}
+
+As a consequence a finite group with $k$ conjugacy classes has an
+abelian section of order at least $|G|(k/|G|)^6$, by taking the abelianization of the indicated subgroup: each conjugacy
+class contributes $|G|$ commuting pairs with first entry in that class.
+The exponents here leave room for improvement. Already for a direct
+product, both commuting probability and the largest abelian-section
+order are multiplicative: for the latter bound a subgroup's
+abelianization using its projection and the projection kernel, and
+take products for the converse. Thus an absolute multiplicative
+constant for the abelian-section estimate could be removed by
+taking powers.
+
+
+\section{Formal scope and checks}
+
+The Lean 4 development \texttt{GroupCompression} accompanying this
+paper uses log cardinalities and finite averages. Its scope is:
+\begin{itemize}
+\item \texttt{speed}, \texttt{pair\_wide} and \texttt{Word.propagate}
+give the filtration estimate and binary propagation (with bottom
+annihilation), iterated on arbitrary trees, for finite lattices.
+\texttt{symmetrize} proves the finite group theorem for a normal law
+subgroup and an arbitrary outer word.
+\item \texttt{nilpotent\_symmetrize} treats arbitrary subgroups of a
+finite nilpotent ambient group, using the normalizer argument and
+enlargement. \texttt{class\_two\_symmetry} includes the derived-order
+bound in that setting.
+\item \texttt{polynomial\_neumann} and
+\texttt{characteristic\_neumann} prove the nilpotent row of
+Theorem~\ref{t:cp}. \texttt{cp\_mono} proves monotonicity and
+\texttt{neumann\_reduction} proves the general row \emph{given} a
+characteristic nilpotent subgroup satisfying the displayed
+Guralnick--Robinson index bound.
+\end{itemize}
+Thus the general-group inputs from the literature, the infinite,
+algebra, entropy, finite obstruction, separate-slot and optimality
+arguments are manuscript arguments, not claims of full formalization.
+
+As a separate small check,
+\texttt{tools/check\_group\_compression.py} uses exact ratios on
+$S_3,S_4,\F_3^2\rtimes Q_8$ and $\mathrm{UT}_4(\F_2)$, using
+conjugacy orbits and $d=3,4$. It checks \eqref{e:opt} on
+$10\,173\,310$ instances, and the law and layer conclusions where
+applicable. It also checks the left-normed leading cyclic bracket
+for $2\le d\le64$. These finite checks do not replace the proofs.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{BN}
+B.~Bruno and F.~Napolitani,
+A note on nilpotent-by-\v Cernikov groups,
+\emph{Glasgow Math. J.} (2004),
+\href{https://doi.org/10.1017/S0017089504001703}{doi:10.1017/S0017089504001703}.
+\bibitem{BH}
+T.~C.~Burness and H.~Y.~Huang,
+\href{https://seis.bristol.ac.uk/~tb13602/docs/bh_nilpotent.pdf}{On
+the intersections of nilpotent subgroups in simple groups}, introduction.
+\bibitem{CCE}
+E.~A.~Carlen and D.~Cordero-Erausquin,
+Subadditivity of the entropy and its relation to Brascamp--Lieb
+type inequalities, \emph{Geom. Funct. Anal.} \textbf{19} (2009),
+373--405.
+\bibitem{CD}
+A.~Chermak and A.~Delgado,
+A measuring argument for finite groups,
+\emph{Proc. Amer. Math. Soc.} \textbf{107} (1989), 907--914.
+\bibitem{C}
+C.~Cornut, On Harder--Narasimhan filtrations and their compatibility
+with tensor products, \href{https://doi.org/10.5802/cml.49}{doi:10.5802/cml.49}.
+\bibitem{E}
+S.~Eberhard, Commuting probabilities of finite groups,
+\href{https://arxiv.org/abs/1411.0848}{arXiv:1411.0848}.
+\bibitem{GR}
+R.~M.~Guralnick and G.~R.~Robinson, On the commuting probability in
+finite groups, \emph{J. Algebra} \textbf{300} (2006), 509--528.
+\bibitem{KKMM}
+E.~I.~Khukhro, A.~A.~Klyachko, N.~Yu.~Makarenko and Y.~B.~Melnikova,
+Automorphism invariance and identities,
+\href{https://arxiv.org/abs/0812.1359}{arXiv:0812.1359}.
+\bibitem{KM}
+E.~I.~Khukhro and N.~Yu.~Makarenko,
+Large characteristic subgroups satisfying multilinear commutator
+identities, \href{https://doi.org/10.1112/jlms/jdm047}{doi:10.1112/jlms/jdm047}.
+\bibitem{KL}
+A.~A.~Klyachko and N.~M.~Luneva,
+Invariant systems of representatives, or the cost of symmetry,
+\href{https://arxiv.org/abs/1908.03315}{arXiv:1908.03315}.
+\bibitem{KMl}
+A.~A.~Klyachko and M.~V.~Milentyeva,
+Large and symmetric: the Khukhro--Makarenko theorem on laws ---
+without laws,
+\href{https://arxiv.org/abs/1309.0571}{arXiv:1309.0571}.
+\bibitem{KT}
+A.~A.~Klyachko and M.~S.~Terekhov,
+Invariant covers of multipartite hypergraphs,
+\href{https://arxiv.org/abs/2602.10849}{arXiv:2602.10849}.
+\bibitem{MZ}
+G.~Moshkovitz and D.~G.~Zhu, Schur complements for tensors and
+multilinear commutative rank,
+\href{https://arxiv.org/abs/2603.11038}{arXiv:2603.11038}.
+\bibitem{N}
+P.~M.~Neumann, Two combinatorial problems in group theory,
+\emph{Bull. London Math. Soc.} \textbf{21} (1989), 456--458.
+\bibitem{Z}
+V.~I.~Zenkov, Intersections of three nilpotent subgroups in a finite
+group, \emph{Siberian Math. J.} \textbf{62} (2021), 621--637.
+\end{thebibliography}
+\end{document}

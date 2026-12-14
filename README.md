@@ -634,6 +634,26 @@ double-cover identities and integral chart identities. The algorithm,
 complexity, counting and applications are manuscript proofs. Run
 `python3 tools/check_dyadic.py` for supplementary checks.
 
+## Sharp characteristic subgroup bounds and polynomial commuting probability
+
+[Paper (PDF)](papers/group-compression/paper.pdf) · [LaTeX](papers/group-compression/paper.tex) · [Lean](GroupCompression.lean) · [Finite checks](tools/check_group_compression.py)
+
+A group with a nilpotent subgroup of class at most d−1 and finite
+index n has a characteristic one of index at most n^d. The exponent
+is sharp. The same bound works for an outer commutator of weight d
+on a normal subgroup, and the codimension analogue holds for algebra
+identities. A finite group of commuting probability ε has a subgroup
+B of class at most two with [G:B]·|B′| ≤ ε^(−6), or a characteristic
+one with product ≤ ε^(−16).
+
+Lean checks filtration speed, binary propagation, the finite normal-input
+theorem, the finite nilpotent ambient case, both nilpotent commuting
+bounds and the reduction given the Guralnick–Robinson index estimate.
+The external group-theory inputs, infinite and nonnormal extensions
+outside these cases, entropy, sharpness and separate slots are
+manuscript proofs. Run `python3 tools/check_group_compression.py`
+for supplementary checks.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -641,7 +661,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP PriceDigits CharacterProfile SpectralFlags CatalyticCodes ReplicaBounds PolarSigns FourCopies WireMoments DyadicLift
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP PriceDigits CharacterProfile SpectralFlags CatalyticCodes ReplicaBounds PolarSigns FourCopies WireMoments DyadicLift GroupCompression
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -665,6 +685,7 @@ lake env leanchecker -v PolarSigns
 lake env leanchecker -v FourCopies
 lake env leanchecker -v WireMoments
 lake env leanchecker -v DyadicLift
+lake env leanchecker -v GroupCompression
 ```
 
 The formalized statements were checked with at most the standard axioms
