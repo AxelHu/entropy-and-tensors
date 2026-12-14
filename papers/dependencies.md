@@ -141,5 +141,11 @@ formalization.
   [Milićević](https://arxiv.org/abs/1902.09830).
   In Lean this is an explicit
   [FieldInverse hypothesis](../formal/BiasSpectrum/Field.lean), not
-  an added axiom or a formalization of the cited theorem. The lower
-  bounds and common conductor estimate do not depend on it.
+  an added axiom. The lower bounds and common conductor estimate do
+  not depend on it. See 36 for the discharged statements.
+- [36](primitive-inverse/) reuses the definitions and basic finite
+  Fourier results in [35](bias-spectrum/) to prove the qualitative
+  prime-field rank bound [independently](../formal/PrimitiveInverse/Inverse.lean).
+  The [root module](../formal/PrimitiveInverse.lean) then applies the
+  conditional theorems of 35. The quantitative bounds in the
+  literature are not inputs to these proofs.

@@ -37,6 +37,12 @@ not an axiom or a formalization of that theorem. The lower bounds,
 [common conductor](../../formal/BiasSpectrum/Conductor.lean) and
 realization of independent laws do not need it.
 
+**Update.** [Primitive coordinates](../primitive-inverse/) now
+[proves this qualitative input](../../formal/PrimitiveInverse/Inverse.lean)
+in Lean. Its [root theorems](../../formal/PrimitiveInverse.lean)
+give all three answers and the distribution and moment results
+without an external rank hypothesis.
+
 The formalization uses Fourier coordinates and joint additivity in
 each incidence block. The equivalences of presentation, ordinal order
 types, within-block corollary and remarks on multiaffine phases are
