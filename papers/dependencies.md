@@ -177,3 +177,8 @@ formalization.
   Its upper bounds do not use those of [34](twin-filtration/).
   [37](local-decoder/) and [39](arity-cost/) give lower bounds in
   the respective settings described in the introduction.
+- [42](word-spectrum/) uses [35](bias-spectrum/),
+  [36](primitive-inverse/) and [38](bias-rigidity/). The group rank
+  does not require a free Lie ring comparison. The converse for
+  sensors uses Magnus–Witt and integral PBW. The algorithm for fixed
+  probabilities additionally uses the effective bound of [38](bias-rigidity/).

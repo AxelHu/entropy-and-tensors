@@ -23,6 +23,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 08 | [Local triangles and the entries of Ingleton offenders](local-triple/) | [PDF](local-triple/paper.pdf) · [TeX](local-triple/paper.tex) · [Lean](../formal/LocalTriple.lean) |
 | 24 | [Sharp characteristic subgroup bounds and polynomial commuting probability](group-compression/) | [PDF](group-compression/paper.pdf) · [TeX](group-compression/paper.tex) · [Lean](../formal/GroupCompression.lean) |
 | 40 | [Limits and rigidity of finite-group commuting graphs](commuting-graphs/) | [PDF](commuting-graphs/paper.pdf) · [TeX](commuting-graphs/paper.tex) · [Lean](../formal/CommutingGraph.lean) |
+| 42 | [Permutation sums and the spectra of multilinear commutators](word-spectrum/) | [PDF](word-spectrum/paper.pdf) · [TeX](word-spectrum/paper.tex) · [Lean](../formal/WordSpectrum.lean) |
 
 ## Triple products and character bounds
 

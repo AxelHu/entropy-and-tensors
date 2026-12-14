@@ -1,0 +1,656 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Permutation sums and the spectra of multilinear commutators},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\bias}{\operatorname{bias}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\gen}{\mathcal D}
+\newcommand{\Spec}{\mathcal P}
+\newcommand{\om}{\omega}
+\newcommand{\ct}{\operatorname{cont}}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\ts}{\textstyle}
+\title{\vspace{-10mm}Permutation sums and the spectra of\\multilinear commutators}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a commutator in $k$ distinct variables, consider the probability
+that it is trivial in a finite group of nilpotency class at most $k$.
+The closure of these probabilities is rational, is well ordered in
+decreasing order and has last nonempty Cantor--Bendixson derivative
+$\{0\}$ at $\omega^{k-1}$. The same rank holds over the finite
+$p$-groups for any one prime, for products of independent evaluations,
+and for any signed product of multilinear commutators with nonzero
+degree-$k$ symbol. With a fixed target we determine whole blocks of
+derivatives by translation stabilizers. The lower bounds come from
+a simultaneous tensor contraction argument and an explicit construction
+with unitriangular matrices. At each exact positive probability we give
+a finite algorithm for the reduced word maps, including the corresponding
+higher isoclinism classes for nested commutators.
+\end{abstract}
+
+\section{What survives the commutator identities?}
+
+We use $[x,y]=xyx^{-1}y^{-1}$ and
+$\gamma_1(G)=G$, $\gamma_{j+1}(G)=[\gamma_j(G),G]$.
+All groups in the spectra are finite. Throughout, $k\ge 2$ and
+$\gamma_{k+1}(G)=1$. A \emph{word} here is a product of integer
+powers of bracketings of $x_1,\ldots,x_k$, each factor using each
+variable once, in any order. Its symbol is
+\[
+ P_c(X_1,\ldots,X_k)=\sum_{\sigma\in S_k}c_\sigma
+ X_{\sigma(1)}\cdots X_{\sigma(k)},\qquad c_\sigma\in\Z.
+\]
+Replace brackets by $UV-VU$, products of whole bracketings by
+sums and powers by integer multiples. A single bracketing has a
+coefficient $1$: concatenate the orders of its two children, whose
+variable sets are disjoint. A product may have zero symbol.
+
+Let $\Spec_{w,m}$ consist of
+\[
+ p_{w,m}(G)=\Pr\left[\prod_{a=1}^m w(x^{(a)})=1\right],
+ \qquad x^{(a)}\in G^k
+\]
+with all inputs independent uniform. The values are central. The
+cases $m=1,2$ are the identity and collision probabilities, since
+inverting one input inverts the value. Write $C^{(\xi)}$ for the
+$\xi$-th derivative of a closed space: start at $C$, take the
+nonisolated points at successors and intersect at limits.
+
+\begin{thm}\label{t:main}
+If $c\ne0$ and $m\ge1$, then $\overline{\Spec_{w,m}}\subseteq\Q$,
+the spectrum is well ordered by $>$ with order type
+$\omega^{\omega^{k-1}}$, and
+\[
+  \overline{\Spec_{w,m}}{}^{(\omega^{k-1})}=\{0\}.
+\]
+All three conclusions hold on restricting to $p$-groups at any fixed
+prime $p$. For $p>k$ not dividing the content of $c$, it even suffices
+to use groups of exponent dividing $p$.
+\end{thm}
+
+For the left-nested word the first probability is the
+$(k-1)$-st nilpotency degree $d_{k-1}$ studied in \cite{MSC}.
+In particular, the last index for $d_2$ in class at most three
+is $\omega^2$. The passage to a trilinear map in this case occurs
+in \cite{ES}. We do not make an assertion about these degrees
+without the class restriction. If $c=0$ the word is identically
+trivial under our restriction.
+
+The general multilinear upper bound has no reason a priori to be
+sharp for Lie words. For instance, the three-variable bracket is
+alternating in two positions and satisfies a cyclic relation. Our
+lower bound preserves all such identities, including in small
+characteristic. It proceeds in three steps. A nonzero ordered array
+retains the full scalar rank when tensored with an arbitrary form.
+An integral permutation operator then retains the distribution
+ranks, even inside absorbing families. Finally a group of matrices
+with synchronized first superdiagonals realizes the permutation
+operator itself. Only the last step uses groups that need not be
+abelian.
+
+\section{Inputs from the multilinear spectrum}\label{s:inputs}
+
+Here and below, multilinear on finite abelian groups means additive
+in each argument. Use additive notation for the target $A$. For a
+law $\mu$ write $\widehat\mu(\chi)=\E_{y\sim\mu}\chi(y)$,
+using complex unit-circle characters, and put
+\[
+ \Stab\mu=\{h\in A:\mu(\,\cdot+h)=\mu\}
+ =\bigcap_{\widehat\mu(\chi)\ne0}\ker\chi.
+\]
+An actual $k$-linear law has strictly positive real Fourier coefficients:
+averaging in one coordinate gives the probability of a trivial
+character, and setting another coordinate to zero suffices.
+Every limit law therefore has nonnegative real coefficients. Put
+$\alpha_k=\omega^{k-2}$ and let $\Omega(n)$ count prime factors with
+multiplicity, including $\Omega(1)=0$.
+
+We use the following results of \cite{B,I}, in the setting of
+Eberhard's bias problem \cite{E}.
+\begin{enumerate}
+\item The closed scalar spectrum of $k$-linear phase biases is rational
+and well ordered by $>$, and only $0$ survives to $\alpha_k$.
+\item For the space $\Law_k(A)$ of limits of arbitrary $k$-linear
+laws into $A$, allowing different input groups,
+\[
+ \Law_k(A)^{(\alpha_k\cdot j)}
+   =\{\mu\in\Law_k(A):\Omega(|\Stab\mu|)\ge j\}
+ \quad(j=0,1,\ldots).
+\]
+For every $\mu$ in this space, all sufficiently close laws in it
+have every Fourier coefficient at least the corresponding one of $\mu$.
+\end{enumerate}
+The last property implies that any positive Fourier moment
+\[
+ M_m(\mu)=|A|^{-1}\sum_{\chi\in\widehat A}\widehat\mu(\chi)^m
+\]
+takes derivatives of any compact subspace of $\Law_k(A)$ exactly
+to derivatives of its image. Indeed, it separates each point from
+all sufficiently near distinct points. This gives one inclusion by
+induction. The other holds for any continuous map out of a compact
+metric space: lift a sequence of distinct converging values and
+take a convergent subsequence at a successor, and use nested
+compact fibers at a limit.
+
+On an actual law this moment is the zero probability for the sum
+of $m$ independent evaluations. Group their inputs by position:
+the sum is again $k$-linear. Adjoining a uniform output character
+makes the probability a $(k+1)$-linear phase bias. Thus the scalar
+upper bound for these probabilities is $\alpha_{k+1}$ even when
+$A$ varies.
+
+\section{A simultaneous Kronecker test}\label{s:tensor}
+
+Fix $R=\Z/N$ with $N\ge2$, its faithful character
+$e_N(t)=\exp(2\pi i t/N)$, and a finite index set $I$.
+Let $P=(P_j:j\in I^k)$ be an array over $R$. For a multilinear
+$f:X^k\to R$ on a common finite abelian input, set
+\[
+ B(P,f)=\E e_N\left(\sum_{j\in I^k}P_j
+ f(x_{1,j_1},\ldots,x_{k,j_k})\right).
+\]
+The $x_{a,i}$ are independent uniform in $X$. We may pad index sets
+with zeros. For $X$ free over $R$, this is the bias of the
+Kronecker product $P\otimes f$.
+
+\begin{thm}\label{t:tensor}
+For every nonzero $P$ the closed spectrum of $B(P,f)$ has last
+nonempty derivative $\{0\}$ at $\alpha_k$. The same holds if $X$
+is required to be free over $R$. More generally, let $P_s$ be a
+finite list of arrays, at least one nonzero, and $w_s>0$.
+The point
+\[
+ \sum_{s:P_s=0}w_s
+\]
+survives to $\alpha_k$ in the closure of
+$\{\sum_s w_sB(P_s,f): f\text{ as above}\}$, with the \emph{same}
+$f$ in every summand.
+\end{thm}
+
+\begin{proof}
+The single-array upper bound is Section~\ref{s:inputs}.
+For the simultaneous lower bound use only free $X$.
+Write $C$ for the set of vectors $(B(P_s,f))_s$.
+It contains the all-ones vector and is closed under coordinatewise
+multiplication by taking direct sums of forms. For $k\ge2$ every
+vector in $C$ is strictly positive.
+
+Say $v$ has depth at least $\eta$ if, for every positive weight vector
+$w$, its score $w\cdot v$ lies in
+$D_w^{(\eta)}$, where $D_w=\overline{\{w\cdot z:z\in C\}}$.
+For $k\ge2$, if $v>0$ has depth at least $\eta$ and $u$ has depth
+at least $\xi$, then $vu$ has depth at least $\eta+\xi$. Indeed,
+for $z\in C$ we have $D_{wz}\subseteq D_w$, so
+\[
+ (wv)\cdot z=(wz)\cdot v\in D_w^{(\eta)} .
+\]
+Taking the closure gives $D_{wv}\subseteq D_w^{(\eta)}$.
+Taking $\xi$ more derivatives proves the assertion. The quantifier
+over all weights is essential in this step.
+
+Induct on the arity, starting at one with required depth zero.
+At arity one $X=R$ and $f(x)=x$ give the exact vector
+$(\1_{P_s=0})_s$. For the step from $l$ to $l+1$, contract the
+first index against $u\in R^I$ and use the whole finite list
+\[
+ P_{s,u}(j)=\sum_{i\in I}u_i P_s(i,j),\qquad j\in I^l .
+\]
+Some contraction is nonzero, by taking a coordinate vector.
+For $x_a=(t_a,y_a)\in R\times X$, take
+$f'(x_1,\ldots,x_{l+1})=t_1 f(y_2,\ldots,y_{l+1})$.
+Conditioning on the first row of scalars gives
+\[
+ B(P_s,f')=\E_{u\in R^I} B(P_{s,u},f).
+\]
+Apply the induction hypothesis to the expanded list with weights
+$w_s/|R|^{|I|}$. It gives depth at least $\eta$ for the vector
+$g_s=\Pr_u[P_{s,u}=0]$, where $\eta=0$ for $l=1$ and
+$\eta=\alpha_l$ otherwise. Each $g_s>0$ and $g_s=1$ precisely
+for $P_s=0$.
+
+Consequently $g^r$ has depth at least $\eta\cdot r$ for every
+positive integer $r$. For every $w>0$ its scores strictly decrease
+to the score of the zero-array mask. For $\eta=0$ this gives one
+derivative. Otherwise each tail lies in any prescribed derivative
+of index below $\eta\cdot\omega$ once the tail starts sufficiently
+late. In both cases the resulting index is $\alpha_{l+1}$.
+\end{proof}
+
+\section{Permutation sums and convolution}\label{s:operators}
+
+For $c\in\Z^{S_k}$ write
+\[
+ (cT)(x)=\sum_{\sigma\in S_k} c_\sigma
+                 T(x_{\sigma(1)},\ldots,x_{\sigma(k)}).
+\]
+Let $\gen_c(A)$ be the set of actual laws of $cT$, where
+$T:X^k\to A$ is multilinear and $X$ is any common finite abelian
+group. This is a convolution monoid. Call $c$ primitive if the gcd
+of its entries is one. Write $U_H$ for the uniform law on a subgroup
+$H\le A$.
+
+\begin{thm}\label{t:fixed}
+Suppose $c$ is primitive. Let $S$ be a nonempty family of actual
+$k$-linear laws into $A$ satisfying
+\[
+ S*\gen_c(A)\subseteq\overline S .
+\]
+There is no requirement that $S\subseteq\gen_c(A)$. Then
+\[
+ (\overline S)^{(\alpha_k\cdot j)}
+  =\{\mu\in\overline S:\Omega(|\Stab\mu|)\ge j\}.
+\]
+In particular the last nonempty derivative is $\{U_A\}$ at
+$\beta=\alpha_k\cdot\Omega(|A|)$, and at the same index
+$\overline{M_m(S)}{}^{(\beta)}=\{1/|A|\}$ for every $m\ge1$.
+\end{thm}
+
+We first prove two realization facts for $\gen_c$.
+
+\begin{lem}\label{l:lift}
+Under any surjection $\pi:A\to B$ of finite abelian groups, the
+pushforward of $\gen_c(A)$ is exactly $\gen_c(B)$.
+\end{lem}
+\begin{proof}
+One inclusion is composition. To lift $T:X^k\to B$, take a
+common free cover $Y\to X$ over $\Z/N$, where $N$ annihilates
+both $A$ and $X$. Pull back in every position. The new form is
+$\Z/N$-linear in each argument. Lift its coefficients in coordinate
+bases arbitrarily to $A$ and extend multilinearly. The common cover
+commutes with the permutation sum and pushes uniform measure to
+uniform measure. This uses neither splitting nor division by $k!$.
+\end{proof}
+
+\begin{lem}\label{l:prime}
+If $c$ is nonzero modulo $p$, then $U_{\F_p}$ belongs to the
+$\alpha_k$-th derivative of $\overline{\gen_c(\F_p)}$.
+\end{lem}
+\begin{proof}
+In Theorem~\ref{t:tensor} take $I=\{1,\ldots,k\}$ and give the
+entry $(\sigma(1),\ldots,\sigma(k))$ the value $c_\sigma\bmod p$,
+all other entries zero. Put
+\[
+ T(y_1,\ldots,y_k)=f((y_1)_1,\ldots,(y_k)_k),\qquad y_i\in X^k.
+\]
+After transposing the grid of inputs, $B(P,f)$ is the bias of
+$cT$. Every nontrivial character has this same average by scaling
+the first input, while the trivial character gives one. Thus the
+scalar bias embeds continuously and injectively as a law, with
+zero mapping to the uniform law.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:fixed}]
+Set $D_A=\overline{\gen_c(A)}$. First we prove
+\begin{equation}\label{e:top}
+ U_A\in D_A^{(\alpha_k\cdot\Omega(|A|))}.
+\end{equation}
+For the trivial group this is immediate. Take $K\le A$ of prime
+order and $B=A/K$. Uniform lifting $\iota$ from $B$ to $A$
+spreads mass uniformly over each coset. For $\rho\in\gen_c(B)$
+choose an actual lift $\sigma$ by Lemma~\ref{l:lift}.
+Convolving laws supported on $K$ by $\sigma$ is a continuous
+injection, since $\widehat\sigma$ is nowhere zero. Its image on
+$D_K$ lies in $D_A$. By Lemma~\ref{l:prime},
+$\iota\rho=\sigma*U_K\in D_A^{(\alpha_k)}$.
+Closedness extends this to $\rho\in D_B$. Uniform lifting is itself
+an embedding. Apply induction in $B$ and add the derivative indices;
+this proves \eqref{e:top}.
+
+For $\nu\in S$, convolution by $\nu$ embeds $D_A$ in $\overline S$.
+Consequently for every $H\le A$,
+\[
+ \nu*U_H\in(\overline S)^{(\alpha_k\cdot\Omega(|H|))},
+\]
+by \eqref{e:top} applied to $H$ and inclusion of laws on $H$
+into laws on $A$. Pass to $\nu\to\mu\in\overline S$. The derivative
+is closed, so this conclusion still holds, though convolution by
+$\mu$ need no longer be injective. Take $H=\Stab\mu$ to get the
+desired lower bound at $\mu$; take $H=A$ to obtain $U_A$ itself.
+The upper bound follows from $\overline S\subseteq\Law_k(A)$.
+The moment assertion follows from Section~\ref{s:inputs}.
+\end{proof}
+
+The proof also works with free inputs over a fixed $\Z/N$ for
+targets killed by $N$: retain a common free basis at every lift,
+and pull the prime tests back along coordinate reduction modulo $p$.
+For a system with exponent a power of $p$ only nonvanishing
+modulo $p$ is needed. More generally, only the primes dividing
+$|A|$ matter in Theorem~\ref{t:fixed}.
+
+For nonzero $c=g c'$ of content $g>0$ and primitive part $c'$,
+view laws on $gA$ as laws on $A$. Lemma~\ref{l:lift} applied
+to multiplication by $g:A\to gA$ gives the useful identity
+\begin{equation}\label{e:content}
+ \gen_c(A)=\gen_{c'}(gA).
+\end{equation}
+In particular the theorem applies inside $gA$ even at primes
+dividing every coefficient.
+
+\section{From tensors to groups}\label{s:group}
+
+A sensor for $G$ is a homomorphism $\rho:\gamma_k(G)\to A$.
+The associated observed law is the law of $\rho(w(x))$.
+The subgroup $\ker\rho$ is central in $G$, so
+\begin{equation}\label{e:quot}
+ M_m(\operatorname{law}(\rho w))=p_{w,m}(G/\ker\rho).
+\end{equation}
+Indeed the word on the quotient is the projection of the original
+word and the projected inputs are uniform. Thus the use of sensors
+does not relax the variable-group probability problem.
+
+We recall some commutator calculus. The lower central series satisfies
+$[\gamma_i,\gamma_j]\le\gamma_{i+j}$, and the induced brackets on its
+successive factors are biadditive and satisfy Jacobi. These facts
+follow from the commutator product identities and Hall--Witt.
+In particular $w$ here factors through $G_{\rm ab}^k$ and is
+multilinear into $\gamma_k(G)$. Jacobi and antisymmetry write
+any bracketing as an integral combination of right-nested brackets:
+use $[[a,b],c]=[a,[b,c]]-[b,[a,c]]$ in the graded Lie ring, reducing
+the left subtree size and then recursing. This procedure preserves
+the symbol. For the spectra theorem only this elementary calculus
+and the following construction are needed.
+
+\begin{prop}\label{p:matrix}
+Every law in $\gen_c(A)$ is an observed word law. In fact one may
+use a finite subgroup of a product of upper unitriangular groups
+of size $k+1$ over $\Z/N$, where $N$ annihilates the target and
+the input. If the input and target are $p$-groups, $N$ can be a
+power of $p$ and the group is a $p$-group.
+\end{prop}
+
+\begin{proof}
+As in Lemma~\ref{l:lift}, take a free input $R^I$ over $R=\Z/N$,
+with $I$ nonempty and finite. Write $T:(R^I)^k\to A$.
+Index the matrix copies by $j\in I^k$. Take the subgroup $G$
+of all tuples $u$ of upper unitriangular matrices, indexed in rows
+and columns by $0,\ldots,k$, whose first superdiagonals have the form
+\[
+ (u_j)_{a-1,a}=x_{j_a}\qquad(1\le a\le k)
+\]
+for a \emph{single} $x\in R^I$. Higher superdiagonals are arbitrary.
+The labels $x$ can be read off on constant words $j$. They add
+under multiplication and every label occurs, giving a surjective
+homomorphism $\lambda:G\to R^I$.
+
+Let $J_a$ consist of tuples of matrices supported at distances
+at least $a$ above the diagonal. We have $J_aJ_b\subseteq J_{a+b}$
+and $J_{k+1}=0$. For $U=1+D$, $V=1+E$ with $D\in J_a$ and
+$E\in J_b$, $a,b\ge1$,
+\[
+ [U,V]-1=(DE-ED)U^{-1}V^{-1}\equiv DE-ED\pmod{J_{a+b+1}} .
+\]
+It follows that $G$ has class at most $k$, and the word at weight
+$k$ is exactly $1+P_c(D_1,\ldots,D_k)$ for the first diagonals
+$D_a$ of its inputs. There is a unique path of length $k$ from
+row $0$ to column $k$. For the ordered product $D_1\cdots D_k$
+its top corner in copy $j$ equals
+$\prod_{a=1}^k(x_a)_{j_a}$, with $x_a$ the label of input $a$.
+
+On $\gamma_k(G)\subseteq 1+J_k$ take the sensor
+\[
+ \rho(u)=\sum_{j\in I^k}(u_j)_{0,k}\,
+          T(e_{j_1},\ldots,e_{j_k}).
+\]
+Top corners add, so this is a homomorphism. The ordered product
+contributes $T(x_1,\ldots,x_k)$ by multilinearity over $R$.
+Summing the permuted contributions gives
+$\rho(w(u_1,\ldots,u_k))=(cT)(x_1,\ldots,x_k)$, as required.
+\end{proof}
+
+\paragraph{Fixed targets.}
+For primitive $c$, Theorem~\ref{t:fixed} applies to each of the
+following families with values in $A$:
+\begin{enumerate}
+\item observed word laws, with arbitrary sensor;
+\item laws with $\gamma_k(G)$ identified with $A$;
+\item laws with the word subgroup $w(G)$ equal to $\gamma_k(G)$
+and identified with $A$.
+\end{enumerate}
+For the last two families take a direct product with the group in
+Proposition~\ref{p:matrix}, add its sensor to the existing identification
+and divide out the central kernel of the sum. The last layer in
+the quotient is still $A$, since the first factor already maps onto
+$A$. If the original word values generated that layer they still
+do: set all inputs in the new factor to the identity.
+The arbitrary-sensor case does not require the quotient.
+
+For nonemptiness of the smallest family, take a free input with
+$k$ distinguished coordinate vectors. Choose the values of $T$
+on their $k!$ ordered permutations so the sum with coefficients
+$c_\sigma$ is a given $a\in A$, using B\'ezout. Take direct sums
+of these forms for a generating set of $A$ and apply
+Proposition~\ref{p:matrix} and the central quotient. These arguments
+also work over $p$-groups for a $p$-primary target. In general the
+first two families for a nonzero symbol of content $g$ have the
+formula of Theorem~\ref{t:fixed} with $gA$ in place of $A$: the word
+takes values in $g\gamma_k(G)$ as justified below, and the same
+absorption argument now uses \eqref{e:content}. The second family
+is always nonempty by using the preceding construction for an
+ordinary nested commutator to prescribe $\gamma_k(G)$. The third
+family is empty if $gA\ne A$.
+
+One may instead fix \emph{only} $w(G)=A$, leaving $\gamma_k(G)$
+unrestricted. For every nonzero symbol the full theorem holds with
+$A$ itself. Choose a finite abelian $E$ with $gE\simeq A$, by replacing
+each cyclic order $a$ by $ga$. Every law in $\gen_{c'}(A)$ then
+comes from $\gen_c(E)$. Realize it and quotient by the sensor kernel:
+the word subgroup embeds into $gE$, though the last layer can be
+larger. As before, some such laws generate all of $A$. To add another
+one, use the direct product and divide out the kernel of addition
+on the two \emph{word subgroups}; this is still central. Thus the
+family absorbs $\gen_{c'}(A)$. For $p$-groups use only the $p$-part
+of $g$ in enlarging each cyclic order.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+The upper bound, rationality and decreasing well-order follow from
+Section~\ref{s:inputs} applied to $G_{\rm ab}^k\to\gamma_k(G)$.
+For the lower bound fix a prime $p$, put $v=v_p(g)$, and take
+\[
+ A=(\Z/p^{v+1})^r,\qquad gA\simeq\F_p^r.
+\]
+By \eqref{e:content} and Theorem~\ref{t:fixed}, $p^{-r}$ survives
+to $\alpha_k\cdot r$ for $M_m$ on $\gen_c(A)$. Here one may use
+only free inputs over $\Z/p^{v+1}$, by the free-input observation
+and coefficient lifting. By Proposition~\ref{p:matrix} and
+\eqref{e:quot} the actual probabilities involved are those of finite
+$p$-groups. If $v=0$ and $p>k$, $(1+D)^p=1+D^p=1$ in this
+construction. Letting $r$ grow gives zero at
+$\alpha_k\cdot\omega=\omega^{k-1}$.
+
+For the order type, the compact decreasing well-order of the
+closure is an ordinal interval $[0,\delta]$ with zero last. At
+each nonzero derivative $\xi$ the surviving indices are the nonzero
+multiples of $\omega^\xi$ (by induction and Cantor normal form).
+Only the last index survives at $\omega^{k-1}$, so
+$\delta=\omega^{\omega^{k-1}}$. The actual set misses zero and
+contains every isolated point, hence every successor index below
+$\delta$. These alone have order type $\delta$.
+\end{proof}
+
+\begin{prop}\label{p:converse}
+The arbitrary-sensor laws in fact coincide with $\gen_c(A)$.
+For every such group $w(G)\le g\gamma_k(G)$ in additive notation
+if $c$ has content $g$, and zero symbol gives the trivial word.
+\end{prop}
+\begin{proof}
+This supplementary identification uses the integral free Lie
+ring, unlike the proof of the rank. Map a free group on $r$ generators
+onto $G$. By the Magnus--Witt description
+(see e.g.\ \cite[\S3.2]{MS}), the weight-$k$ lower central factor
+of the free group is the degree-$k$ free Lie lattice inside
+$(\Z^r)^{\otimes k}$, with bracket the associative commutator.
+It is a direct summand as an abelian group: take an ordered
+homogeneous integral basis of the free Lie ring. The PBW basis
+of its enveloping algebra, the tensor algebra, includes those
+basis elements as the products of length one \cite{R}.
+
+Map this lattice into $\gamma_k(G)$ and then through the sensor.
+Extend to the whole tensor power by a complementary summand.
+The resulting $k$-linear map descends modulo any $N$ annihilating
+$A$ and $G_{\rm ab}$. Uniform input on $(\Z/N)^r$ maps uniformly
+onto $G_{\rm ab}$, and evaluation of the symbol gives precisely
+the observed word. This proves the converse. Taking the identity
+sensor proves the assertions about divisibility and zero symbol.
+\end{proof}
+
+\section{Exact values and higher isoclinism}\label{s:rigid}
+
+For a fixed word let $w^*(G)$ consist of the elements which can
+be inserted into \emph{any} position without affecting the value:
+multiplying an input by such an element never changes the output.
+Here it is the preimage in $G$ of the intersection of the $k$
+radicals on $G_{\rm ab}$. In particular it is normal. The reduced
+word map is
+\[
+ T:U^k\longrightarrow V,\qquad U=G/w^*(G),\quad V=w(G).
+\]
+Two maps are identified using a single isomorphism of their common
+inputs and an isomorphism of their outputs, intertwining the maps.
+
+\begin{thm}\label{t:rigid}
+Fix $k,w$ and a rational $0<a<1$. Among finite groups of class
+at most $k$ with $p_{w,m}(G)=a$, even allowing $m$ to vary, only
+finitely many pairs of a positive integer $m$ and a reduced word
+map occur. They can all be listed effectively. For the nested
+commutator and $m=1$ this lists exactly the $(k-1)$-isoclinism
+classes at degree $a$ in the stated class range.
+\end{thm}
+
+\begin{proof}
+Group the $m$ independent inputs by position and apply the exact
+zero-probability bound of \cite{RI} to the sum of $m$ copies of
+$T$. The generated output is $V$. Each radical is the product
+of the corresponding radicals: to test one copy put the other
+arguments of every unwanted copy equal to zero, possible since
+$k\ge2$. If $B$ bounds the generated output order and each single
+radical index, we get
+\[
+ |V|\le B,\qquad |U|^m\le B^k.
+\]
+The second inequality follows by embedding the common quotient
+in the product of the slot quotients. Since $a<1$, $|U|\ge2$.
+The bound is effective by the quantitative version in \cite{RI}
+using \cite[Theorem 1.10]{J}. For fixed $m$ the exceptional value
+$a=1$ just gives the trivial reduction.
+
+Enumerate finite abelian groups $U,V$ and multilinear maps
+$T:U^k\to V$ in these bounds. Check generation of $V$, triviality
+of the common radical, the prescribed probability for the sum of
+$m$ copies, and identify isomorphic triples by finite search.
+An additional realizability test is needed: not every tensor is
+a group word. Take generators $u_1,\ldots,u_r$ of $U$. In the
+free abelian lattice $L=(\Z^r)^{\otimes k}$ form, for all ordered
+tuples $i=(i_1,\ldots,i_k)$, the pairs
+\[
+  v_i=P_c(e_{i_1},\ldots,e_{i_k})\in L,\qquad
+  t_i=T(u_{i_1},\ldots,u_{i_k})\in V,
+\]
+using concatenation in the tensor algebra. Require
+\begin{equation}\label{e:test}
+  \sum_i b_i v_i=0\ \Longrightarrow\ \sum_i b_i t_i=0
+  \quad\text{for every } (b_i)_i\in\Z^{r^k}.
+\end{equation}
+This is a finite Smith normal form test. Necessity follows by
+lifting the $u_i$ to any realizing group and mapping the free Lie
+lattice to the last layer as in Proposition~\ref{p:converse}. The
+lifts need not generate the whole group.
+
+Conversely, \eqref{e:test} defines a homomorphism from
+$\langle v_i\rangle$ to $V$. It extends to $L$ after embedding
+$V$ into a larger \emph{finite} abelian group $E$. Indeed, in a
+Smith basis the nonzero generators are $d_j b'_j$, where the
+$b'_j$ are distinct basis elements. Take a common multiple $D$ of the
+$d_j$ and embed each cyclic factor of order $s$ in the group of
+order $Ds$ by multiplication by $D$. Then every desired image
+has a $d_j$-th root, assigned to $b'_j$. This enlargement avoids
+an illicit extension into $V$ itself.
+
+Take $N$ annihilating both $U$ and $E$. The extended map gives a
+multilinear form on $((\Z/N)^r)^k$ into $E$. By construction its
+permutation sum equals $T$ pulled back along $e_i\mapsto u_i$:
+they agree on every basis tuple, including repeated indices.
+Apply Proposition~\ref{p:matrix} and divide by the sensor kernel.
+The labels still map onto $U$ because the kernel lies in the top
+diagonal and $k\ge2$. The actual word subgroup now identifies with
+$V$, and the resulting common input quotient is exactly $U$ by
+the radical test. This proves sufficiency and terminates the
+algorithm. No efficiency assertion is intended.
+
+Finally, for the left-nested word the marginal subgroup is
+$Z_{k-1}(G)$, the $(k-1)$-st term of the upper central series.
+Testing the first position gives one inclusion. For the converse
+use $[\gamma_i,Z_j]\le Z_{j-i}$ for $1\le i\le j$ with $Z_0=1$:
+this follows by induction on $i$ from the three-subgroup lemma,
+using $[G,Z_j]\le Z_{j-1}$ and $[\gamma_{i-1},Z_j]\le Z_{j-i+1}$.
+Inserting $Z_{k-1}$ after $i$ positions thus leaves an element
+of $Z_{k-1-i}$ and the remaining brackets kill it. This is
+precisely the reduction defining $(k-1)$-isoclinism \cite{MSC}.
+\end{proof}
+
+\paragraph{Scope of the checks.}
+The Lean library \texttt{WordSpectrum} proves the simultaneous
+tensor lower bound, the single-template rank, the permutation
+and absorbing-family stabilizer formulas and the moment transfer.
+It proves the actual group rank, rationality and well-order
+in Theorem~\ref{t:main} for every signed product of permuted
+right-nested brackets with nonzero symbol. This includes the
+matrix group, its class bound, top-corner evaluation, descent to
+abelianization and the central quotient, with arbitrary $m\ge1$.
+It also treats the fixed-target arbitrary-sensor formula for
+primitive symbols and the common-radical index bound for tensors.
+The extension by Jacobi to other bracketings, order types,
+$p$-group and free-input refinements, exact subgroup prescriptions,
+Proposition~\ref{p:converse} and the classification algorithm
+are manuscript arguments. Only the effective bound needs the
+numerical inverse theorem of \cite{J}.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{9}
+\bibitem{B} AxelHu, with Dot, \emph{The bias spectrum of multilinear maps
+of finite abelian groups}, 2026,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/bias-spectrum}{paper and Lean sources}.
+\bibitem{I} AxelHu, with Dot, \emph{Primitive coordinates and the
+partition-rank inverse theorem}, 2026,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/primitive-inverse}{paper and Lean sources}.
+\bibitem{RI} AxelHu, with Dot, \emph{Rigidity at a fixed multilinear bias}, 2026,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/bias-rigidity}{paper and Lean sources}.
+\bibitem{E} S. Eberhard, \emph{Biased multilinear maps of abelian groups},
+\href{https://arxiv.org/abs/2108.01580}{arXiv:2108.01580} (2021).
+\bibitem{ES} S. Eberhard and P. Shumyatsky,
+\emph{Probabilistically nilpotent groups of class two},
+\href{https://arxiv.org/abs/2108.02021}{arXiv:2108.02021} (2021).
+\bibitem{MS} N. Enomoto and T. Satoh,
+\emph{New series in the Johnson cokernels of the mapping class groups of surfaces},
+\href{https://msp.org/agt/2014/14-2/agt-v14-n2-p01-s.pdf}{Algebr. Geom. Topol. 14 (2014), \S3.2}.
+\bibitem{J} O. Janzer, \emph{Low analytic rank implies low partition rank for tensors},
+\href{https://arxiv.org/abs/1809.10931}{arXiv:1809.10931} (2018).
+\bibitem{MSC} M. R. R. Moghaddam, A. R. Salemkar and K. Chiti,
+\emph{$n$-Isoclinism classes and $n$-nilpotency degree of finite groups},
+\href{https://doi.org/10.1142/S1005386705000246}{Algebra Colloq. 12 (2005), 255--261}.
+\bibitem{R} C. Reutenauer,
+\emph{Free Lie algebras}, London Math. Soc. Monographs, New Series 7,
+Oxford University Press, 1993.
+\end{thebibliography}
+\endgroup
+\end{document}
