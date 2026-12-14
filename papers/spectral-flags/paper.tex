@@ -1,0 +1,613 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Prescribing character flags in finite groups},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cyc}[1]{C_{#1}}
+\title{\vspace{-10mm}Prescribing character flags in finite groups\\[3pt]
+\large The exact loss of forgetting the central columns}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\newcommand{\hC}{\widehat C}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix a finite abelian $p$-group $C$. We realize any complete subgroup
+flag of $C$ as a hierarchy of central character detection costs in
+class-two groups. Changing the flag preserves the entire degree
+multiset, even the group algebra over $\Z[1/p]$ with inversion and
+augmentation. The construction uses a second difference of averaged
+cyclic orders and an embedding with prescribed heights.
+For groups with bounded derived subgroup and $G'\cap Z(G)\cong C$, we
+compute the largest possible ratio of subset triple product capacities
+for identical degree multisets, up to constant factors. Its logarithmic
+exponent is a rational number computed from the type partition of $C$
+and its conjugate. It vanishes exactly for cyclic or elementary abelian
+$C$. We obtain a closed formula in exponent $p^2$; three distinct
+scales can beat every one-cut construction.
+\end{abstract}
+
+\section{The loss of forgetting the central columns}
+
+For a finite group $G$ put $\rho(G)=\max |X||Y||Z|/|G|$, taking
+nonempty subsets $X,Y,Z\subseteq G$ with the triple product property:
+\[
+ xx'^{-1}yy'^{-1}zz'^{-1}=1
+ \quad\Longrightarrow\quad x=x',\ y=y',\ z=z'
+ \qquad(x,x'\in X,\ y,y'\in Y,\ z,z'\in Z).
+\]
+This parameter comes from the group approach to matrix multiplication
+\cite{CU,N}. We do not restrict to subgroups or take powers.
+The algebraic cost there is controlled by character degrees. How much
+information on the subset parameter is lost by retaining only those
+degrees, not the whole character table?
+
+Fix a prime $p$ and a finite abelian $p$-group $C$ of order $p^n$.
+Write $C(G)=G'\cap Z(G)$. For $B\ge |C|$ let $F_{C,B}(X)$ be the largest
+$\rho(G)/\rho(H)$ for groups of order at most $X$ with
+\begin{itemize}
+\item $|G'|,|H'|\le B$ and $C(G)\cong C(H)\cong C$;
+\item identical multisets of ordinary irreducible complex degrees.
+\end{itemize}
+The orders of $G,H$ are then the same, so the unnormalized capacities
+have the same ratio.
+
+\begin{thm}\label{th:main}
+There is an explicitly computable rational number $\sigma(C)\ge0$ such that
+\[
+ F_{C,B}(X)\asymp_{C,B}(\log X)^{\sigma(C)}
+ \qquad(X\longrightarrow\infty).
+\]
+The lower bound holds already for $p$-groups of class at most two
+with isomorphic abelianizations and isomorphic group algebras over
+$\Z[1/p]$, preserving augmentation and the involution induced by inversion.
+The following are equivalent:
+\begin{enumerate}
+\item $\sigma(C)=0$;
+\item $C$ is cyclic or elementary abelian;
+\item the ratios remain bounded even if one tests only the indicated
+lower-bound class and requires in addition isomorphic centres and
+isomorphic central quotients.
+\end{enumerate}
+\end{thm}
+
+For the last equivalence we need only unboundedness, not the optimal
+exponent, under the two extra isomorphisms. No isomorphism here is
+required to preserve the group basis or comultiplication.
+These statements concern single-triple witnesses in a specified basis,
+not a separation of matrix multiplication exponents.
+
+\begin{thm}\label{th:exp}
+If $C\cong\cyc{p^2}^{\,d}\times\cyc p^{\,s}$, put
+$m=\lfloor(d+s)/2\rfloor$. Then
+\[
+ \sigma(C)=(p-1)^2\sum_{j\ge0}p^{-j}
+ \big(\min(d,(j+1)m)-\min(d,jm)\big).
+\]
+In particular $\sigma(\cyc{p^2}^{\,3})=(p-1)^2(1+1/p+1/p^2)$.
+\end{thm}
+
+The reduction has two parts. First we prescribe and hide the flag:
+fast growth on any chosen chain of subgroups can be realized with
+identical degree data. This is independent of triple products.
+Then we optimize over flags. An elementary schedule using only integer
+partitions, given in Section~\ref{s:schedule}, eliminates the flags
+altogether. Our argument uses two earlier results \cite{CP,PD}; we state
+the needed inputs explicitly. In particular the unbounded-gap example
+of \cite{CP} for one type of $C$ is not the input for the lower bound.
+
+\section{The flag objective}\label{s:objective}
+Write $C$ additively. For a price function $w$ on $C\setminus\{0\}$ let
+\[
+ L_C(w)=\max_{S}\sum_{c\in S} w(c)
+\]
+over zero-sum-free sequences $S$ in $C$, with repetitions: no nonempty
+subsequence sums to zero. These have length less than $|C|$ by partial
+sums. Write $\log$ for base two, except for explicit subscripts.
+For $1\ne c\in C(G)$ let $\Delta_G(c)$ be the least degree of an
+irreducible representation nontrivial on $c$.
+The character-profile theorem \cite[Theorem 1]{CP} gives, uniformly
+for the groups in Theorem~\ref{th:main},
+\begin{equation}\label{e:cp}
+ \log\rho(G)=L_C\big(\log(1+\log\Delta_G)\big)+O_B(1).
+\end{equation}
+We identify $C(G)$ with $C$ when using this formula.
+A complete flag $V$ has $0=V_0<V_1<\cdots<V_n=C$ with $|V_i|=p^i$.
+For $w_1\ge\cdots\ge w_n\ge0$, let $L_V(w)$ denote $L_C$ with price
+$w_i$ on $V_i\setminus V_{i-1}$. Define
+\begin{equation}\label{e:gap}
+ \sigma(C)=\max_{V,W,\ 1\ge w_1\ge\cdots\ge w_n\ge0}
+          (L_V(w)-L_W(w)).
+\end{equation}
+The objectives are continuous maxima of finite sets of linear forms.
+If $n=0$ the result follows at once, with $\sigma(C)=0$.
+Assume $n>0$ henceforth.
+
+\begin{lem}\label{l:quant}
+There is a single decreasing list $w$ computed from $p,n$ and
+the irreducible degree multiset of $G$ such that for some complete flag
+$V$ we have $\log\rho(G)=L_V(w)+O_B(1)$.
+One can take $w_1\le\log(1+\log|G|)$.
+\end{lem}
+\begin{proof}
+For $\chi\in\hC$ let $D(\chi)$ be the least irreducible degree with
+central character $\chi$ on $C$. All degrees over $\chi$ lie between
+$D(\chi)$ and $B!D(\chi)$: as in \cite{CP}, restrict to $N=C_G(G')$
+of index at most $B!$. Its commutators belong to $C$, and all
+irreducibles of $N$ over $\chi$ have the same degree, the square root
+of the index of the radical of the scalar commutator pairing.
+Restriction and induction give the asserted factor. Each $\chi$
+has Plancherel mass $1/p^n$, by inducing it from $C$.
+
+For $1\le i\le n$ let $s_i$ be the least $t$ for which the characters
+with $\log D(\chi)\le t$ generate a subgroup of $\hC$ of order at
+least $p^i$. Refine this filtration to a complete flag $A$ and put
+$V_j=A_{n-j}^\perp$. The least log-degree detecting a label in
+$V_j\setminus V_{j-1}$ is exactly $s_{n-j+1}$: all earlier levels kill it,
+and if the generated subgroup detects it, a generator does.
+
+Let $P_i$ be the first degree at which the cumulative Plancherel mass
+strictly exceeds $p^{i-1}/p^n$. Then
+\[
+ s_i\le\log P_i\le n s_i+\log(B!).
+\]
+Indeed before the lower threshold at most $p^{i-1}$ characters can
+contribute. At $s_i$ choose at most $n$ generators among those present.
+Every power of a scalar character has radical containing the old one
+and the radical of a product contains the intersection. Thus all
+characters they generate have all their degrees at most
+$B!2^{n s_i}$ by the same restriction argument.
+Take $w_j=\log(1+\log P_{n-j+1})$ in \eqref{e:cp}; each price changes
+by $O_B(1)$.
+\end{proof}
+Homogeneity in \eqref{e:gap} gives the upper bound of
+Theorem~\ref{th:main}.
+
+\section{Realizing any flag by quadratic blocks}
+
+Use base $p$ for logs of orders and degrees here and in the next two
+sections. For $\chi\in\hC$ put
+\[
+ g_v(\chi)=\log_p\ord(\chi(v)),\qquad
+ h_U(\chi)=\ind_{\chi|_U\ne1}\quad(U\le C).
+\]
+
+\begin{lem}[Second difference]\label{l:avg}
+For every subgroup $U$,
+\[
+ \sum_{v\in U} \big(p g_v-(p+1)g_{pv}+g_{p^2v}\big)
+       =(p-1)|U|h_U.
+\]
+\end{lem}
+\begin{proof}
+The summand is $p\ind_{\chi(v)\ne1}-\ind_{\chi(pv)\ne1}$.
+For nontrivial restriction the cyclic image contains exactly $p$
+elements killed by $p$, all with equal fibre size. The two missing
+counts cancel. A trivial restriction contributes zero.
+\end{proof}
+
+\begin{lem}[Positive realization]\label{l:block}
+Take any complete flag $V$ and positive integers $a_i$,
+$1\le i\le n$, with $a_{i-1}\ge(p+1)|C|a_i$ for $2\le i\le n$.
+There are positive integers $b_v$ for all $v\ne0$ such that simultaneously
+for every $\chi$
+\begin{equation}\label{e:real}
+ \sum_{v\ne0} b_v g_v(\chi)
+    =\sum_{i=1}^n (p-1)p^i a_i h_{V_i}(\chi).
+\end{equation}
+One can take $\sum b_v=O_C(a_1)$.
+\end{lem}
+\begin{proof}
+Expand the right side with Lemma~\ref{l:avg}. Negative coefficients
+at stage $i$ occur only on $pV_i\subseteq V_{i-1}$, with total
+magnitude at most $(p+1)|C|a_i$. The previous stage supplies
+$p a_{i-1}$ at each such point and thus leaves a surplus; the last
+stage supplies a positive term on all of $C$. No compensation is
+needed at $0$, since $g_0=0$. Sum absolute coefficients for the bound.
+\end{proof}
+
+For each $v\ne0$ take $b_v$ copies of the cyclic axis
+$\cyc{\ord(v)}$ with pairing $(x,y)\mapsto xyv$. Let $U_V$ be the
+product of these axes and $\beta_V:U_V\times U_V\to C$ the orthogonal
+sum of the pairings. The common left and right radicals are zero
+and the values generate $C$. For an embedding $f_V:C\to Z$
+into a finite abelian $p$-group set
+\[
+ E_V=U_V\times U_V\times Z,\quad
+ (x,y,z)(x',y',z')=(x+x',y+y',z+z'+f_V\beta_V(x,y')).
+\]
+These groups have centre $Z$ and derived group $f_V(C)$.
+For a character $\psi$ of $Z$, put $\chi=\psi f_V$. The irreducible
+degree over $\psi$ has base-$p$ logarithm exactly \eqref{e:real}:
+the image size of $x\mapsto(y\mapsto\chi\beta_V(x,y))$ is the
+product of the cyclic orders on the left. We give the representation
+argument below.
+
+For $\chi$ trivial on $V_{j-1}$ and nontrivial on $V_j$ the degree
+is therefore $p^{R_j}$, where
+\[
+ R_j=\sum_{i=j}^n(p-1)p^i a_i .
+\]
+The trivial $\chi$ gives degree one. These lists and their counts on
+$\hC$ are independent of $V$. Moreover
+\begin{equation}\label{e:detect}
+ \log_p\Delta_{E_V}(f_V(c))=R_j
+ \qquad(c\in V_j\setminus V_{j-1}).
+\end{equation}
+Indeed no character trivial on $V_j$ can detect $c$, and there is a
+character of $C/V_{j-1}$ detecting its nonzero image. Every character
+of $C$ extends along $f_V$ by finite abelian duality.
+
+\section{Prescribing heights in a common ambient group}
+
+We need more than the list of degrees to match algebras away from
+$p$. The next construction makes the order of each extending central
+character visible in the same flag.
+
+\begin{lem}\label{l:height}
+There is a fixed abelian $p$-group $Z$ and embeddings $f_V$ for
+every complete flag $V$ such that for every integer $\ell\ge0$,
+\begin{equation}\label{e:cut}
+ f_V^{-1}(p^\ell Z)=V_{\min(n,(2n-\ell)_+)},
+ \qquad x_+=\max(x,0).
+\end{equation}
+\end{lem}
+\begin{proof}
+Use one copy of the cyclic roots $\mu_{p^{2n-i}}$ for each
+$0\le i\le n$ and each $\chi\in\hC$. In that coordinate use $\chi(c)$
+if $\chi$ is trivial on $V_i$, and $1$ otherwise. This defines $f_V$
+into their product, in multiplicative coordinates. The $i=0$
+coordinates separate points. By cyclic divisibility and duality,
+$f_V(c)$ belongs to $p^\ell Z$ if and only if
+\[
+ p^{(2n-i-\ell)_+}c\in V_i\qquad(0\le i\le n).
+\]
+For $k=\min(n,(2n-\ell)_+)$, the condition $c\in V_k$ implies all of
+these by $pV_i\subseteq V_{i-1}$. Conversely take $i=k$ when $k<n$;
+when $k=n$ there is nothing to prove.
+\end{proof}
+
+The number of characters $\psi$ of $Z$ of order dividing $p^\ell$
+which are trivial on $f_V(V_i)$ is
+\[
+ [Z:p^\ell Z+f_V(V_i)] = |Z/p^\ell Z|\,p^{\min(i,k)-i}.
+\]
+Thus the entire joint histogram of degree and central order on
+$\widehat Z$ is independent of $V$, by differencing in $i$ and $\ell$.
+Here degree means the common irreducible degree above $\psi$.
+At $i=n$ the counts also show that $Z/f_V(C)$ has type independent
+of $V$, by the elementary-divisor theorem. At $\ell=n$ we see that
+every nonlinear case has central order at least $p^{n+1}$.
+
+\section{A common algebra for all flags}\label{s:algebra}
+
+\begin{prop}\label{p:flags}
+For a nonincreasing $w\in[0,1]^n$ with $w_1=1$, any two complete
+flags $V,W$ admit class-two $p$-groups $P_M,Q_M$ with derived
+group $C$, isomorphic abelianizations, and isomorphic augmented
+$\Z[1/p]$-algebras with inversion, for integers $M\ge2$. Their orders
+are $p^{\Theta_C(M)}$ and
+\[
+ \log\rho(P_M)=L_V(w)\log M+O_C(1),\qquad
+ \log\rho(Q_M)=L_W(w)\log M+O_C(1).
+\]
+\end{prop}
+\begin{proof}
+Take $a_i=((p+1)|C|)^{n-i}\lfloor M^{w_i}\rfloor$.
+The hypotheses of Lemma~\ref{l:block} hold and $R_i\asymp_C M^{w_i}$.
+Use the embeddings of Lemma~\ref{l:height} and put
+\[
+ P_M=E_V\times U_W^2,\qquad Q_M=E_W\times U_V^2,
+\]
+where the extra axes are abelian factors. The abelianization in
+either case is $U_V^2\times U_W^2$ times the common type of $Z/f(C)$.
+The order estimate follows from Lemma~\ref{l:block} and $R_1$.
+The extra factors do not change detecting degrees, so
+\eqref{e:detect} and \eqref{e:cp} give both estimates.
+
+For clarity we detail the group algebra argument, adapting
+\cite[Section 8]{CP}. In $E_V$ for a fixed $\psi$ take
+\[
+ Y=\{y:\psi f_V\beta_V(U_V,y)=1\},\qquad d=[U_V:Y]=p^{\sum b_v g_v(\psi f_V)} .
+\]
+On $D=U_V\times Y\times Z$, use all the linear characters
+$(x,y,z)\mapsto\xi(x)\eta(y)\psi(z)$ where $\xi,\eta$ range over
+the duals of $U_V,Y$. The formula is multiplicative by the definition
+of $Y$. The normal subgroup $D$ is the inertia group, since a
+$y$-translation outside $Y$ changes $\xi$. Thus induction gives
+irreducibles of degree $d$ (by restriction and reciprocity),
+one per orbit of size $d$. There are $|U_V|^2/d^2$ of them, exhausting
+the Plancherel mass over $\psi$. The extra abelian factor makes the
+count $|U_V|^2|U_W|^2/d^2$; the same formula applies on the other side.
+
+For a nonlinear irreducible with $\psi$ of order $p^\ell$, the axis
+exponents divide $p^n$, so the induced monomial matrices have entries
+in $R_\ell=\Z[1/p,\zeta_{p^\ell}]$ and are unitary. Their traces generate
+the full cyclotomic field over $\Q$, by the scalar values on $Z$.
+Linear characters have the same assertion using their own orders.
+The counts of each degree and each corresponding $\ell$ match on the
+two sides, by the joint histogram above and the abelianizations.
+This also works at $p=2$, since the models are defined over the stated
+rings rather than just having traces there.
+
+Over $R=\Z[1/p]$ the representation map, using one model per
+Galois orbit, gives for either group $K$
+\[
+ R[K]\ \cong\ \prod_{[\pi]}\operatorname{Mat}_{d_\pi}(R_{\ell_\pi}).
+\]
+Indeed the orbit size is $\varphi(p^{\ell_\pi})$. Extend any tuple to
+all complex models by Galois conjugation. The coefficient of $g$ under
+complex Fourier inversion is
+$|K|^{-1}\sum_\pi d_\pi\operatorname{tr}(\pi(g^{-1})M_\pi)$,
+summed over all models. The numerator is Galois-invariant and
+integral away from $p$, and $|K|$ is a unit. This proves surjectivity
+over $R$; injectivity follows from the complex formula. Inversion
+is conjugate transpose. Matching factors and pairing the trivial
+representations proves the assertion.
+\end{proof}
+
+Homogeneity allows $w_1=1$ in \eqref{e:gap}. Take $M$ a sufficiently
+small fixed multiple of $\log X$, rounded down. This proves the
+matching lower bound of Theorem~\ref{th:main}. We next give an exact
+finite computation and the vanishing criterion.
+
+\section{An integer formula with no flags}\label{s:schedule}
+
+Write $C=\prod_i\cyc{p^{\alpha_i}}$, where
+$\alpha_1=a\ge\alpha_2\ge\cdots>0$, $\sum\alpha_i=n$.
+Let $\alpha'_j=\#\{i:\alpha_i\ge j\}$ be the conjugate partition.
+Write $x\preceq\alpha$ if the sum of any $r$ entries of the
+nonnegative list $x$ is at most $\sum_{i=1}^r\alpha_i$, padding
+with zeros. Equality of totals is not required.
+Set $K=(n-1)(a-1)$.
+
+\begin{thm}[Two schedules]\label{t:two}
+Take the following finite data:
+\begin{enumerate}
+\item Blocks of positive integer lengths $h_u$, with dates
+$0\le t_u\le K$, and $h\preceq\alpha$.
+\item Nonnegative integer supplies $b_j$, $1-a\le j\le K$,
+with $b\preceq\alpha'$.
+\item The totals agree and all demands can be met:
+\[
+ \sum_u h_u=\sum_j b_j,\qquad
+ \sum_{t_u\le j}h_u\le\sum_{i\le j}b_i\quad(0\le j\le K).
+\]
+\end{enumerate}
+Then $\sigma(C)$ is the maximum of
+\begin{equation}\label{e:obj}
+ \sum_u(p^{h_u}-1)p^{-t_u}-(p-1)\sum_j b_j p^{-j}.
+\end{equation}
+The empty schedule is allowed.
+\end{thm}
+
+\subsection*{Why a finite grid suffices}
+We recall the exact price rule from \cite{PD}. For each positively priced
+element $c$ offer the slots $p^r c$, $0\le r<a$, worth $p^r w(c)$.
+In decreasing order retain a slot if its value as a group element
+is not yet in the subgroup generated. Ties may be ordered by a fixed
+ordering of the labels. Each retained slot increases the subgroup by
+a factor $p$; the retained slots of a label are an initial segment of
+length $h_c$. The maximum price is $(p-1)$ times the sum of retained
+slot prices, equivalently $\sum_c(p^{h_c}-1)w(c)$.
+Labels of zero price can be discarded since deletion preserves
+zero-sum-freeness.
+
+Consequently every $L_V$ is linear on each closed cell in the ordered
+price simplex cut by the equalities $p^r w_i=p^s w_j$ for
+$0\le r,s<a$: use the rule in the interior, then continuity. The
+difference for any two flags is maximal at a cell vertex. Every
+positive coordinate at such a vertex is linked to $1$ by tight
+ratio constraints. Otherwise one could scale its connected component
+slightly up or down. A simple path has at most $n-1$ edges between
+coordinates. Thus the positive prices can be taken in
+$\{p^{-j}:0\le j\le K\}$.
+
+\subsection*{Two types of filtration}
+Put $\ell(H)=\log_p|H|$. We record elementary facts about $\alpha$.
+
+\begin{lem}\label{l:fil}
+\begin{enumerate}
+\item If $h\preceq\alpha$, there is a subgroup chain starting at zero
+in $C$ with successive quotients cyclic of orders $p^{h_u}$, in
+the given order.
+\item A chain $0=B_{-a}\le B_{1-a}\le\cdots\le B_K\le C$ with
+$pB_j\subseteq B_{j-1}$ and
+$\ell(B_j)-\ell(B_{j-1})=b_j$ exists precisely for $b\preceq\alpha'$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For the first assertion take the last length $h$. Remove one box
+from each of the $h$ tallest columns of $\alpha$, breaking equal
+heights from the right. The new partition $\gamma$ satisfies
+$\alpha_i\ge\gamma_i\ge\alpha_{i+1}$. Its first $r$ rows have lost
+$\max(0,h-\alpha_{r+1})$ boxes, so the remaining lengths satisfy
+the requisite bounds by applying the old inequalities for $r$ and
+$r+1$. With generators $x_i$ on the cyclic factors and the next
+generator past the end taken as zero, the elements
+\[
+ y_i=p^{\alpha_i-\gamma_i}x_i+x_{i+1}
+\]
+have orders $p^{\gamma_i}$ and are independent, by reading a relation
+from the first coordinate onward. The quotient is generated by
+$x_1$ and has order $p^h$. Induct inside the subgroup they generate.
+
+For necessity in the second assertion select any $r$ steps.
+Starting with $B_K$, move down the chain with a current subgroup
+$H\le B_j$. At a skipped step replace $H$ by $H\cap B_{j-1}$,
+losing at most $b_j$ in length. At a selected step replace it by
+$pH\le B_{j-1}$. If $t$ steps have already been selected then
+$H\le p^t C$, so the loss $\ell(H[p])$ is at most $\alpha'_{t+1}$.
+Since the total loss is $\sum b_j$, the selected $b_j$ sum to at
+most $\sum_{i=1}^r\alpha'_i$.
+
+Conversely put $b_j$ marks in distinct rows of a diagram with row
+capacities $\alpha_i$, successively for each $j$. Always choose
+the largest remaining capacities. This works by the same removal
+argument applied to the conjugate diagram: reducing the $b_j$ longest
+rows by one preserves the remaining inequalities. In each row of
+length $\alpha_i$ introduce the subgroup of order $p$, then the
+subgroup of order $p^2$, and so on at its marked dates. Products
+of these subgroups give the required chain.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:two}]
+Use grid prices. For the higher-scoring flag $V$ use the retained
+lengths $h_c>0$ of the price rule as blocks, with the dates of their
+labels. For any $r$ labels their slots give at most the length of
+the subgroup $H$ these labels generate: a globally retained slot is
+still retained after deleting other labels. For every $s\ge0$,
+\[
+ \ell(H)=\ell(H/p^sH)+\ell(p^sH)\le rs+\sum_i(\alpha_i-s)_+ .
+\]
+Take $s=\alpha_r$ (or zero past the last row). This gives
+$h\preceq\alpha$. Let $k_j$ be the number of flag layers priced at
+least $p^{-j}$, zero for $j<0$ and constant beyond $K$. Blocks dated
+through $j$ use only slots in $V_{k_j}$, so their lengths sum to at
+most $k_j$; the total is $k_K$.
+
+For the lower-scoring flag $W$ put
+\[
+ B_j=\sum_{r=0}^{a-1}p^r W_{k_{j+r}} .
+\]
+It is exactly the subgroup generated at the cut of slot price
+$p^{-j}$; $B_{-a}=0$, $B_K=W_{k_K}$ and $pB_j\subseteq B_{j-1}$.
+The length increments $b_j$ therefore give the second list by
+Lemma~\ref{l:fil}, meeting all demands since $\ell(B_j)\ge k_j$.
+The objective \eqref{e:obj} is exactly the difference.
+
+Conversely take any feasible lists and set $k_j=\sum_{t_u\le j}h_u$.
+Use $k_j-k_{j-1}$ successive layers at price $p^{-j}$ and price the
+remaining $n-k_K$ layers at zero. In order of dates, build the cyclic
+chain of Lemma~\ref{l:fil} and refine it to a complete flag $V$,
+extending to $C$ as necessary. Take $p^{h_u}-1$ copies of a lift of
+each cyclic generator. This is zero-sum-free by considering the last
+quotient used in a putative zero sum; each lift has the stated price.
+
+For the other side take a complete flag $W$ refining the chain
+$B_j$ of the lemma. Since $k_j\le\ell(B_j)$, $W_{k_j}\le B_j$.
+Thus all its price-cut subgroups lie in the displayed $B_j$ of the
+schedule: multiplication by $p$ moves down at least one step.
+The true cumulative slot lengths never exceed those supplied and
+the totals agree, so summation by parts bounds the actual price
+by $(p-1)\sum b_j p^{-j}$. This proves the reverse inequality.
+\end{proof}
+
+\section{Vanishing and a closed formula}\label{s:square}
+
+For cyclic or elementary abelian $C$, all complete flags are equivalent
+under automorphisms, so \eqref{e:gap} vanishes. Otherwise choose a
+subgroup $T=\langle u\rangle\oplus\langle v\rangle$ of type $(2,1)$.
+Take $V_1=\langle v\rangle$, $W_1=\langle pu\rangle$, and use the same
+higher flag on both sides, starting with
+$V_2=W_2=\langle pu,v\rangle$ and $V_3=W_3=T$.
+Price the first layer at $1$, the next two at $1/p$, and the rest at
+zero. At slot price at least $1$ the two subgroups generated are
+$\langle pu,v\rangle$ and $\langle pu\rangle$ respectively.
+At $1/p$ both become $T$. Hence
+\[
+ L_V(w)-L_W(w)=(p-1)(1-1/p)>0.
+\]
+In Lemma~\ref{l:block} only the stage on the first subgroup differs,
+and all its nonzero labels have order $p$. Hence the two cyclic
+axis products have the same type. This ensures both extra
+isomorphisms in Theorem~\ref{th:main}, since the centres are $Z$ times
+the two extra axes, and the central quotients are squares of the
+original axes. This proves the equivalences.
+
+\begin{proof}[Proof of Theorem~\ref{th:exp}]
+Assume $d>0$. Every block in Theorem~\ref{t:two} has length one or two;
+at most $d$ have length two, by summing the bound on the largest
+entries up to their count. At date $j\ge0$ let $q_j$ count the twos
+and let $k_j$ be the \emph{current} demand, not cumulative.
+Put $r=d+s$, $m=\lfloor r/2\rfloor$. Supplies satisfy $b_j\le r$.
+Let $e_0=b_{-1}$ and
+$e_{j+1}=e_j+b_j-k_j$. These surpluses are nonnegative and
+$e_{K+1}=0$. Since $2q_j\le k_j\le e_j+2m+1$, integrality gives
+$q_j-e_j\le\min(q_j,m)$. Telescoping, \eqref{e:obj} becomes
+\[
+ (p-1)^2\sum_{j=0}^K p^{-j}(q_j-e_j)
+ \ \le\ (p-1)^2\sum_{j=0}^K p^{-j}\min(q_j,m).
+\]
+The right side is maximized by filling the earliest dates up to
+$m$ each, subject to total at most $d$. This follows from the bound
+$\min(d,(j+1)m)$ on each prefix. It is attained: use only twos at
+the indicated counts and set $b_j=k_j=2q_j$ with $b_{-1}=0$.
+Each $b_j\le r$ and the total is at most $2d\le r+d$, exactly the
+required inequalities for $\alpha'=(r,d)$. If $m=0$ use the empty
+schedule. If $d=0$ the result follows from vanishing.
+\end{proof}
+
+For example take $C=(\Z/p^2)^3$. With only one positive price,
+normalized to one, the gap is at most $(p-1)^2$:
+the high schedule has just one demand date, so the same proof applies
+with $m=1$ and $q_j=0$ for $j>0$. One cyclic $p^2$ subgroup versus
+one elementary subgroup of order $p^2$ realizes that one-date bound.
+The full optimum instead needs three positive levels in the grid
+calculation. Concretely, with generators $u_1,u_2,u_3$ use the
+successive pairs of layers at prices $1,1/p,1/p^2$. On one side fill
+each cyclic factor in turn, introducing $pu_i$ then $u_i$. On the
+other introduce $pu_1,pu_2,pu_3,u_1,u_2,u_3$ in this order.
+In the latter flag $pW_{2i}\subseteq W_{2i-2}$, so the slot rule gives
+no gain over two elementary digits per date. In the former each pair
+contributes $p^2-1$ times its price. The gain is not captured by the
+single best cut.
+
+\section{Scope and verification}
+The worst-case growth concerns fixed $C$ and bounded $|G'|$.
+The realization uses a large fixed centre to control scalar orders;
+we do not assert optimal sizes for individual examples. The ring
+statement inverts $p$ and does not concern integral group rings
+over $\Z$ or the modular isomorphism problem.
+
+The Lean 4 target \texttt{SpectralFlags} includes:
+\begin{itemize}
+\item \texttt{average} and \texttt{realize}, proving the second
+difference and positive integral realization, with a redundant
+initial reserve parameter $a_0$ in the latter;
+\item \texttt{embedded}, \texttt{cut} and \texttt{flag\_spectrum},
+proving faithfulness, prescribed heights and equality of the summed
+cyclic log-order spectra at every central order cutoff, against
+arbitrary complex-valued tests;
+\item \texttt{optimal} and \texttt{attained}, proving the numerical
+scheduling bound of Theorem~\ref{th:exp} after clearing denominators,
+and equality on the front-loaded schedule.
+\end{itemize}
+The group algebra, asymptotic and partition arguments are paper
+proofs, not claims of Lean formalization. The standard-library script
+\texttt{tools/check\_flags.py} computes the rational exponent from
+the two schedules for small types. It independently checks every
+flag, every normalized grid price and the cyclic spectra for types
+$(2,1),(2,2),(3,1)$ at $p=2$ and $(2,1)$ at $p=3$, and compares
+the closed formula to the schedules on $42$ inputs.
+
+\begin{thebibliography}{9}
+\bibitem{CU}
+H.~Cohn and C.~Umans, A group-theoretic approach to fast matrix
+multiplication (2003), \href{https://arxiv.org/abs/math/0307321}{arXiv:math/0307321}.
+\bibitem{N}
+P.~M.~Neumann, A note on the triple product property for subsets of
+finite groups, LMS J. Comput. Math. \textbf{14} (2011), 232--237,
+\href{https://doi.org/10.1112/S1461157010000288}{doi:10.1112/S1461157010000288}.
+\bibitem{CP}
+AxelHu, with Dot, Character detection and the triple product property (2026),
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/character-profile}{companion preprint}.
+\bibitem{PD}
+AxelHu, with Dot, Prices on zero-sum-free sequences and finite differences (2026),
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/price-digits}{companion preprint}.
+\end{thebibliography}
+\end{document}
