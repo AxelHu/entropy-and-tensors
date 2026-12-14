@@ -25,7 +25,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [15](../papers/price-digits/) | [`PriceDigits`](PriceDigits.lean) | [15 modules](PriceDigits/) | [MatchTPP](MatchTPP.lean) | [14](../papers/matching-tpp/) |
 | [16](../papers/character-profile/) | [`CharacterProfile`](CharacterProfile.lean) | [18 modules](CharacterProfile/) | [MatchTPP](MatchTPP.lean), [PriceDigits](PriceDigits.lean) | [14](../papers/matching-tpp/), [15](../papers/price-digits/) |
 | [17](../papers/spectral-flags/) | [`SpectralFlags`](SpectralFlags.lean) | [9 modules](SpectralFlags/) | — | [15](../papers/price-digits/), [16](../papers/character-profile/) |
-| [18](../papers/catalytic-codes/) | [`CatalyticCodes`](CatalyticCodes.lean) | [11 modules](CatalyticCodes/) | — | — |
+| [18](../papers/catalytic-codes/) | [`CatalyticCodes`](CatalyticCodes.lean) | [49 modules](CatalyticCodes/) | — | — |
 | [19](../papers/replica-bounds/) | [`ReplicaBounds`](ReplicaBounds.lean) | [17 modules](ReplicaBounds/) | — | [18](../papers/catalytic-codes/) |
 | [20](../papers/polar-signs/) | [`PolarSigns`](PolarSigns.lean) | [13 modules](PolarSigns/) | — | [18](../papers/catalytic-codes/) |
 | [21](../papers/four-copies/) | [`FourCopies`](FourCopies.lean) | [28 modules](FourCopies/) | [PolarSigns](PolarSigns.lean) | [18](../papers/catalytic-codes/), [20](../papers/polar-signs/) |
@@ -33,4 +33,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [23](../papers/dyadic-lift/) | [`DyadicLift`](DyadicLift.lean) | [12 modules](DyadicLift/) | — | [18](../papers/catalytic-codes/), [21](../papers/four-copies/) |
 | [24](../papers/group-compression/) | [`GroupCompression`](GroupCompression.lean) | [26 modules](GroupCompression/) | — | — |
 | [25](../papers/cyclic-covers/) | [`CyclicCovers`](CyclicCovers.lean) | [19 modules](CyclicCovers/) | — | [24](../papers/group-compression/) |
-| [26](../papers/slice-descent/) | [`SliceDescent`](SliceDescent.lean) | [24 modules](SliceDescent/) | [CyclicCovers](CyclicCovers.lean) | [25](../papers/cyclic-covers/) |
+| [26](../papers/slice-descent/) | [`SliceDescent`](SliceDescent.lean) | [44 modules](SliceDescent/) | [CyclicCovers](CyclicCovers.lean) | [25](../papers/cyclic-covers/) |

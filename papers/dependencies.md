@@ -44,7 +44,12 @@ formalization.
   `532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68`.
 - [18](catalytic-codes/) uses the abelian formula after a conversion to
   an abelian code. Its separate graph rigidity argument uses the labelled
-  graph, lower degree bound, girth and perfect edge pairings.
+  nonempty graph, lower degree bound, girth and perfect edge pairings.
+  The [Lean rigidity proof](../formal/CatalyticCodes/GraphTensor.lean) and
+  [factor closure](../formal/CatalyticCodes/GraphFactorClosure.lean) do not
+  depend on the Gaussian cut formula. The
+  [unitary conclusion](../formal/CatalyticCodes/UnitaryFactorClosure.lean)
+  uses **individual** unit norms of both factors.
   See [20](polar-signs/), [21](four-copies/) and [22](wire-moments/)
   for the role of those hypotheses. The wire-moment LU test has an
   independent Fourier inversion; the catalyst example uses 21.
@@ -74,7 +79,10 @@ formalization.
   involving the commuting probability of the Fitting subgroup. The index
   bound alone would not give the stated exponents.
 - [25](cyclic-covers/) gives the discrete covering bound used in
-  [26](slice-descent/). The imperfect-field counterexamples in 26 do
+  [26](slice-descent/) for the sharp simple-extension bound. Neither
+  the [all-prime counterexample](../formal/SliceDescent/Failure.lean) nor
+  the [cubic strength result](../formal/SliceDescent/CubicFailure.lean)
+  needs 25 or a descent theorem. The counterexamples in 26 do
   not contradict [Derksen's result](https://arxiv.org/abs/2002.08435v1):
   the original formulation assumes a perfect field. In particular,
   a statement for each fixed field with a field-dependent constant must

@@ -16,6 +16,18 @@ we recover perfect edge pairings, splittings and polarizations from
 the tensors. Applications include exact copy periods on odd cycles
 and a growing degree requirement for distinguishing LU orbits.
 Lean checks the register and Fourier identities, scalar consequences,
-the binary cancellation and algebraic steps in graph reconstruction;
-the tensor, positivity and classification theorems are paper proofs.
+the binary cancellation, and the closed-star trace and slice formulas
+(including the graph-theoretic choice of private exterior neighbours).
+It identifies the intrinsic axes, proves their covariance and the
+grouped-product law for slice-preserving operators, and checks diagonal
+normalizers and the additive recovery from edge-ratio identities.
+Lean verifies both parts of Rigidity and factor closure end-to-end
+for the normalized graph tensors. See `GraphTensor.tensor_rigidity`,
+`GraphTensor.tensor_equivalence_gauge`, and
+`GraphFactorClosure.tensor_factor_closure`. The factors are graph
+states with perfect restricted pairings. For a unitary equivalence of
+unit-norm factors, `UnitaryFactorClosure.tensor_unitary_factor_closure`
+gives unitary factor identifications. The positivity theorem,
+arithmetic classification and delayed-degree bound remain manuscript
+proofs.
 Run `python3 tools/check_catalytic.py` for the independent finite checks.

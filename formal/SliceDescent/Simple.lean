@@ -1,3 +1,4 @@
+import SliceDescent.Forms
 import SliceDescent.Leading
 import SliceDescent.Profile
 
@@ -10,18 +11,6 @@ noncomputable section
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] (b : PowerBasis K L)
 variable {J : Type*} [Fintype J] {d : ℕ}
 open CyclicCovers
-
-def form (C : (Fin d → J) → K) (x : Fin d → J → K) :=
-  ∑ u : Fin d → J, C u * ∏ i, x i (u i)
-
-def extend (L : Type*) [Field L] [Algebra K L] (C : (Fin d → J) → K) (x : Fin d → J → L) :=
-  ∑ u : Fin d → J, C u • ∏ i, x i (u i)
-
-lemma extend_zero [NeZero d] (C : (Fin d → J) → K) : extend L C 0 = 0 := by
-  simp [extend,zero_pow (NeZero.ne d)]
-
-lemma form_zero [NeZero d] (C : (Fin d → J) → K) : form C 0 = 0 := by
-  simp [form,zero_pow (NeZero.ne d)]
 
 lemma read_form (C : (Fin d → J) → K) (x : Fin d → J → L) (a : Fin d → ℕ)
     (h : ∀ i u, Fits b (a i) (x i u)) (hs : ∑ i, a i < b.dim) :

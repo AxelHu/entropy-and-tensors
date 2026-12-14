@@ -1,3 +1,4 @@
+import SliceDescent.Forms
 import SliceDescent.Grading
 
 /-! Every simplex of individually twisted field multiplication blocks
@@ -7,18 +8,6 @@ open Finset Module
 noncomputable section
 variable {I : Type*} [Fintype I] [DecidableEq I] {p q : I} {n : ℕ}
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
-
-lemma one_slot {V : Type*} [AddCommGroup V] [Module K V] {W : Type*} [Zero W]
-    {T : (I → V) → W} (p : I) (h : ∀ x : I → V, x p = 0 → T x = 0) :
-    sr K T ≤ finrank K V := by
-  let B := fun i => if i = p then (⊥ : Submodule K V) else ⊤
-  have hv : Vanish T B := by
-    intro x hx
-    exact h _ (by simpa [B] using hx p)
-  apply (sr_le hv).trans
-  rw [bill,sum_eq_single_of_mem p (mem_univ _)]
-  · exact cod_le _
-  · intro i _ hi; rw [show B i = ⊤ by simp [B,hi]]; simp [cod]
 
 def twisted (n : ℕ) (ℓ : L →ₗ[K] K) (f : (I → ℕ) → I → (L ≃ₐ[K] L)) :=
   graded n (coord K n) (fun a x => ℓ (∏ i, f a i (x i)))

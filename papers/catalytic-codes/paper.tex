@@ -441,7 +441,7 @@ four is the first possible replica number for this zero.
 
 \section{Recovering a system of perfect pairings}
 
-Let $G$ be a finite simple graph of minimum degree at least two,
+Let $G$ be a nonempty finite simple graph of minimum degree at least two,
 with no triangles or four-cycles. A \emph{pairing system} consists of
 finite abelian groups $A_i$ at the vertices and a perfect
 bicharacter $B_{ij}:A_i\times A_j\to\T$ on each edge, with
@@ -516,7 +516,8 @@ an isometry.
 \item If $\gd(B)$ is locally invertibly equivalent to $U V$, with
 arbitrary pure factors, the system splits as an orthogonal sum and
 $U,V$ are locally invertibly equivalent to its two graph tensors.
-For a unitary equivalence the factor identifications can be unitary.
+For a unitary equivalence of normalized pure factors, the factor
+identifications can be unitary.
 \end{enumerate}
 \end{thm}
 
@@ -942,11 +943,33 @@ rigidity, orthogonal splitting from independent variations on odd
 cycles, the preferred-label equations forcing complementary
 projections, and the intertwining calculation for the invertible tuple.
 
-The tensor and operator interpretations, analytic and graph arguments,
-arithmetic classification and delayed-degree bound are mathematical
-proofs here, not asserted to be end-to-end formalizations. The
-Gaussian formula uses \cite[Theorem A.1]{ATG} as an external input;
-the stable equivalence and all sign and rigidity results do not.
+For arbitrary finite graphs of minimum degree at least two and girth
+at least five, Lean verifies the private exterior-neighbour assignment,
+the closed-star partial trace and flattening range in phase-product
+coordinates, and recovery of the local computational and Fourier axes.
+It also verifies invertible covariance of slice-preserving operators
+and the full grouped-product law for those operators, including the
+tensor-product intersection step. Conjugation of full diagonal algebras
+forces monomiality, and centered edge-ratio identities force additive
+isometries for perfect pairings.
+
+Both parts of Theorem~\ref{t:rigid} are verified end to end for
+normalized states in the finite tensor product. For part~(1), the
+proof derives monomiality from arbitrary local isomorphisms and
+identifies the scalar, translation and character gauges. For
+part~(2), it starts from arbitrary pure factors, recovers product
+eigenbases from their intrinsic operator spaces, constructs the
+perfect restricted pairings on both orthogonal summands, and
+identifies the factors with the corresponding graph states by local
+isomorphisms. In the unitary case the recovered product bases can
+be chosen orthonormal, and unit norm of each factor ensures the
+remaining scalar in each factor identification has unit modulus.
+
+The positivity theorem, the arithmetic classification and the
+delayed-degree bound are not asserted to be end-to-end
+formalizations. The Gaussian formula uses \cite[Theorem A.1]{ATG} as
+an external input; the stable equivalence and all sign and rigidity
+results do not.
 The separate script \texttt{tools/check\_catalytic.py} checks the
 integer Gram identity through modulus $512$, the binary translation,
 and all permutations through three replicas on the binary pentagon.

@@ -55,9 +55,9 @@ between $1$ and $d-1$ it is $r!(d/(r+1))^r$. For every finite
 purely inseparable extension we obtain an exact finite linear program.
 For a simple extension of degree $N$ the sharp universal constant is
 $2N(dL-N+1)/(dL(L+1))$, $L=\lfloor 2(N-1)/d\rfloor+1$;
-it is attained over each cyclic Galois extension. This last assertion
-and the fixed-field counterexample in characteristic two have Lean
-proofs.
+it is attained over each cyclic Galois extension. Lean proofs
+cover this sharp bound, the counterexamples for every prime, and
+an exact equality between trilinear slice rank and cubic strength.
 \end{abstract}
 
 \section{Results}
@@ -228,13 +228,29 @@ cubic in the concatenated variables. Its strength is the minimum
 number of products of positive-degree forms needed to write $f$.
 Over every ground field, as polynomial identities,
 \begin{equation}\label{e:str}
- \str_K(f)\le\SR_K(T)\le 3\str_K(f).
+ \str_K(f)=\SR_K(T).
 \end{equation}
-Indeed the tridegree $(1,1,1)$ component of a linear times a
-quadratic form gives at most three slices, and each slice gives
-one product. Even allowing products of two inhomogeneous
-polynomials of degrees below three, the right inequality still
-holds with factor six, by taking the two possible degree pairs.
+Indeed each slice gives one product. Conversely, $r$ products
+give a linear subspace $S\le X\oplus Y\oplus Z$ of codimension
+at most $r$ on which $f$ vanishes: intersect the kernels of their
+linear factors. Put
+\[
+ U=\operatorname{pr}_X S,\quad
+ V=\operatorname{pr}_Y(S\cap(0\oplus Y\oplus Z)),\quad
+ W=\operatorname{pr}_Z(S\cap(0\oplus0\oplus Z)).
+\]
+Successive projections give $\dim U+\dim V+\dim W=\dim S$.
+For $x\in U$, $y\in V$, $z\in W$ lift to
+$a=(x,*,*)$, $b=(0,y,*)$, $c=(0,0,z)$ in $S$. Then
+\[
+ T(x,y,z)=f(a+b+c)-f(a+b)-f(a+c)+f(a)=0.
+\]
+Thus $U,V,W$ form a zero box of total codimension at most $r$.
+This direction only requires a function identity, even in small
+characteristic. If instead one allows products of two inhomogeneous
+polynomials of degrees below three in a polynomial identity,
+the cubic part of each product gives at most two homogeneous
+products, so the loss in the reverse bound is at most two.
 
 Both border strength (over the geometric closure) and geometric
 strength are at most $\SR_{\K}(T_{\K})$. The Birch rank, the
@@ -761,11 +777,28 @@ divides the degree.
 \texttt{exponential} and \texttt{unbounded} give the binary
 certificate and the unbounded ratio over the single rational
 function field, with its actual algebraic closure.
+\item \texttt{Prime.failure} proves Theorem~\ref{t:negative} for every
+prime $p$, every field with $[K:K^p]=\infty$ and every $d\ge3$,
+including the stated infimum and strict gap.
+\texttt{Prime.rational\_unbounded} specializes to the fraction
+field of the polynomial ring on countably many indeterminates
+over $\F_p$. The formal proof takes constant coefficients in
+the power basis: the entry for digit vectors $a_j\in\F_p^r$
+is zero unless $\sum_j a_j=0$, in which case it is
+$\prod_i t_i^{\sum_j\widetilde a_{ji}/p}$, using representatives
+between $0$ and $p-1$. After diagonal rescaling, the indicator
+$\prod_i (1-(\sum_j a_{ji})^{p-1})$ gives the low-degree cover.
+\item \texttt{Cubic.equals} proves \eqref{e:str}, using function
+identities with a quadratic represented by a bilinear map on the
+diagonal. Over the infinite fields of Theorem~\ref{t:negative}
+these are polynomial identities.
+\texttt{Prime.cubic\_failure} and \texttt{Prime.rational\_cubic}
+give the resulting ground and algebraic-closure strength bounds.
 \end{itemize}
-The general-prime construction, consequences for other ranks and
-literature, multidimensional coupling, exact purely inseparable
-and fixed-field formulae, and product interpretation are manuscript
-proofs. Small independent finite checks are in
+The implications for geometric dimensions and the literature,
+multidimensional coupling, exact purely inseparable and fixed-field
+formulae, and product interpretation are manuscript proofs.
+Small independent finite checks are in
 \texttt{tools/check\_slice\_descent.py}.
 
 \begin{thebibliography}{10}

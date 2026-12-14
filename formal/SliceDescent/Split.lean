@@ -35,14 +35,6 @@ theorem trace_extension (hσ : ∀ a t x, σ (a+t) x = σ t (σ a x))
   rw [Fintype.prod_sum]
   exact sum_congr rfl fun u _ => (prod_mul_distrib ..).symm
 
-lemma ker_cost {V W : Type*} [AddCommGroup V] [Module L V] [FiniteDimensional L V]
-    [AddCommGroup W] [Module L W] [FiniteDimensional L W] (g : V →ₗ[L] W) :
-    cod (LinearMap.ker g) ≤ finrank L W := by
-  have h := g.finrank_range_add_finrank_ker
-  have hh := (LinearMap.range g).finrank_le
-  unfold cod
-  omega
-
 def constraints (S : Finset (Fin n × ZMod N)) : (J → L) →ₗ[L] (S → L) :=
   LinearMap.pi fun u => obs b σ u.val.1 u.val.2
 

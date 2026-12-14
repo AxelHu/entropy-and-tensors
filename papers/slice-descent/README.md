@@ -17,7 +17,15 @@ characteristic zero or at finite p-rank. The sharp constant at p-rank r,
 purely inseparable extensions and a sharp bound for each simple extension
 degree, attained over every cyclic Galois extension.
 
-Lean proves the simple-extension bound, its cyclic sharpness, and the
-unbounded ratio over the single characteristic-two field. The general
-prime, fixed-field classification, geometric and polynomial consequences,
-multidimensional coupling and product identities are manuscript proofs.
+For the cubic f obtained by concatenating the three input blocks of T,
+**homogeneous strength of f equals slice rank of T**, in every characteristic.
+A flag of projections turns any linear zero space for f into a zero box
+for T of the same codimension.
+
+Lean proves the simple-extension bound and its cyclic sharpness, as well as
+[Theorem 1.1 for all primes and all orders d ≥ 3](../../formal/SliceDescent/Failure.lean).
+The [cubic result](../../formal/SliceDescent/CubicFailure.lean) includes the
+exact strength identity (pointwise formulation) and counterexamples over
+each rational function field Fₚ(t₁,t₂,…), with its actual algebraic closure.
+The fixed-field classification, geometric dimensions, multidimensional
+coupling and product identities are manuscript proofs.
