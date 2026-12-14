@@ -478,12 +478,19 @@ gap against closed mixed-linear profiles.
 amplified example via its kernel criterion, the two-bit bounds, the
 helper witnesses, and the lower bound of $2+1/3750$ for some participant
 of every competing rank in the closed mixed-linear cone.
+\item \texttt{SixCross.containment}, \texttt{SixCross.sixteen\_entropy}:
+the six-cross inclusion for abelian groups and the full index
+inequality \cite[(18)]{K} for finite abelian uniform-quotient profiles.
+\texttt{SixCross.closed} and \texttt{SixCross.obstruction} give the
+closed-cone inequality and the lower bound $1\le70\varepsilon$
+for uniform error $\varepsilon$ from any profile of gap $-1$.
 \end{itemize}
 Lean uses subgroup indices for the finite group entropy functions.
 The elementary translation to uniform probabilities, the general
 tournament construction beyond the explicit three-cycle, the nonnormal
-variant and the use of Khazaei's external theorem and example are
-not part of the formal claims.
+variant and Khazaei's nonabelian example are not part of the formal claims.
+The script \texttt{tools/check\_six\_cross.py} independently checks
+the index-two violation in the example.
 
 \begin{thebibliography}{9}
 \bibitem{C} L. Csirmaz, \emph{Complexity of universal access structures},

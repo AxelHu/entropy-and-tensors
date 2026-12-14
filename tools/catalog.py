@@ -110,7 +110,7 @@ def lean_index(rows, paths, cross):
             'linked in the TeX. A citation need not be a formal dependency, and some mathematical '
             'dependencies have no import.', '',
             'For the exact boundary between machine proofs, manuscript arguments and examples, '
-            'follow a paper number. Lean checks only the statements actually encoded.', '',
+            'follow a paper number. See also the [cross-paper dependency notes](../papers/dependencies.md).', '',
             '| No. | Entry point | Source | Imports | Cites |', '| ---: | --- | --- | --- | --- |']
     papers = {r[1]: i for i, r in rows.items()}
     for n, (_, folder, _, lib, _) in rows.items():
@@ -127,7 +127,7 @@ def lean_index(rows, paths, cross):
 def validate_links():
     checks = 0
     paths = [ROOT/'README.md', FORMAL/'README.md', ROOT/'tools/README.md',
-             *PAPERS.rglob('README.md'), *PAPERS.rglob('paper.tex')]
+             *PAPERS.rglob('*.md'), *PAPERS.rglob('paper.tex')]
     for path in paths:
         s = path.read_text()
         refs = [(ROOT, x) for x in LOCAL.findall(s)]

@@ -1,0 +1,78 @@
+# Mathematical dependencies
+
+[Paper index](README.md) · [Lean imports and manuscript citations](../formal/README.md)
+
+These notes concern dependencies that affect more than one result, or where
+a missing hypothesis could change a conclusion. They are **not** a claim that
+every external theorem was independently proved. Numbers refer to the
+[paper index](README.md). Each paper's own notes identify the scope of its
+formalization.
+
+## Entropy and sharing
+
+- [01](rank-gap/) supplies a universal rank inequality and a torsion
+  example. The separation used in [04](secret-forcing/) does not depend
+  on the stabilizer or spectral interpretation of that example.
+- [02](group-codes/) and [04](secret-forcing/) also use
+  [Khazaei, Theorem 8 and Proposition 10](https://arxiv.org/abs/2608.09543v1).
+  The abelian inequality, including the closed-cone step, is
+  [formalized](../formal/SecretForcing/SixCrossCone.lean). The
+  [independent witness check](../tools/check_six_cross.py) is different:
+  it reconstructs normal closures in a specific nonabelian group and
+  obtains 12 and 11 for the binary logarithms of the two orders
+  on the left of the violated conditional-entropy test.
+- [03](network-kernels/) uses the independent-source, zero-error setting of
+  [Chan and Grant](https://arxiv.org/abs/0708.4328). The product of codes
+  over different fields is a separate construction. Matching rates does
+  not promise privacy.
+- [05](guarded-duality/) reuses the idea of charging helpers from 04.
+  Its example uses different access tests, an explicit type class,
+  and the MMRV inequality, **not** Khazaei's group example.
+
+## Tensor and code arguments
+
+- [Arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf),
+  Appendix A, Theorem A.1 concerns **abelian** codes, over any coefficient
+  field, for a spectral system on a whole flat. [02](group-codes/) gives
+  a separate central descent for nonabelian codes. The
+  [flattening rank formula](../formal/NormalCodes/CutRank.lean) itself
+  requires neither spectral theory nor commutativity.
+  SHA-256 of the reference PDF checked here:
+  `532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68`.
+- [18](catalytic-codes/) uses the abelian formula after a conversion to
+  an abelian code. Its separate graph rigidity argument uses the labelled
+  graph, lower degree bound, girth and perfect edge pairings.
+  See [20](polar-signs/), [21](four-copies/) and [22](wire-moments/)
+  for the role of those hypotheses. The wire-moment LU test has an
+  independent Fourier inversion; the catalyst example uses 21.
+- In [19](replica-bounds/), as in
+  [Wang §III](https://arxiv.org/abs/2612.11944), one reference qubit
+  per physical qubit means **2n independent parties**. Joint unitaries
+  on the qubit-reference pairs would break the partial-trace argument.
+- The [Ivanyos–Qiao decomposition](https://arxiv.org/abs/1708.03495)
+  used in [23](dyadic-lift/) is Theorem 18 on ordinary associative
+  algebras at fixed characteristic. Its use does not require an
+  odd-characteristic involution algorithm. The lift from characteristic
+  two to higher powers of two is not an external field theorem.
+
+## Groups, covers and descent
+
+- [14](matching-tpp/) uses [BDL, Lemma 6.3](https://arxiv.org/abs/1204.1367)
+  with twin-free vector lists and factorization rank. Neutral tags do not
+  change the dot-product matrix. The passage from a small difference set
+  to [GGMT's sumset formulation](https://arxiv.org/abs/2404.02244)
+  costs at most a square in the doubling parameter.
+- [16](character-profile/) uses [15](price-digits/) for the price bound,
+  with additional group representation theory. [17](spectral-flags/)
+  uses the two-sided estimate in the primary case, not an unrestricted
+  two-sided statement.
+- [24](group-compression/) needs the stronger form of
+  [Guralnick–Robinson, Theorem 10(ii)](https://infoscience.epfl.ch/server/api/core/bitstreams/314e5ce2-8412-4999-934e-22a854d32066/content)
+  involving the commuting probability of the Fitting subgroup. The index
+  bound alone would not give the stated exponents.
+- [25](cyclic-covers/) gives the discrete covering bound used in
+  [26](slice-descent/). The imperfect-field counterexamples in 26 do
+  not contradict [Derksen's result](https://arxiv.org/abs/2002.08435v1):
+  the original formulation assumes a perfect field. In particular,
+  a statement for each fixed field with a field-dependent constant must
+  not be confused with a uniform bound.

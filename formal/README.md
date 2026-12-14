@@ -4,14 +4,14 @@
 
 All library names are stable. Each entry file imports a directory with the same stem. The last two columns distinguish direct Lean library imports from companion papers linked in the TeX. A citation need not be a formal dependency, and some mathematical dependencies have no import.
 
-For the exact boundary between machine proofs, manuscript arguments and examples, follow a paper number. Lean checks only the statements actually encoded.
+For the exact boundary between machine proofs, manuscript arguments and examples, follow a paper number. See also the [cross-paper dependency notes](../papers/dependencies.md).
 
 | No. | Entry point | Source | Imports | Cites |
 | ---: | --- | --- | --- | --- |
 | [01](../papers/rank-gap/) | [`RankGap`](RankGap.lean) | [8 modules](RankGap/) | — | — |
-| [02](../papers/group-codes/) | [`NormalCodes`](NormalCodes.lean) | [20 modules](NormalCodes/) | — | [01](../papers/rank-gap/) |
+| [02](../papers/group-codes/) | [`NormalCodes`](NormalCodes.lean) | [21 modules](NormalCodes/) | — | [01](../papers/rank-gap/) |
 | [03](../papers/network-kernels/) | [`NetworkKernels`](NetworkKernels.lean) | [9 modules](NetworkKernels/) | [NormalCodes](NormalCodes.lean) | [01](../papers/rank-gap/) |
-| [04](../papers/secret-forcing/) | [`SecretForcing`](SecretForcing.lean) | [22 modules](SecretForcing/) | [RankGap](RankGap.lean) | [01](../papers/rank-gap/), [03](../papers/network-kernels/) |
+| [04](../papers/secret-forcing/) | [`SecretForcing`](SecretForcing.lean) | [25 modules](SecretForcing/) | [RankGap](RankGap.lean) | [01](../papers/rank-gap/), [03](../papers/network-kernels/) |
 | [05](../papers/guarded-duality/) | [`GuardedDuality`](GuardedDuality.lean) | [21 modules](GuardedDuality/) | [SecretForcing](SecretForcing.lean) | [04](../papers/secret-forcing/) |
 | [06](../papers/class-three/) | [`ClassThree`](ClassThree.lean) | [29 modules](ClassThree/) | — | — |
 | [07](../papers/odd-cyclic/) | [`OddCyclic`](OddCyclic.lean) | [17 modules](OddCyclic/) | [ClassThree](ClassThree.lean) | — |

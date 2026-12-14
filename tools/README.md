@@ -50,6 +50,8 @@ These are auxiliary examples, not Lean dependencies. For instance:
 - [Valuation frames](check_frames.py): 460 binary frames and 108 prime-power witnesses.
 - [Secret sharing](check_secret.py): 491,520 conditional access digits for 15 ordinary shares,
   packet weights and the three-cycle helper sequence.
+- [Six-cross witness](check_six_cross.py): normal subgroups of order-2⁴³ example,
+  via binary elimination in the centre and enumeration of the quotient.
 - [Duality](check_guarded.py): MMRV gluing, factorial cuts and participant count.
 - [Cyclic groups](check_cyclic.py): 782 and 1,800,964 pairs of right quotients.
 

@@ -1,7 +1,7 @@
 <!-- 04 entropy -->
 # Forcing entropy profiles by perfect secret sharing
 
-[All papers](../README.md) · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean entry](../../formal/SecretForcing.lean) · [Modules](../../formal/SecretForcing/) · [Finite checks](../../tools/check_secret.py)
+[All papers](../README.md) · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean entry](../../formal/SecretForcing.lean) · [Modules](../../formal/SecretForcing/) · [Finite checks](../../tools/check_secret.py) · [Nonabelian example](../../tools/check_six_cross.py)
 
 Keeping the same access structure, can a mixed-linear scheme always
 match the individual share costs of an abelian scheme? Can abelian
@@ -33,8 +33,12 @@ Names below are in the `SecretForcing` namespace.
 | [`Tower.force`](../../formal/SecretForcing/Tower.lean), [`Tower.joint`](../../formal/SecretForcing/Transfer.lean) | Conditional increments from access and caps, with quantitative error bounds. |
 | [`Group.realizes`, `Group.profile`, `Group.transfer`, `Group.rigid`](../../formal/SecretForcing/Normal.lean) | Normal kernels on a finite p-group times a prime-order dealer, and the forcing theorem on arbitrary lists of normal quotients. |
 | [`contribution_gap`, `Amp.separation53`](../../formal/SecretForcing/Result.lean) | The two explicit gaps against the closed cone of mixtures over division rings, including the finite access and cost checks for the one-bit construction. |
+| [`SixCross.containment`](../../formal/SecretForcing/SixCross.lean), [`SixCross.sixteen_entropy`](../../formal/SecretForcing/SixCrossLift.lean) | Six-cross containment and its sixteen-variable inequality in the finite abelian coset model. |
+| [`SixCross.closed`, `SixCross.obstruction`](../../formal/SecretForcing/SixCrossCone.lean) | Extension to the closed abelian cone and the lower bound 1/70 on uniform distance to a profile with gap −1. |
 
 The group statements use kernel indices, with the same elementary
 uniform-coset interpretation as in [the group-code paper](../group-codes/). The general tournament beyond the
-three-cycle, removal of unused nodes, the nonnormal variant and the use
-of Khazaei's external witness and inequality are in the paper, not Lean.
+three-cycle, removal of unused nodes, the nonnormal variant and the nonabelian witness
+are manuscript steps. The separate Python check reconstructs the order-2⁴³
+group, its normal subgroups and its index-two violation. It is not a
+kernel proof of that example.

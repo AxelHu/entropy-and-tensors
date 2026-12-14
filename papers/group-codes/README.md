@@ -41,6 +41,7 @@ Names below are in `NormalCodes` or its `Sharing` namespace.
 | [`natIso`](../../formal/NormalCodes/Category.lean), [`word_factor`](../../formal/NormalCodes/Code.lean) | Natural isomorphism on normal quotients and a symbol-by-symbol splitting. |
 | [`coprime_split`](../../formal/NormalCodes/Sharing.lean), [`perfect_iff`, `modified_uncertainty`](../../formal/NormalCodes/Uncertainty.lean) | Coprime factorization and tests for restriction and quotient on uniform homomorphic tables. |
 | [`Ideal.automatic`, `Ideal.criterion`](../../formal/NormalCodes/Ideal.lean), [`MultiplicationMix.direct`, `not_rectangle`](../../formal/NormalCodes/Latin.lean) | Additivity of pointed maps, idempotent test and multiplication-table obstruction. |
+| [`CutRank.group_code`](../../formal/NormalCodes/CutRank.lean) | Flattening rank on the full ambient alphabets for every cut of a finite group code in every characteristic. |
 | [`central_descent`, `Subdirect.subdirect_next`](../../formal/NormalCodes/Center.lean), [`Chart.endpoint`](../../formal/NormalCodes/Paths.lean), [`Subdirect.phase`](../../formal/NormalCodes/Phases.lean) | Central descent and local factorization of a path character for arbitrary path length. |
 
 Lean uses the support formulation of perfectness. For these tables,
