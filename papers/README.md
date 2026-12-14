@@ -54,3 +54,4 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | ---: | --- | --- |
 | 25 | [The exact cost of symmetry in multipartite covers](cyclic-covers/) | [PDF](cyclic-covers/paper.pdf) · [TeX](cyclic-covers/paper.tex) · [Lean](../formal/CyclicCovers.lean) |
 | 26 | [Slice rank under field extension: sharp descent and imperfect-field counterexamples](slice-descent/) | [PDF](slice-descent/paper.pdf) · [TeX](slice-descent/paper.tex) · [Lean](../formal/SliceDescent.lean) |
+| 27 | [Compression and bias on finite modules](bias-compression/) | [PDF](bias-compression/paper.pdf) · [TeX](bias-compression/paper.tex) · [Lean](../formal/BiasCompression.lean) |

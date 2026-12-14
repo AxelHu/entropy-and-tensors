@@ -87,3 +87,9 @@ formalization.
   the original formulation assumes a perfect field. In particular,
   a statement for each fixed field with a field-dependent constant must
   not be confused with a uniform bound.
+- [27](bias-compression/) does not import 26, or assume any rank
+  comparison for field extensions. Its conditional averaging follows
+  [Moshkovitz–Zhu, Lemma 6.2](https://arxiv.org/abs/2603.11038).
+  The module pencil bound and the trilinear cyclic expansion are proved
+  directly. [Eberhard's Lemma 2.8](https://arxiv.org/abs/2108.01580)
+  is used only for an optional individual denominator refinement.

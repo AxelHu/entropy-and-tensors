@@ -1,0 +1,432 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Compression and bias on finite modules},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\bias}{\operatorname{bias}}
+\newcommand{\length}{\ell}
+\title{\vspace{-11mm}Compression and bias on finite modules}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $B:X\times Y\to N$ be bilinear over a commutative ring, with
+finite modules. If $\Pr[B=0]=\eps$, then $B(U,V)\subseteq L$ for
+submodules with $[X:U][Y:V]|L|\le\eps^{-5}$. The exponent improves
+to $3+2/(q-1)$ in the presence of $q$ scalars with pairwise unit
+differences. The proof uses a minimal invariant subobject for a pencil
+of maps. No submodule needs a complement. In particular a trilinear
+circle-valued map on arbitrary finite abelian groups of bias $\eps$
+is the sum of at most $5\log_2(1/\eps)$ cyclic terms in the sense of
+Eberhard, all with prime-power denominators dividing one integer
+$d\le\eps^{-5}$. We also give a linear bound on the total number of
+bits in the denominators when two inputs are homocyclic at each
+prime. Lean proofs accompany the compression and cyclic expansion.
+\end{abstract}
+
+\section{Results}
+Throughout, all modules being counted are finite. All probabilities
+and averages on finite sets are uniform. Write $\length M=\log |M|$,
+with the natural logarithm unless a base is specified. Let $R$ be
+a commutative ring with identity and let
+\[
+ B:X\times Y\longrightarrow N
+\]
+be $R$-bilinear. Set $\alpha(B)=-\log\Pr[B(x,y)=0]$ and
+\[
+ c_R(B)=\min_{B(U,V)\subseteq L}
+   \big(\length (X/U)+\length (Y/V)+\length L\big),
+\]
+the minimum taken over submodules $U\le X,V\le Y,L\le N$.
+The output $L$ is allowed to be a submodule, not just a list of
+independent coordinates.
+
+\begin{thm}[Compression]\label{t:main}
+Suppose $s_1,\ldots,s_q\in R$, $q\ge2$, and every
+$s_i-s_j$ with $i\ne j$ is a unit. Then
+\[
+ \alpha(B)\ \le\ c_R(B)\ \le\
+ \left(3+\frac{2}{q-1}\right)\alpha(B).
+\]
+In particular $c_R(B)\le5\alpha(B)$ without assumptions on $R$.
+\end{thm}
+
+For the last assertion take $0,1$. For finite local rings one may
+take a transversal of the residue field; for finite abelian $p$-groups
+and biadditive $B$, use a common $\Z/p^a\Z$ and take $q=p$.
+Over a field, with $N$ a dual vector space, the cost in units of
+$\log q$ is slice rank. Theorem~\ref{t:main} then recovers the bound
+of Moshkovitz and Zhu \cite[Corollary 1.5]{MZ}. It is not a new
+constant in that case. Their conditional averaging argument
+\cite[Lemma 6.2]{MZ} works unchanged here. The issue is how to handle
+a space of homomorphisms when rank-normal-form elimination and Schur
+complements are not available. We give a replacement using only
+submodules, exact sequences and a stationary step of a Wong sequence
+(cf.\ \cite{Wong}).
+
+Here is a consequence for the partition rank of finite abelian groups.
+Use the additive circle $\T=\mathbb R/\Z$. For a trilinear map
+$T:X\times Y\times Z\to\T$ put
+\[
+ \eps=\bias(T)=\E_{x,y,z}e^{2\pi i T(x,y,z)}
+           =\Pr_{x,y}[T(x,y,-)=0].
+\]
+The equality is character orthogonality. A \emph{cyclic term} is,
+up to permuting the inputs,
+\begin{equation}\label{eq:term}
+  \frac{a(x)b(y,z)}{m}\pmod{1},
+ \qquad a:X\to\Z/m\Z,\quad b:Y\times Z\to\Z/m\Z
+\end{equation}
+with $a$ additive, $b$ biadditive and $m$ a prime power greater than
+one. We call $m$ its denominator.
+
+\begin{thm}[Cyclic expansion]\label{t:cyclic}
+For arbitrary finite abelian $X,Y,Z$, $T$ is a sum of at most
+$5\log_2(1/\eps)$ cyclic terms. Their denominators all divide
+one positive integer $d\le\eps^{-5}$.
+\end{thm}
+
+Eberhard \cite[Theorem 1.2]{E} obtained bounds depending on $\eps$
+and the order, for multilinear maps of every order, and suggested
+working over commutative rings. Theorem~\ref{t:cyclic} is quantitative
+in order three. Over finite fields Chen and Ye \cite{CY} obtain
+linear partition-rank bounds in arbitrary order. We do not extend
+their higher-order result to abelian groups. Note that
+Theorem~\ref{t:cyclic} bounds the \emph{number} of terms, not the
+logarithm of the product of all denominators. We return to that
+distinction in Section~\ref{s:bits}.
+
+\section{A pencil estimate without complements}
+If $D:Y\to N$ is linear, set $r(D)=\length(\im D)$.
+Given $A,D:Y\to N$, write $A_D:\ker D\to N/\im D$ for
+the map induced by $A$.
+
+\begin{lem}[Pencil]\label{l:pencil}
+Under the scalar hypothesis of Theorem~\ref{t:main},
+\[
+ \sum_{i=1}^q r(A+s_iD) \ \ge\
+ (q-1)r(D)+q\,r(A_D).
+\]
+\end{lem}
+\begin{proof}
+Let $H$ be the least submodule of $N$ with
+$A(D^{-1}H)\subseteq H$. It exists by intersection; equivalently
+iterate $H_0=0,\ H_{j+1}=A(D^{-1}H_j)$ to stabilization.
+For every scalar $s$,
+\[
+ H\subseteq \im(A+sD),
+\]
+since $\im(A+sD)$ itself satisfies the defining condition:
+if $Dx$ belongs to that image, so does $Ax$. Put $V=D^{-1}H$.
+Both $A,D$ induce maps $\bar A,\bar D:Y/V\to N/H$, and $\bar D$
+is injective. The submodules $\ker(\bar A+s_i\bar D)$ form a direct
+sum. Indeed, in a relation $\sum_i x_i=0$ among these kernels,
+applying $\bar A+s_j\bar D$ and using injectivity gives
+$\sum_{i\ne j}(s_j-s_i)x_i=0$. Induction on the number of
+summands and invertibility of the differences finish the proof.
+
+Write $h=\length H,\ t=\length(Y/V)$. The image containment
+and this directness give
+\[
+ \sum_i r(A+s_iD)\ \ge\ qh+(q-1)t.
+\]
+But $t=r(D)-\length(H\cap\im D)$ and
+$A(\ker D)\subseteq H$, so $r(A_D)\le h+t-r(D)$.
+Since $t\le r(D)$, this proves the claim.
+\end{proof}
+
+The lemma is valid in a finite-length abelian category, with
+composition length for $r$ and with the scalars acting by central
+endomorphisms whose differences are invertible. For example, the
+direct-sum argument applies to morphisms into the kernels from any
+test object, proving monicity of the sum map. The next two steps
+add finite averaging to this purely additive argument.
+
+\begin{prop}[Simultaneous compression]\label{p:average}
+For a finite additive subgroup $\mathcal A\le\operatorname{Hom}_R(Y,N)$
+stable under the given scalars, there are submodules $V\le Y$,
+$L\le N$ with $A(V)\subseteq L$ for all $A\in\mathcal A$ and
+\[
+ \length(Y/V)+\length L
+ \ \le\ \frac{2q}{q-1}\E_{A\in\mathcal A}r(A).
+\]
+\end{prop}
+\begin{proof}
+If the group is zero there is nothing to prove. Otherwise choose
+$0\ne D\in\mathcal A$. Translation by $s_iD$ preserves uniformity,
+so Lemma~\ref{l:pencil} gives
+\[
+ \E_A r(A_D)\le \E_A r(A)-\frac{q-1}{q}r(D).
+\]
+The maps $A_D$ are uniform in their image group. Apply induction on
+$|Y|$ to that family on $\ker D$ with target $N/\im D$. Keeping its
+input submodule and taking the full inverse image of its output
+submodule adds exactly $2r(D)$ to the cost.
+\end{proof}
+
+\section{From the zero set to a small box}
+For a uniform pair $(x,y)$ in the zero set of $B$,
+\[
+ \E_{B(x,y)=0}\exp r(B(x,-))=\exp\alpha(B):
+\]
+each row contributes $|Y|$ to the unnormalized sum, by
+kernel-image counting. Thus the conditional mean of the rank is
+at most $\alpha(B)$; the same holds with the roles exchanged.
+For any $a\ge0$, average $r(B(-,y))+a r(B(x,-))$ under this law.
+Some fixed $y$ therefore gives, with $U=\ker B(-,y)$,
+\[
+ \length(X/U)+a\E_{x\in U}r(B(x,-))\le(1+a)\alpha(B).
+\]
+Take $a=2q/(q-1)$ and apply Proposition~\ref{p:average} to
+the image of $U$. This proves the upper bound of
+Theorem~\ref{t:main}. Conversely, for any such $U,V,L$, there
+are at least $|V|/|L|$ choices of $y\in V$ yielding zero for
+each $x\in U$. This gives the lower bound.
+
+\begin{cor}[Zero boxes]\label{c:box}
+For $T$ as in Theorem~\ref{t:cyclic}, write
+\[
+ \beta(T)=\min_{T(U,V,W)=0}
+   \log\big([X:U][Y:V][Z:W]\big)
+\]
+over subgroups of the three arguments. Then
+$-\log\eps\le\beta(T)\le-5\log\eps$.
+The same bounds hold using submodules for finite modules and a
+circle-valued map balanced over $R$ in all three arguments; in
+this case the upper constant can again be $3+2/(q-1)$.
+\end{cor}
+\begin{proof}
+With $N=Z^\vee=\operatorname{Hom}(Z,\T)$ and $(rf)(z)=f(rz)$,
+take $B(x,y)=T(x,y,-)$. Submodules of the dual correspond to
+annihilators of submodules of $Z$, and $|L|=[Z:L^\perp]$.
+This is finite abelian duality; the case of arbitrary groups
+here uses $R=\Z$.
+\end{proof}
+
+For vector spaces the identification with slice rank used above
+also follows from the box description. A sum of slices vanishes on
+the three intersections of their singleton kernels. Conversely
+expand successively along bases adapted to $U,V,W$; each outside
+coordinate costs at most one slice. For a form over $\F_q$ this
+applies also after composition with a nontrivial additive character:
+a nonzero $\F_q$-valued evaluation on a box of subspaces can be
+scaled to one on which the character is nontrivial.
+
+\section{Extracting prime-power cyclic terms}
+The obstruction to copying the usual basis proof is that a subgroup
+of an abelian group need not be a summand. The following observation
+uses just the number of cyclic factors that have to be set aside.
+
+\begin{lem}[Marked axes]\label{l:axes}
+Let $H\le X$ be finite abelian. There is a cyclic prime-power
+direct-sum decomposition of $X$ with at most $\log_2 [X:H]$
+marked factors such that the sum of all unmarked factors is contained
+in $H$.
+\end{lem}
+\begin{proof}
+Choose a prime $p$ with $X_p\ne0$ and a cyclic factor of maximal
+order $p^n$ in the $p$-primary part. Let $\pi:X\to\Z/p^n\Z$
+be the projection, $K=\ker\pi$. If $\pi(H)$ is full, choose an
+element $e\in H$ mapping to $1$ and take its $p$-primary component.
+It still belongs to $H$ and still maps to $1$, and now has order
+$p^n$. Replace the chosen factor by $\langle e\rangle$ and leave
+it unmarked. Otherwise mark the original factor.
+In either case recurse on $H\cap K\le K$. At a marked step
+$[K:H\cap K]=[X:H]/[\Z/p^n\Z:\pi(H)]\le [X:H]/p$, and
+at an unmarked step the index is unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:cyclic}]
+Use a box as in Corollary~\ref{c:box} and set
+$d=[X:U][Y:V][Z:W]$. Then $dT=0$, since multiplying each argument
+by its respective index takes it to the corresponding subgroup.
+Apply Lemma~\ref{l:axes} to the three subgroups and let $P,Q,S$
+be the projections onto the unmarked factors. Write
+\begin{align*}
+ T(x,y,z)&=T(x-Px,y,z)+T(Px,y-Qy,z)\\
+         &\quad+T(Px,Qy,z-Sz),
+\end{align*}
+since $T(Px,Qy,Sz)=0$.
+Expand each difference on its marked factors. For instance the
+first term contributes one row $a(x)T(e,y,z)$ per marked cyclic
+generator $e$, with $a$ its coordinate. Drop zero rows. The order
+$m$ of the bilinear row $T(e,-,-)$ divides both $d$ and $|e|$,
+hence is a prime power. Reduce $a$ modulo $m$ and identify
+$\T[m]$ with $\Z/m\Z$ via $b\mapsto b/m$. This gives exactly
+\eqref{eq:term}. The total number is at most $\log_2 d$.
+\end{proof}
+
+One may take a smaller common denominator, namely the exponent
+of the image subgroup generated by $T$. No denominator bigger
+than the order of a row is used. For a prime-power denominator
+$m=p^a$, an evaluation of that order exists: some row entry has
+maximal order, and the projections used in that row take values in
+the original groups. Thus Eberhard's restriction bound
+\cite[Lemma 2.8]{E} also gives $m\le(a+1)/\eps$.
+That refinement is not needed for either theorem.
+
+\section{The number of bits in the denominators}\label{s:bits}
+Write $w(T)$ for the minimum of $\sum_i\log m_i$ over cyclic
+expansions. Here repetitions are charged every time.
+Then
+\[
+ \beta(T)\le w(T)\le \beta(T)^2/\log 2.
+\]
+Indeed, taking singleton kernels gives the first inequality, and
+the proof with an optimal box gives the second. Hence a bound on
+the product of denominators is stronger than merely bounding their
+least common multiple. We give a linear estimate for a class that
+allows arbitrary mixed exponents in one argument.
+
+\begin{thm}\label{t:bits}
+Suppose for each prime $p$ at least two of the three $p$-primary
+input groups are homocyclic, i.e.\ direct powers of a cyclic group.
+The two groups and the exponents may vary with $p$. Then
+\[
+ w(T)\le 6\beta(T).
+\]
+If all three are homocyclic at each prime, $w(T)\le3\beta(T)$.
+\end{thm}
+
+\begin{lem}[Lifting a subgroup at several scales]\label{l:lift}
+Let $P\le A$ be finite abelian $p$-groups and let
+$\length_p=\log_p|\cdot|$. There is $Q$ with
+$P\le Q\le A$, $\length_p Q\le5\length_p P$, such that for all
+integers $d\ge0$,
+\[
+ \{f\in A:p^df\in P\}\ \subseteq\ Q+A[p^{3d}].
+\]
+\end{lem}
+\begin{proof}
+Start with $Q=P$. For $D=1,2,4,8,\ldots$ put $t=\lfloor D/2\rfloor$.
+Choose generators for
+\[
+ p^{D+t}\{f\in A:p^Df\in P\}\ \le\ p^t P
+\]
+and add one lift $f$ of each to $Q$. Each costs at most $D$
+since $p^Df\in P$. The generator count can be taken at most
+$r_t$, the number of cyclic factors of $P$ of exponent strictly
+greater than $p^t$: a subgroup cannot have larger $p$-torsion
+rank. A cyclic factor of order $p^a$ contributes at most
+$\sum_{D<2a}D<4a$ in total over these powers of two. This proves
+the cost bound and shows only finitely many choices are needed.
+For $d>0$ choose the least such $D\ge d$. Then $D+t\le3d$.
+Subtracting a combination of the chosen lifts gives an element
+of $A[p^{D+t}]$. The case $d=0$ is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:bits}]
+It suffices to work at a single prime: mixed-prime evaluations
+vanish, and a box splits into primary boxes whose log indices add.
+Write $U,V,W$ for the box subgroups and use base $p$ costs.
+Take $Y,Z$ homocyclic. By Smith normal form choose cyclic bases
+$y_j,z_k$ adapted to $V,W$, with $p^{b_j}y_j,p^{c_k}z_k$ generating
+these subgroups and
+$\sum b_j=\length_p(Y/V),\ \sum c_k=\length_p(Z/W)$.
+For $A=X^\vee$, $P=U^\perp$ and
+$f_{jk}=T(-,y_j,z_k)$ one has
+\[
+ p^{b_j+c_k} f_{jk}\in P.
+\]
+Apply Lemma~\ref{l:lift} once to $P\le A$.
+Write $f_{jk}=g_{jk}+r_{jk}$ with $g_{jk}\in Q$ and
+$p^{3(b_j+c_k)}r_{jk}=0$. We can require both parts killed by
+the orders of $y_j,z_k$: if the smaller of these orders is at most
+$p^{3(b_j+c_k)}$, set $r_{jk}=f_{jk}$; otherwise this is automatic.
+Thus each array defines a trilinear map.
+
+The $g$-array is a biadditive map $Y\times Z\to Q$ evaluated at
+$x$. Expanding on cyclic factors of $Q$ costs at most
+$\length_p Q\le5\length_p(X/U)$.
+Assign each $r_{jk}$ to the larger of $b_j,c_k$, breaking ties
+arbitrarily. In a row assigned to $j$ all entries are killed by
+$p^{6b_j}$ and by the order of $y_j$, so that row costs at most
+$6b_j$ by the reduction in the proof of Theorem~\ref{t:cyclic}.
+Likewise columns cost at most $6c_k$. This proves the first bound.
+
+If $X$ is also homocyclic, use adapted generators $x_i$ with
+exponents $a_i$ for $U$. Each entry is killed by
+$p^{a_i+b_j+c_k}$. Assign it to a largest exponent. Grouping the
+entries along each chosen singleton coordinate now costs at most
+three times its exponent.
+\end{proof}
+
+We have not assumed a simultaneous cyclic basis for an arbitrary
+subgroup and its ambient group. In particular, replacing all three
+uses of Smith normal form by that assumption would not establish
+the same bound for general finite abelian groups.
+
+\section{Examples and scope}
+Consider $T(x,y,z)=\sum_{i=1}^r x_i y_i z_i/2$ on three copies of
+$\F_2^r$ (products in $\F_2$). Its bias is $(3/4)^r$. Its optimal
+box cost is $r\log 2$: if $U,V,W$ give a zero box, the span of
+coordinatewise products $U V$ lies in $W^\perp$. Project onto
+$\dim U$ coordinates on which $U$ is full and choose $u\in U$
+equal to one there. Multiplication by $u$ on $V$ has rank at least
+$\dim V+\dim U-r$, proving the lower bound. Equality follows
+by zeroing the first argument. In any nonzero cyclic term on these
+groups the denominator is $2$, since the two factors for a larger
+power of $2$ have image in its order-two subgroup and their product
+vanishes. Consequently the number of terms must grow linearly
+in $\log(1/\eps)$, and no universal box constant below
+$\log 2/\log(4/3)$ is possible.
+
+For $T(x,y,z)=xyz/p^a$ on cyclic groups of order $p^a$,
+$\eps=(1+a(1-1/p))/p^a$ by conditioning on the valuation of $x$.
+Here one cyclic term suffices but any common denominator is
+divisible by $p^a$. Thus a bound $d\le C/\eps$ with absolute
+$C$ would be false. Neither example decides whether
+$w(T)=O(\beta(T))$ without homocyclicity.
+
+\section{Verification}
+The \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/formal/BiasCompression}
+{accompanying Lean files} prove the two bounds of
+Theorem~\ref{t:main} as explicit inequalities using natural logs.
+They also give the zero box and cyclic expansion for trilinear
+maps to any finite cyclic target, with $\eps$ defined by the zero
+probability of the bilinear map into the dual. A row is recorded
+as a scalar in $\Z/m\Z$ acting by an integer representative on
+a bilinear map of order exactly $m$. This records the identity
+of the expansion without choosing roots of unity. In particular a
+row's order divides the positive common denominator.
+The identification with circle-valued phases (their ranges
+generate finite cyclic subgroups), character averaging, the
+categorical interpretation, the weighted estimates in
+Section~\ref{s:bits} and the examples are manuscript arguments.
+The main proofs are independent of any field-extension theorem.
+
+\begin{thebibliography}{9}
+\bibitem{CY}
+Q. Chen and K. Ye, \emph{Partition rank is linearly equivalent to
+analytic rank over finite fields}, \href{https://arxiv.org/abs/2611.30721}{arXiv:2611.30721}.
+\bibitem{E}
+S. Eberhard, \emph{Biased multilinear maps of abelian groups},
+\href{https://arxiv.org/abs/2108.01580}{arXiv:2108.01580}.
+\bibitem{Wong}
+G. Ivanyos, M. Karpinski, Y. Qiao and M. Santha,
+\emph{Generalized Wong sequences and their applications to Edmonds'
+problems}, \href{https://arxiv.org/abs/1307.6429}{arXiv:1307.6429}.
+\bibitem{MZ}
+G. Moshkovitz and D. G. Zhu, \emph{Schur complements for tensors
+and multilinear commutative rank},
+\href{https://arxiv.org/abs/2603.11038}{arXiv:2603.11038}.
+\end{thebibliography}
+\end{document}

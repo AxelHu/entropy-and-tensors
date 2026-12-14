@@ -34,3 +34,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [24](../papers/group-compression/) | [`GroupCompression`](GroupCompression.lean) | [26 modules](GroupCompression/) | — | — |
 | [25](../papers/cyclic-covers/) | [`CyclicCovers`](CyclicCovers.lean) | [19 modules](CyclicCovers/) | — | [24](../papers/group-compression/) |
 | [26](../papers/slice-descent/) | [`SliceDescent`](SliceDescent.lean) | [44 modules](SliceDescent/) | [CyclicCovers](CyclicCovers.lean) | [25](../papers/cyclic-covers/) |
+| [27](../papers/bias-compression/) | [`BiasCompression`](BiasCompression.lean) | [13 modules](BiasCompression/) | — | — |
