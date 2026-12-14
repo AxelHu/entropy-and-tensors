@@ -134,3 +134,12 @@ formalization.
   subgroup and numerical lemmas from [31](layer-packing/),
   [32](sliding-pencil/) and [33](mixed-substitution/), not their power
   estimates or the sharpness constructions.
+- [35](bias-spectrum/) is independent of the other libraries. Its upper
+  bounds and description of the closed spectrum use the prime-field
+  partition-rank inverse theorem of
+  [Janzer](https://arxiv.org/abs/1902.11207) and
+  [Milićević](https://arxiv.org/abs/1902.09830).
+  In Lean this is an explicit
+  [FieldInverse hypothesis](../formal/BiasSpectrum/Field.lean), not
+  an added axiom or a formalization of the cited theorem. The lower
+  bounds and common conductor estimate do not depend on it.
