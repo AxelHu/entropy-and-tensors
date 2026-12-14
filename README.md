@@ -496,6 +496,27 @@ p² schedule bound. Representation theory, the reduction to partitions
 and asymptotics are paper proofs. Run `python3 tools/check_flags.py 2 3 2 1`
 for type (3,2,1) at p=2, or omit arguments for small cross-checks.
 
+## Catalytic CSS reduction and the signs of graph tensors
+
+[Paper (PDF)](papers/catalytic-codes/paper.pdf) · [LaTeX source](papers/catalytic-codes/paper.tex) · [Lean entry point](CatalyticCodes.lean) · [Exact checks](tools/check_catalytic.py)
+
+For a finite abelian stabilizer state T let C be the unweighted code
+on its Pauli labels. Nine copies of T are locally Clifford equivalent
+to one T and four C's. This transfers the Gaussian cut formula to
+quadratic-phase tensors over arbitrary fields. Some positive power of
+T has a nonnegative product basis exactly when no permutation moment
+vanishes. On the qubit pentagon T³ ≃ TC but no positive powers of T²
+and C match, even by local invertibles.
+
+For graphs of minimum degree two or more and girth at least five,
+we recover perfect edge pairings, splittings and polarizations from
+the tensors. Applications include exact copy periods on odd cycles
+and a growing degree requirement for distinguishing LU orbits.
+Lean checks the register and Fourier identities, scalar consequences,
+the binary cancellation and algebraic steps in graph reconstruction;
+the tensor, positivity and classification theorems are paper proofs.
+Run `python3 tools/check_catalytic.py` for the independent finite checks.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -503,7 +524,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP PriceDigits CharacterProfile SpectralFlags
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP PriceDigits CharacterProfile SpectralFlags CatalyticCodes
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -521,6 +542,7 @@ lake env leanchecker -v MatchTPP
 lake env leanchecker -v PriceDigits
 lake env leanchecker -v CharacterProfile
 lake env leanchecker -v SpectralFlags
+lake env leanchecker -v CatalyticCodes
 ```
 
 The main theorems were checked with the standard axioms

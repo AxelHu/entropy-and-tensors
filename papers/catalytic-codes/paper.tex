@@ -1,0 +1,999 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Catalytic CSS reduction and the signs of graph tensors},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\hA}{\widehat A}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\eqLU}{\simeq_{\rm LU}}
+\newcommand{\eqLC}{\simeq_{\rm LC}}
+\newcommand{\op}{\operatorname}
+\newcommand{\hyp}{\mathsf H}
+\newcommand{\gd}{\mathcal G}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ph}{\mathsf P}
+\newcommand{\tr}{\op{tr}}
+\newcommand{\id}{\op{id}}
+\newcommand{\im}{\op{im}}
+\newcommand{\End}{\op{End}}
+\title{\vspace{-10mm}Catalytic CSS reduction and the signs of graph tensors\\[3pt]
+\large From the Gaussian cut formula to reversible noncancellation}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every pure stabilizer state $T$ over finite abelian alphabets,
+let $C$ be the uniform superposition on its subgroup of Pauli labels.
+We give a local Clifford equivalence $T^9\simeq T\otimes C^4$,
+grouping registers by party. It extends the Gaussian cut formula for
+unweighted abelian codes to quadratic-phase tensors and makes $T^2$
+and $C$ reversibly interconvertible by local unitaries with an exact
+catalyst. A positive power of $T$ can be made entrywise nonnegative
+by local unitaries if and only if no permutation moment vanishes.
+
+We realize systems of finite perfect pairings on graphs as tensors.
+Under a neighbourhood hypothesis, local invertible equivalences and
+arbitrary tensor factorizations are precisely isometries and orthogonal
+splittings, up to local gauges. Entrywise nonnegativity in some product
+orthonormal basis is equivalent to existence of a compatible polarization.
+On the binary pentagon, $T^2$ and $C$ remain inequivalent under
+arbitrary local invertibles at every positive power, although $T$ alone
+catalyses their local unitary equivalence. We also determine the exact
+copy periods for odd cycles and obtain pairs on five parties for which
+the first separating permutation degree tends to infinity.
+\end{abstract}
+
+\section{Two ways to forget phases}
+
+The tensor of an abelian code is the sum of basis vectors indexed by
+the codewords. What changes if we weight them by a quadratic phase?
+One might try to remove the phase by a local basis change on several
+copies. We show that this can fail at \emph{every} power. Nevertheless
+one extra copy, retained at the end, permits a universal reduction.
+It suffices for the spectral prices of \cite{Eucl,ATG}, and for exact
+operational comparisons with bounded overhead.
+
+We use labelled parties. Juxtaposition or powers denote tensor products
+with matching parties grouped, not disjoint new parties. Local invertible
+equivalence means an invertible linear map per party (SLOCC equivalence).
+LU means these maps are unitary. LC means they are Clifford for the
+indicated Pauli structures. Global phases are immaterial. For LU we
+normalize all vectors. A \emph{nonnegative} state here means one
+with real nonnegative entries in \emph{some product orthonormal basis},
+not necessarily a stabilizer basis. No spatial locality is required
+inside a party.
+
+The two main results have different starting points:
+\begin{itemize}
+\item Theorem~\ref{t:nine} gives a universal stable identity for
+symplectic doubling over all finite abelian alphabets.
+Theorems~\ref{t:cut} and~\ref{t:zero} apply it to spectral prices
+and the nonnegative-basis problem, respectively.
+\item Theorems~\ref{t:rigid} and~\ref{t:positive} recover the algebra
+of edge pairings from the tensor, and characterize when arbitrary local
+unitaries can remove its signs. They show that the common factor in
+the stable identity can be indispensable.
+\end{itemize}
+
+\paragraph{Related work.}
+We use the standard abelian Pauli formalism \cite{BV}.
+Doubling a stabilizer code to a CSS code is an established construction;
+see \cite{LTA,BD}. Our assertion concerns the exact equivalence of
+\emph{powers} to products containing the double.
+Stochastic and multiple-copy entanglement catalysis have been studied
+in \cite{CCD,NG}; the latter discusses reversible SLOCC catalysis in
+Appendix A. We give reversible LU examples between fully locally
+supported states of equal format, without ever acquiring a common
+uncatalysed power. We use the familiar coherent direct-sum trick
+for passing from powers to catalysts, not a claim that this trick is new.
+
+For qubit graph states, Zeng et al.~\cite{Z} established LU--LC
+equivalence under a no-triangles-or-squares hypothesis. See also
+\cite{W} for finding CSS representatives under single-qubit unitaries.
+We use related small supports but allow arbitrary finite abelian site
+groups, grouped copies, arbitrary factors and a nonnegative target not
+assumed to be a code. For nonnegative wavefunctions see \cite{Hastings};
+our question is finite-dimensional, not a phase or Hamiltonian
+classification. Permutation invariants are classical \cite{V};
+for a Gauss-sum approach to replica calculations see \cite{Czech}.
+Our criterion uses \emph{all} local permutations.
+
+\section{The stable Clifford identity}
+
+Let $A=\prod_{i\in J} A_i$ be finite abelian with at least one site,
+and $\hA=\op{Hom}(A,\T)$ its character group. We write dual groups
+additively, so $(-z)(x)=\overline{z(x)}$. The operators
+\[
+ X(a)\ket{x}=\ket{x+a},\qquad Z(z)\ket{x}=z(x)\ket{x}
+\]
+give projective Pauli labels $(a,z)\in A\times\hA$ with commutation
+pairing $z(b)/w(a)$ against $(b,w)$. A pure stabilizer state is a
+simultaneous eigenvector for a Lagrangian subgroup $L$, i.e.\ an
+isotropic subgroup of size $|A|$. Its joint eigenline is unique for
+fixed consistent eigenvalues: trace the projector, using that only
+the identity label has nonzero trace. The eigenvalues can be changed
+to any other consistent choice by a Pauli. Indeed their ratio is a
+character of $L$, which extends to the label group and hence is given
+by pairing with a label. Character extension for finite abelian groups
+follows, for example, by adjoining one cyclic coset at a time and
+taking a root of the required scalar.
+
+The \emph{phase-space code state} of $L$ is
+\[
+ C_L=|L|^{-1/2}\sum_{(a,z)\in L}\bigotimes_{i\in J}\ket{a_i,z_i}.
+\]
+Its shift and phase subgroups are $L$ and its ordinary annihilator,
+respectively; this is a Calderbank--Shor--Steane (CSS) state.
+
+\begin{lem}[A natural isometry]\label{l:matrix}
+For every positive integer $m$ there is an invertible scalar
+nine-by-nine matrix $M$ over $\Z/m$ such that
+\[
+ M^{t}M=1\perp\begin{pmatrix}0&I_4\\ I_4&0\end{pmatrix}=:J_9 .
+\]
+The change of registers commutes with arbitrary homomorphisms between
+abelian groups killed by $m$.
+\end{lem}
+
+\begin{proof}
+Write $a^2+b^2+c^2+d^2=m-1$ by the four-square theorem.
+The matrix
+\[
+ R=\begin{pmatrix}
+ a&-b&-c&-d\\ b&a&-d&c\\ c&d&a&-b\\ d&-c&b&a
+ \end{pmatrix}
+\]
+satisfies $R^tR=-I_4$ modulo $m$.
+Start with $(w,u,v)$, the latter two registers of length four.
+Put $w_0=w$ and, successively,
+\[
+ w_j=w_{j-1}+u_j,\qquad b_j=w_{j-1}-v_j,\qquad c_j=w_j-v_j.
+\]
+Return $(w_4,(b_j)_j,R(c_j)_j)$. Each rung is invertible:
+$u_j=c_j-b_j$, $v_j=w_j-c_j$, $w_{j-1}=w_j+b_j-c_j$.
+For two inputs with the second denoted by primes,
+\[
+ w_jw_j'+b_jb_j'-c_jc_j'
+ =w_{j-1}w_{j-1}'+u_jv_j'+v_ju_j'.
+\]
+Telescope and apply $R^t R=-I_4$. Only integer-linear operations
+occur, and the paired calculation works for any biadditive evaluation.
+\end{proof}
+
+\begin{thm}[Catalytic CSS reduction]\label{t:nine}
+If $T$ has stabilizer labels $L$, then
+\[
+                 T^9\eqLC T\,C_L^4 .
+\]
+For a subgroup $S$ of Pauli labels, not necessarily maximal or
+isotropic, the same Clifford sends nine copies of the label space
+to one unchanged copy and four symplectic doubles. In particular
+the corresponding statement holds for stabilizer code subspaces.
+\end{thm}
+
+\begin{proof}
+Take $m$ killing $A$, and apply $\ket{Mx}\mapsto\ket{x}$ at each
+site. On the nine vectors of shift and phase labels this acts as
+$(M^{-1},M^t)$. Applying $M^{-1}$ to both preserves $S^9$ exactly,
+by closure under integer combinations and invertibility.
+As $M^t=J_9M^{-1}$, what remains is to interchange just the two
+phase labels in each of four pairs.
+For a pair $(a,z),(b,w)\in S$, this gives $(a,w),(b,z)$.
+Fourier transform the second register by
+$\ket{x}\mapsto |A|^{-1/2}\sum_{y\in\hA}\overline{y(x)}\ket y$.
+The shift labels are now $(a,z)\in S$ and the phase labels
+$(w,-b)$, with $(b,w)\in S$. These choices are independent.
+This is the symplectic double. For $S=L$, the phase subgroup is
+exactly the annihilator of $L$, by isotropy and size. Adjust the
+eigenvalues by a Pauli, which is sitewise. For a nonmaximal isotropic
+$S$ the same adjustment identifies the whole joint eigenspace.
+\end{proof}
+
+There is also a smaller identity involving conjugation:
+\[
+              T^2\overline T\eqLC T\,C_L .
+\]
+Indeed conjugation negates phase labels, and a single rung in
+Lemma~\ref{l:matrix} changes the form $(1,1,-1)$ to $1\perp\hyp$,
+where $\hyp=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+In exponent two the sign is redundant and $T^3\eqLC T\,C_L$.
+In odd exponent $T^4\eqLC C_L^2$: write $-1$ as a sum of two squares
+modulo $m$ (over each odd prime field two sets of size $(p+1)/2$
+intersect after translation and sign change; lift a solution using
+a nonzero derivative and use CRT). This gives $I_2\simeq -I_2$
+via complex multiplication; $1\perp(-1)$ is hyperbolic when $2$
+is a unit. Here and below matrix isometries may reorder registers.
+
+\begin{cor}[A single exchange]\label{c:clock}
+$X=T^2$ and $Y=C_L$ admit an exact common LU catalyst:
+$X D\eqLU Y D$ for the normalized state
+\[
+ D=\tfrac12\,T\,(X^3\oplus X^2Y\oplus XY^2\oplus Y^3).
+\]
+\end{cor}
+\begin{proof}
+Use a four-level flag at each site with the same flag on all sites
+in each summand. Three terms match by a cyclic flag permutation and
+register permutations. The end terms coincide by $T X^4\eqLC T Y^4$.
+The local maps are controlled on local flag values; no flag is measured.
+\end{proof}
+The flag construction is LU, not asserted Clifford. In particular
+any positive multiplicative LU invariant has equal values on $X$ and
+$Y$. A polynomial invariant can vanish, which will matter below.
+
+\begin{cor}[No initial resource at asymptotic rate]\label{c:locc}
+By exact deterministic LOCC, $8n+1$ copies of $T$ produce $4n$
+copies of $C_L$, and $4n+O_T(1)$ copies of $C_L$ produce $8n$
+copies of $T$. For an entangled $T$ the leading rates are optimal.
+\end{cor}
+\begin{proof}
+Re-use one $T$ in Theorem~\ref{t:nine}. To start in the reverse
+direction it suffices to prepare a single $T$ from finitely many
+copies of $C_L$. We explain why this costs only a constant.
+
+For any subgroup code, call a nonzero word essential if it is not a
+sum of words of strictly smaller support contained in its support.
+Induction on support shows these words generate. Join two sites if
+they occur in the support $S$ of one such word $h$. The code splits
+across connected components. From one code state one may extract an
+entangled pair on any such edge $i,j$. Measure outside $S$ in the
+computational basis. After correcting a coset shift, this leaves the
+subcode supported on $S$. Measure $S\setminus\{i,j\}$ in Fourier
+bases. On a nonzero branch the character is trivial on the kernel of
+projection onto $i,j$, since otherwise the sum on every fibre is zero.
+The resulting character on the projected subgroup extends to the
+whole pair, so local phases leave its code state. This subgroup
+contains $(h_i,h_j)$ but not $(h_i,0)$, as a lift of the latter and
+its difference from $h$ would decompose $h$. Thus the pair is not a
+product. Its nonzero Schmidt coefficients are equal by the coset
+description of the code matrix. A maximally entangled pair of rank
+$r\ge2$ gives a Bell pair deterministically: one side measures with
+Kraus operators the two-coordinate projections divided by
+$\sqrt{r-1}$, then both relabel.
+
+Across every cut, multiplicativity of Schmidt rank in
+Theorem~\ref{t:nine} gives $r_{C_L}=r_T^2$. Thus $T$ too splits
+across the components, and local preparation and teleportation
+along a spanning tree suffice. On any entangled cut, Schmidt rank
+cannot increase on a pure LOCC branch, proving optimality.
+\end{proof}
+
+\section{Quadratic phases and Euclidean spectral prices}
+
+Let $H\le A$ and $q:H\to K^\times$, $q(0)=1$, with
+$\beta(x,y)=q(x+y)/(q(x)q(y))$ a bicharacter. Define the unnormalized tensor
+\[
+       T_{H,q}=\sum_{x\in H}q(x)\bigotimes_i\ket{x_i}.
+\]
+For $K=\C$ these are exactly pure stabilizer states up to normalization,
+global phase and support translation. To see this, set
+\begin{equation}\label{e:labels}
+ L=\{(x,z):x\in H,\;z|_H=\beta(x,-)\}.
+\end{equation}
+Symmetry, extension of characters and counting show $L$ is
+Lagrangian; comparing coefficients gives the eigenvector property.
+The phases have finite order by iterating the quadratic equation.
+Conversely project $L$ onto $A$ to obtain $H$. Its vertical kernel
+is $\{0\}\times H^\perp$ by size and isotropy. Its eigenvalues force
+support on a coset of $H$, and the shifts force full support there.
+Translate to $H$ and normalize the coefficient at $0$ to one.
+Comparing the eigenvalue equations at $0$ and $y$ gives
+$q(x+y)=q(x)q(y)z(y)$ for $(x,z)\in L$, as claimed.
+
+For a tensor $T$ write $r_T(S)$ for its flattening rank on $S|S^c$.
+In the notation of \cite[Appendix A]{ATG}, $\mathcal H$ is any ordinary
+spectral system on a whole Euclidean flat, with log base two.
+In particular it adds under grouped tensor products, is invariant under
+local invertibles and is monotone under local linear restriction.
+
+\begin{thm}[Gaussian prices for quadratic phases]\label{t:cut}
+Over \emph{any} coefficient field $K$, any placement $x_i\in\mathbb R^d$
+and $T=T_{H,q}$,
+\[
+ \mathcal H(T;x)=\sqrt{\pi/2}\,
+  \mathbb E_{g\sim N(0,I_d)}\int_{\mathbb R}
+  \log_2 r_T(\{i:g\cdot x_i>t\})\,dt .
+\]
+This includes arbitrary translates of the support with the transported
+phase. For complex stabilizer states,
+\[
+                r_T(S)=\frac{|\pi_S L|}{|A_S|},
+         \qquad A_S=\prod_{i\in S}A_i .
+\]
+\end{thm}
+
+\begin{proof}
+Over $\C$ the first formula follows immediately from
+Theorem~\ref{t:nine} and the abelian code formula
+\cite[Theorem A.1]{ATG}: $2\mathcal H(T;x)=\mathcal H(C_L;x)$ and
+$r_T(S)^2=r_{C_L}(S)$. For the second, the symplectic orthogonal of
+$\pi_S L$ in the label group on $S$ is $L$ supported on $S$.
+Consequently
+\[
+ \frac{|A_S|^2}{|\pi_S L|}=\frac{|L|}{|\pi_{S^c}L|},\qquad
+ r_{C_L}(S)=\frac{|\pi_S L|\,|\pi_{S^c}L|}{|L|}.
+\]
+The second equality follows by grouping equal rows of the cut matrix:
+its distinct nonzero rows have disjoint supports.
+
+Here is a direct coefficient argument also covering general $K$.
+If $\ell=\op{char}K>0$, split all groups into the $\ell$-primary part
+and its prime-to-$\ell$ complement. Coprime cross terms in $\beta$
+are trivial; on the $\ell$-part $\beta$ and then $q$ are trivial as
+there is no nontrivial $\ell$-torsion in $K^\times$. This factor is
+already an ordinary code tensor. On the remaining groups pass to
+a finite extension containing the required roots of unity, so the
+finite Fourier transforms are invertible.
+
+In the ninefold coefficient array make the substitution in
+Lemma~\ref{l:matrix}. It permutes the support and is sitewise. The
+transformed phase on $H^9$ has the same polarization as
+\[
+              q(w)\prod_{j=1}^4\beta(u_j,v_j).
+\]
+Their ratio is therefore an ordinary character. Extend it to the
+ambient alphabet and remove it by local diagonal maps. Equivalently
+each rung uses $q(w+u)q(w-v)/q(w+u-v)=q(w)\beta(u,v)$; the rotation
+of the last four slots contributes only a character relative to
+inversion. Fourier transforming $v$ in a hyperbolic pair gives
+\[
+     \sum_{v\in H}\beta(u,v)z(-v)=|H|\,
+        \mathbf 1_{\{z|_H=\beta(u,-)\}}.
+\]
+Thus over the extension the same ninefold identity holds up to
+nonzero scalars, with the code in \eqref{e:labels} defined using
+the split character group. The resulting unweighted code is itself
+defined over $K$.
+
+For clarity, extension-field equivalence suffices even for a price
+specified only over $K$. If $U,V$ over $K$ are locally equivalent
+over a degree-$d'$ extension, local maps $V^n\to U^n$ over this same
+extension expand in a fixed field basis. Apply a $K$-linear coordinate
+functional taking $1$ to $1$ to the resulting coefficient equality.
+It expresses $U^n$ as a sum of at most $(d')^{|J|}$ local images of
+$V^n$ over $K$, absorbing coefficients at one site. Thus the price
+difference after multiplication by $n$ is bounded above by the fixed
+price of a diagonal label of this size; reverse the roles for the lower
+bound. Flattening ranks are unchanged by field extension. Dividing
+by $n$ proves the required identities over $K$, and adding the
+$\ell$-primary code factor finishes the proof.
+\end{proof}
+
+\section{A zero test for signs}
+
+Write $P_{\boldsymbol\pi}(T)=\langle T^{\otimes t},
+(\bigotimes_i\pi_i)T^{\otimes t}\rangle$, for independent permutations
+$\pi_i\in S_t$ on the replicas at each party. These degree-$(t,t)$
+moments multiply under grouped tensor products and conjugate on
+conjugating the state. For an entrywise nonnegative nonzero state every
+one is \emph{strictly} positive: repeat a single supported word.
+
+They also separate LU orbits in a fixed format. Indeed invariance under
+scalar phases requires equal degrees in the entries and their conjugates.
+By Schur--Weyl duality the commutant on $t$ replicas is spanned by
+these product permutations, giving all invariant polynomials by
+polarization. Invariant polynomials separate compact orbits by
+polynomial approximation on the two orbits followed by Haar averaging.
+See also \cite{V}.
+
+\begin{thm}[Zero dichotomy]\label{t:zero}
+For a normalized stabilizer state $T$ and $C=C_L$, the following
+are equivalent:
+\begin{enumerate}
+\item some positive power of $T$ is nonnegative in a product basis;
+\item no $P_{\boldsymbol\pi}(T)$ vanishes, at any degree;
+\item $T\overline T\eqLU C$;
+\item $T^8\eqLU C^4$.
+\end{enumerate}
+In particular failure at every power has a finite exact witness.
+If the conditions hold, an even exponent $k$ makes $T^k$ nonnegative
+if and only if $k$ is divisible by the order of the subgroup of eighth
+roots generated by the moment phases.
+\end{thm}
+\begin{proof}
+Put $z=P_{\boldsymbol\pi}(T)$ and $b=P_{\boldsymbol\pi}(C)>0$.
+Theorem~\ref{t:nine} gives $z^9=zb^4$. Thus either $z=0$ or
+$|z|^2=b$ and $z^8=b^4$. A zero persists at every power.
+In the absence of zeros, separation of LU orbits gives both displayed
+equivalences. Conversely either forces nonvanishing. If $k$ is even
+and all phases raised to $k$ are one then $z^k=b^{k/2}$ for every
+moment, so $T^k\eqLU C^{k/2}$. The converse follows by positivity.
+\end{proof}
+
+If $T$ is real up to LU the nonvanishing case already gives
+$T^2\eqLU C$. Any catalyst for an LU equivalence $T^2D\eqLU CD$
+must itself have every zero moment of $T$. If $T$ has a zero, no
+power of this catalyst can be made nonnegative.
+
+\paragraph{The qubit pentagon.}
+Put $T(x)=2^{-5/2}(-1)^{\sum_i x_i x_{i+1}}$ on five cyclically
+ordered bits. For four replicas, shuffle the four entries at each
+site by these lists of indices in site order (indices start at 0):
+\[
+ (0123),\quad(0312),\quad(1032),\quad(2013),\quad(2301).
+\]
+These are lists, not cycle notation. Let $Q$ be the sum of the four
+exponents before shuffling minus that after shuffling. Translating
+the four bits at each site by, respectively,
+\[
+ (0100),\quad(0110),\quad(1110),\quad(1100),\quad(0100)
+\]
+changes $Q$ to $Q+1$ modulo two by expansion. The signed terms cancel.
+Thus $T^2$ and $C$ are not LU equivalent at \emph{any} common power
+despite $T^3\eqLC TC$. Section~\ref{s:odd} gives the stronger
+invertible obstruction. The accompanying exact check shows that
+four is the first possible replica number for this zero.
+
+\section{Recovering a system of perfect pairings}
+
+Let $G$ be a finite simple graph of minimum degree at least two,
+with no triangles or four-cycles. A \emph{pairing system} consists of
+finite abelian groups $A_i$ at the vertices and a perfect
+bicharacter $B_{ij}:A_i\times A_j\to\T$ on each edge, with
+$B_{ji}(y,x)=B_{ij}(x,y)$. Equivalently each directed edge identifies
+$A_j$ with $\hA_i$ by $b_{ij}(y)=B_{ij}(-,y)$; the reverse map is
+its dual under biduality. Write $\gd(B)$ for the normalized state
+\begin{equation}\label{e:graph}
+ \gd(B)(x)=\left(\prod_i |A_i|^{-1/2}\right)
+                     \prod_{\{i,j\}\in E(G)} B_{ij}(x_i,x_j).
+\end{equation}
+This is a quadratic phase on full support, hence a stabilizer state.
+Systems are isometric if vertexwise isomorphisms preserve every
+edge pairing. An orthogonal sum takes vertexwise direct sums with
+trivial cross terms on every edge. It maps to the grouped tensor product.
+
+At site $i$ use the computational and Fourier rank-one projectors
+$P_{i,x}$ and $Q_{i,\eta}$, the latter onto the unit vector with
+entries $|A_i|^{-1/2}\eta(x)$. Let $N(i)$ be the neighbour set.
+For the cut consisting of $i$ and $N(i)$, the reduced state, up to
+a positive factor, is the projector
+\begin{equation}\label{e:star}
+ R_i=\sum_{(x_j)_{j\in N(i)}}
+ Q_{i,\sum_j b_{ij}x_j}\ \otimes\!
+             \bigotimes_{j\in N(i)}P_{j,x_j}.
+\end{equation}
+Indeed each neighbour has an exterior neighbour, and these exterior
+neighbours are distinct and each meets just one neighbour of $i$.
+Summing over them kills all off-diagonal terms in the neighbour
+labels. The center is then the indicated character vector.
+In particular each site is fully supported.
+
+For general tensors use the \emph{slice space} at a cut: the image
+of the flattening obtained by contracting all exterior legs.
+Over $\C$ this equals the range of the reduced state; under arbitrary
+invertible changes on the exterior it is unchanged.
+
+\begin{lem}[Intrinsic axes]\label{l:axis}
+For a neighbour $j$ of $i$, the algebra of operators at $j$ preserving
+the slice space of \eqref{e:star} is exactly the full computational
+diagonal algebra. At the center the corresponding algebra is Fourier
+diagonal. For arbitrary fully locally supported tensors, these
+single-site preserving algebras commute with grouped tensor products:
+the algebra for the product is the tensor product of the algebras.
+\end{lem}
+\begin{proof}
+The range in \eqref{e:star} has an orthonormal product basis.
+Changing one neighbour label while holding all others fixed forces
+a different central character. Thus an operator acting at that
+neighbour alone has no off-diagonal entries if it preserves the
+space. At the center, every character occurs and each is forced
+by its neighbours.
+
+For the last assertion let $S$ be the first slice space inside
+a cut space $W$, and $V$ the local space in question. The map
+$\End(V)\to\op{Hom}(S,W)$ by restriction of the single-site action
+is injective: otherwise some nonzero local operator kills the full
+tensor. The desired algebra is the intersection of its image
+with $\op{Hom}(S,S)$. For a grouped product the slice spaces,
+these images, and the target subspaces all tensor. Intersections
+do too: $(U\otimes V)\cap(U'\otimes V')=(U\cap U')\otimes(V\cap V')$
+inside the product of the respective ambient spaces, by taking
+adapted bases in each leg.
+\end{proof}
+
+\begin{thm}[Rigidity and factor closure]\label{t:rigid}
+For the same labelled graph:
+\begin{enumerate}
+\item Two tensors \eqref{e:graph} are locally invertibly equivalent
+if and only if the systems are isometric. Every equivalence is,
+up to scalar factors and local Paulis, a relabelling by such
+an isometry.
+\item If $\gd(B)$ is locally invertibly equivalent to $U V$, with
+arbitrary pure factors, the system splits as an orthogonal sum and
+$U,V$ are locally invertibly equivalent to its two graph tensors.
+For a unitary equivalence the factor identifications can be unitary.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+For (1), use each vertex as a neighbour in Lemma~\ref{l:axis}.
+A map conjugating the diagonal algebras must permute their primitive
+idempotents, so is monomial. Let the corresponding vertex bijections
+be $f_i:A_i\to A'_i$. Compare the four coefficients with $(x_i,x_j)$
+equal to $(x,y),(x,0),(0,y),(0,0)$, taking the ratio of the products
+on opposite corners. Local scalings and all other edges disappear:
+\[
+   B_{ij}(x,y)=B'_{ij}(f_i(x)-f_i(0),f_j(y)-f_j(0)).
+\]
+By perfection and surjectivity at the other end, $f_i-f_i(0)$ is
+additive. This is an isometry. Translations change the graph phase
+by single-site characters and a constant, so the remaining diagonal
+multipliers are those characters up to scalars, by full support.
+
+For (2), the factors too have full single-site ranks, by
+multiplicativity. At site $i$ of dimensions $d_i e_i=|A_i|$,
+Lemma~\ref{l:axis} identifies the tensor product of the two preserving
+algebras with the full diagonal. Each algebra is a commuting family
+of diagonalizable matrices, since its extension by the identity is.
+They thus have dimensions at most $d_i,e_i$, respectively; equality
+is forced in both. Choose their joint eigenbases, orthonormal in the
+unitary case (the algebras are then closed under adjoint).
+The local isomorphism is again monomial, with labels
+$f_i:X_i\times Y_i\to A_i$ bijective.
+
+Let $U_i$ be generated by all variations of $f_i$ in its first
+variable alone, and $V_i$ by those in its second alone. Then
+$A_i=U_i+V_i$. The same edge cross-ratio, varying only the first
+factor at $i$ and only the second at $j$, shows that $U_i$ pairs
+trivially with $V_j$, and $V_i$ with $U_j$. Indeed the cross-ratio
+of a product in independent factors is one, and no coefficient
+vanishes. Therefore $U_i\cap V_i$ pairs trivially with all of $A_j$
+and is zero. Each edge restricts to perfect pairings between the
+corresponding summands, by nondegeneracy at both ends.
+
+After subtracting $f_i(x_0,y_0)$ the label is the sum of
+$f_i(x,y_0)-f_i(x_0,y_0)$ and $f_i(x_0,y)-f_i(x_0,y_0)$:
+the mixed difference belongs to both $U_i$ and $V_i$. Both
+one-variable maps are now bijections onto their summands.
+There may still be a diagonal multiplier at a site depending on
+\emph{both} variables. After the label change and translation the
+graph state factors, so the product of these multipliers factors
+between the two layers. Fixing all other sites proves the same for
+each multiplier separately. For unit modulus multipliers use unit
+modulus factors. This proves the assertion.
+\end{proof}
+
+In categorical terms, the groupoid of pairing systems and isometries
+maps symmetrically monoidally to graph tensors and local equivalences.
+On the tensor side quotient out the local scalar and stabilizing Pauli
+gauges. Isometries normalize these gauges, and (1) gives full
+faithfulness after that quotient. Part (2) adds that the image is
+closed under nonzero tensor factors up to equivalence.
+
+\section{Nonnegative means polarizable}
+
+Call a system \emph{polarized} if it has splittings
+$A_i=U_i\oplus V_i$ with
+\begin{equation}\label{e:polar}
+     B_{ij}(U_i,U_j)=B_{ij}(V_i,V_j)=1
+       \qquad\text{on every edge}.
+\end{equation}
+This time the \emph{same} colours pair trivially, as opposed to the
+cross colours in an orthogonal sum.
+
+\begin{thm}[Positivity without a prescribed target]\label{t:positive}
+$\gd(B)$ is nonnegative in some product orthonormal basis if and
+only if the system admits a polarization. Whenever it does, a
+local Clifford takes the state to a subgroup code state.
+\end{thm}
+
+For sufficiency, use the indicated splitting and Fourier transform the
+$U_i$ variables at every site. For fixed $V$ labels the phase is a
+character in $U$ with label an additive function of $V$. This gives
+the uniform code state on the graph of that function.
+
+The converse will use the following fact about a single orthonormal
+basis. Nonnegative matrices in its proof are entrywise nonnegative,
+not just positive semidefinite.
+
+\begin{lem}[Coordinate blocks]\label{l:blocks}
+Let $P_a$ be the rank-one orthogonal projectors of a basis in
+$\C^d$, and let $E(X)=\sum_a P_a\tr(P_a X)$.
+Suppose $E$ sends every coordinate matrix unit to a nonnegative
+matrix. The coordinates partition into blocks so that each $P_a$
+is supported on one block and has constant diagonal there.
+Each block has a unique $P_a$ onto its positive uniform vector.
+
+If the same holds for another basis $Q_\eta$, mutually unbiased with
+the first, each $P$-block and each $Q$-block meet in exactly
+one coordinate.
+\end{lem}
+\begin{proof}
+The images of the diagonal units are nonnegative and add to the
+identity, hence are diagonal. Since $E$ is a self-adjoint projection
+on the matrix space, it commutes with taking the diagonal.
+The intersection of the two diagonal algebras (coordinate and
+$P$-diagonal) is the algebra of functions constant on the blocks of
+a partition: group coordinates not separated by the intersection and
+interpolate the block indicators. Every $P_a$ commutes with these
+indicators and has rank one, so lies in one block. Its diagonal is
+in the intersection; on its block of size $r$ it is $1/r$.
+Exactly $r$ basis vectors occur in that block.
+
+For $k,l$ in this block the $(k,l)$ entry of $E(E_{kl})$ equals
+$\sum_a |(P_a)_{kl}|^2=1/r$. Thus applying $E$ to the all-ones
+matrix of the block gives a strictly positive matrix on the block,
+zero elsewhere. Its top eigenvector is positive and simple by
+Perron--Frobenius. It is a basis vector since the matrix is
+$P$-diagonal, and flatness makes it the uniform vector.
+
+For the last statement let $F$ denote the analogous projection for
+$Q$. Mutual unbiasedness gives
+$\tr(X^*Y)=\overline{\tr X}\tr Y/d$ for $X$ in the range of $E$
+and $Y$ in the range of $F$. Applying this to two block indicators
+gives a strictly positive intersection size. Two common coordinates
+$k\ne l$ would make $E(E_{kl})$ and $F(E_{kl})$ nonnegative traceless
+matrices with a common positive entry, contradicting the same trace
+formula.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{t:positive}]
+Suppose a product basis makes all amplitudes nonnegative. Use these
+coordinates throughout, with $P,Q$ still denoting the transported
+computational and Fourier projectors. Then every $R_i$ of
+\eqref{e:star} is nonnegative. At any chosen leg, write
+$R_i=\sum_a P_a\otimes D_a$ (using $Q$ in place of $P$ at the
+center). The $D_a$ are orthogonal projectors of equal positive rank:
+at a neighbour, fixing its label leaves the other neighbours free
+and changing its label changes the required center character; at
+the center the sum map has equal fibres.
+Contract the matrix entries of $R_i$ with their conjugates over all
+other legs. This gives
+\[
+ \sum_{\alpha,\beta}
+       (R_i)_{k\alpha,l\beta}\overline{(R_i)_{u\alpha,v\beta}}
+   =\op{rank}(D_a)\sum_a(P_a)_{kl}\overline{(P_a)_{uv}}
+   =\op{rank}(D_a)\,E(E_{uv})_{kl},
+\]
+where the rank factor denotes the common rank.
+This is nonnegative. Each site occurs both as center and neighbour,
+so Lemma~\ref{l:blocks} applies to both bases, which are mutually
+unbiased.
+
+At a site omit $i$ from the notation. For every label $x$ let
+$s(x)$ be the preferred $P$-label in its block, that of the positive
+uniform vector. Similarly let $t(\eta)$ be the preferred $Q$-label.
+These maps are idempotent. The matrix of overlaps of the two
+bases is $|A|^{-1/2}\eta(x)$ up to row and column phases.
+Within any pair of blocks it has rank one, since the supports meet
+in just one coordinate. On all preferred rows and columns at once
+it also has rank one: after choosing the positive phases all its
+entries equal $|A|^{-1/2}$. Taking cross-ratios gives
+\begin{align}
+  &\eta(x)=1 \quad\text{if }s(x)=s(0),\ t(\eta)=t(0), \label{e:ker}\\
+  &(t(\eta)-t(0))(s(x)-s(0))=1
+                     \quad\text{for all }x,\eta. \label{e:im}
+\end{align}
+
+Now fix neighbour labels $x_j$ in a star and let $\eta=\sum b_{ij}x_j$.
+The product of their coordinate blocks, using the $Q$-block of $\eta$
+at the center, gives a nonzero block of the projector $R_i$. Its
+uniform vector is a tensor product of preferred basis vectors, hence
+an eigenvector of $R_i$. Its quadratic form is strictly positive
+because the block is nonnegative and nonzero. Thus the preferred
+tuple is also selected:
+\begin{equation}\label{e:preferred}
+     t_i\left(\sum_j b_{ij}x_j\right)=\sum_j b_{ij}s_j(x_j).
+\end{equation}
+Subtract the all-zero equation and put $p_j=s_j-s_j(0)$,
+$h_i=t_i-t_i(0)$. Turning on one input shows
+$h_i b_{ij}=b_{ij}p_j$; turning on two distinct inputs, each with
+a bijective edge map, proves additivity of $h_i$ and hence of $p_j$.
+Since $s_j,t_i$ are idempotent, their centered additive maps are
+idempotent too: for example $p_j(s_j(0))=0$ and
+$p_j(s_j(x))=p_j(x)$.
+
+Take $U_j=\im p_j$ and $V_j=\ker p_j$. These split $A_j$.
+Each $b_{ij}$ identifies $U_j,V_j$ with $\im h_i,\ker h_i$.
+Equations \eqref{e:im} and \eqref{e:ker} give \eqref{e:polar}.
+\end{proof}
+
+\section{Odd cycles, copy periods and noncancellation}\label{s:odd}
+
+On an odd cycle of length at least five take the same perfect
+symmetric bicharacter $B$ on the same finite group $A$ at every edge.
+Write this state as $\gd(B)$ too. Any isometry between two such
+systems is constant around the cycle: the isomorphism at one
+endpoint determines the one at the other uniquely, and two steps
+return the original one. An orthogonal splitting likewise has
+$U_{i+1}=V_i^\perp$, $V_{i+1}=U_i^\perp$, hence is constant.
+A polarization satisfies $U_{i+1}=U_i^\perp$ and
+$V_{i+1}=V_i^\perp$, by the two perfect cross pairings.
+Thus it too is constant. We obtain:
+
+\begin{cor}\label{c:odd}
+On such a cycle, invertible equivalence is precisely isometry of
+the single pairing. Tensor factorization is precisely orthogonal
+decomposition. Nonnegativity in a product orthonormal basis is
+precisely hyperbolicity: $A=U\oplus V$ with both $U$ and $V$
+totally isotropic.
+\end{cor}
+
+The double $C_L$ is LU equivalent to the graph tensor of the
+hyperbolic pairing $B^{\hyp}$ on $A\oplus A$ with
+\[
+ B^{\hyp}((x,u),(y,v))=B(x,v)B(u,y).
+\]
+Indeed the hyperbolic pair in the proof of Theorem~\ref{t:cut}
+has exactly this phase along the edges, and one Fourier register
+per vertex converts it to $C_L$.
+
+\paragraph{A catalyst with no uncatalysed power.}
+For the qubit pentagon take $B(x,y)=(-1)^{xy}$ on $\F_2$.
+Write $T=\gd(B)$ and $C=C_L$. At power $k\ge1$,
+$T^{2k}$ has pairing matrix $I_{2k}$, whereas $C^k$ has matrix
+$\hyp^{\perp k}$. The latter is alternating and the former is not.
+By Corollary~\ref{c:odd} no invertible equivalence exists.
+But $I_3\simeq 1\perp\hyp$ in this characteristic, so
+$T^3\eqLC TC$. Moreover $T$ and $C$ are both tensor-indecomposable:
+a hyperbolic binary plane has no nonsingular line. Consequently
+$T^{2k+1}$ has factorizations into indecomposables of every length
+from $k+1$ to $2k+1$, even allowing factors outside the stabilizer
+class. Here scalar factors are ignored.
+
+\paragraph{Sharpness of nine.}
+On $\Z/m$ take the standard pairing $B(x,y)=\exp(2\pi i xy/m)$.
+For $4\mid m$, any $c\ge1$ and $k\ge1$,
+\[
+       T^{2k+c}\simeq T^c C^k
+       \quad\text{under local invertibles}\quad\Longleftrightarrow\quad
+       4\mid k.
+\]
+Indeed an isometry reduces modulo four. Summing
+$i^{x^t M x}$ over vectors modulo four for the two Gram matrices
+gives $[2(1+i)]^{2k+c}$ and $[2(1+i)]^c8^k$ respectively,
+forcing $i^k=1$. Conversely reuse Theorem~\ref{t:nine}.
+For $c=0$ no $k$ works by reduction modulo two. This is optimality
+for catalysts consisting of unchanged copies of $T$, not a lower
+bound for the arbitrary catalyst of Corollary~\ref{c:clock}.
+
+\subsection{An exact arithmetic test for powers}
+
+We include details to make the use of finite linking forms
+self-contained; see \cite{KK} for the classical classification.
+For each prime $p$ separate $A_p$ and use additive notation for
+the pairing with values in $\Q/\Z$. Distinct primary parts are
+orthogonal. At level $r\ge1$ take
+\[
+ V_{p,r}= A_p[p^r]/
+       \big(A_p[p^{r-1}]+p A_p[p^{r+1}]\big).
+\]
+On it take the symmetric $\F_p$-form $D_{p,r}$ given by
+$p^{r-1} B$ after identifying $(\Q/\Z)[p]$ with $\F_p$.
+This is well-defined by bilinearity.
+
+\begin{prop}\label{p:period}
+For any $n>0$ the $n$th power on the odd cycle is LU-nonnegative
+exactly when every level of $B^{\perp n}$ passes the following tests:
+\begin{enumerate}
+\item At odd $p$, writing $D=D_{p,r}^{\perp n}$, its dimension $d$
+is even and $\det D$ is $(-1)^{d/2}$ times a square in $\F_p^\times$.
+\item At $p=2$, each $D_{2,r}$ is alternating and the even unimodular
+blocks of $B^{\perp n}$ of exponent $2^r$, for $r\ge2$, have split
+quadratic reduction as defined below.
+\end{enumerate}
+In particular if some $D_{2,r}$ is not alternating, no power works.
+Otherwise the possible powers are the multiples of $1$, $2$ or $4$:
+the period is $1$ for a hyperbolic pairing, $4$ if some
+$p\equiv3\bmod4$ has an odd-dimensional level, and $2$ otherwise.
+\end{prop}
+
+\begin{proof}
+Split $A_p$ orthogonally into unimodular homogeneous blocks
+$M_r/p^r$ on free $\Z/p^r$-modules. At maximal exponent a cyclic
+summand generator pairs to exact order $p^r$ with some element,
+by perfection. A vector with unit diagonal numerator splits a line;
+otherwise a unit cross-entry with both diagonals nonunits splits
+an invertible plane. Indeed the Gram matrix proves the claimed
+independence and furnishes the orthogonal projection. Iterate on
+the complement. Then $D_{p,r}=M_r\bmod p$ since the other levels
+vanish in the quotient. For odd $p$, the finite-field classification
+by dimension and determinant gives the test; briefly, diagonalize
+and pair nonsquares, since any nonzero scalar is a sum of two squares
+and the two-square matrix changes two equal scalar entries at once.
+Lift an isometry one digit at a time, using that for invertible
+symmetric $M$ the map $X\mapsto X^t M+M X$ surjects onto symmetric
+matrices modulo odd $p$.
+
+Hyperbolicity requires all binary levels alternating. Assume they
+are. Then all $M_r$ at $p=2$ have even diagonal. At $r=1$ a
+nonsingular alternating form is already split. For $r\ge2$ consider
+the quadratic reduction
+\[
+       q_r(x)=x^t M_r x/2\bmod2 .
+\]
+It is intrinsic on $V_{2,r}$: equivalently take
+$2^{r-2} B(x,x)$ in $\Q/\Z$ and identify its values $0,1/2$
+with $\F_2$. The other levels vanish here: lower ones by evenness
+of their diagonals and higher ones because their coordinates in
+$A[2^r]$ are divisible by $2^{s-r}$ at level $s>r$.
+A hyperbolic pairing has split $q_r$, i.e.\ an orthogonal sum of
+the polynomials $xy$. Conversely such a basis lifts.
+Use an integer symmetric lift with even diagonal and work with
+the integral quadratic polynomial $x^t M_r x/2$. Once split
+modulo $2^j$, $j\ge1$, a change $I+2^j X$ adjusts the next digit
+by $x^t M_r X x\bmod2$ in the current basis. These run over all
+quadratic polynomials without lower-degree terms since the polar
+matrix is invertible. Lifting through $2^r$ and polarizing suffices.
+
+Two copies of each binary quadratic reduction split: the diagonal
+is a totally singular space of half dimension in their sum. Indeed
+one can split off a singular vector paired to one with a second
+vector, making the latter singular by adding the first if necessary,
+and continue in the complement. If an odd number of copies splits,
+one already splits: for a nonsingular binary quadratic form on $2h$
+variables, its sum of $(-1)^q$ equals $+2^h$ exactly in the split
+case. This follows by decomposing into symplectic planes, on which
+the sum is $2$ or $-2$; two nonsplit planes cancel by the diagonal
+argument. At odd primes the determinant test yields period four
+precisely for an odd-dimensional level over $p\equiv3\bmod4$,
+and otherwise divides two. This proves the stated alternatives
+by Corollary~\ref{c:odd}.
+\end{proof}
+
+For instance over $\F_3$, the one-dimensional forms $1$ and $-1$
+give inequivalent graph states with equivalent squares, while the
+first nonnegative power of either is four.
+
+\section{Two consequences for classification}
+
+\subsection{Encoding simultaneous similarity in nonnegative code states}
+
+Take a bouquet of $k+2$ hexagons, sharing just the root vertex.
+Use a finite-dimensional space $W$ over a prime field at even
+vertices and its dual at odd vertices. Use evaluation pairings
+through a fixed faithful additive character on all tree edges.
+On each remaining edge use the pairing $(w,\lambda)\mapsto\lambda(M_i w)$
+through the same character, where $M_i$ is invertible.
+By Theorem~\ref{t:rigid}, equivalence is exactly simultaneous
+similarity: the tree forces one common matrix $P$ on all even
+vertices and its inverse dual on all odd vertices, and the last
+edges force $P M_i=M_i'P$. All such systems are polarized, since
+the graph is bipartite. One Fourier transform on a colour class
+makes the states unweighted codes.
+
+To encode $k$ arbitrary endomorphisms $F_1,\ldots,F_k$ on $V$,
+take $W=V\oplus V$ and the invertible tuple
+\[
+ \begin{pmatrix}I&I\\0&I\end{pmatrix},\quad
+ \begin{pmatrix}I&0\\I&I\end{pmatrix},\quad
+ \begin{pmatrix}I&F_j\\0&I\end{pmatrix}\quad(1\le j\le k).
+\]
+Even for rectangular intertwiners the first two equations force
+$\op{diag}(P,P)$, and the rest say $PF_j=F_j'P$. This is a fully
+faithful additive encoding into invertible tuples, before passing
+to tensor isomorphisms. Orthogonal decompositions of the bipartite
+system are exactly common direct-sum decompositions of its tuple:
+the tree identifies the odd summands with the appropriate duals,
+and the closing edges force both even summands to be invariant.
+Equivalently the splitting idempotent commutes with the tuple. Thus
+the encoding also preserves and reflects indecomposability against
+arbitrary tensor factors. This is a structural reduction, not a
+complexity lower bound in a dense input model.
+
+\subsection{How long can the first zero be delayed?}
+
+\begin{prop}\label{p:delay}
+On the pentagon use the standard pairing on $\Z/2^a$, $a\ge1$.
+Write $T=\gd(B)$ and $C=C_L$. The states $T^8,C^4$ are inequivalent
+even under local invertibles. Yet all LU-invariant polynomials of
+bidegree $(t,t)$ agree whenever $5(t-1)<a$.
+\end{prop}
+\begin{proof}
+Inequivalence follows already by reduction of the Gram matrices
+modulo two. By Theorem~\ref{t:zero} and its proof, one need only
+exclude zero moments of $T$ at the indicated degrees. A replica
+contraction, up to a positive scalar, is a sum of
+$\exp(2\pi i Q(x)/2^a)$ over $5t$ variables modulo $2^a$, where
+$Q$ is the difference of the two sums of edge products.
+Its polar matrix $M$ over $\Z$ has zero diagonal; each row has
+at most four nonzero entries $\pm1$, two possible differences
+of neighbours before and after the shuffle. The five constant
+vectors on the respective replica blocks are in its kernel.
+Thus $\op{rank}_\Q M=r\le5(t-1)$.
+
+Squaring the absolute value and translating one summation variable
+by the other gives $2^{5at}$ times the same character sum on
+$\ker(M\bmod 2^a)$, where the phase is a character. A zero requires
+some $z$ in this kernel with $Q(z)\not\equiv0\bmod 2^a$. If no
+nonzero Smith factor of $M$ is divisible by $2^a$, the integral
+Smith basis writes any such vector as $z=z_0+2y$ with $M z_0=0$
+over the integers. Indeed all coordinates belonging to nonzero
+invariant factors must be even. Then $My\equiv0\bmod 2^{a-1}$
+and $Q(z)=2y^t M y\equiv0\bmod2^a$, a contradiction.
+Hence a zero forces $r>0$ and $2^a$ divides every nonzero $r$-minor.
+Hadamard's bound is $2^r$, proving the claim. Permutation moments
+span the invariants of that bidegree as above.
+\end{proof}
+
+This gives a growing degree requirement within a fixed five-party
+stabilizer family as local dimensions grow. It does not assert a
+general optimal bound. Notice the distinction between an exponent
+(eight copies always suffice when signs can ever be removed) and
+a degree (arbitrarily many replicas may be required to certify a
+permanent obstruction).
+
+\section{Verification and scope}
+
+The accompanying Lean development checks the register changes for
+abstract additive groups, including the quaternion inverse, paired
+identity, naturality, character correction, availability at every
+exponent, and the finite complex Fourier and extension calculations.
+It proves the catalyst polynomial identity without cancellation,
+the scalar price and moment identities, and the explicit binary
+pentagon cancellation. It also verifies the triple-slice isolation
+and diagonal test, the centered edge-ratio calculation and odd-walk
+rigidity, orthogonal splitting from independent variations on odd
+cycles, the preferred-label equations forcing complementary
+projections, and the intertwining calculation for the invertible tuple.
+
+The tensor and operator interpretations, analytic and graph arguments,
+arithmetic classification and delayed-degree bound are mathematical
+proofs here, not asserted to be end-to-end formalizations. The
+Gaussian formula uses \cite[Theorem A.1]{ATG} as an external input;
+the stable equivalence and all sign and rigidity results do not.
+The separate script \texttt{tools/check\_catalytic.py} checks the
+integer Gram identity through modulus $512$, the binary translation,
+and all permutations through three replicas on the binary pentagon.
+This last check fixes the first permutation to identity and tests
+the binary quadratic form on a basis of its radical, using the
+character-sum calculation in Proposition~\ref{p:delay}.
+
+\begin{thebibliography}{99}
+\bibitem{BV} J.~Bermejo-Vega and M.~Van den Nest,
+\emph{Classical simulations of Abelian-group normalizer circuits with
+intermediate measurements}, \href{https://arxiv.org/abs/1210.3637}{arXiv:1210.3637}.
+\bibitem{BD} S.~Burton, E.~Durso-Sabina and N.~C.~Brown,
+\emph{Genons, double covers and fault-tolerant Clifford gates},
+\href{https://arxiv.org/abs/2406.09951}{arXiv:2406.09951}.
+\bibitem{CCD} L.~Chen, E.~Chitambar, R.~Duan, Z.~Ji and A.~Winter,
+\emph{Tensor rank and stochastic entanglement catalysis for multipartite
+pure states}, \href{https://arxiv.org/abs/1003.3059}{arXiv:1003.3059}.
+\bibitem{Czech} B.~Czech, Y.~Feng, J.~Harper, X.-X.~Ju and Y.~Zhao,
+\emph{R\'enyi multi-entropy for stabilizer states: a finite field
+Gauss sum problem}, \href{https://arxiv.org/abs/2610.26814}{arXiv:2610.26814}.
+\bibitem{Hastings} M.~B.~Hastings,
+\emph{How quantum are non-negative wavefunctions?},
+\href{https://arxiv.org/abs/1506.08883}{arXiv:1506.08883}.
+\bibitem{KK} A.~Kawauchi and S.~Kojima,
+\emph{Algebraic classification of linking pairings on 3-manifolds},
+Math.\ Ann.\ \textbf{253} (1980), 29--42.
+\bibitem{LTA} M.~L.~Liu, N.~Tantivasadakarn and V.~V.~Albert,
+\emph{Subsystem CSS codes, a tighter stabilizer-to-CSS mapping,
+and Goursat's lemma}, \href{https://arxiv.org/abs/2311.18003}{arXiv:2311.18003}.
+\bibitem{NG} A.~Neven, D.~Gunn, M.~Hebenstreit and B.~Kraus,
+\emph{Local transformations of multiple multipartite states},
+\href{https://arxiv.org/abs/2007.06256}{arXiv:2007.06256}.
+\bibitem{Eucl} OpenAI,
+\emph{Euclidean geometry in the asymptotic spectrum of tensors},
+November 2026,
+\href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{preprint}.
+\bibitem{ATG} OpenAI, \emph{Arithmetic tensor geometry}, December 2026,
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{preprint}.
+\bibitem{V} P.~Vrana, \emph{An algebraically independent generating
+set of the algebra of local unitary invariants},
+\href{https://arxiv.org/abs/1102.2861}{arXiv:1102.2861}.
+\bibitem{W} M.~Wang, \emph{Local-unitary equivalence and CSS
+representatives of stabilizer codes},
+\href{https://arxiv.org/abs/2612.11944}{arXiv:2612.11944}.
+\bibitem{Z} B.~Zeng, H.~Chung, A.~W.~Cross and I.~L.~Chuang,
+\emph{Local unitary versus local Clifford equivalence of stabilizer
+and graph states},
+\href{https://arxiv.org/abs/quant-ph/0611214}{arXiv:quant-ph/0611214}.
+\end{thebibliography}
+\end{document}
