@@ -109,3 +109,9 @@ formalization.
   directed gap of [29](countable-corner/). The Baer tests are stated
   as multiplier extension on ideals. Klatt–Levy and Momtahan provide
   historical context, not assumed classification theorems.
+- [31](layer-packing/) uses the module pencil, zero box and cyclic
+  coordinates of [27](bias-compression/) and the three-slot criterion
+  of [28](layer-criterion/), all checked internally. It does not use
+  the ring classifications of 28–30. The comparison with
+  [Eberhard, Corollary 1.3](https://arxiv.org/abs/2108.01580)
+  concerns bilinear maps only.

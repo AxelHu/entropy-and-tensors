@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Packing the torsion layers of trilinear maps},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\bias}{\operatorname{bias}}
+\newcommand{\len}{\ell}
+\newcommand{\cost}{\operatorname{cost}}
+\title{\vspace{-11mm}Packing the torsion layers of trilinear maps}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We bound the sum of the logarithms of the prime powers in a
+cyclic expansion of a trilinear map on arbitrary finite abelian
+groups. If the map has bias $\eps$, the bound is
+$O(\log^{3/2}(1/\eps))$. There is no homocyclicity condition.
+A separate result compresses a whole family of bilinear forms
+simultaneously on all torsion layers, using logarithmically many
+pivots from the family itself. In the trilinear argument a band
+of layers is handled at once: two pencils dispose of the terms
+with a short coordinate, and a short--short correction permits
+the long coordinates to be chosen independently of the layer.
+\end{abstract}
+
+\section{Results}
+
+Write $\T=\mathbb R/\Z$ and let $T:X\times Y\times Z\to\T$ be
+trilinear on finite abelian groups. Use base-two logarithms to define
+\[
+ \beta=\min_{T(U,V,W)=0}\log_2\big([X:U][Y:V][Z:W]\big),\qquad
+ \alpha=-\log_2\Pr_{x,y}[T(x,y,-)=0].
+\]
+The probability is the bias $\eps$ by character orthogonality.
+Let $w(T)$ be the least $\sum_i\log_2 m_i$ in an expansion into
+terms of the following form and their permutations:
+\[
+ \frac{a_i(x)b_i(y,z)}{m_i}\pmod 1 .
+\]
+Here $m_i>1$ is a prime power, $a_i$ is additive into $\Z/m_i$,
+and $b_i$ is biadditive into the same group. These are the cyclic
+terms of Eberhard \cite{E}. The cost charges repeated denominators
+each time, not just once.
+
+\begin{thm}\label{t:main}
+One has
+\[
+ \beta\le w(T)\le 1536\beta^{3/2}\ll\alpha^{3/2}.
+\]
+The constants are absolute. In the upper bound one can replace
+$\beta^{3/2}$ by $\sum_p(\log_2 p)b_p^{3/2}$, where $b_p$ is the
+optimal box cost on the $p$-part in base $p$.
+\end{thm}
+Taking singleton kernels gives the lower bound. The compression
+theorem of \cite{BC} gives $\alpha\le\beta\le5\alpha$. That paper
+supplies a bound $\beta^2$ in general and a linear bound when
+two arguments at each prime are homocyclic. We do not obtain a
+linear bound in the general case. Theorem~\ref{t:main} concerns
+the \emph{total bit cost}; the linear bound on the \emph{number}
+of terms from \cite{BC} is a different conclusion.
+
+Take first finite abelian $p$-groups, write $\len G=\log_p|G|$,
+and put $c(U)=\len(X/U)$ for $U\le X$ and similarly in the
+other slots. For $t\ge0$ use the notation
+\[
+ X_t(U)=\{x:p^t x\in U\}.
+\]
+We call $U,V,W$ a layer cover if
+\begin{equation}\label{eq:layers}
+ p^tT\big(X_t(U),Y_t(V),Z_t(W)\big)=0\qquad(t\ge0).
+\end{equation}
+An expansion gives a layer cover by intersecting the singleton
+kernels. Conversely the finite-generation case of the scalar
+layer criterion \cite{LC} gives a decomposition $T=T_X+T_Y+T_Z$
+with $T_X$ factoring through $X/U$ in its first slot, and similarly
+for the other slots. Indeed the scalar condition need only be
+checked on powers of $p$, since prime-to-$p$ integers act by
+automorphisms. Expand $T_X$ on the cyclic factors of $X/U$:
+the coefficient at a cyclic generator takes values in the cyclic
+subgroup of the circle killed by the order of that generator.
+This costs at most $c(U)$ in base $p$. Thus
+\[
+ w(T)/\log_2 p=\min_{\eqref{eq:layers}} (c(U)+c(V)+c(W)).
+\]
+For general finite abelian groups mixed-prime evaluations vanish,
+and every subgroup splits into its primary parts. Adding the
+primary expansions and using $\beta=\sum_p b_p\log_2 p$ suffices.
+
+\section{Cutting a subgroup at one depth}
+
+\begin{lem}\label{l:cut}
+For $H\le X$ and $t\ge0$ there exists $K\le X$ with
+\[
+ K\cap p^t X\subset H,\qquad
+ c(K)\le \len I+t\len I[p],\qquad I=p^t(X/H).
+\]
+If $I$ is a quotient of $p^a C$, the right hand side is at most
+$(1+t/(a+1))\len C$.
+\end{lem}
+\begin{proof}
+In $G=X/H$ take a maximal subgroup among those disjoint from $I$,
+and take its inverse image $K$ in $X$. In $E=X/K$, $I$ embeds
+and meets every nonzero subgroup, so $E[p]=I[p]$. Also
+$p^t E$ has length $\len I$. The successive drops in length
+under multiplication by $p$ are the lengths of the corresponding
+socles and do not increase. This gives the first bound.
+Socle length equals length modulo $p$, so it cannot increase
+under quotient. The first $a+1$ drops for $C$ are each at least
+$\len(p^a C)[p]$.
+\end{proof}
+
+Three uses will be convenient.
+\begin{enumerate}
+\item If $m=\lfloor t/3\rfloor$, take $H=p^tX_m(U)$. Then
+$I$ is a quotient of $X/X_m(U)\simeq p^m(X/U)$, and
+\[
+ c(K)\le4c(U),\qquad X_t(K)\subset X_m(U)+X[p^t].
+\]
+In particular any single layer of a zero box costs at most four
+times its cost: multiply all three short representatives by $p^m$.
+\item Take $H=p^{2m}U$, $t=4m$, $m>0$. Since $I$ is a quotient
+of $p^{2m}(X/U)$, we can achieve
+\[
+ c(K)\le3c(U),\qquad K\cap p^{4m}X\subset p^{2m}U .
+\]
+\item For a map $D:X\to N$ assume $\len(p^m\im D)\le b$.
+In its image $G$ cut at $2m$ with $H=0$. For the quotient $E$
+above, $\len E\le\len(p^mG)+m\len(p^{2m}G)[p]\le2b$.
+Pulling back gives $K\le X$ of cost at most $2b$ with
+$X_t(K)\subset\ker p^t D$ for every $t\ge2m$.
+\end{enumerate}
+
+\section{A simultaneous pencil}
+Let $\mathcal A$ be an additive family of bilinear forms
+$X\times Z\to\T$. Let $r(A)$ be the length of the image of
+$x\mapsto A(x,-)$; the transpose has the same rank by finite
+abelian duality.
+
+\begin{prop}\label{p:pencil}
+Suppose $r(p^m A)\le b$ for every $A\in\mathcal A$. Let $J$
+be any finite set of integers at least $2m$. If
+$2^h>|J|b$, there exist $K\le X$, $L\le Z$ with
+$c(K)+c(L)\le4hb$ such that for every $A\in\mathcal A$,
+\[
+ p^t A(X_t(K),Z_t(L))=0\qquad (t\in J).
+\]
+For $m=0$ the same proof gives cost $2hb$.
+\end{prop}
+\begin{proof}
+Start with $K=X,L=Z$. At these subgroups set
+$R(A)=\sum_{t\in J}r(p^t A|_{X_t(K)\times Z_t(L)})$.
+Choose $D\in\mathcal A$ maximizing this sum. Intersect $K,L$
+with the cuts from item 3 applied to $D$ and its transpose.
+For $m=0$ take the kernels themselves. Denote the resulting rank
+sum by $R'$.
+
+At a fixed layer consider the old restricted forms, viewed as
+maps into the dual of the old second input. The new input groups
+are contained in the old left and right radicals of the restricted
+pivot. The induced rank after quotienting the output by the
+pivot image and restricting the first input to its kernel is at
+least the new rank: restriction to the new second input kills
+the pivot image. Thus the pencil inequality \cite{BC}, with
+scalars $0,1$, gives, after summation,
+\[
+ R(D)+2 R'(A)\le R(A)+R(A+D)\le2R(D).
+\]
+Starting at $R\le|J|b$, after $h$ steps all ranks vanish.
+\end{proof}
+
+In particular, if every form vanishes on a common rectangle
+of cost $b$, each has rank at most $b$ (restrict the input,
+then the image lies in the annihilator of the second subgroup).
+Only $0\le t<b$ can matter, by the exponent bound on each image.
+The same two labels therefore give a layer cover for the entire
+family at cost $O(b\log(2+b))$. The argument requires neither
+an infinite residue field nor a specialization preserving all
+elementary divisors.
+
+\section{An entire band with the same representatives}
+
+Fix a box $T(U,V,W)=0$ of cost at most $B$, and $m\ge1$. Work in
+the band $4m\le t<8m$, restricting to $t<B$. Call the subgroups
+$Y^0=Y_m(V)$ and $Z^0=Z_m(W)$ short. Take $2^h>B^2$.
+For all $y^0\in Y^0$ the forms $T(-,y^0,-)$ multiplied by $p^m$
+vanish on $U\times W$, so Proposition~\ref{p:pencil} applies.
+Do the same for $z^0\in Z^0$. At cost at most $8hB$ these two
+uses guarantee, for actual inputs in the resulting layers,
+\begin{equation}\label{eq:short}
+ p^t T(x,Y^0,z)=p^t T(x,y,Z^0)=0.
+\end{equation}
+Also apply item 2 to $U$, at cost at most $3B$. Then
+$p^t x\in p^{2m} U$, so that
+\begin{equation}\label{eq:cross}
+ p^t T(x,Y^0,Z^0)=0.
+\end{equation}
+Here and below independent cuts in a slot are combined by
+intersection, costing at most their sum.
+
+Include the original $V,W$, costing at most $B$. Choose
+representatives $y_1,\ldots,y_u$ in $Y_{8m}(V)$ generating that
+group modulo $Y^0$, and similarly $z_1,\ldots,z_v$.
+The first quotient embeds in $Y/Y^0\simeq p^m(Y/V)$, so its
+generator number is at most $B/m$ by the socle bound. The same
+holds for the second quotient.
+On $U$ every character $T(-,y_i,z_j)$ has values killed by
+$p^{16m}$: use $p^{8m}y_i\in V$, $p^{8m}z_j\in W$.
+Their common kernel in $U$ thus costs at most
+\[
+ B+16muv\ \le\ B+16 B^2/m
+\]
+as a subgroup of $X$. Include it as one more cut.
+For $4m\le t<8m$, write $y=y'+y^0$, $z=z'+z^0$, where the
+primed terms belong to the spans of the chosen representatives.
+Then
+\[
+ p^t T(x,y,z)=p^t T(x,y',z')=0.
+\]
+The first equality uses inclusion--exclusion with
+\eqref{eq:short} and \eqref{eq:cross}; the second uses the
+common kernel. It would be incorrect simply to apply
+\eqref{eq:short} to $y'$ or $z'$, since these representatives
+need not satisfy the new cuts. The extra short--short term is
+what allows the same lists to work for the entire band.
+
+\section{Adding the bands}
+If the box cost $b$ is zero the map vanishes. Otherwise take
+$d\ge0$ minimal with $B=2^{2d}\ge b$ and $h=4d+2$.
+All values of $T$ are killed by $p^b$, by multiplying the three
+arguments by the respective indices. Cover $0\le t<4\cdot 2^d$
+individually by item 1, for total cost at most $16B 2^d$.
+Use the preceding band construction for $m=2^{d+i}$,
+$0\le i< d$. Their total cost is bounded by
+\[
+ d(8h+5) B + \sum_{i=0}^{d-1}\frac{16 B^2}{2^{d+i}}
+ \le \big(32d^2+21d\big)B+32 B 2^d .
+\]
+Since $d\le2^d$, $d^2\le2\cdot 2^d$, a layer cover of cost
+at most $192 B2^d$ suffices. As $B<4b$, this proves
+Theorem~\ref{t:main}.
+
+
+Here is one way to read off a quantitative consequence for
+\cite[Corollary 1.3]{E}. Given $F:X\times Y\to D$ biadditive with
+$\Pr[F=0]=\eps$, dualize $D$ to obtain
+$T(x,y,\chi)=\chi(F(x,y))$. Grouping terms according to their
+singleton slot gives
+\[
+ F(x,y)=G_1(g_1(x),y)+G_2(x,g_2(y))+G_{12}(g_{12}(x,y)).
+\]
+All maps are additive in each argument. The groups through which
+$g_1,g_2,g_{12}$ factor here are their respective target groups,
+of product of orders at most $2^{O(\log^{3/2}(1/\eps))}$.
+Indeed take the corresponding products of cyclic groups. For a
+singleton $\chi$ term, $a(\chi)/m$ determines a fixed element of
+$D$ by duality, and $g_{12}$ records $b(x,y)$. For a singleton
+$x$ term, $g_1$ records $a(x)$ and $b(y,\chi)/m$ similarly gives
+an additive function of $y$ with values in $D$ killed by $m$;
+the $y$ terms are symmetric. This is not a polynomial bound
+in $1/\eps$.
+
+\section{Verification}
+The \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/formal/LayerPacking}
+{Lean development} works with finite cyclic target and natural
+logs. The stronger bookkeeping equivalence
+\texttt{equal\_cost} identifies the feasible budgets for expansions
+and integer layer covers, with no primary hypothesis. A row is
+recorded as a cyclic coordinate acting by an integer representative
+on a bilinear map of order the row denominator; that order divides
+the target order. Theorems \texttt{from\_box} and \texttt{weighted}
+give the expansion with cost at most
+$1536\sqrt{s/\log 2}\,s$ in natural logs, for $s$ equal to the
+given box cost or to five times the negative log zero probability.
+They include the reduction to primary groups and use the explicit
+three-slot criterion in \cite{LC} and the compression theorem in
+\cite{BC}, both proved in the same development. The simultaneous
+pencil is formalized with cost $4hb$; the $2hb$ refinement,
+the circle identification, character averaging and the corollary
+for $F$ are manuscript arguments.
+
+\begin{thebibliography}{9}
+\bibitem{BC}
+AxelHu, with Dot, \emph{Compression and bias on finite modules},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/bias-compression}
+{companion note}.
+\bibitem{LC}
+AxelHu, with Dot, \emph{Scalar layers in tensor products: when does
+the corner split?},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/layer-criterion}
+{companion note}.
+\bibitem{E}
+S. Eberhard, \emph{Biased multilinear maps of abelian groups},
+\href{https://arxiv.org/abs/2108.01580}{arXiv:2108.01580}.
+\end{thebibliography}
+\end{document}
