@@ -36,3 +36,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [26](../papers/slice-descent/) | [`SliceDescent`](SliceDescent.lean) | [44 modules](SliceDescent/) | [CyclicCovers](CyclicCovers.lean) | [25](../papers/cyclic-covers/) |
 | [27](../papers/bias-compression/) | [`BiasCompression`](BiasCompression.lean) | [13 modules](BiasCompression/) | — | — |
 | [28](../papers/layer-criterion/) | [`LayerCriterion`](LayerCriterion.lean) | [55 modules](LayerCriterion/) | [BiasCompression](BiasCompression.lean) | [27](../papers/bias-compression/) |
+| [29](../papers/countable-corner/) | [`CountableCorner`](CountableCorner.lean) | [72 modules](CountableCorner/) | [LayerCriterion](LayerCriterion.lean) | [28](../papers/layer-criterion/) |

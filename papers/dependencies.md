@@ -99,3 +99,8 @@ formalization.
   construction. The [Chase](https://msp.org/pjm/1962/12-3/pjm-v12-n3-p07-s.pdf)
   argument is proved within the development. The local Gill–Lafon
   classification is used only to identify the middle class by name.
+- [29](countable-corner/) uses [28](layer-criterion/) for the
+  relation-plane obstruction, general multilinear corner formalism
+  and the unrestricted criterion. Cyclic charts, the double-chain
+  obstruction and a directed Luzin gap are proved internally; the
+  references to Cohen–Kaplansky and Momtahan are for context only.
