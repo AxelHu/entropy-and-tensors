@@ -33,8 +33,16 @@ Names below are in the `GuardedDuality` namespace.
 | [`Witness.back_gap`, `Witness.ing_gap`](../../formal/GuardedDuality/Witness.lean) | Exact projected factorial sign checks, without floating point. |
 | [`Law.normalized`](../../formal/GuardedDuality/MMRV.lean), [`Normal.conditioned`](../../formal/GuardedDuality/Normal.lean) | MMRV on contractions of finite entropy profiles from probability weights, and Ingleton for finite normal-quotient contractions. |
 | [`strict_gaps`](../../formal/GuardedDuality/Strict.lean), [`separation`](../../formal/GuardedDuality/Result.lean) | From a [single scheme's access and price checklist](../../formal/GuardedDuality/Blueprint.lean), positive uniform gaps against both competitor classes. |
+| [`Chart.realizes`](../../formal/GuardedDuality/Actual.lean), [`Panel.Finished.achieve`](../../formal/GuardedDuality/Finished.lean), [`Source.reduction`](../../formal/GuardedDuality/Reduction.lean) | Assembly of the finite scheme, access for all coalitions, padding, connectedness, alphabet and Shannon bounds from group index data. These names are under `Channel`. |
+| [`counterexample`](../../formal/GuardedDuality/Counterexample.lean) | Instantiates those data with 20,000 permutation coordinates and proves `Channel.Achievable 128 3000000` without any hypotheses. |
 
-This is not an end-to-end Lean instantiation of the example. The paper
-assembles the finite scheme and its checklist across contexts and
-tournament helpers, derives its alphabet counts from the type class,
-and proves the general cone equivalences.
+The [statement](../../formal/GuardedDuality/Actual.lean) quantifies over
+a finite scheme. Each [private coalition](../../formal/GuardedDuality/Channel.lean)
+admits a coin permutation for every pair of secrets. The
+[cost bounds](../../formal/GuardedDuality/Boundary.lean) include a uniform
+positive gap for normal quotients on the original structure and for the
+closure of scaled finite entropy profiles on the dual.
+
+The general quasi-uniform transfer, Theorem 7, other cost conventions
+and participant count are outside that Lean statement. The Python
+script counts participants for the presentation in the paper.

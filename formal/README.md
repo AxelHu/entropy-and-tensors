@@ -12,7 +12,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [02](../papers/group-codes/) | [`NormalCodes`](NormalCodes.lean) | [21 modules](NormalCodes/) | — | [01](../papers/rank-gap/) |
 | [03](../papers/network-kernels/) | [`NetworkKernels`](NetworkKernels.lean) | [9 modules](NetworkKernels/) | [NormalCodes](NormalCodes.lean) | [01](../papers/rank-gap/) |
 | [04](../papers/secret-forcing/) | [`SecretForcing`](SecretForcing.lean) | [25 modules](SecretForcing/) | [RankGap](RankGap.lean) | [01](../papers/rank-gap/), [03](../papers/network-kernels/) |
-| [05](../papers/guarded-duality/) | [`GuardedDuality`](GuardedDuality.lean) | [21 modules](GuardedDuality/) | [SecretForcing](SecretForcing.lean) | [04](../papers/secret-forcing/) |
+| [05](../papers/guarded-duality/) | [`GuardedDuality`](GuardedDuality.lean) | [49 modules](GuardedDuality/) | [SecretForcing](SecretForcing.lean) | [04](../papers/secret-forcing/) |
 | [06](../papers/class-three/) | [`ClassThree`](ClassThree.lean) | [29 modules](ClassThree/) | — | — |
 | [07](../papers/odd-cyclic/) | [`OddCyclic`](OddCyclic.lean) | [17 modules](OddCyclic/) | [ClassThree](ClassThree.lean) | — |
 | [08](../papers/local-triple/) | [`LocalTriple`](LocalTriple.lean) | [29 modules](LocalTriple/) | [ClassThree](ClassThree.lean) | — |

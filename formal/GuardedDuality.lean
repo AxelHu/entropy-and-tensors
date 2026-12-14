@@ -1,3 +1,1 @@
-import GuardedDuality.Result
-import GuardedDuality.Coding
-import GuardedDuality.Tight
+import GuardedDuality.Counterexample

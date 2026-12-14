@@ -28,6 +28,9 @@ formalization.
 - [05](guarded-duality/) reuses the idea of charging helpers from 04.
   Its example uses different access tests, an explicit type class,
   and the MMRV inequality, **not** Khazaei's group example.
+  The [Lean counterexample](../formal/GuardedDuality/Counterexample.lean)
+  includes its own finite construction and MMRV proof. It does not assume
+  the general cone equivalences of the paper.
 
 ## Tensor and code arguments
 

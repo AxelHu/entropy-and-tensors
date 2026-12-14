@@ -47,9 +47,9 @@ An interval of exactly uniform digits inside each conditional fiber,
 together with two kinds of masks, keeps privacy exact for every
 coalition. A five-variable type class gives both separations by elementary
 integer comparisons. The paper is self-contained apart from standard
-facts. Lean proofs verify the lower-bound argument from access
-certificates, the finite entropy inequalities and local construction
-lemmas.
+facts. The finite counterexample is formalized in Lean, from
+the construction of the scheme to strict gaps for both classes of
+competitors.
 \end{abstract}
 
 \section{The question}
@@ -727,14 +727,31 @@ both on the requisite contractions. \texttt{separation} combines
 the above lower bounds: from one access certificate, some fixed
 positive margin works against every finite entropy competitor
 on the dual and every normal-quotient competitor on the original.
+\item \texttt{Channel.Source.reduction} constructs the finite scheme
+from a group and index data. Its proof includes conditional coset
+coordinates, all $117$ tests and their interactions, the selector
+tournament, connectedness, alphabet bounds and the separate Shannon
+bounds. The upper bound uses partitions of a uniform secret space
+times a finite uniform coin space. Exact privacy means that for
+\emph{each} pair of secrets a permutation of the coins preserves
+every observed share of the coalition.
+\item \texttt{Witness.profile\_eq} and \texttt{Witness.cap}
+supply the index data by counting stabilizers of projected words
+and using $20\,000$ independent permutation coordinates.
+\texttt{counterexample : Channel.Achievable 128 3000000}
+has no hypotheses. Its lower bounds in \texttt{Channel.Boundary}
+quantify over all realizing polymatroids for the two Shannon
+bounds, and give a uniform positive gap for normal quotients
+on the original side and for the closure of scaled finite entropy
+profiles on the dual side. No access conditions are imposed before
+taking that closure.
 \end{itemize}
-The development is not an end-to-end formal construction of the
-enlarged probability space. Assembly of the roles and witnesses
-across tests and the tournament, the link from quasi-uniform laws
-to the finite codings, the support-size counts, and the general
-cone equivalences are proved in the paper. No computation enumerates
-the coalitions of the final access structure. The independent script
-\texttt{tools/check\_guarded.py} checks the arithmetic of the witness.
+The counterexample needs no enumeration of its coalitions.
+The general quasi-uniform transfer and cone equivalences, the
+remarks on other cost conventions and the participant count
+are not part of this formal statement. The independent script
+\texttt{tools/check\_guarded.py} checks the witness arithmetic and
+computes the count for the construction in the paper.
 
 \begin{thebibliography}{9}
 \bibitem{BFM} A. Beimel, O. Farr\`as and A. Moya,
