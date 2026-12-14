@@ -115,3 +115,9 @@ formalization.
   the ring classifications of 28–30. The comparison with
   [Eberhard, Corollary 1.3](https://arxiv.org/abs/2108.01580)
   concerns bilinear maps only.
+- [32](sliding-pencil/) uses the zero-box bound of
+  [27](bias-compression/), the layer conversion of
+  [28](layer-criterion/) via [31](layer-packing/), and the
+  single-layer, fixed-band and cyclic expansion estimates of 31.
+  The new grid theorem and its sharpness are purely about subgroups.
+  The interpolation by bisection in 31 is not needed for the new bound.

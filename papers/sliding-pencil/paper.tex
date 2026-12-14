@@ -1,0 +1,393 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sharp height shifts and sliding pencils for trilinear maps},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\bias}{\operatorname{bias}}
+\newcommand{\len}{\ell}
+\newcommand{\cost}{\operatorname{cost}}
+\title{\vspace{-11mm}Sharp height shifts and sliding pencils for trilinear maps}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a subgroup $U$ of a finite abelian $p$-group $X$, can one
+pay for $d$ extra powers of $p$ on every layer of $X/U$ at once?
+We prove an exact worst-case inflation factor of $d+1$, even
+when $X/U$ is cyclic. Two complementary lengths of each layer pay
+for the two directions in a grid of cuts. We apply this to the
+total denominator cost of a cyclic expansion of a trilinear phase
+on arbitrary finite abelian groups. For bias $2^{-\alpha}$ the
+bound is $O(\alpha^{4/3}\log^{2/3}(2+\alpha))$. In the key step
+a bilinear pivot chosen on several layers is paid for by the
+drop of a projection between two \emph{different} layers. These
+drops telescope when we slide the interval of layers backwards.
+\end{abstract}
+
+\section{Two results}
+For a finite abelian $p$-group $X$ write $\len X=\log_p|X|$,
+$c(U)=\len(X/U)$ and $U_t=\{x\in X:p^t x\in U\}$. Thus
+$U_0=U$. The first result uses no forms.
+\begin{thm}\label{t:slack}
+Given $U\le X$ and an integer $d\ge0$, there is $K\le U$ with
+\[
+ c(K)\le(d+1)c(U),\qquad K_{i+j}\subset U_i+X[p^{i+j}]
+ \quad(i\ge0,\ 0\le j\le d).
+\]
+The factor $d+1$ is optimal for every $p$ and $d$, even if
+$X/U$ must be cyclic and only $j=d$ is required.
+\end{thm}
+For example if $p^t x\in K$ and $t\ge d$, one can replace $x$
+by $y\in U_{t-d}$ without changing $p^t x$. Equivalently, for $t\ge d$ the $j=d$ condition says
+$K\cap p^t X\subset p^d(U\cap p^{t-d}X)$; here the inner
+intersection is essential.
+
+For the second result let $T:X\times Y\times Z\to\mathbb R/\Z$
+be trilinear on arbitrary finite abelian groups. Put
+\[
+ \alpha=-\log_2\Pr_{x,y}[T(x,y,-)=0],\qquad
+ \beta=\min_{T(U,V,W)=0}\log_2\big([X:U][Y:V][Z:W]\big).
+\]
+The probability is the bias by character orthogonality. Let $w(T)$
+be the least $\sum_i\log_2 m_i$ in an expansion into terms
+$a_i(x)b_i(y,z)/m_i$ and permutations thereof, where each $m_i>1$
+is a prime power, and $a_i,b_i$ are additive and biadditive
+respectively into $\Z/m_i$. Here we charge each cyclic term
+of Eberhard \cite{E} separately, even when denominators repeat.
+\begin{thm}\label{t:cost}
+Write $R(x)=(x(1+\log_2 x)^2)^{1/3}$ for $x\ge1$. Then
+\[
+ \beta\ \le\ w(T)\ \le\ 2560\beta R(\max(1,\beta))
+ \ \ll\ \alpha^{4/3}\log^{2/3}(2+\alpha).
+\]
+\end{thm}
+This improves the power $7/5$ in \cite{LP}. The question of a
+linear bound for $w$ remains open here. The sharpness in
+Theorem~\ref{t:slack} concerns a universal cut, not the cost of an
+expansion tailored to one form.
+
+\section{The grid of height constraints}
+We prove Theorem~\ref{t:slack}. Fix $r$ with $U_r=X$.
+For $i\ge0$ and $0\le j\le d$ put
+\[
+ C_{ij}=U_i+X[p^{i+j}].
+\]
+Use only cells $0\le i<r$, $1\le j\le d$ to impose cuts.
+At such a cell abbreviate $n=i+j$, $C=C_{ij}$, and set
+\[
+ E=C_{i+1,j-1}\cap p^{-1}C_{i-1,j}\cap C_{i,j+1},\qquad
+ \delta_{ij}=\len(E/C).
+\]
+Omit the middle factor if $i=0$ and the last one if $j=d$;
+$p^{-1}$ denotes preimage under multiplication by $p$.
+We have $U\subset C\subset E\subset U_n$, since
+$C_{i+1,j-1}=U_{i+1}+X[p^n]$.
+
+\paragraph{One cell.}
+Choose $H=H_{ij}\le U$ containing $p^n C$ and maximal subject to
+$H\cap p^n E=p^n C$. In $U/H$ the image $I$ of $p^n E$ meets
+every nonzero subgroup nontrivially by maximality. Thus
+$(U/H)[p]\subset I$. Since $X[p^n]\subset C$, we have
+$\len I=\delta_{ij}$ and
+\[
+ E\cap H_n=C,\qquad \len(U/H)\le n\delta_{ij}.
+\]
+For the length bound, $p^nU\subset H$, and from each layer of
+the filtration by kernels of $p^a$, multiplication by $p^{a-1}$
+injects the successive quotient into the socle $(U/H)[p]$.
+
+Take $K$ to be the intersection of $U$ and all the $H_{ij}$.
+If $p^{i+j}x\in K$, prove $x\in C_{ij}$ by induction first on
+the order of $x$, then on $i$ in descending order, then on $j$
+in descending order. The cases $x=0$, $i\ge r$ and $j=0$ are
+immediate. At any remaining cell use the assertions at
+$(i+1,j-1)$ for $x$, $(i-1,j)$ for $px$ if $i>0$, and
+$(i,j+1)$ for $x$ if $j<d$. They give $x\in E$, as required
+to use the cut at this cell.
+
+\paragraph{The two charges.}
+Split each old layer into complementary lengths
+\[
+ f_{ij}=\len\frac{U_{i+1}\cap C_{ij}}{U_i},\qquad
+ e_{ij}=\len\frac{U_{i+1}}{U_{i+1}\cap C_{ij}}.
+\]
+Since $E\subset U_{i+1}+C$, the length of
+$(U_{i+1}\cap E)/U_i$ is $f_{ij}+\delta_{ij}$. In the vertical
+direction $E\subset C_{i,j+1}$ gives
+$\delta_{ij}\le e_{ij}-e_{i,j+1}$, using $e_{i,d+1}=0$ at
+the boundary. In the horizontal direction, if $i>0$, there is
+an injection
+\[
+ \frac{U_{i+1}\cap E}{U_i}
+ \ \xrightarrow{\ p\ }\ \frac{U_i\cap C_{i-1,j}}{U_{i-1}}.
+\]
+Indeed $p^{-1}U_{i-1}=U_i$. Hence
+$\delta_{ij}\le f_{i-1,j}-f_{ij}$ for $i>0$.
+Multiplying the first difference by $j$ and the second by $i$,
+and summing by parts in their respective directions, gives
+\[
+ c(K)-c(U)
+ \le\sum_{i,j}(i+j)\delta_{ij}
+ \le\sum_{i,j}(e_{ij}+f_{ij})
+ =d\,c(U).
+\]
+The two charges use disjoint parts of the same old layers.
+
+\paragraph{An extremizer.}
+For any $M\ge d$ take
+\[
+ X=\prod_{j=0}^d \Z/p^{M+2j+1},\qquad
+ f:X\longrightarrow \Z/p^{M+d+1},\qquad f(y)=\sum_{j=0}^d p^{d-j} y_j .
+\]
+This is well defined and onto. For $U=\ker f$ we have
+$\len X=(d+1)c(U)$. Suppose $K$ satisfies just the $j=d$
+constraints and is nonzero. Choose $0\ne w\in K[p]$, and take
+$i$ least with $w_i\ne0$. For $t=M+2i$ we have $w\in p^tX$
+by the orders of the factors. The constraint gives
+$w=p^t y$ with $p^{t-d}f(y)=0$, so $p^{M+i}f(y)=0$.
+Terms with index $j<i$ disappear here. For $j>i$ we have
+$p^{t+1}y_j=0$, so $p^{2(j-i)}\mid y_j$ and these terms also
+disappear. Thus $p^{M+d}y_i=0$ in $\Z/p^{M+d+1}$, forcing
+$p\mid y_i$ and $w_i=0$, a contradiction. This proves
+Theorem~\ref{t:slack}.
+
+\section{From boxes to layers}
+We use the following reductions from \cite{BC,LC,LP}.
+Taking the singleton kernels gives $\beta\le w$, and compression
+gives $\beta\le 5\alpha$. Mixed-prime values vanish, so one may
+construct expansions separately on each primary part and then add
+them. On $p$-groups, in base $p$, the least expansion cost equals
+the least $c(I)+c(K)+c(L)$ such that
+\begin{equation}\label{eq:cover}
+ p^t T(I_t,K_t,L_t)=0\qquad\text{for every }t\ge0.
+\end{equation}
+Indeed a cyclic term is killed on its singleton kernel at level
+zero and after multiplication by $p^t$ on the corresponding
+level $t$. Conversely, by the scalar-layer criterion \cite{LC},
+\eqref{eq:cover} splits $T$ into three forms, each factoring
+through one of the indicated quotients in its slot. Expanding
+that quotient in cyclic factors gives the claimed cost; see
+\cite{LP} for details.
+
+Fix an original box $T(U,V,W)=0$ of cost
+$B=c(U)+c(V)+c(W)$ in base $p$. Any $t\ge B$ is automatic:
+multiply the slots by $p^{c(U)},p^{c(V)},p^{c(W)}$ respectively.
+Independent cuts are combined by intersection at cost at most
+their sum. We use two established estimates from \cite{LP}:
+\begin{enumerate}
+\item Each prescribed layer of \eqref{eq:cover} costs at most
+$4B$, by taking one cut per slot to reduce the required height
+to $\lfloor t/3\rfloor$ modulo $p^t$-torsion.
+\item If $2^h>B^2$ and $m\ge 1$, the band
+$4m\le t<8m$, $t<B$ costs at most
+$(8h+5)B+16B^2/m$. This uses two pencils at the short inputs
+and a correction for pairs of short inputs.
+\end{enumerate}
+To improve the global bound we focus on the layers up to $M$,
+where the quadratic term of the second estimate is expensive.
+
+\section{Sliding pencils}
+
+For a bilinear form $D$ the rank $r(D)$ is the length of
+the image $x\mapsto D(x,-)$; use the restriction to the indicated
+groups before computing rank. If a form vanishes on a rectangle
+of cost $b$, its rank is at most $b$: on restricting the first
+input to its subgroup its image lies in the annihilator of the
+second subgroup. The same applies to the transpose $D^\top$.
+
+Fix positive integers $h,k$ with $2^h>(2M+2)B$ and let $d=kh$.
+For $s\ge0$ with $s+d\le M$, put
+\[
+ n=s+2d,\qquad J=[s+d,n]\cap[0,M]\cap\Z.
+\]
+Consider the additive family of forms $A=T(x,-,-)$ indexed
+by $x\in U_s$. Each satisfies $p^s A(V,W)=0$. The two subgroups
+$K\le V$, $L\le W$ may already have been cut. Record
+\[
+ P_t(K,L)=c(V+K_t)+c(W+L_t).
+\]
+This is between $0$ and $B$; it increases weakly as the subgroups
+or $t$ decrease.
+
+\begin{lem}\label{l:window}
+There exist $K'\le K,L'\le L$ with $p^t A(K'_t,L'_t)=0$
+for every $t\in J$ and every form in the family, at extra cost
+\[
+ c(K')+c(L')-c(K)-c(L)
+ \le \frac{6Mh}{k}\big(P_s(K',L')-P_n(K,L)\big).
+\]
+\end{lem}
+\begin{proof}
+Write $R(A)=\sum_{t\in J} r(p^t A|_{K_t\times L_t})$.
+This integer is at most $|J|B<2^h$. Choose a pivot $D$ maximizing
+$R$ in the family. The choice of pivot is made on the diagonal
+layers in $J$, but the following payment is made on a larger
+rectangle $F\times G$ with $F=K_n$, $G=L_n$.
+
+\emph{Selecting a height.} Let $E=(p^sD)|_{F\times G}$ and set
+\[
+ r_q=r(p^q E)+r(p^q E^\top),\qquad
+ \rho_q=r_q-r_{q+1}.
+\]
+Here $r_0\le2B<2^h$ and $\rho_q$ is the sum of the two minimal
+numbers of generators of the images, so is nonincreasing.
+There exists $0\le q\le kh$ with $k\rho_q\le r_q$. Indeed
+if $r_{ak}\le 2r_{(a+1)k}$ for some $0\le a<h$, take
+$q=(a+1)k$: $k\rho_q\le r_{ak}-r_q\le r_q$. Otherwise
+$r_{kh}=0$ by integrality.
+
+\emph{Cutting with unscaled columns.} Choose $y_i\in F$,
+$z_j\in G$ lifting minimal generators of the two images at $q$,
+$\rho_q$ lifts in total. Impose the equations
+\[
+ D(-,z_j)=0\quad\text{on }K,\qquad
+ D(y_i,-)=0\quad\text{on }L ,
+\]
+giving subgroups $K_1,L_1$. Each equation costs at most $s+n$
+since $K\le V,L\le W,p^nF\le V,p^nG\le W$.
+For $s+q\le t\le n$ we have
+\begin{equation}\label{eq:rad}
+ p^tD((K_1)_t,G)=p^tD(F,(L_1)_t)=0.
+\end{equation}
+For instance the equations on $K$ ensure vanishing on the
+$z_j$ after multiplication by $p^t$. On $F$ the $p^t$-scaled
+columns at those $z_j$ generate all the $p^t$-scaled columns
+from $G$, since $t\ge s+q$.
+
+\emph{Charging the cut.} In particular $p^{s+q}D$ vanishes on
+$(K_1)_s\times G$ and $F\times(L_1)_s$. It also vanishes on
+$V\times W$, so on $F\times G$ we have the zero rectangle
+\[
+ \big((F\cap V)+(K_1)_s\big)\times
+ \big((G\cap W)+(L_1)_s\big).
+\]
+Its relative cost is $P_s(K_1,L_1)-P_n(K,L)$ by the
+isomorphism theorems. Applying the rectangle rank bound to both
+orientations gives
+\[
+ k\rho_q\le r_q\le 2\big(P_s(K_1,L_1)-P_n(K,L)\big).
+\]
+This controls the cost $(s+n)\rho_q$ and $s+n\le 3M$.
+
+\emph{Progress.} Let $R_1$ be the rank sum after the cuts. Then
+\[
+ R(D)+2R_1(A)\le R(A)+R(A+D)\le 2R(D).
+\]
+To see the first inequality, at each $t$ write $a,b$ for
+$p^tA,p^tD$ restricted to the old groups, as maps into the
+dual of the old second group. The sum of the images of
+$a,a+b$ contains $\im b+a(\ker b)$ and their intersection
+contains $a(\ker b)$. Thus their ranks sum to at least
+$r(b)+2\len((\im b+a(\ker b))/\im b)$. By \eqref{eq:rad}
+the new first group is in $\ker b$ and restriction to the new
+second group kills $\im b$. The quotient length therefore
+bounds the new rank from above. Sum over $t$; the second
+inequality uses maximality and additivity of the family.
+
+After $h$ pivots the maximum rank sum is below one. Each
+difference charged above is bounded by the difference between
+the final $P_s$ and the initial $P_n$. This proves the lemma.
+\end{proof}
+
+\begin{prop}\label{p:low}
+If $M\le4k^2$, the layers through $M$ can be covered at cost
+at most $58khB$.
+\end{prop}
+\begin{proof}
+Use windows $s=jd$ for $j\ge0$, $s+d\le M$. Process the even
+$j$ in descending order, starting from $K=V,L=W$ and carrying
+the cuts to the next window. Its top $n$ is the preceding $s$,
+so the charges telescope and sum to at most $6MhB/k$. Repeat
+separately for the odd $j$ and intersect the two resulting pairs
+of subgroups. Total cost in these two slots, including the
+starting labels, is at most
+\[
+ (2+12Mh/k)\big(c(V)+c(W)\big)
+ \le (2+48d)\big(c(V)+c(W)\big),
+\]
+since the potential is in fact bounded by $c(V)+c(W)$.
+
+In the first slot use Theorem~\ref{t:slack} with shift $2d$ at
+cost at most $(1+2d)c(U)$. If $2d\le t\le M$, choose a window
+containing $t$. For every actual first input we can preserve
+its $p^t$ multiple and move it into $U_{t-2d}\subset U_s$.
+The window therefore gives the required vanishing. Finally take
+the first $2d$ individual layers at cost at most $8dB$. This
+gives $(2+56d)B\le58dB$ in total.
+\end{proof}
+
+\section{Choosing a scale}
+Take an optimal zero box in bits. Let $x=\max(1,\beta)$ and
+choose the smallest integer $a\ge0$ with $x\le2^{3a}(a+1)$.
+Use this same $a$ for every prime. On the primary part of cost
+$B$ in base $p$, put
+\[
+ k=2^a,\qquad h=8(a+1),\qquad M=\min(B,4k^2).
+\]
+We have $B\le x\le2^{4a}$ since $a+1\le2^a$.
+Thus $2^h>\max(B^2,(2M+2)B)$. Proposition~\ref{p:low}
+costs $58khB$. For $4k^2\le t<B$ use $2a$ dyadic bands
+starting at $m=k^2$, costing in total at most
+\[
+ 2a(8h+5)B+32B^2/k^2
+ \le (138+32)k(a+1)B .
+\]
+This uses $B\le k^3(a+1)$. The overall cost in base $p$ is
+at most $640 k(a+1) B$. Convert to bits and sum over $p$.
+Finally, $k(a+1)\le4R(x)$: if $a>0$, then
+$2^{3(a-1)}a<x$ and $a\le1+\log_2 x$, so
+$(2^a(a+1))^3\le64x(1+\log_2 x)^2$. The case $a=0$
+is immediate. This proves Theorem~\ref{t:cost}.
+
+\section{Verification}
+The \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/formal/SlidingPencil}
+{Lean development} proves the simultaneous grid bound and the
+cyclic extremizers (\texttt{simultaneous\_tiles}, \texttt{sharp},
+\texttt{Sharp.onto}). The pivot estimate, telescoping, low cover,
+and global bounds are \texttt{transaction}, \texttt{slide},
+\texttt{low}, \texttt{from\_box} and \texttt{weighted}.
+The global bounds use a finite cyclic target. For a box cost $s$
+in natural logs, or $s$ equal to five times the negative natural
+log of the zero probability into the dual, the bound is
+$2560sR(\max(1,s/\log 2))$ in natural logs. The imported
+compression, cyclic expansion and band bounds are also proved
+in this repository. Identification with the finite image in the
+circle and the character-average interpretation are manuscript
+arguments.
+
+\begin{thebibliography}{9}
+\bibitem{BC}
+AxelHu, with Dot, \emph{Compression and bias on finite modules},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/bias-compression}
+{companion note}.
+\bibitem{LC}
+AxelHu, with Dot, \emph{Scalar layers in tensor products: when does
+the corner split?},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/layer-criterion}
+{companion note}.
+\bibitem{LP}
+AxelHu, with Dot, \emph{Packing the torsion layers of trilinear maps},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/layer-packing}
+{companion note}.
+\bibitem{E}
+S. Eberhard, \emph{Biased multilinear maps of abelian groups},
+\href{https://arxiv.org/abs/2108.01580}{arXiv:2108.01580}.
+\end{thebibliography}
+\end{document}
