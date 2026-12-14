@@ -417,6 +417,23 @@ minimum is actually **(b+c−2)!/2**. This factorial corollary and the list
 of attainable binomial equalities use the external classification of
 homogeneous permutation groups and are not Lean claims.
 
+## Matching vectors and the triple product property
+
+[Paper (PDF)](papers/matching-tpp/paper.pdf) · [LaTeX source](papers/matching-tpp/paper.tex) · [Lean entry point](MatchTPP.lean)
+
+For **arbitrary subset triples**, each [product fibre](MatchTPP/Fibre.lean)
+gives an affine matching family. Conversely [two marked Heisenberg
+axes](MatchTPP/Axes.lean) realize exactly this condition. Fix the
+derived group and its conjugation image. The largest ratio up to
+order `n` has order **(log n)^D** when the fixed subgroup is an
+abelian p-group with cyclic factors of orders `m_i` and
+`D = sum(m_i − 1)`. Otherwise it grows faster than every power
+of log n but is subpolynomial in n. The [finite prime-power
+bounds](MatchTPP/Consequence.lean) also determine the leading term of
+the matching-family size. The mixed-characteristic asymptotics use
+external results; those and the third character moment comparison
+are paper arguments, not part of the formal verification.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -424,7 +441,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -438,6 +455,7 @@ lake env leanchecker -v DigitTPP
 lake env leanchecker -v PowerCover
 lake env leanchecker -v NeumannGap
 lake env leanchecker -v FlagPacking
+lake env leanchecker -v MatchTPP
 ```
 
 The main theorems were checked with the standard axioms

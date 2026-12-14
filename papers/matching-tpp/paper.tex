@@ -1,0 +1,489 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Matching vectors and the triple product property},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\m}{\mathsf m}
+\newcommand{\cAut}{\operatorname{Aut}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\title{\vspace{-10mm}Matching vectors and the triple product property}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two reductions between arbitrary subset triples in finite
+groups and matching vectors, an object of coding theory. Every
+central product fibre of a triple product packing is a matching
+family, and the third sets over two marked Heisenberg axes realize
+precisely the affine matching condition.
+Fix the derived group and its conjugation action. If the fixed subgroup
+is an abelian $p$-group with cyclic factors of orders $m_i$, the maximum
+triple product ratio in groups of order at most $n$ grows as
+$(\log n)^{\sum_i(m_i-1)}$ up to constants. Otherwise it grows faster
+than every power of $\log n$ but is $n^{o(1)}$. In particular, with
+bounded derived order and growing centre index the ratio is negligible
+compared with the normalized third character moment.
+The finite reductions, the prime-power bounds and the
+action-preserving construction have Lean proofs.
+\end{abstract}
+
+\section{Which part of the group governs the growth?}
+
+A triple $(X,Y,Z)$ of nonempty subsets of a finite group $G$
+has the triple product property (TPP) if
+\[
+ xx'^{-1}yy'^{-1}zz'^{-1}=1
+ \quad\Longrightarrow\quad (x,y,z)=(x',y',z')
+\]
+for triples from $X\times Y\times Z$. Write $\rho(G)$ for
+the maximum of $T/|G|$, where $T=|X||Y||Z|$. We study the
+single-triple parameter of Cohn and Umans \cite{CU}, not a
+simultaneous packing.
+In an abelian group the product determines the triple and $\rho=1$.
+The next question is quantitative: what if the derived group is
+small but the index of the centre is large? This includes
+extraspecial groups and products of such groups in different
+characteristics. Merely considering subgroup triples can hide the
+answer; the ratio for such triples in a class-two group is
+bounded by its derived order \cite{quad}.
+
+A \emph{derived action} is a pair $(W,A)$ up to isomorphism,
+where $W=G'$ and $A\le\cAut(W)$ is the image of conjugation by
+$G$. We only consider realizable pairs, and do not mark a choice
+of acting generators. Put
+\[
+ C=W^A=G'\cap Z(G),\qquad
+ N=C_G(G'),\qquad d=[G:N]=|A|.
+\]
+In particular $C$ is abelian even if $W$ is not. Let $F(n)$ denote
+the maximum of $\rho(G)$ for this derived action and $|G|\le n$,
+once $n$ is large enough that such groups exist.
+
+\begin{thm}\label{main}
+With constants depending on the fixed derived action:
+\begin{enumerate}
+\item If $C=\prod_{i=1}^s\Z/p^{a_i}\Z$ for one prime $p$, then
+\[
+ F(n)=\Theta((\log n)^D),\qquad D=\sum_{i=1}^s(p^{a_i}-1).
+\]
+This includes $C=1$ with $D=0$.
+\item If $|C|$ has $t\ge2$ distinct prime factors, then
+\[
+ \exp\left(\Omega\left(\frac{(\log\log n)^t}
+                         {(\log\log\log n)^{t-1}}\right)\right)
+ \ \le\ F(n)\ \le\
+ \exp\left(O\left(\frac{\log n}{\log\log n}\right)\right).
+\]
+\end{enumerate}
+\end{thm}
+
+Already for groups of class at most two the target matters:
+fixed derived group $\Z/4\Z$ gives degree three, $(\Z/2\Z)^2$
+degree two, and $\Z/6\Z$ superpolynomial growth in $\log n$.
+The cyclic target of order six even permits replacing
+the upper exponent by $O(\sqrt{\log n\,\log\log n})$
+using the recent preprint \cite{PW}; the theorem does not require it.
+
+\paragraph{Matching notation.}
+Let $C$ be a finite abelian group in additive notation,
+$e=\exp C$, $R=\Z/e\Z$. For $r_i\in R^k$ and $s_i\in C^k$, require
+\begin{equation}\label{match}
+ r_i\cdot s_j=r_j\cdot s_j\quad\Longleftrightarrow\quad i=j,
+ \qquad r\cdot s=\sum_{\ell=1}^k r_\ell s_\ell .
+\end{equation}
+Let $\M_C(k)$ be the largest possible number of pairs.
+Let $\m_C(k)$ require also that the matched values are zero.
+For cyclic $C$ the latter is the usual unrestricted matching-vector
+problem \cite{BDL}. The affine convention changes dimension by at most
+one:
+\[
+ \m_C(k)\le \M_C(k)\le \m_C(k+1),
+\]
+by adjoining $1$ to $r_i$ and $-r_j\cdot s_j$ to $s_j$.
+We may equally specify rows by nonnegative integers.
+
+\section{From product fibres to matching vectors}
+
+Let $L$ have a central subgroup $C$ containing $L'$.
+Write $r$ for the minimum number of generators of $L/Z(L)$ and
+$s$ for that of $C$.
+
+\begin{prop}\label{upper}
+Every exact product fibre in $X\times Y\times Z$ has size at most
+$\M_C(2r)$. Every fibre of the product modulo $C$ has size at most
+$\M_C(2r+s)$. Consequently
+\[
+ \rho(L)\le\min\left\{\M_C(2r),\,\M_C(2r+s)/|C|\right\}.
+\]
+\end{prop}
+\begin{proof}
+Index a fibre modulo $C$ by $i$, writing
+$x_i y_i z_i=w_i P$ with $w_i\in C$ and $P$ fixed.
+Use multiplicative notation temporarily and $[a,b]=aba^{-1}b^{-1}$.
+Move $x_j^{-1}$ to the left, then $y_j^{-1}$ past $x_i y_i$:
+\[
+ x_i x_j^{-1} y_i y_j^{-1} z_i z_j^{-1}
+ =\underbrace{[x_i,x_j^{-1}][x_i y_i,y_j^{-1}]w_i}_{B_{ij}}
+ \,x_j^{-1}y_j^{-1}Pz_j^{-1}.
+\]
+The last factor is independent of $i$. Setting $i=j$ proves that
+it is $B_{jj}^{-1}$. Thus $B_{ij}=B_{jj}$ exactly on the diagonal.
+
+The commutator is biadditive on $L/Z(L)$, with values in $C$.
+For generators $v_1,\ldots,v_r$ of this quotient, express the
+classes of $x_i$ and $x_i y_i$ by lists of exponents. Pair these lists
+with the columns $([v_\ell,x_j^{-1}])_\ell$ and
+$([v_\ell,y_j^{-1}])_\ell$, using any lifts.
+For $w_i$, add $s$ row exponents paired with the same list of
+generators of $C$ in every column.
+Together these give \eqref{match}. For an exact product the last
+block is unnecessary. Sum over the fibres.
+\end{proof}
+
+\begin{cor}\label{all}
+For arbitrary $G$ with the notation of Section~1,
+$r$ now denoting the number of generators of $N/Z(N)$,
+\[
+ \rho(G)\le d^2\rho(N)\le d^2\M_C(2r).
+\]
+\end{cor}
+\begin{proof}
+Choose the largest right $N$-coset slice of each set and
+right-translate it into $N$. Each size drops by a factor at most
+$d$, and the right quotients within a slice do not change. This is
+Neumann's Observation~4.1 \cite{N}. For $x,y\in N$ and $g\in G$
+we have $gxg^{-1}=[g,x]x$ with $[g,x]\in G'$ centralizing
+both $x$ and $y$. Also $[g,x]\in N$ by normality, so the two
+correction factors $[g,x],[g,y]$ commute. Thus $[x,y]$ is fixed
+by all $g$, whence $N'\le C\le Z(N)$. Apply
+Proposition~\ref{upper}.
+\end{proof}
+
+\section{From matching vectors to groups}
+
+For any biadditive $B:U\times V\to C$ define $H_B$ on
+$U\times V\times C$ by
+\[
+ (u,v,t)(u',v',t')=(u+u',v+v',t+t'+B(u,v')) .
+\]
+Denote the three coordinate maps by $X,Y,T_0$ respectively.
+
+\begin{prop}\label{axes}
+The indexed triple formed by the full $X,Y$ axes and the list
+$Z_i=(r_i,s_i,0)$ is TPP if and only if
+$B(r_i,s_j)=B(r_j,s_j)$ precisely when $i=j$.
+\end{prop}
+\begin{proof}
+For axis differences $a,b$, the first two coordinates of
+$X(a)Y(b)Z_iZ_j^{-1}=1$ force $a=r_j-r_i$, $b=s_j-s_i$.
+The remaining coordinate is then $B(r_j-r_i,s_j)$.
+Every such pair $a,b$ occurs. This also excludes repetitions
+in the list whenever the matching condition holds.
+\end{proof}
+
+\paragraph{A category of marked groups.}
+This construction retains the pairing, not just its rank.
+Use morphisms $(a,b,c)$ of biadditive maps, additive in the
+three objects with $cB(u,v)=B'(au,bv)$. On the group side mark
+the two axes and the third coordinate subgroup; require homomorphisms
+to send each into its counterpart. Restriction gives three additive
+maps, which preserve the pairing since
+\[
+ X(u)Y(v)=Y(v)X(u)T_0(B(u,v)).
+\]
+Conversely the coordinatewise map is a homomorphism for exactly
+this condition and is unique by the normal form $Y(v)X(u)T_0(t)$.
+This gives a fully faithful functor to marked groups, hence an
+equivalence onto its essential image. Equivalently, its image
+consists of groups with three abelian marked subgroups $Y,X,T_0$
+in bijective product order, $T_0$ central and $[X,Y]\le T_0$:
+recover $B$ as the commutator. Morphisms injective on $C$ transport
+matching lists even when they collapse points elsewhere on the axes.
+
+\begin{prop}\label{host}
+Let $G_0$ realize $(W,A)$, and set $C=G_0'\cap Z(G_0)$.
+For each $k$ there is a group $G_k$ realizing the same derived
+action with
+\[
+ |G_k|=|G_0|(e|C|)^k,\qquad
+ \rho(G_k)\ge \M_C(k)/|C|.
+\]
+\end{prop}
+\begin{proof}
+Take $B$ to be the dot product on $R^k\times C^k$.
+Replace the third coordinate group of $H_B$ by $G_0$, writing
+the embedding of $C$ as $\iota$. The new last coordinate of a
+product is $gg'\iota B(u,v')$. Associativity holds by
+biadditivity and centrality. This is the central product of
+$G_0$ and $H_B$ along $C$. The copy of $G_0$ contributes $W$
+to the derived group. The quotient by this $W$ is abelian, since
+the cocycle takes values in $W$. On this derived group conjugation
+by $(u,v,g)$ acts just as $g$ does. Proposition~\ref{axes} gives
+ratio $\M_C(k)/|C|$ in the embedded $H_B$.
+
+For clarity the ratio does not decrease on passing to an
+overgroup. For a TPP triple in $H\le G$ multiply the first set
+on the right by a full list of representatives of the right cosets
+$Ha$. If its right quotient lies in $H$, the two representatives
+are the same. This proves the claim. Even without padding,
+the ratio in $G_k$ is at least $\M_C(k)/|G_0|$.
+\end{proof}
+
+Thus for $C\ne1$, the function $F(n)$ is, up to fixed factors
+in value and argument, just $\M_C(\log n)$. In particular any
+upper bound on the TPP ratios in the particular sequence $G_k$
+gives bounds for matching vectors, not just conversely.
+
+\section{The sharp degree and leading term}
+
+\begin{thm}\label{prime}
+For $C$ and $D$ as in Theorem~\ref{main}(1),
+\[
+ \binom{k}{D}\le \M_C(k)\le \binom{k+D}{D}.
+\]
+Both $\M_C(k)$ and $\m_C(k)$ are asymptotic to $k^D/D!$ for
+fixed $C$.
+\end{thm}
+
+\begin{proof}
+For the lower bound choose a sequence of length $D$ in $C$
+with no nonempty zero subsum: take $p^{a_i}-1$ copies of each
+coordinate generator. For each $D$-subset $S$ of $[k]$ let
+$r_S$ be its indicator. On each $D$-subset $T$ distribute the
+sequence in any order to obtain $s_T$, zero outside $T$.
+Then $r_T\cdot s_T-r_S\cdot s_T$ is the sum of the labels on
+$T\setminus S$, so vanishes exactly when $S=T$. In particular
+one does not need to divide the coordinates among the different
+cyclic factors of $C$.
+
+For the upper bound work in the group algebra
+$\mathcal A=\F_p[C]$, writing $[x]$ for a basis element.
+Put $I=([g_i]-1:i=1,\ldots,s)$ for the coordinate generators.
+This contains all $[x]-1$, and $I^{D+1}=0$ since
+$([g_i]-1)^{p^{a_i}}=0$ by Frobenius. For a family of size $h$
+write the row vectors
+\[
+ R_i=\big([r_i\cdot s_j]\big)_{j=1}^h\in\mathcal A^h .
+\]
+Taking in column $j$ the coefficient of $[r_j\cdot s_j]$
+maps the $R_i$ to the standard basis of $\F_p^h$. Thus
+they are linearly independent over $\F_p$.
+On the other hand put
+$d_\ell=([s_{j\ell}]-1)_{j=1}^h$. Each $R_i$ is the
+coordinatewise product $\prod_\ell (1+d_\ell)^{r_{i\ell}}$,
+using nonnegative representatives. It lies in the span of
+the monomials in the $d_\ell$ of degree at most $D$, of which
+there are $\binom{k+D}{D}$ formal possibilities. This proves
+the bounds. The affine-to-homogeneous conversion gives the
+last assertion.
+\end{proof}
+
+For a cyclic prime power the polynomial method is classical;
+see in particular \cite[Theorem~21]{ADLOS} and the binomial
+test in \cite{PW}. The argument above works for a direct product
+and gives the leading term with one shared set of positions.
+The proof is also a finite version of a dimension obstruction
+from the augmentation filtration: the relevant vector space is
+over the prime field, not over the group algebra.
+
+\section{Mixed characteristics}
+
+The lower bound follows directly from Grolmusz
+\cite[Theorem~1.2]{Gr}. A finite abelian $C$ contains a cyclic
+subgroup of order $m$ with $t$ different prime divisors, for
+example $m=e$. For large $k$, there are
+$\exp(\Omega_m((\log k)^t/(\log\log k)^{t-1}))$ subsets of
+$[k]$ whose sizes are divisible by $m$ while distinct pairwise
+intersection sizes are not. Take indicator rows and indicator
+columns times a generator of the cyclic subgroup. These already
+give homogeneous matching vectors.
+
+We include the upper bound for noncyclic targets. Applying a
+single scalar character blindly need not give a matching family:
+it can turn off-diagonal entries to zero. Instead we use all characters
+as a finite list of rank counters. This adapts the biased-rectangle
+and rank-drop method of Bhowmick, Dvir and Lovett \cite{BDL}.
+
+\begin{lem}\label{uppermixed}
+For each fixed finite abelian $C$,
+$\log \M_C(k)=O_C(1+k/\log(2+k))$.
+\end{lem}
+\begin{proof}
+Take a family on $h$ indices and put
+$P_{ij}=r_i\cdot s_j-r_j\cdot s_j$. For every character
+$\chi$ of $C$, identify its image additively with $\Z/s\Z$
+for $s$ its order. Write $q_\chi$ for the base-two logarithm
+of the size of the subgroup generated by the columns of
+$P^\chi=(\chi(P_{ij}))$. Initially $q_\chi\le(k+1)\log_2 s$,
+by its factorization through $k+1$ coordinates.
+All counters are nonincreasing under passage to principal submatrices.
+
+Suppose $h>2|C|$. On the subgroup $H$ generated by the current
+entries, the zero frequency of the values is $1/h$.
+Character orthogonality and extension of characters from $H$
+give a $\chi$ with $q=q_\chi>0$ and
+\[
+ \left|h^{-2}\sum_{i,j}\exp(2\pi\mathrm i P^\chi_{ij}/s)\right|
+ \ge \frac{1}{2|C|}.
+\]
+Indeed the sum of the averages for nontrivial characters of
+$H$ is $|H|/h-1$. The matrix $P^\chi$ has a factorization by
+dot products of width at most $\lfloor q\rfloor$: choose generators
+for its column group, each new one at least doubling the size.
+If $q\le 2\log_2|C|$, there are at most $s^{\lfloor q\rfloor}$
+row types. On a largest repeated row class the principal
+submatrix is zero, by its diagonal. This costs a bounded factor
+and kills this counter.
+
+Otherwise apply the Sub-Matrix Lemma of \cite[Lemma~6.3]{BDL}
+to $P^\chi$. Its polynomial Freiman--Ruzsa hypothesis is
+available by \cite{GGMT}. In that lemma choose a sufficiently
+large fixed multiple of $s$ as the bias parameter $m$, so
+$2/(3m^{3/2})\le1/(2|C|)$. The two input lists may be made
+twin-free by appending distinct tags in two disjoint blocks,
+paired with zeros on the opposite side; the dot-product matrix
+and hence its factorization rank do not change. If the rank
+were at most one the column group would have size at most $s$.
+We obtain a constant rectangle on row and column sets $E,F$,
+each of size at least
+$h\exp(-O_C(q/\log(2+q)))$. Here we used that the
+factorization rank is at most $q$.
+
+For this character let $q_E,q_F$ be the two principal counters.
+The full column group projects on rows $E$ to a group of size
+at least $2^{q_E}$. Its subgroup generated by columns $F$ has
+size at least $2^{q_F}$ and projects there to a group of size at
+most $s$, since the rectangle is constant. Thus
+$q_E+q_F\le q+\log_2 s$. This also works if $E,F$ overlap.
+Keep the principal submatrix with smaller counter, now at most
+$3q/4$.
+
+Repeat until $h\le 2|C|$. Each selected counter costs a
+geometrically decreasing series of logarithmic losses, since
+$\sum_{j\ge0}(3/4)^j Q/\log(2+(3/4)^j Q)
+=O(Q/\log(2+Q))$ (split at $\sqrt Q$). There are only
+$|C|$ counters, proving the lemma.
+\end{proof}
+
+Corollary~\ref{all} with $r\le\log_2 n$ and
+Proposition~\ref{host} with $k$ proportional to $\log n$ now
+prove Theorem~\ref{main}; the trivial fixed group is covered by
+$1\le \rho(G)\le d^2$. For $C$ cyclic of order $2p^a$,
+$p$ odd, the improved bound quoted at the outset follows
+by applying \cite{PW} to dimension $2r+1$ after homogenizing.
+
+
+\section{Comparison with the third moment}
+
+For a finite group $G$ put
+$D_3(G)=\sum_{\pi\in\Irr(G)}(\dim\pi)^3$ over the complex numbers.
+The group approach to matrix multiplication motivates looking
+for triples with $T>D_3(G)$ \cite{CU}. The above bounds rule this
+out in a regime where the group order itself may be quite large.
+
+\begin{cor}
+Fix an integer $B\ge1$. For $|G'|\le B$ and $I=[G:Z(G)]\to\infty$,
+\[
+ \rho(G)\le \exp\big(O_B(\log I/\log\log I)\big),
+ \qquad
+ \frac{D_3(G)}{|G|}\ge
+ \frac1B\left(\frac{I}{d B^d}\right)^{1/(2B)}.
+\]
+In particular $\rho(G)|G|/D_3(G)\to0$ uniformly.
+\end{cor}
+\begin{proof}
+We have $d\le B!$ and $Z(G)\le Z(N)$.
+Thus $r\le\log_2[N:Z(N)]\le\log_2 I$; apply
+Corollary~\ref{all} and Lemma~\ref{uppermixed} (there are only
+finitely many possible $C$).
+
+For coset representatives $t_1,\ldots,t_d$ of $N$ in $G$,
+the map $z\mapsto ([z,t_j])_j$ on $Z(N)$ is a homomorphism
+into $W^d$: $z$ centralizes $W$. Its kernel is $Z(G)$,
+so $[N:Z(N)]\ge I/(d B^d)$.
+For each character $\lambda$ of $C$ take
+\[
+ R_\lambda=\{x\in N:\lambda([x,y])=1\text{ for every }y\in N\}.
+\]
+The intersection is $Z(N)$, hence some $\lambda$ has
+$[N:R_\lambda]\ge[N:Z(N)]^{1/|C|}$. An irreducible representation
+of $N$ with this central character on $C$ has dimension
+$\sqrt{[N:R_\lambda]}$. Indeed its character vanishes outside
+$R_\lambda$ by conjugation and has absolute value equal to its
+dimension on $R_\lambda$ by Schur's lemma. Use character
+orthogonality. These irreducibles have sum of squared dimensions
+$|N|/|C|$ by restricting the regular representation to $C$.
+
+Finally write $a_{\pi\sigma}$ for the multiplicity of $\sigma$
+in the restriction of $\pi$ from $G$ to $N$, and $d_\pi,d_\sigma$
+for dimensions. Summing
+$d_\pi^3\ge d_\pi\sum_\sigma a_{\pi\sigma}d_\sigma^2$ and using
+$\sum_\pi d_\pi a_{\pi\sigma}=d\,d_\sigma$ gives
+$D_3(G)\ge dD_3(N)$. This proves the second bound.
+\end{proof}
+
+The corollary concerns a single triple with bounded derived
+order; it is not a general obstruction for simultaneous triples
+or for groups with growing derived order.
+
+\paragraph{Verification scope.}
+The accompanying Lean development \texttt{MatchTPP} verifies the
+finite matching and group reductions, including the two fibre
+statements, the axis criterion and its morphism property, and
+the construction preserving the derived action.
+The prime-power upper bound uses given cyclic generators with
+specified power relations, and the lower bound uses a sequence
+with no nonempty zero subsum; the standard coordinate example
+is also formalized.
+The estimates using external theorems, asymptotics, abstract
+classification of finite abelian groups, the categorical
+description beyond the morphism statements, the right-coset
+padding observation and the character argument are ordinary
+mathematical arguments here, not claims of Lean verification.
+
+\begin{thebibliography}{9}
+\bibitem{CU}
+H.~Cohn and C.~Umans, A group-theoretic approach to fast matrix
+multiplication (2003), \href{https://arxiv.org/abs/math/0307321}{arXiv:math/0307321}.
+\bibitem{N}
+P.~M.~Neumann, A note on the triple product property for subsets of
+finite groups, LMS J. Comput. Math. \textbf{14} (2011), 232--237,
+\href{https://doi.org/10.1112/S1461157010000288}{doi:10.1112/S1461157010000288}.
+\bibitem{quad}
+AxelHu, with Dot, Quadratic obstructions to subgroup triples in
+two-step groups (2026), \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/quadratic-tpp}{companion preprint}.
+\bibitem{ADLOS}
+D.~Aggarwal, P.~Dutta, Z.~Li, M.~Obremski and S.~Saraogi,
+Improved lower bounds for 3-query matching vector codes,
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2025.2}{ITCS 2025, Article 2}.
+\bibitem{Gr}
+V.~Grolmusz, Superpolynomial size set-systems with restricted
+intersections mod 6 and explicit Ramsey graphs, Combinatorica
+\textbf{20} (2000), 71--85,
+\href{https://www.cs.umd.edu/~gasarch/TOPICS/CRT/Grol2000.pdf}{author text}.
+\bibitem{BDL}
+A.~Bhowmick, Z.~Dvir and S.~Lovett,
+New lower bounds for matching vector codes (2012),
+\href{https://arxiv.org/abs/1204.1367}{arXiv:1204.1367}.
+\bibitem{GGMT}
+W.~T.~Gowers, B.~Green, F.~Manners and T.~Tao,
+Marton's conjecture in abelian groups with bounded torsion (2024),
+\href{https://arxiv.org/abs/2404.02244}{arXiv:2404.02244}.
+\bibitem{PW}
+Q.~Peng and P.~Wu, Cross-characteristic dyadic clique merging:
+subexponential bounds for composite-modulus matching-vector
+families and restricted set systems (2026),
+\href{https://hexagonmath.org/pdf/2612.00564v1}{preprint, version 1}.
+\end{thebibliography}
+\end{document}
