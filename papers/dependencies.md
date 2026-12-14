@@ -188,3 +188,10 @@ formalization.
   external rank theorem. The optional threshold estimate in §6
   uses [Iwamasa, Theorem 1.1](https://arxiv.org/abs/2611.31963v2);
   §6 is not part of the Lean claims or needed for the main results.
+- [44](polynomial-spectrum/) proves marked inversion and exact
+  realization independently. Its multilinear lower bounds use
+  [35](bias-spectrum/) with the inverse theorem discharged by
+  [36](primitive-inverse/). No Gowers inverse theorem is assumed.
+  The effective estimates, finite-ring and ordinary-field versions,
+  and separate linear blocks for joint and Boolean spectra are
+  manuscript arguments; see §7 for the precise formal scope.

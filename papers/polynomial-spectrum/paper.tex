@@ -1,0 +1,946 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Exact finite models for polynomial laws and systems of equations},
+ pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Zer}{\mathcal Z}
+\newcommand{\Joint}{\mathcal J}
+\newcommand{\bo}{\mathcal B}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cin}{\mathrm{in}}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ol}{\Omega}
+\newcommand{\cyc}{C_N}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\tup}{\mathbf y}
+\newcommand{\zza}{\mathbf 0}
+\newcommand{\om}{\omega}
+\title{\vspace{-10mm}Exact finite models for polynomial laws\\and systems of equations}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a degree bound. On finite abelian groups, every limit of
+distributions of polynomials into a fixed finite group is the distribution
+of a polynomial with the same degree bound on a finite group. The same
+holds for the proportion of solutions of a system of equations even
+when the number of equations and all the groups vary. We give decision
+procedures for these spectra, including whether a given rational number
+is a relative weight of a Reed--Muller code of given degree over a given
+finite field, in any number of variables. The main tool is a small affine
+restriction whose accuracy can be prescribed as a function of its own
+size. It preserves separate blocks of linear variables. We also determine
+the last nonempty Cantor--Bendixson derivatives, including a formula for
+every fixed Boolean combination of systems.
+\end{abstract}
+
+\section{Statements}
+
+All groups are finite abelian, written additively, unless stated otherwise.
+Inputs are uniform. A map $P:X\to A$ has \emph{degree at most $d$} if
+every $(d+1)$-fold difference vanishes, where
+$\Delta_hP(x)=P(x+h)-P(x)$. This is additive or functional degree.
+Write
+\[
+ \Law_d(A)=\{\law(P):\deg P\le d,\ P:X\to A\},\qquad
+ \Zer_d=\{\Pr[P=0]:\deg P\le d,\ P:X\to A\}.
+\]
+In the first set only $X$ varies; in the second both $X$ and $A$ vary.
+Taking a product of targets makes a system of any finite number of
+equations into one such map. More generally let $\Joint_{d,m}$ consist
+of all joint laws of $m$ bits
+\[
+ B_i(x)=\one_{P_i(x)=0},\qquad P_i:X\to A_i,\qquad \deg P_i\le d.
+\]
+The systems share their input. The $A_i$ need not be bounded or equal.
+
+\begin{thm}[Exact finite models]\label{main}
+The sets $\Law_d(A)$, $\Zer_d$ and $\Joint_{d,m}$ are compact.
+In particular every limit in them is realized exactly by a finite
+example with the same degree bound. Membership of rational data is
+decidable, uniformly in the parameters. More generally, it is decidable
+whether one of these sets meets a given conjunction of weak polynomial
+inequalities with rational coefficients in the probabilities.
+\end{thm}
+
+This includes equality constraints. The decision procedures are not
+intended to be efficient. Their termination depends on letting the
+required accuracy vary with the size of the \emph{output model};
+a bounded sample for each fixed positive error would not suffice.
+
+\begin{thm}[Ordinary polynomials]\label{fields}
+The conclusions of Theorem~\ref{main} also hold over any fixed finite
+field $\F_q$ with ordinary polynomials of total degree at most $d$,
+any number of input variables and, for each system, any number of
+output coordinates. For a fixed target take $A=\F_q^a$. In particular,
+for given $q,d$ and rational $r$ one can decide whether some number
+of variables admits a degree-at-most-$d$ polynomial with relative
+Hamming weight $r$. The set of these weights is closed.
+\end{thm}
+
+Here weight means the fraction of nonzero entries in the evaluation
+vector on the entire affine space, not the weight in a punctured code.
+For nonprime fields we preserve ordinary degree by using only affine
+restrictions over the given field, not by identifying the two notions
+of degree.
+
+For a compact space $C$, put $C^{(0)}=C$, take the set of nonisolated
+points at each successor and intersect at limits. Products of ordinals
+below are in the displayed order. Put $\Ol(n)$ equal to the number of
+prime factors with multiplicity. Write $U_A$ for the uniform law.
+
+\begin{thm}[Last derivatives]\label{ranks}
+For $d\ge2$ set $\beta=\om^{d-2}$. Then
+\[
+ \Law_d(A)^{(\beta\cdot\Ol(|A|))}=\{U_A\},\qquad
+ \{\Pr[P=0]:\law P\in\Law_d(A)\}^{(\beta\cdot\Ol(|A|))}
+     =\{1/|A|\}.
+\]
+At stage $\beta\cdot j$, every surviving law $\mu$ has
+$\Ol(|\Stab\mu|)\ge j$, where the stabilizer acts by translations.
+For any nontrivial character $\chi$ of $A$, the sets of complex means
+$\E\chi(P)$ and of their moduli both have last derivative $\{0\}$ at
+stage $\beta$.
+
+For $d\ge1$ put $\alpha=\om^{d-1}$. Then
+\[
+ \Zer_d^{(\alpha)}=\{0\},\qquad
+ \Joint_{d,m}^{(\alpha\cdot m)}=\{\delta_{\zza}\}.
+\]
+The latter two conclusions also hold for the systems in
+Theorem~\ref{fields}.
+\end{thm}
+
+For a Boolean function $f$ on $m$ bits put
+$\bo_d(f)=\{\Pr[f(B)=1]:\law(B)\in\Joint_{d,m}\}$. Call $i$ essential
+if changing that bit alone can change $f$. Define
+\[
+ h(f)=
+ \begin{cases}
+ 0 &\text{if } f\text{ is constant},\\
+ 1+\max_{i\ {\rm essential}}h(f|_{i=0}) &\text{otherwise}.
+ \end{cases}
+\]
+
+\begin{thm}[Boolean combinations]\label{boolean}
+For $d\ge1$ the compact spectrum $\bo_d(f)$ has
+\[
+ \bo_d(f)^{(\om^{d-1}\cdot h(f))}=\{f(\zza)\}.
+\]
+This holds both for arbitrary finite abelian groups and for ordinary
+polynomial systems over any single finite field.
+\end{thm}
+
+For instance, the multiplier is one for a conjunction of any positive
+number of bits, $m$ for their disjunction, and $m-r+1$ for the test
+that at least $r$ bits are set, $1\le r\le m$. Unlike the biases in
+\cite{BS}, the probabilities need not be well ordered in decreasing
+order: the equation $\sum_{i=1}^n x_i y_i=1$ over $\F_q$ gives the
+strictly increasing sequence $(1-q^{-n})/q$.
+
+\paragraph{Background.}
+The degree calculus goes back to work on functional degrees; see
+Aichinger--Moosbauer \cite{AM} and Clark--Schauz \cite{CS}.
+The bias-to-structure argument is related to Green--Tao \cite{GT},
+Kaufman--Lovett \cite[Theorem~2]{KL} and the bias criterion of
+Tao--Ziegler \cite[Proposition~7.2]{TZ}. We need an exact
+lower-degree factor with a prescribed cyclic alphabet and an extra
+linearity condition. Our proof uses conditional averages and finite
+Fourier expansion. This is not an inverse theorem for a Gowers norm of
+an arbitrary function; for bounded-exponent groups see
+Jamneshan--Shalom--Tao \cite[Theorem~1.11]{JST}.
+Eberhard's problem on multilinear biases \cite[Problem~4.3]{E}
+motivates the derivative calculation. We use the fixed-target
+multilinear lower bounds from \cite{BS,PI}. The proofs of
+Theorems~\ref{main} and \ref{fields} do not require those bounds.
+
+\section{An inverse theorem with marked directions}\label{inverse-sec}
+
+A subgroup $D\le X$ can be marked. We call $P$ marked if
+$\Delta_v\Delta_wP=0$ for $v,w\in D$. Thus $P$ is affine along
+cosets of $D$. Differences preserve this condition, as do pullbacks by
+affine maps whose linear parts send marked directions to marked
+directions. On a product we mark the product of the given subgroups.
+The unmarked case uses $D=0$.
+
+\subsection{Two bounds for finite differences}
+
+\begin{lem}\label{period}
+For $\deg P\le d$ we have:
+\begin{enumerate}
+\item If $NA=0$, then $N^d X$ consists of periods of $P$.
+\item If $kX$ consists of periods of $P$, then $k^dP$ is constant.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Both conclusions hold for constants. In positive degree apply the
+respective induction hypotheses to all first differences. In the first
+case $\Delta_{N^{d-1}h}P$ is constant, so $N$ such steps give zero
+total difference. In the second, $k^{d-1}P$ is affine and its linear
+part kills $kX$.
+\end{proof}
+
+\begin{lem}[Support]\label{support}
+Write $A$ as a direct sum of cyclic groups of prime-power orders $q_j$.
+Every nonempty fibre of a polynomial of degree at most $d$ into $A$
+has probability at least
+\[
+ \gamma(A,d)=2^{-d\sum_j(q_j-1)}.
+\]
+\end{lem}
+\begin{proof}
+By Lemma~\ref{period}, the component in each $p$-primary target
+depends only on the $p$-primary input. The probabilities multiply.
+For $A$ a $p$-group, every function $A\to\F_p$ has degree at most
+$D=\sum_j(q_j-1)$. Indeed, over $\F_p$ the difference operator in a
+cyclic generator has $q_j$-th power zero. All differences belong to
+the ideal generated by these commuting operators, whose $(D+1)$-st
+power is zero.
+
+Thus the indicator of a fibre, viewed over $\F_p$, has degree at most
+$dD$ by the composition bound \cite[Theorem~4.2]{AM}. To see this
+directly, on a Boolean cube of input increments the value of $P$ is
+a sum of terms indexed by subsets of size at most $d$, each turned on
+when all its indicated increments are present. This is the expansion
+of a product of translations as a product of $1+\Delta$. Expanding
+the outer function in those terms uses at most $D$ increments per
+summand, hence at most $dD$ original coordinates. Finally a nonzero
+function of degree at most $s$ has support of density at least $2^{-s}$:
+unless constant, a nonzero first difference is supported on the union
+of two translates of the support, and induction applies.
+\end{proof}
+
+\subsection{Coding conditional means}
+
+Put $\cyc=\Z/N\Z$ and $e_N(t)=\exp(2\pi i t/N)$. We take $N\ge2$;
+the trivial alphabet requires no argument. A code of degree $d$ and
+length $s$ is a tuple of $s$ marked polynomials of degree at most $d$
+with values in $\cyc$. A readout is any function of the tuple, with
+no degree condition on the function.
+
+\begin{thm}[Marked inversion]\label{inverse}
+For $l\ge1$ and rational $\delta>0$ there is a computable
+$K(N,l,\delta)$ with this property. If $P:X\to\cyc$ is marked,
+$\deg P\le l$ and $|\E e_N(P)|\ge\delta$, then $P$ is exactly a
+readout of a code of degree $l-1$ and length at most $K(N,l,\delta)$.
+There is no restriction on the input exponent.
+\end{thm}
+
+Throughout, a bound depending on a positive function of integers
+is computable from an oracle giving a positive rational lower bound
+at each queried integer. No rate of decay or monotonicity is assumed.
+
+\begin{lem}[Conditional coding]\label{conditional}
+Assume Theorem~\ref{inverse} through degree $l$. Let $Q$ be a length
+$r$ code of degree $l$ on $X\times Y$ and $|\theta|\le1$ a complex
+readout. For any positive function $\eta(s)$ one can approximate
+\[
+ F(x)=\E_y\theta(Q(x,y))
+\]
+by a complex readout of a degree-$l$ code on $X$ of length $s$,
+with mean absolute error at most $\eta(s)$. The length is bounded
+computably in $N,l,r,\eta$.
+\end{lem}
+\begin{proof}
+Expand $\theta$ in characters of $\cyc^r$. Keep a sum of resolved
+terms $c\,e_N(S(x))$ and pending terms
+\[
+ c\,e_N(S(x))\,\E_y e_N(T(x,y)),\qquad |c|\le1,
+\]
+where $S,T$ are marked of degree at most $l$. Initially $S=0$ and
+there are at most $N^r$ terms. A pending term of degree zero in $T$
+is resolved at once. If there are $s$ resolved and $b$ pending terms
+and all pending conditional phases have mean absolute value at most
+$\tau=\min(1,\eta(s)/(b+1))$, discard the latter. The resolved
+phases give the required readout.
+
+Otherwise for some pending $T$ of degree bound $j\ge1$ we have
+\[
+ \E_{x,y,y'} e_N(T(x,y)-T(x,y'))
+     =\E_x|\E_y e_N(T(x,y))|^2\ \ge\ \tau^2.
+\]
+The polynomial in the exponent has degree at most $j$ and is marked
+on $X\times Y\times Y$. Apply inversion at degree $j$, then set
+$y'=0$. This writes $T(x,y)-T(x,0)$ as an exact readout of a code
+of degree $j-1$ of length at most $K(N,j,\tau^2)$. Expand the phase
+of this readout in characters of the code alphabet. Replace the
+pending term by at most $N^{K(N,j,\tau^2)}$ terms with $S$ replaced
+by $S+T(\cdot,0)$ and new $T$ of degree at most $j-1$.
+Every Fourier coefficient has modulus at most one.
+
+The vector of pending counts in degrees $l,l-1,\ldots,1$ strictly
+decreases lexicographically. For a numerical bound, branch over the
+choice of degree and the possible counts of new terms, keeping
+degree zero in the resolved count. This is a finitely branching
+well-founded recursion on integer states, so it gives a computable
+finite bound on the resolved count. No test of equality between
+arbitrary real numbers is needed to compute the bound. This also
+proves the degree-zero case without using inversion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{inverse}]
+We induct on $l$, using Lemma~\ref{conditional} at $l-1$. Let
+$\rho>0$ be a rational lower bound on the separation of distinct
+$N$-th roots of unity. We first predict $P(x)$ with any fixed small
+error probability $\eps$ from boundedly many $\Delta_hP(x)$. Indeed,
+writing $a=\E e_N(P)$, the mean of $e_N(\Delta_hP(x))$ over $h$
+is $a\,e_N(-P(x))$. The average of $r$ independent samples has
+mean squared error at most $1/r$. Decode to the nearest of the
+possible means, separated by at least $\delta\rho$, and then fix
+the samples by averaging over $x$. It suffices to use
+$r\ge4/(\eps\delta^2\rho^2)$. Call the resulting prediction $b(x)$.
+
+On a cube of $l+1$ increments $y=(h_1,\ldots,h_{l+1})$, the
+alternating sum is zero. Thus the values of $P$ at
+$x+\sum_{i\in I}h_i$ for $I\ne\varnothing$ recover $P(x)$ by a fixed
+signed sum. Substitute the predictions $b$ at these vertices, apply
+$e_N$ to this sum and average over $y$, obtaining $F(x)$. For each
+fixed $x$, every one of these vertices is uniform. A union bound gives
+\[
+ |F(x)-e_N(P(x))|\le 2(2^{l+1}-1)\eps\le\rho/4
+\]
+on taking $\eps$ sufficiently small. This is a uniform estimate.
+The predicted expression before averaging is a readout of a code of
+degree $l-1$: the coordinates are first differences of $P$ at the
+indicated vertices. Mark each increment by the original subgroup.
+
+Use Lemma~\ref{conditional} with
+$\eta(s)=\rho\,\gamma(\cyc^{\,s+1},l)/8$. If the approximating
+readout of length $s$ is rounded to the nearest root of unity, the
+probability of decoding $P$ incorrectly is at most
+$4\eta(s)/\rho$. An error anywhere would contain a whole nonempty
+fibre of the joint map consisting of $P$ and the final code, contrary
+to Lemma~\ref{support}. Thus the rounded readout is exact.
+\end{proof}
+
+\section{Small restrictions with a prescribed error function}\label{models}
+
+Let $R$ be a fixed finite ring with identity. Modules in this section
+are finite left $R$-modules. The target $A$ need only be an abelian
+group. Consider
+\[
+ P:X\times Y_1\times\cdots\times Y_m\longrightarrow A
+\]
+of additive degree at most $d$, affine in $\tup=(y_1,\ldots,y_m)$
+as a single block. Thus all vertical directions together are marked.
+The case $m=0$ has no such constraint. A \emph{restriction} has form
+\begin{equation}\label{row}
+ (u,v_1,\ldots,v_m)\longmapsto
+ P(a+hu,k_1v_1,\ldots,k_mv_m),
+\end{equation}
+where $a\in X$ and $h:U\to X$, $k_i:V_i\to Y_i$ are $R$-linear,
+not necessarily injective. The source modules $U,V_i$ are free,
+including the option of rank zero. The size of the restriction is
+$k=|U|\prod_i|V_i|$. We use the $\ell^1$ distance between probability
+vectors, without a factor $1/2$.
+
+\begin{thm}[Adaptive restriction]\label{adaptive}
+For every positive function $\eta(k)$ there is a bound
+$K=K(R,A,d,m,\eta)$ such that some restriction $P'$ of size $k\le K$
+satisfies
+\[
+ \|\law(P')-\law(P)\|_1\le\eta(k).
+\]
+The bound is computable with the oracle convention of
+Section~\ref{inverse-sec}.
+\end{thm}
+
+The freedom to choose the affine origin in $X$ matters. For example,
+over a field of odd prime order the sums of $n$ independent squares
+tend in law to uniform. No homogeneous quadratic form on a finite
+vector space has uniform law. Indeed for such a form $Q$ and
+nontrivial character $\chi$, averaging
+$\chi(Q(x+h)-Q(x))$ first in $x$ gives the indicator of the radical
+of its polar form, since $Q$ vanishes on this radical. Thus
+$|\E\chi(Q)|^2$ is the positive density of that radical, equal to
+$p^{-n}$ for the indicated sums. Linear restrictions alone would
+contradict the theorem by taking the error at size $k$ smaller than
+half the distance from uniform to any nonuniform law on the
+denominator-$k$ grid.
+
+\subsection{The information retained at lower degree}
+
+We prove Theorem~\ref{adaptive} by induction on $d$. Constants and
+the trivial target are immediate. Put $N=|A|$ and write
+\[
+ P(x,\tup)=P_0(x)+\sum_{i=1}^m P_i(x,y_i),
+ \qquad P_i(x,0)=0\quad(i\ge1),
+\]
+where $P_i$ for $i\ge1$ is additive in the second variable.
+Define the following maps on the whole input, with values in $A^R$:
+\[
+ G_0(x,\tup)=(P_0(rx))_{r\in R},\qquad
+ G_i(x,\tup)=(P_i(x,r y_i))_{r\in R}\quad(i\ge1).
+\]
+Here $A^R$ denotes functions on the underlying finite set of $R$.
+The scalars need not commute: the maps $x\mapsto rx$ are additive,
+and $t\mapsto tz$ is $R$-linear on the left regular module.
+
+For each $i=0,\ldots,m$ maintain a list $S_i$ of characters of $A^R$
+for which we possess an exact readout of $\lambda(G_i)$ from a
+marked degree-$(d-1)$ code. Initially include all tests of the zeroth
+coordinate, which is constant. Put
+\[
+ K_i=\bigcap_{\lambda\in S_i}\ker\lambda\ \le A^R,\qquad
+ H=\sum_{i=0}^m\sum_{c\in R}\{w(c):w\in K_i\}\ \le A.
+\]
+In particular $w(0)=0$ for $w\in K_i$. Let $Q$ be the concatenation
+of the codes currently held. The value of $P$ modulo $H$ is a
+function of $Q$, because equal codes give differences of the $G_i$
+in their respective $K_i$. Call $\chi\in\widehat A$ protected if it
+is trivial on $H$.
+
+Apply induction to $Q$ with tolerance
+\[
+ \eta_0(k_0)=\frac{1}{2|A|}
+  \min_{1\le s\le k_0|R|^{|A|}}\eta(s).
+\]
+Use the same restriction of size $k_0$ on $P$. All protected
+Fourier means are correct to within $\eta_0(k_0)$, by applying the
+corresponding bounded readouts. We will add at most $|A|$ independent
+axes, each a copy of $R$. A subsequent enlargement of any list means
+that we restart this step with the enlarged code.
+
+If an unprotected $\chi$ satisfies $|\E\chi(P)|>\eta_0(k_0)$, we
+can enlarge a list. Indeed, write $\chi=e_N\circ\phi$ for an
+additive $\phi:A\to\cyc$ and use Theorem~\ref{inverse}.
+The resulting code for $\chi(P)$, restricted to $\tup=0$ and to
+each single $y_i$, yields codes for $\chi(P_0)$ and $\chi(P_i)$
+by taking quotients of the phase readouts. All specializations
+preserve the mark. For some $i,c$ the character
+$w\mapsto\chi(w(c))$ is nontrivial on $K_i$. Substitute $x\mapsto cx$
+for $i=0$ or $y_i\mapsto c y_i$ for $i>0$ to read this character
+on $G_i$. Its new readout strictly enlarges $S_i$.
+
+\subsection{Permitted changes of a restriction}
+
+Suppose now that all unprotected means have modulus at most
+$\eta_0(k_0)$. We show how either to make them exactly zero in
+the model or to obtain another strict list enlargement. The issue
+is to keep a genuine restriction after changing the values.
+
+Fix a grid $D=U\times\prod_i V_i$ of size $k$, and let $T$ be
+the random table of \eqref{row} in $A^D$, taking the row
+$(a,h,(k_i)_i)$ uniformly in its finite abelian parameter group
+\[
+ W=\big(X\times\operatorname{Hom}_R(U,X)\big)
+       \times\prod_i\operatorname{Hom}_R(V_i,Y_i).
+\]
+As a map of the row, $T$ is marked of degree at most $d$, marking
+the product of the vertical Hom groups. Each evaluation is an
+additive map on rows respecting the marks.
+Say that a table occurs if it has positive probability, and that
+a shift $L\in A^D$ is allowed if translation by $L$ preserves the
+set of occurring tables. Allowed shifts form a subgroup.
+
+\begin{lem}\label{obstruction}
+If $L$ is not allowed then there is a character $\tau$ of $A^D$
+with $\tau(L)\ne1$ for which $\tau(T)$ is an exact readout of a
+marked degree-$(d-1)$ code of computably bounded length in $A,d,k$.
+\end{lem}
+\begin{proof}
+Some occurring table has a nonoccurring translate. Their probabilities
+differ by at least $\gamma(A^D,d)$. By Fourier inversion this
+difference is at most
+$2\max_{\tau(L)\ne1}|\E\tau(T)|$. Apply Theorem~\ref{inverse} to
+the corresponding $\cyc$-valued polynomial, using that $N$ kills
+$A^D$.
+\end{proof}
+
+Take one unprotected $\chi$, an $i$, $c\in R$ and $w\in K_i$ with
+$\chi(w(c))\ne1$. Adjoin a fresh axis $t\in R$, horizontally if
+$i=0$, to $V_i$ if $i>0$. The current restriction extended constantly
+in $t$ occurs, using direction zero.
+
+\begin{itemize}
+\item For $i=0$, consider shifts $L_b$ equal to $w(t+b)$ at every
+grid point, for $b\in R$. If one is not allowed, specialize the code
+of Lemma~\ref{obstruction} to rows with $a=bz$, horizontal map
+$(u,t)\mapsto tz$, and all vertical maps zero. As a function of
+$(z,\tup)$ this is an additive map of parameters respecting the
+marks. The table is now $(P_0((t+b)z))_{D}$. Hence the character
+\[
+ \lambda(v)=\tau\big((v(t+b))_{D}\big),\qquad v\in A^R,
+\]
+is readable on $G_0$ at lower degree and $\lambda(w)\ne1$.
+This strictly enlarges $S_0$.
+
+\item For $i>0$, consider just the shift $w(t)$. If it is not
+allowed, specialize the row to $a=z$, $h=0$ and all vertical maps
+zero except $(v_i,t)\mapsto t y_i$. Divide the resulting phase by
+the one obtained by setting this last map to zero too. Both
+specializations respect the marks. The quotient reads the character
+$v\mapsto\tau((v(t))_D)$ on $G_i$, and this character is nontrivial
+on $w$. Again the list grows.
+\end{itemize}
+
+If no enlargement was needed, the horizontal shifts include all
+translates of $w(t)$ and their integer linear combinations.
+The function $t\mapsto w(t)$ has additive degree at most $d$:
+subtract the two occurring tables before and after the shift and fix
+the other grid variables. In the vertical case it is even additive,
+by the vertical linearity of the rows and $w(0)=0$.
+
+In the horizontal case take an iterated difference $g$ of $w$
+of maximal order for which $\chi(g(t))$ is nonconstant, allowing
+order zero. Such an order exists since $\chi(w(c))\ne\chi(w(0))$.
+For every $b$, the ratio
+$\chi(g(t+b))/\chi(g(t))$ is constant in $t$ and for some $b$ it is
+not one. Consequently $\E_t\chi(g(t))=0$. In the vertical case
+take $g=w$ and use character orthogonality. In either case $g(t)$
+is an allowed shift and is invisible to all protected characters,
+since every value of $w$, and hence every value of $g$, lies in $H$.
+
+After the shift the new law is that of the previous value plus
+$g(t)$ on an independent uniform axis. Its $\chi$-mean vanishes,
+all means already zero stay zero, and protected means do not change.
+Repeat for all unprotected characters. Every Fourier mean now
+differs from the desired one by at most $\eta_0(k_0)$, so Fourier
+inversion gives $\ell^1$ error at most $|A|\eta_0(k_0)\le\eta(k)$.
+
+\subsection{Termination and bounds}
+
+Every restart adds a previously missing character to one of the
+$m+1$ lists, each of size at most $|A|^{|R|}$. If the present code
+length is $s$, the induction bound for the target $\cyc^s$ gives
+a bound $B$ on $k_0$. The sizes of all tables used before a restart
+are at most $B|R|^{|A|}$. Thus both tests for enlarging the lists
+use positive thresholds bounded below computably from the current
+data: the minimum of $\eta_0$ through $B$, and half the minimum of
+the support bounds through the table size bound. Each new readout
+uses at most two copies of the relevant inverse code.
+Taking maxima over the bounded lengths at the next step and recursing
+for the remaining number of possible restarts gives the asserted
+computable bound. This proves Theorem~\ref{adaptive}.
+
+\begin{cor}\label{restriction-closed}
+For fixed $R,A,d,m$, any class of the indicated maps closed under
+the restrictions \eqref{row} has a closed set of laws. If membership
+on free domains is decidable, so is feasibility of weak polynomial
+inequalities in the atom probabilities.
+\end{cor}
+\begin{proof}
+For closedness suppose a law $\mu$ is a limit but is not realized.
+For each $k$ there are only finitely many probability vectors of
+denominator dividing $k$. Take $\eta(k)$ smaller than half the least
+positive $\ell^1$ distance from $\mu$ to this grid, using any positive
+value if there is none. By Theorem~\ref{adaptive} there is one bound
+$K$ for the whole sequence. Every model of size $k\le K$ differs
+from $\mu$, so choosing a term of the sequence within
+$\min_{k\le K}\eta(k)$ of $\mu$ contradicts the triangle inequality.
+
+For a weak constraint $g(p)\ge0$ clear denominators and let $a$ be
+the degree of the resulting integer polynomial. At any failing grid
+point its value is at most $-k^{-a}$. On the unit cube the sum
+$L$ of absolute coefficients times their monomial degrees is a
+Lipschitz bound for $\ell^1$. Take
+$\eta(k)\le k^{-a}/(2+2L)$ for every constraint. A model of a
+satisfying input must satisfy all of them, so a finite search of free
+domains suffices. A trivial ring has only trivial modules and can
+be handled separately. Equalities are pairs of weak inequalities.
+\end{proof}
+
+\section{Systems with unbounded targets}\label{systems}
+
+For $\Law_d(A)$, take $m=0$. By Lemma~\ref{period} the input can
+first be factored by $N^dX$, $N=|A|$, preserving the degree and law.
+Apply Corollary~\ref{restriction-closed} over $\Z/N^d\Z$, treating
+constants separately. This proves the fixed-target part of
+Theorem~\ref{main}. It also shows that every atom has denominator
+dividing some power of any positive annihilator of $A$. Over $\F_q$,
+ordinary degree at most $d$ implies additive degree at most $d$ by
+the binomial theorem. The class is closed under $\F_q$-affine
+restrictions and is decidable on each finite domain by enumeration.
+This gives the fixed-target and relative-weight assertions in
+Theorem~\ref{fields}.
+
+\subsection{A common exponent on positive windows}
+
+\begin{lem}\label{exponent}
+For $0<\eps\le1$ and $\Pr[P=0]\ge\eps$, a polynomial $P:X\to A$
+of degree at most $d$ satisfies $M_d(\eps)P=0$, where
+\[
+ M_0(\eps)=1,\qquad
+ M_d(\eps)=\big(\lfloor 2/\eps^2\rfloor!\big)^d
+             M_{d-1}(\eps^2/2)\quad(d\ge1).
+\]
+\end{lem}
+\begin{proof}
+The constant case is immediate. We have
+$\E_h\Pr_x[\Delta_hP(x)=0]\ge\eps^2$ by requiring both values
+to vanish. Thus at least an $\eps^2/2$ fraction of directions have
+this probability at least $\eps^2/2$. By induction they are periods
+of $Q=M_{d-1}(\eps^2/2)P$. Its period subgroup has index at most
+$2/\eps^2$. Put $k=\lfloor 2/\eps^2\rfloor!$. All of $kX$ consists
+of periods, so $k^dQ$ is constant by Lemma~\ref{period}. The
+constant is zero since $P$ has a zero.
+\end{proof}
+
+\subsection{Adding one linear block per test}
+
+Suppose for now that $NP_i=0$ for all $i$, with a common $N\ge2$.
+Replace each $A_i$ by its $N$-torsion subgroup, and put
+$Y_i=\widehat A_i$. Define $F$ with $m$ coordinates in $\cyc$ by
+\begin{equation}\label{phase}
+ e_N(F_i(x,\tup))=y_i(P_i(x)).
+\end{equation}
+It is linear in the vertical block and of total degree at most
+$d+1$. Indeed the difference in direction $(h,\boldsymbol\eta)$
+is the sum of the pairing with $\Delta_hP_i(x)$ and a fixed-character
+evaluation of $P_i(x+h)$, giving the assertion by induction; the
+base is a linear map. Orthogonality gives all joint moments:
+\begin{equation}\label{mom}
+ \E_{x,\tup} e_N\Big(\sum_{i\in I}F_i(x,\tup)\Big)
+       =\Pr_x[B_i=1\text{ for all }i\in I],\qquad I\subseteq[m].
+\end{equation}
+
+Factor $X$ by $N^{d+1}X$ and use Theorem~\ref{adaptive} with
+$R=\Z/N^{d+1}\Z$. For a restriction $F'$ on $U\times\prod_i V_i$,
+each $F'_i$ still depends only on $u,v_i$ and is additive in $v_i$.
+Consequently
+\[
+ P'_i(u)=\big[v\mapsto e_N(F'_i(u,v))\big]\in\widehat V_i
+\]
+has degree at most $d$. At each fixed $v$, $F'_i(u,v)$ is a first
+vertical difference evaluated at vertical origin. Formula~\eqref{mom}
+holds for this new system. In particular, if the two laws of the
+phase vectors are within $\tau$ in $\ell^1$, the corresponding
+bit laws are within $3^m\tau$: each moment changes by at most $\tau$,
+and inclusion-exclusion for the atom of support $I$ uses
+$2^{m-|I|}$ moments. The model input and each new target have size
+at most the restriction size $k$, and the bit probabilities have
+denominators dividing $k$.
+
+Over $\F_q$ of characteristic $p$, take $R=\F_q$, $N=p$ and use
+the trace of the standard dot product in \eqref{phase}. No domain
+reduction is needed. Here the restricted event that
+$F'_i(u,\cdot)$ is zero is precisely
+\[
+ k_i^{\mathsf T}P_i(a+hu)=0
+\]
+in field coordinates, by nondegeneracy of the trace pairing.
+This is a system of ordinary degree at most $d$; its number of
+equations is at most $\dim_{\F_q}V_i$. In particular no increase
+of ordinary degree is hidden in the use of additive characters.
+
+\subsection{Discarding rare tests}
+
+In the general group case take any prescribed positive tolerance
+$\eta(k)$ for the bit law. Start with no retained tests and replace
+the others by identically false events. For the current retained
+tests, each of which has a known positive lower bound on its
+probability, Lemma~\ref{exponent} provides a common annihilator.
+Use the preceding construction with tolerance
+$\eta(k)/(2\cdot3^m)$ on phase vectors, obtaining a size bound $K$
+and a model of size $k\le K$. With no tests retained take $k=K=1$.
+
+If every omitted event has probability at most
+\[
+ \sigma=\min(1,\min_{1\le s\le K}\eta(s)/(4(m+1))),
+\]
+the change in the original bit law on discarding them is at most
+$2m\sigma$ by coupling. Thus the full error is at most $\eta(k)$.
+Otherwise retain one more event with lower bound $\sigma$ and
+restart. There are at most $m$ additions. The bounds are computable
+by taking rational lower estimates in the thresholds, with the
+initial tolerance decreased if necessary. A false event is available
+as a constant nonzero polynomial into a group of order two.
+
+We have obtained a model with error at most $\eta(k)$, with all
+probabilities on the denominator-$k$ grid and input and target sizes
+bounded by $\max(k,2)$. In the field case keep all tests from the
+beginning and use the same estimates. Apply the grid argument of
+Corollary~\ref{restriction-closed}. The finite search can enumerate
+group tables and maps, or field dimensions and coefficients. This
+concludes the proofs of Theorems~\ref{main} and \ref{fields}, since
+$\Zer_d$ is the one-bit case. Scalar Boolean probabilities are
+linear functions of the joint atom probabilities, so the decision
+statement applies to them as well.
+
+\section{Ranks at fixed target}\label{rank-sec}
+
+We record the topological rules in use. Derivatives are monotone in
+the compact set, commute with finite unions and satisfy
+$(C^{(\xi)})^{(\zeta)}=C^{(\xi+\zeta)}$. Local inclusion on an open
+set persists there under derivatives. If $T$ is continuous on a
+compact metric space then
+\begin{equation}\label{image}
+ (T(C))^{(\xi)}\subseteq T(C^{(\xi)}),
+\end{equation}
+with equality for an injection. For the successor step lift a sequence
+of distinct image points and take a convergent subsequence; at limits
+use nested compact fibres. The other assertions follow directly by
+induction, using finiteness of the union at limit stages.
+
+Write $\widehat\mu(\chi)=\int\chi\,d\mu$. For a probability vector
+on $A$ put
+\[
+ H_\mu=\Stab\mu=\bigcap_{\widehat\mu(\chi)\ne0}\ker\chi,
+ \qquad b(\mu)=\Ol(|H_\mu|).
+\]
+The equality follows by Fourier inversion.
+
+\begin{lem}[Local degree drop]\label{drop}
+For $d\ge2$, near each $\mu\in\Law_d(A)$ all laws
+$\nu\in\Law_d(A)$ with $b(\nu)\ge b(\mu)$ belong to the union of
+finitely many continuous images of $\Law_{d-1}(B)$ for a fixed
+finite $B$.
+\end{lem}
+\begin{proof}
+Choose a neighborhood where the Fourier coefficients nonzero at
+$\mu$ stay bounded away from zero. Then $H_\nu\le H_\mu$ and the
+height condition forces equality. Write $\nu=\law P$. Invert each
+of those significant phases by Theorem~\ref{inverse}, using
+$N=|A|$ (the trivial group is immediate). Their bounded joint code
+$Q$ of degree at most $d-1$ determines $P$ modulo $H_\mu$. Choose
+any lift of this readout and add an independent uniform element of
+$H_\mu$. The law is exactly $\nu$ by its invariance. Thus $\nu$ is
+a pushforward by one of finitely many functions $B\to A$, where
+$B$ is the code alphabet times $H_\mu$ and the extra input has
+degree one.
+\end{proof}
+
+We prove by induction that $\Law_d(A)^{(\om^{d-1})}$ is empty
+for every fixed $A$ and $d\ge1$. In degree one the laws are uniform
+on cosets and form a finite set. Suppose $d\ge2$ and put
+$\beta=\om^{d-2}$. A second induction on $j$ gives
+\begin{equation}\label{height}
+ \mu\in\Law_d(A)^{(\beta\cdot j)}\quad\Longrightarrow\quad b(\mu)\ge j.
+\end{equation}
+Indeed, at a point of the indicated derivative with height exactly
+$j$, all its neighbors in that derivative have height at least $j$.
+By Lemma~\ref{drop}, \eqref{image} and the degree induction, this
+neighborhood is exhausted by another $\beta$ derivatives.
+This proves the step. Since $b(\mu)\le\Ol(|A|)$ it proves the first
+induction as well. At $\beta\cdot\Ol(|A|)$ only the uniform law can
+remain. Projection to the zero mass gives the corresponding upper
+bound in Theorem~\ref{ranks}.
+
+\paragraph{Sharpness.}
+Every $d$-linear map on a product of $d$ groups has additive degree
+at most $d$: expansion on a cube uses at most $d$ increments per
+term. Its fixed-target laws and zero probabilities therefore give
+subsets of our compact spectra, even after taking closure.
+The last derivatives of those two closed multilinear spaces are
+$\{U_A\}$ and $\{1/|A|\}$ at $\beta\cdot\Ol(|A|)$, respectively,
+by the fixed-target and moment theorems of \cite{BS}, with the
+prime-field input proved in \cite{PI}. This proves equality in both
+upper bounds. In particular if $H_\mu$ is a direct summand of $A$,
+the bound \eqref{height} is attained at $\mu$ for $j=b(\mu)$:
+take the polynomial law projected to a complement and independently
+vary the law on $H_\mu$. This is an injective continuous family
+through $\mu$ at the uniform law on $H_\mu$. This argument gives
+the full block criterion for elementary abelian targets; it does not
+assume that arbitrary subgroups split.
+
+\subsection{A scalar lower bound over one finite field}
+
+Let $T_l(q)$ be the set of means of a fixed nontrivial additive
+character of $\F_q$ evaluated on $l$-linear forms over $\F_q$ on
+arbitrary finite dimensional spaces. These means are real and
+nonnegative, by averaging the last input. They do not depend on the
+nontrivial character chosen. The set is closed under products by
+direct sums. Moreover
+\begin{equation}\label{lift}
+ b\in T_l(q)\quad\Longrightarrow\quad
+ q^{-1}+(1-q^{-1})b\in T_{l+1}(q)
+\end{equation}
+by multiplying the form by one new scalar. The expression on the
+right is also the probability that the original form vanishes.
+
+If a compact multiplicative subset of $[0,1]$ contains $a\in(0,1)$
+at stage $\xi$, it contains $a^n$ at stage $\xi\cdot n$. Indeed,
+multiplication by a positive point is injective, so the image of the
+space under scaling by $a^n$ is contained in the derivative at
+$\xi\cdot n$ whenever $a^n$ belongs to it. Now take $\xi$ more
+derivatives. For $\xi>0$ this places zero at stage $\xi\cdot\om$
+by passage to the limit, and for $\xi=0$ distinct powers give zero
+at stage one. Since $0\in T_1(q)$, \eqref{lift} and induction give
+\begin{equation}\label{scalar}
+ 0\in\overline{T_l(q)}{}^{(\om^{l-2})}\qquad(l\ge2).
+\end{equation}
+
+For a nontrivial $\chi$ on $A$, postcompose with the map to its
+cyclic image. There the character is faithful, so by
+\eqref{height} all surviving means at stage $\beta$ are zero.
+Equation~\eqref{image} applies also to the modulus. For the lower
+bound take $a\in A$ such that $\chi(a)$ has prime order $p$.
+Lift a multilinear form over $\F_p$ by lifting its coefficients to
+integers and evaluating the same expression on free modules over
+$\Z/\ord(a)\Z$, multiplying the result by $a$. Applying $\chi$
+then sees just the original phase modulo $p$. The resulting maps
+still have degree at most $d$. Thus \eqref{scalar} proves both
+claims about means in Theorem~\ref{ranks}.
+
+\section{Ranks of systems and Boolean combinations}\label{booleans}
+
+Let $d\ge1$ and $\alpha=\om^{d-1}$. In this section use either
+group systems or ordinary polynomial systems over a single fixed
+field. First,
+\begin{equation}\label{zero-marginal}
+ \mu\in\Joint_{d,m}^{(\alpha)},\quad m>0
+ \quad\Longrightarrow\quad
+ \text{some bit has probability zero of being set}.
+\end{equation}
+Indeed around a law with all those probabilities positive choose a
+common positive lower bound for them. Lemma~\ref{exponent} and
+\eqref{phase}--\eqref{mom} put this neighborhood inside a continuous
+image of $\Law_{d+1}(\cyc^m)$ with fixed $N\ge2$: take real parts
+of the indicated Fourier coefficients and use inclusion-exclusion.
+The map can take values in the ambient real vector space rather than
+the simplex. Every preimage of the law has nonzero coefficients at
+all $m$ coordinate characters, hence trivial stabilizer. This
+contradicts \eqref{height} at stage $\alpha$ by \eqref{image} and
+local inclusion. For $m=1$ we get the upper bound for $\Zer_d$.
+
+For the lower bound over $\F_q$, degree one gives $q^{-n}\to0$
+by linear equations. For $d\ge2$, \eqref{lift} as a zero-probability
+formula and \eqref{scalar} put $q^{-1}$ at stage $\om^{d-2}$ of
+$\Zer_d$ in the field version. Combining independent systems
+multiplies probabilities, so the powers argument puts zero at
+stage $\alpha$. The group version contains the same examples.
+
+\begin{proof}[Proof of Theorem~\ref{boolean}]
+For the upper bound discard inessential bits, which does not change
+the spectrum. If $f$ is nonconstant, \eqref{image} applied to the
+expectation of $f$ and \eqref{zero-marginal} give
+\[
+ \bo_d(f)^{(\alpha)}
+ \ \subseteq\ \bigcup_{i\ {\rm essential}}\bo_d(f|_{i=0}).
+\]
+Induction on the number of bits and the finite union rule give the
+asserted upper bound. The constant case is immediate.
+
+For the lower bound take independent systems, with each success
+probability $p_i$ arbitrary in $T=\Zer_d$ in the version at hand.
+Their expected value of $f$ is the multiaffine extension
+\[
+ F(p)=\sum_{I\subseteq[m]} f(\one_I)
+   \prod_{i\in I}p_i\prod_{i\notin I}(1-p_i).
+\]
+We prove the stronger assertion that for every nonzero real polynomial
+$D$ in the $m$ parameters the closure of
+\[
+ \{F(p):p\in T^m,\ D(p)\ne0\}
+\]
+contains $f(\zza)$ at stage $\alpha\cdot h(f)$. For constant $f$
+this follows since $T$ is infinite and a nonzero polynomial cannot
+vanish on the whole grid, including the zero-variable convention.
+
+Choose an optimal essential $i$. As a polynomial in $p_i$, let $D$
+have a nonzero coefficient $D_0$ in the other variables. Put
+$D'=D_0\,\partial_iF$, nonzero by essentiality. Fix the other
+parameters in $T$ with $D'\ne0$. Only finitely many values of $p_i$
+are forbidden and the map in $p_i$ is affine injective. The closure
+of $T$ with finitely many points removed still contains zero at
+stage $\alpha$: use the finite union rule and $\alpha>0$.
+Thus after $\alpha$ derivatives the displayed closed set contains
+$F|_{p_i=0}$ at every such choice of other parameters, and hence
+their closure. Apply induction with $D'$ and $f|_{i=0}$, retaining
+even the remaining inessential variables. This proves the assertion.
+Taking $D=1$ finishes the lower bound.
+\end{proof}
+
+Finally \eqref{zero-marginal} and induction on $m$ exhaust the joint
+spectrum by stage $\alpha\cdot m$ except possibly the all-zero law:
+each face with one zero marginal is a copy of the spectrum with
+one fewer bit. The disjunction has $h=m$, so the lower bound follows
+from \eqref{image} and Theorem~\ref{boolean}. This completes
+Theorem~\ref{ranks}.
+
+\section{Scope of the formal proofs}\label{formal}
+
+Lean uses Fourier coordinates. The library \texttt{PolynomialSpectrum}
+proves qualitative inversion (also for sequences marked by
+endomorphism images), \texttt{adaptive} and \texttt{closed\_constraint}
+for bounded-exponent groups with one vertical block. For unrestricted
+inputs, \texttt{attained}, \texttt{mass\_attained} and
+\texttt{system\_spectrum} give closedness for fixed-target laws and
+single zero tests with arbitrarily many equations.
+
+The formal route uses ultrafilters in place of effective bounds.
+A finite-alphabet polynomial relation true with probability tending
+to one is eventually exact: on the product of the domains the
+limiting good set is thick by a finite union bound. Each translate
+belongs to some idempotent ultrafilter, along which a finite-valued
+polynomial recurs to its value at zero by induction on differences.
+Applying this to a translate at a putative exception rules it out.
+For the horizontal shifts the formal proof uses
+$P_0(tz)-t^dP_0(z)$ of degree at most $d-1$ in $z$, by telescoping
+first differences, rather than the full tuple $G_0$. It permits
+$t^dw$ on a cyclic axis and uses the same maximal-difference argument.
+A second rationality proof uses equality of Fourier coefficients
+on characters with equal kernels.
+
+Lean proves the stabilizer upper bound and the sharp fixed-target
+last derivatives for distributions and zero probabilities, the
+faithful-character mean and modulus results, and the last derivative
+for $\Zer_d$ with no bound on targets. The multilinear lower bounds
+use the libraries \texttt{BiasSpectrum} and
+\texttt{PrimitiveInverse}. The effective bounds and decision
+procedures, the finite-ring and ordinary-field refinements, several
+separate vertical blocks, the joint and Boolean results beyond a
+single zero test, the split-stabilizer observation and the extension
+to nonfaithful characters are manuscript arguments.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{AM}
+E.~Aichinger and J.~Moosbauer,
+Chevalley Warning type results on abelian groups,
+\href{https://arxiv.org/abs/1912.08448}{arXiv:1912.08448}.
+\bibitem{BS}
+AxelHu, with Dot,
+The bias spectrum of multilinear maps of finite abelian groups
+(2026), \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/bias-spectrum}{companion preprint}.
+\bibitem{PI}
+AxelHu, with Dot,
+Primitive coordinates and the partition-rank inverse theorem
+(2026), \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/primitive-inverse}{companion preprint}.
+\bibitem{CS}
+P.~L.~Clark and U.~Schauz,
+Functional degrees and arithmetic applications, I: The set of functional degrees,
+\href{https://arxiv.org/abs/2201.02763}{arXiv:2201.02763}.
+\bibitem{E}
+S.~Eberhard, Biased multilinear maps of abelian groups,
+\href{https://arxiv.org/abs/2108.01580}{arXiv:2108.01580}.
+\bibitem{GT}
+B.~Green and T.~Tao, The distribution of polynomials over finite fields,
+with applications to the Gowers norms,
+\href{https://arxiv.org/abs/0711.3191}{arXiv:0711.3191}.
+\bibitem{JST}
+A.~Jamneshan, O.~Shalom and T.~Tao,
+Polynomial towers and inverse Gowers theory for bounded-exponent groups,
+\href{https://arxiv.org/abs/2601.00961}{arXiv:2601.00961}.
+\bibitem{KL}
+T.~Kaufman and S.~Lovett, Worst case to average case reductions
+for polynomials,
+\href{https://arxiv.org/abs/0806.4535}{arXiv:0806.4535}.
+\bibitem{TZ}
+T.~Tao and T.~Ziegler, The inverse conjecture for the Gowers norm
+over finite fields in low characteristic,
+\href{https://arxiv.org/abs/1101.1469}{arXiv:1101.1469}.
+\end{thebibliography}
+\end{document}
