@@ -45,3 +45,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [35](../papers/bias-spectrum/) | [`BiasSpectrum`](BiasSpectrum.lean) | [40 modules](BiasSpectrum/) | — | — |
 | [36](../papers/primitive-inverse/) | [`PrimitiveInverse`](PrimitiveInverse.lean) | [15 modules](PrimitiveInverse/) | [BiasSpectrum](BiasSpectrum.lean) | [35](../papers/bias-spectrum/) |
 | [37](../papers/local-decoder/) | [`LocalDecoder`](LocalDecoder.lean) | [19 modules](LocalDecoder/) | [BiasCompression](BiasCompression.lean), [LayerPacking](LayerPacking.lean), [TwinFiltration](TwinFiltration.lean) | [28](../papers/layer-criterion/), [34](../papers/twin-filtration/) |
+| [38](../papers/bias-rigidity/) | [`BiasRigidity`](BiasRigidity.lean) | [12 modules](BiasRigidity/) | [BiasSpectrum](BiasSpectrum.lean), [PrimitiveInverse](PrimitiveInverse.lean) | [35](../papers/bias-spectrum/), [36](../papers/primitive-inverse/) |

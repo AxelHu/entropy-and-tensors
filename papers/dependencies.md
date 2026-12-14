@@ -154,3 +154,9 @@ formalization.
   The lower bounds are independent of both. The fixed partner argument
   uses the cyclic cost and map construction from [31](layer-packing/)
   and [27](bias-compression/), not their upper bounds.
+- [38](bias-rigidity/) sharpens the independent replacement and finite
+  descent in [35](bias-spectrum/). Its Lean bounds for a fixed value
+  depend on the qualitative prime-field inverse theorem proved in
+  [36](primitive-inverse/), not a numerical estimate. The manuscript
+  algorithms use [Janzer, Theorem 1.10](https://arxiv.org/pdf/1809.10931#page=4)
+  for an explicit computable partition-rank bound.
