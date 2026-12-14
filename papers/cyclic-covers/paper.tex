@@ -1,0 +1,641 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The exact cost of symmetry in multipartite covers},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cN}{C_{d,N}}
+\title{\vspace{-10mm}The exact cost of symmetry in multipartite covers}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $d$-partite hypergraphs and part-preserving actions of groups of
+order $N$, the largest ratio of invariant to ordinary covering number is
+\[
+ \frac{2N(dL-N+1)}{dL(L+1)},\qquad L=\left\lfloor\frac{2(N-1)}d\right\rfloor+1.
+\]
+A free cyclic action attains it, even on finite $d$-uniform linear
+hypergraphs of arbitrarily large girth and bounded degree for fixed
+$d,N$. In particular the ratio can approach $3/2$ in the tripartite
+case, answering a question of Klyachko and Terekhov. The same constant
+is the exact integrality gap against covers of denominator $N$.
+We give a cyclic lift turning fractional costs into ordinary costs,
+and a rounding law built from a product of two-by-two determinants.
+
+For the girth assertion we prove separately that any finite hypergraph
+has sparse blow-ups preserving \emph{all} optimal multicover assignments
+simultaneously for arbitrary edge demands, both integral and real.
+Every feasible assignment rounds to one constant on the fibres with
+$\ell^1$ movement at most three times the saving.
+\end{abstract}
+
+\section{The question and the answer}
+
+Write $\tau(H)$ for the smallest size of a vertex set meeting every
+edge of a hypergraph $H$, and $\tau_G(H)$ for the minimum when the
+set must be invariant under an action of $G$ on $H$. Edges are
+nonempty. The rank is the maximum edge size. We call $H$
+$d$-partite if its vertices have a specified partition into $d$ parts
+such that each edge meets each part in at most one vertex.
+Our actions here preserve each part. We use $d\ge 2$, $N\ge 1$.
+
+Klyachko and Terekhov \cite{KT} proved the symmetric counterpart of
+Lov\'asz's $d/2$ bound for covers \cite{Lov,AHK}:
+$\tau_G\le(d/2)\tau$, strictly for $d\ge3$ and $0<\tau<\infty$.
+Their Section 4 asks whether $\tau_G/\tau$ can approach $3/2$ for
+tripartite hypergraphs of rank three; they exhibit $4/3$ using an
+involution. Our answer is yes. For example the optimum for order
+$3s$ is $(3s+1)/(2s+1)$ for every positive integer $s$. The
+involution example is already best for order two.
+
+\begin{thm}\label{t:main}
+Put $m=N-1$, $L=\lfloor 2m/d\rfloor+1$ and
+\begin{equation}\label{e:C}
+ \cN=\frac{2N(dL-m)}{dL(L+1)}.
+\end{equation}
+On every finitely covered $d$-partite hypergraph, if $|G|=N$, then
+$\tau_G\le\cN\,\tau$. It suffices that each vertex orbit size
+divide $N$. Equality with positive $\tau$ is possible for each
+$d,N$, on a finite $d$-uniform hypergraph with a cyclic group of order
+$N$ acting freely on vertices and edges. Moreover the incidence graph
+may have arbitrarily large girth, with a bound on vertex degree
+depending only on $d,N$.
+\end{thm}
+
+The maximum is over actions and groups of the prescribed order; we
+do not claim that every group of that order attains it.
+For $d=2$ the answer is $1$. For $N=ds$, $L=2s$, the answer
+is $(ds+1)/(2s+1)$. Hence $d/2$ is best even when invariance is
+required under the full part-preserving automorphism group: this
+requirement can only raise the cost, and the upper bound of
+\cite{KT} still applies. In fact \eqref{e:C} tends to $d/2$ as
+$N\to\infty$ with $d$ fixed. For $d>2$ it is smaller:
+writing $y=dL-2m\in\{1,\ldots,d\}$,
+\[
+ d^2L(L+1)-4N(dL-m)=(d-2)dL+y(y-2)>0.
+\]
+
+For finite $H$, write $\tau^*(H)$ for the fractional covering
+number, and put
+\[
+ \tau_{[N]}(H)=\frac{1}{N}\min\Big\{\sum_v w_v:\quad
+   w_v\in\{0,\ldots,N\},\ \sum_{v\in e}w_v\ge N\text{ for all }e\Big\}.
+\]
+Use the term denominator $N$ even if the fractions reduce.
+\begin{thm}\label{t:grid}
+For finite $d$-partite hypergraphs, $\tau\le\cN\,\tau_{[N]}$,
+also with nonnegative vertex costs. Equality with positive costs is
+possible, even with unit costs.
+\end{thm}
+The transfer in Section~\ref{s:lift} reduces sharpness to finite
+examples for the grid problem. Thus the asymptotic answer itself
+needs no new rounding theorem: one can use any family witnessing
+sharpness of Lov\'asz's fractional estimate, with denominators allowed
+to vary. We prove the finer fixed-$N$ statement by a discrete
+coupling and give explicit examples. Sections~\ref{s:sparse}
+and~\ref{s:girth} then establish the sparse version.
+
+\section{Cyclic lift and a transfer principle}\label{s:lift}
+
+\begin{prop}\label{p:lift}
+Given a finite hypergraph $H$ and $N$, there is a hypergraph
+$\widetilde H$ on $V(H)\times\Z/N$ projecting to $H$, whose edges
+are in bijection with $E(H)\times\Z/N$. Translation on the last
+coordinate acts on both sets. Giving every copy of $v$ its original
+cost,
+\[
+ \tau(\widetilde H)=N\tau_{[N]}(H),\qquad
+ \tau_{\Z/N}(\widetilde H)=N\tau(H),\qquad
+ \tau^*(\widetilde H)=N\tau^*(H).
+\]
+The projection is a covering on incidence graphs.
+\end{prop}
+\begin{proof}
+Choose minimizing integers $w_v$. For each $e$, in any ordering
+of its vertices, write $b_{ev}$ for the total of the preceding
+weights. Over $e$ put the edges
+\[
+ e_t=\{(v,t-b_{ev}):v\in e\}\qquad(t\in\Z/N).
+\]
+At each lifted vertex there is exactly one incident copy of each
+incident base edge, and similarly at each lifted edge. Selecting
+the first $w_v$ residues over $v$ covers all $e_t$: the consecutive
+intervals $[b_{ev},b_{ev}+w_v)$ cover $[0,N)$ before reduction.
+Conversely, count selected vertices over each $v$ in any cover
+upstairs. The counts along $e$ sum to at least $N$, by summing
+over $e_t$. This proves the first formula. An invariant cover
+takes whole fibres and so is exactly the inverse image of a cover.
+A fractional cover can be pulled back, and one upstairs averages
+on fibres to one downstairs.
+\end{proof}
+
+The maps preserve all edge intersection sizes with specified
+vertex parts, in the sense that an edge and its projection have
+the same vector of counts in the pulled-back and original parts.
+No edge uses an orbit twice. This yields the following general
+version; for example it applies to the edge patterns considered
+in \cite{AHK,KT}.
+
+\begin{cor}[Pattern transfer]\label{c:transfer}
+Prescribe any set of allowed part-count vectors, and consider
+finite hypergraphs with those edge patterns and positive covering
+number. Then the suprema
+\[
+  \sup_{|G|=N}\frac{\tau_G}{\tau}
+       \quad\text{and}\quad \sup_H\frac{\tau(H)}{\tau_{[N]}(H)}
+\]
+agree, where the actions preserve the parts and no edge meets an
+orbit twice. One may restrict the left side to free cyclic actions.
+With $N$ unrestricted the right side becomes $\sup_H\tau/\tau^*$.
+\end{cor}
+\begin{proof}
+The lift proves one direction. For the other, take the quotient
+hypergraph on vertex orbits. Its edge patterns are unchanged.
+Give each orbit cost its size. Invariant cover costs are precisely
+quotient cover costs. Average an ordinary cover over the group:
+each orbit acquires the fraction of its vertices selected. The
+fractions have denominator $N$ and cover every quotient edge by
+averaging the number selected on its translates. Hence
+$\tau_{[N]}$ downstairs with these costs is at most $\tau$
+upstairs. Integer costs can be removed by replacing a vertex of
+cost $c$ by $c$ twins, taking \emph{all} choices of one twin
+per vertex of each edge. Taking minima over each twin class
+projects both integral and grid covers with no increase in cost;
+constant assignments lift back. Finally a finite hypergraph has a
+rational optimal fractional cover by the vertex theorem of linear
+programming.
+\end{proof}
+
+Thus any sharp fractional-cover constant for such a class transfers
+to the symmetric problem without an additional multiplicity factor
+in this no-repeated-orbit setting. In particular the method is not
+specific to the Lov\'asz estimate. When an edge meets an orbit
+twice, the quotient argument just given need not apply.
+
+\section{A tensor law for rounding}
+
+We give a self-contained algebraic construction of an integer joint
+mix. Existence of such a coupling also follows from Pebody
+\cite[Theorem 4 and Lemma 9]{Peb}: merge the two shortest intervals
+by adding their lengths until at most three are left. Their combined
+length is at most half the total whenever at least four intervals
+remain. Pebody's theorem couples the three decreasing laws, padded
+with zeros, and his lemma permits each merger to be undone by
+conditioning on the sum. Our formula instead produces the full
+joint law directly from a loopless multigraph, without a
+probability-space construction in the formalization.
+
+\begin{lem}[Determinant coupling]\label{l:mix}
+Let $\ell_1,\ldots,\ell_d$ be nonnegative integers with
+$\sum_i\ell_i=2m$ and $\ell_i\le m$. In any loopless multigraph
+of these degrees, orient each edge arbitrarily. Write
+\[
+ P=\prod_{i\to j}(x_i y_j-y_i x_j)
+   =\sum_k f(k)\prod_i x_i^{k_i}y_i^{\ell_i-k_i}.
+\]
+The following weights, normalized to sum one, give each $k_i$
+the discrete uniform law on $\{0,\ldots,\ell_i\}$ and satisfy
+$\sum_i k_i=m$ surely:
+\begin{equation}\label{e:mass}
+ f(k)^2\prod_i k_i!\,(\ell_i-k_i)!.
+\end{equation}
+Such a multigraph always exists.
+\end{lem}
+\begin{proof}
+For $m>0$, decrement two largest degrees. Both are positive,
+the remaining maximum is at most $m-1$, and the total is $2(m-1)$.
+Induction gives the graph. The polynomial is nonzero, and every
+term has total $x$-degree $m$.
+
+Give distinct real monomials orthogonal inner products and a monomial
+of multi-exponent $\beta$ squared norm $\prod_j\beta_j!$.
+Multiplication by a variable and differentiation in that variable
+are adjoints. Therefore $E=\sum_i x_i\partial_{y_i}$ and
+$F=\sum_i y_i\partial_{x_i}$ are adjoints. Both kill every
+determinant and hence $P$. Fix slot $i$, set $\ell=\ell_i$, and
+write $E',F'$ for the sums excluding that slot. Expand
+\[
+ P=\sum_{s=0}^{\ell}
+ \frac{x_i^s y_i^{\ell-s}}{\sqrt{s!(\ell-s)!}}P_s
+\]
+with $P_s$ in the other variables. The mass in \eqref{e:mass}
+at $k_i=s$ is $\|P_s\|^2$. For $0\le s<\ell$, comparing
+coefficients in $EP=FP=0$ gives, with
+$\lambda_s=\sqrt{(s+1)(\ell-s)}>0$,
+\[
+ E'P_{s+1}=-\lambda_s P_s,\qquad
+ F'P_s=-\lambda_s P_{s+1}.
+\]
+The equality
+$\langle E'P_{s+1},P_s\rangle=\langle P_{s+1},F'P_s\rangle$
+now gives equality of the two adjacent masses.
+\end{proof}
+
+Equivalently this is a singlet in a tensor product of symmetric
+powers of a two-dimensional space. Only the two displayed
+infinitesimal symmetries are needed. In particular the proof can be
+run with integer coefficients and no square roots by using the
+unnormalized basis and shifting summation indices.
+
+\begin{lem}[Balanced thresholds]\label{l:bal}
+There is a random vector $(k_1,\ldots,k_d)$ of nonnegative integers
+of sum $m$ with
+\[
+ \PP(k_i<w)\le
+ \frac{2(dL-m)}{dL(L+1)}\,w
+ \qquad\text{for every $i$ and integer $w\ge0$.}
+\]
+\end{lem}
+\begin{proof}
+Let $a=2m-d(L-1)$, so $0\le a<d$.
+Take $a$ degrees $L$ and $d-a$ degrees $L-1$.
+The sum is $2m$ and each degree is at most $m$, since $d\ge2$
+and the maximum is $\lceil 2m/d\rceil$. Apply
+Lemma~\ref{l:mix} and independently rotate all indices by a
+uniform cyclic shift. Every atom in every marginal has probability
+at most
+\[
+ \frac{d-a}{dL}+\frac{a}{d(L+1)}
+     =\frac{2(dL-m)}{dL(L+1)}.
+\]
+Summing over the first $w$ positions suffices.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorems~\ref{t:main} and~\ref{t:grid}]
+For a grid cover with numerators $w_v$, select $v$ in part $i$
+if $w_v>k_i$. An unhit edge would have total numerator at most
+$\sum k_i=N-1$. The expected cost of the cover obtained is at most
+$\cN$ times the grid cost by Lemma~\ref{l:bal}.
+If the numerators are constant on the orbits, the selected set is
+invariant.
+
+For the symmetric bound start with a minimum ordinary cover $S$.
+Put $w_v=N|S\cap Gv|/|Gv|$. These are integers with finite support
+and total $N|S|$. To see the covering condition even for an infinite
+group or graph, fix an edge and use the finite permutation image on
+the union of the finitely many orbits meeting the edge. Averaging
+the number selected on the images of this edge gives the claim.
+\end{proof}
+
+\section{Extremizers and multilinear forms}
+
+Use $d$ parts each of size $dL+1$. In each, give one vertex each
+height $L,L-1,\ldots,1$, and the rest height zero. Take as edges
+all transversals of height sum at least $N$. This staircase is of
+the type used for fractional-cover gaps \cite{AHK}; the point
+here is the choice of the integer cutoff $L$ at each $N$.
+
+\begin{prop}\label{p:stair}
+For this hypergraph,
+\[
+ \tau=dL-m,\qquad
+ \tau_{[N]}=\frac{dL(L+1)}{2N}.
+\]
+\end{prop}
+\begin{proof}
+If a cover deletes all vertices of one part it has size at least
+$dL-m$. Otherwise let $b_i$ be the largest height left in part $i$.
+Then $\sum b_i\le m$, so at least $\sum(L-b_i)\ge dL-m$ vertices
+were deleted. Conversely take integers $0\le b_i\le L$ of sum $m$
+and delete all higher vertices; this is possible since $dL>2m$.
+The heights divided by $N$ give a grid cover of cost
+$dL(L+1)/(2N)$ since $L\le N$. Multiplying this cost by $\cN$
+gives $dL-m$, so Theorem~\ref{t:grid}'s upper bound forces
+optimality.
+\end{proof}
+
+Together with Proposition~\ref{p:lift} this proves the equality
+assertions apart from girth and bounded degree. In particular the
+ordinary and invariant optima on the cyclic lift are respectively
+$dL(L+1)/2$ and $N(dL-m)$.
+
+\paragraph{An elementary tripartite subfamily.}
+For the open question alone take $d=3$, $N=3s$, $L=2s$. The
+interval cover upstairs costs $3s(2s+1)$; an invariant cover
+must take all $3s$ copies of at least $3s+1$ base vertices by the
+maximum-height argument. This already gives a ratio at least
+$(3s+1)/(2s+1)$, without any coupling or use of the upper bound.
+
+\begin{cor}\label{c:tensor}
+The factor $d/2$ in the independent-slot replacement bound for
+multilinear vanishing \cite[Separate slots]{GC} cannot be improved,
+even for permutation representations of finite cyclic groups
+over any fixed field.
+\end{cor}
+
+\begin{proof}
+For a $d$-partite $d$-uniform hypergraph with parts $V_i$, over a
+field $K$, take the equivariant multilinear map
+\[
+  T:\prod_i K^{V_i}\longrightarrow K^{E},\qquad
+  T(x_1,\ldots,x_d)_e=\prod_i x_i(e\cap V_i),
+\]
+where the singleton in the argument means its unique vertex.
+Minimize $\sum_i\operatorname{codim}U_i$ over tuples of subspaces
+on which $T$ vanishes. For each edge, some incident coordinate
+must vanish identically on its slot subspace, since otherwise
+we could choose a vector separately in each slot making that
+output nonzero. These identically zero coordinates form a cover
+with size at most the cost. For invariant subspaces this cover
+is invariant. Conversely every cover gives the corresponding tuple
+of coordinate subspaces, with equality of costs, respecting
+invariance. Now use the preceding cyclic examples.
+\end{proof}
+
+Here separate means the $d$ subspaces need not coincide, and the
+output may be vector-valued. We do not deduce the fixed-order
+bound \eqref{e:C} for general multilinear maps.
+
+\section{A rigidity principle for sparse blow-ups}\label{s:sparse}
+
+We give a general construction, independent of the group. It is
+related to sparse incomparability and expander relations in constraint
+satisfaction \cite{Kun}. A large-box property transfers feasibility;
+an additional small-set property forces \emph{every optimizer} to
+descend. In particular the effect is exact, not a limit of
+approximation ratios.
+
+Let $H=(V,E)$ be finite and nonempty, with no empty edge. A blow-up
+$B$ replaces $v$ by a fibre $I_v$ of size $t$, and each $e$ by a
+nonempty collection of transversals on the fibres indexed by $e$.
+Write these transversals as $(i_v)_{v\in e}$. For demands
+$b_e\ge0$, an assignment is feasible if its vertex values are
+nonnegative and their sum on each edge is at least its demand.
+Give each lifted edge the demand of its projection. The objective
+is the sum of all vertex values. Values and demands are either all
+real or all integral. Denote copying to all fibres by $f\mapsto\bar f$.
+
+\begin{thm}[Sparse rigidity]\label{t:rigid}
+For any $H$ there is $M$ depending only on $H$ such that for each
+$g\ge 2$ and all sufficiently large $t$ there is a blow-up $B$ with
+incidence girth greater than $2g$ and maximum vertex degree at most
+$M$ times the maximum vertex degree of $H$. Each base edge of size
+at least two is replaced by $M$ perfect matchings of the corresponding
+fibres; a singleton is simply copied.
+Simultaneously for every choice of demands, each feasible $x$ on $B$
+admits a feasible $f$ on $H$, in the same number system, satisfying
+\begin{equation}\label{e:move}
+ \|x-\bar f\|_1\le 3\Big(\sum x-t\sum f\Big).
+\end{equation}
+Consequently copying bijects the optimal assignments, and multiplies
+the optimal cost by $t$.
+\end{thm}
+
+Indeed, copies of feasible assignments are feasible. Equation
+\eqref{e:move} gives both inequalities for the optimum and forces
+an optimizer upstairs to equal a copy. This also implies the
+assertion for ordinary covers: for integral unit demand an optimal
+assignment uses only zeroes and ones.
+
+Here are the two deterministic properties we require. Fix
+$r=|V|+1$, $A=2r^2$, and an integer $1\le K\le t$.
+\begin{enumerate}
+\item[(B)] For every edge $e$, all boxes $\prod_{v\in e}S_v$
+with $S_v\subseteq I_v$, $|S_v|\ge K$ contain a lifted edge.
+\item[(S)] Fix $v\in e$ and $S\subseteq I_v$ with $0<|S|<K$.
+If $D_u\subseteq I_u$ for $u\in e\setminus\{v\}$ have total
+size at most $A|S|$, there is a lifted edge through $S$ avoiding
+every $D_u$.
+\end{enumerate}
+
+\begin{proof}[Proof of \eqref{e:move} from (B) and (S)]
+Let $q_v$ be the $K$th smallest value of $x$ in $I_v$,
+counting ties. It is feasible downstairs by (B) applied to the
+values at most $q_v$. Reduce $q$ coordinatewise to a minimal
+feasible $f$ below it, for instance by minimizing the sum in this box.
+Every $v$ with $f_v>0$ then has an incident edge $e$ with
+$\sum_{u\in e}f_u=b_e$. This uses integrality of the demands in
+the integer case, since slack there, if positive, is at least one.
+
+Put $d_{vi}=(f_v-x_{vi})_+$, $p_{vi}=(x_{vi}-f_v)_+$.
+For each $k\ge0$, the set $S=\{i:d_{vi}>k\}$ has size less
+than $K$. If nonempty, take a tight edge at $v$. On this edge any
+extension of a member of $S$ must use some $i\in I_u$ with
+$r p_{ui}>k$ at another vertex $u$: otherwise the sum of all
+other surpluses is at most $k$. By (S),
+\[
+ A\,|\{i:d_{vi}>k\}|
+    \le \sum_{u\in V}|\{i:r p_{ui}>k\}|.
+\]
+Integrate in $k$, or sum over integers $k\ge0$ in the discrete
+case. Sum over $v$ to obtain
+$2r^2\sum d\le |V|r\sum p$, hence $2\sum d\le\sum p$.
+Thus $\sum d+\sum p\le3(\sum p-\sum d)$, as claimed.
+\end{proof}
+
+One can replace $3$ by any prescribed $1+\eps>1$ by increasing
+$A$: the same argument gives $\sum d/\sum p\le |V|r/A$ when
+$\sum p>0$. Also, for fixed bounds on rank and degree the
+parameters need not depend on $|V|$: take $r$ larger than the
+rank, and in the last sum charge only vertices on a single chosen
+tight edge at each $v$. Any $u$ can receive charges from at most
+$(r-1)\deg(u)$ other vertices. This observation concerns the
+parameters of (B) and (S), not a claim of a uniform threshold on
+$t$ for all hypergraphs.
+
+\section{High girth and bounded degree}\label{s:girth}
+
+\begin{lem}\label{l:rand}
+For any fixed $H$, positive integer $A$ and sufficiently small fixed
+$\alpha>0$, both (B) and (S) with $K=\lceil\alpha t\rceil$ can be
+obtained with the girth and matching properties in
+Theorem~\ref{t:rigid}. The number $M$ is independent of $g$.
+\end{lem}
+\begin{proof}
+Singletons already satisfy both conditions and create no cycles.
+For every remaining $e$, independently take $M$ uniform perfect
+matchings on its fibres. Each matching consists of $t$ tuples
+labelled by $j=1,\ldots,t$, with coordinate at $v$ given by an
+independent uniform bijection from these labels to $I_v$.
+When a particular coordinate is used as the indexing coordinate,
+the other bijections remain independent and uniform relative to it.
+
+\emph{Large boxes.} Fix a box as in (B) and one indexing
+coordinate. In one matching expose the tuples through
+$\lfloor\alpha t/2\rfloor$ distinct members of its specified set.
+At every exposure the conditional probability of success is at
+least $(\alpha/2)^{r-1}$, where $r$ is larger than the maximum
+edge size. This holds with arbitrary earlier exposures, since at
+most $\alpha t/2$ entries of any set have been consumed.
+Consequently the probability of missing any box is at most
+\[
+  |E|\,2^{rt}
+  \big(1-(\alpha/2)^{r-1}\big)^{M\lfloor\alpha t/2\rfloor},
+\]
+which tends to zero for sufficiently large fixed $M$.
+
+\emph{Small sets.} Take $\alpha<1/(2A)$, $1\le s<K$.
+For fixed $e,v,S$ with $|S|=s$ pad the forbidden sets to have
+total size $As$. In one matching the probability every extension
+of $S$ meets a forbidden set is at most $(As/t)^s$. Indeed, assign
+to each member of $S$ one coordinate where it hits. If coordinate
+$u$ is prescribed $a$ times, its factor is
+$(|D_u|)_a/(t)_a\le(|D_u|/t)^a$, with falling factorials.
+Sum over prescriptions and use independence across coordinates.
+A union bound for fixed $e,v,s$ gives at most
+\[
+ \binom{t}{s}\binom{rt}{As}(As/t)^{Ms}
+ \le \left[
+ \mathrm e\,(\mathrm e r/A)^A A^M (s/t)^{M-A-1}\right]^s.
+\]
+For $M>A+1$ sufficiently large, the bracket at $\alpha$ is
+less than $1/2$ since $A\alpha<1$. For each fixed $s$ the bracket
+tends to zero; domination by $2^{-s}$ proves that the sum tends
+to zero.
+
+\emph{Girth.} We give the short argument for positive limiting
+probability, since deleting edges would lose the matching
+structure. Let $J$ be the finite bipartite incidence graph in
+which each nonsingleton edge node is repeated $M$ times.
+The preceding construction is a random $t$-sheeted graph lift of
+$J$, with independent uniform bijections on its incidences.
+Let $X$ count unoriented simple cycles of length at most $2g$ in
+the lifted incidence graph. Then
+\[
+ \lim_{t\to\infty}\E (X)_j=\lambda^j,\qquad
+ \lambda=\sum_{a=3}^{2g}
+   \frac{\#\{\text{locally injective graph maps }C_a\to J\}}{2a}
+\]
+for each fixed nonnegative integer $j$. Here a map is locally
+injective if different neighbors have different images.
+
+Indeed, consider injections of a fixed graph $F$ into the lift with
+prescribed projection $\phi:F\to J$. The expectation of their
+number is zero unless $\phi$ is locally injective. Otherwise it is
+\[
+ \frac{\prod_{u\in V(J)}(t)_{|\phi^{-1}(u)|}}
+ {\prod_{e\in E(J)}(t)_{|\phi^{-1}(e)|}}
+ \ \sim\ t^{|V(F)|-|E(F)|},
+\]
+where the inverse image in the denominator counts edges. Choose
+distinct labels at each base vertex, then prescribe pairs in
+independent uniform permutations. For ordered vertex-disjoint
+cycles divide by $2a$ per cycle for roots and orientations.
+The limiting contributions multiply. Overlapping distinct cycles
+give finitely many union patterns for fixed $j,g$, each with at
+least one component having more edges than vertices and none
+with fewer. Their total is $O(1/t)$. This proves the moment
+formula. The even and odd Bonferroni truncations of
+$\sum_j(-1)^j\E(X)_j/j!$ now give $\PP(X=0)\to e^{-\lambda}>0$.
+
+Thus both expansion properties hold together with the required
+girth for every sufficiently large $t$. As $g\ge2$, no two
+nonsingleton edge nodes can even share two vertices. In particular
+there are no repeated edges.
+\end{proof}
+
+This finishes Theorem~\ref{t:rigid}. To finish
+Theorem~\ref{t:main}, first apply Theorem~\ref{t:rigid} to the
+staircase hypergraph of Proposition~\ref{p:stair}. It preserves
+both its integral and its denominator-$N$ optima up to the same
+factor $t$, by using demands $1$ and $N$ respectively. Then apply
+Proposition~\ref{p:lift}, using \emph{one} orbit of edges per edge
+downstairs. An incidence covering cannot decrease girth: a simple
+cycle maps to a closed walk with no immediate reversal, containing
+a cycle of at most the same length. Vertex degrees are preserved
+by this final lift. All constants except the fibre size are
+independent of the requested girth.
+
+\paragraph{An extension to finite constraint tables.}
+Here is another use of the distinction between large boxes and small
+sets. Suppose vertex $v$ has an alphabet of size at most $q$, with
+\emph{distinct} label costs there; the nonzero absolute cost
+differences at each vertex lie in $[1,B]$. Each edge specifies
+an arbitrary allowed relation on its labels. Lift the relations
+unchanged, minimize total label cost, and assume $q\ge2$.
+The same type of bounded-degree, large-girth blow-up can be chosen
+simultaneously for all such tables and costs. Feasibility is
+preserved and copying bijects all minimum-cost solutions.
+
+To see this put $n=|V|$, choose $A>nq(B+1)$ and choose
+$\alpha$ small enough for Lemma~\ref{l:rand} and $q\alpha<1$.
+Given a solution upstairs, at each $v$ take the cheapest label
+occurring at least $K$ times in its fibre. These labels exist for
+large $t$, and form a solution by (B). Repeatedly make a strict
+single-vertex improvement downstairs until none is possible,
+obtaining $f$. Every label cheaper than $f_v$ still occurs fewer
+than $K$ times upstairs. Let $c$ denote the number of copies
+cheaper than $f$, and $p$ the number more expensive.
+If $c>0$, some cheaper label at $v$ occurs $s\ge c/(nq)$ times.
+Changing just $f_v$ to that label violates some edge $e$.
+On every lifted copy of $e$ through these $s$ occurrences some
+other label differs from its label in $f$. By (S),
+$c+p>As$, so $p>Bc$. The lifted solution thus costs strictly
+more than the copy of $f$. If $c=0$ this is also true unless it
+is exactly that copy, using distinctness. This proves the assertion;
+ties without extra hypotheses would allow nonconstant optimizers
+even on isolated vertices.
+
+\section{Verification and scope}
+
+The Lean 4.29 library \texttt{CyclicCovers} in \cite{Repo}
+uses no external numerical certificates. In it, a transversal
+hypergraph has one vertex of a common finite type in each part
+of every edge; unequal finite part sizes can be padded with
+isolated vertices. The formal statements include:
+\begin{itemize}
+\item \texttt{tripartite}: for every real $\eps>0$ an explicit
+existence theorem for a finite tripartite transversal hypergraph
+with cyclic translation symmetry and ratio greater than
+$3/2-\eps$, with ordinary and invariant minima;
+\item \texttt{upper}, \texttt{attained}: the upper bound for
+finite group actions on finite transversal hypergraphs with unit
+costs, and the exact integer equalities for the cyclic examples;
+\item \texttt{projects}, \texttt{reduce}, \texttt{optimal\_lift}:
+the lift statements about projection and integral optima. The
+Lean version allows \emph{all} offset tuples whose simultaneous
+translates meet the interval cover, instead of selecting just
+one orbit over each edge. Projection of ordinary covers uses
+one such orbit and applies unchanged;
+\item \texttt{singlet}, \texttt{uniform}, \texttt{averaged}:
+the coefficient recurrences, equal marginals and finite
+threshold bound, over the integers;
+\item \texttt{Sparse.round}, \texttt{Sparse.rigidity}:
+\eqref{e:move} and the optimizer characterization for integer
+demands assuming the two stated combinatorial expansion properties.
+\end{itemize}
+In particular the probabilistic existence proof, the real-valued
+sparsification result, weighted and infinite extensions, general
+pattern transfer, the application to multilinear maps and the
+finite-table extension are manuscript arguments. For small
+independent checks of the coupling and lifts see
+\texttt{tools/check\_cyclic\_covers.py}.
+
+\begin{thebibliography}{10}
+\bibitem{AHK} R.~Aharoni, R.~Holzman and M.~Krivelevich,
+On a theorem of Lov\'asz on covers in $r$-partite hypergraphs,
+\emph{Combinatorica} \textbf{16} (1996), 149--174.
+\bibitem{GC} AxelHu, with Dot, \emph{Sharp characteristic subgroup
+bounds and polynomial commuting probability}, preprint (2026),
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/group-compression}{paper and source}.
+\bibitem{KT} Anton A.~Klyachko and Mikhail S.~Terekhov,
+\emph{Invariant covers of multipartite hypergraphs},
+\href{https://arxiv.org/abs/2602.10849v2}{arXiv:2602.10849v2} (2026).
+\bibitem{Kun} G.~Kun, \emph{Constraints, MMSNP and expander
+relational structures},
+\href{https://arxiv.org/abs/0706.1701}{arXiv:0706.1701}.
+\bibitem{Lov} L.~Lov\'asz,
+A kombinatorika minimax t\'eteleir\H ol,
+\emph{Matematikai Lapok} \textbf{26} (1975), 209--264.
+\bibitem{Peb} L.~Pebody, Proof of a conjecture of
+Kleinberg--Sawin--Speyer, \emph{Discrete Analysis} 2018:13,
+\href{https://arxiv.org/abs/1608.05740}{arXiv:1608.05740}.
+\bibitem{Repo} AxelHu, with Dot,
+\emph{Entropy and tensors}, code and preprints,
+\url{https://github.com/AxelHu/entropy-and-tensors}.
+\end{thebibliography}
+
+\end{document}
