@@ -586,6 +586,29 @@ order, phase evaluation, algorithms and quantum applications are manuscript
 arguments. [Exact examples](tools/check_four.py) include 360 dyadic congruence
 constructions and eight pentagon permutation tests.
 
+## Wire moments on graph tensors
+
+[Paper (PDF)](papers/wire-moments/paper.pdf) · [LaTeX source](papers/wire-moments/paper.tex) · [Lean entry point](WireMoments.lean)
+
+On a common bounded-degree simple graph with minimum degree two and girth
+at least five, LU-inequivalent perfect edge-pairing states can be told
+apart by a **single permutation moment on O((log d)²/log log d) copies**,
+independently of the number of parties. A failed comparison of two catalysts
+has a zero versus nonzero witness of the same order in the first dimension.
+For a common symmetric pairing on every edge the sharp worst-case order
+under a local dimension cap is logarithmic.
+
+[Printed](WireMoments/Printed.lean) constructs permutations on 3j+2 copies
+of a pentagon giving a zero at exactly the j-th dyadic level, for all j ≥ 1.
+[Detector](WireMoments/Detector.lean) evaluates the full contraction.
+[Wire](WireMoments/Wire.lean), [Needle](WireMoments/Needle.lean),
+[Witness](WireMoments/Witness.lean) and [Unramified](WireMoments/Unramified.lean)
+cover local identities and algebraic separation lemmas. Global scheduling,
+category transfer, classification and determinant bounds are manuscript
+arguments. [Wire checks](tools/check_wires.py) compare executable wiring
+with raw permutation contractions in 64 binary and ternary examples and
+test the first 16 dyadic detectors.
+
 ## Reproduction
 
 Install Lean via elan. The toolchain and mathlib revision are pinned
@@ -593,7 +616,7 @@ Install Lean via elan. The toolchain and mathlib revision are pinned
 
 ```sh
 lake exe cache get
-lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP PriceDigits CharacterProfile SpectralFlags CatalyticCodes ReplicaBounds PolarSigns FourCopies
+lake build RankGap NormalCodes NetworkKernels SecretForcing GuardedDuality ClassThree OddCyclic LocalTriple QuadraticTPP DigitTPP PowerCover NeumannGap FlagPacking MatchTPP PriceDigits CharacterProfile SpectralFlags CatalyticCodes ReplicaBounds PolarSigns FourCopies WireMoments
 lake env leanchecker -v RankGap
 lake env leanchecker -v NormalCodes
 lake env leanchecker -v NetworkKernels
@@ -615,6 +638,7 @@ lake env leanchecker -v CatalyticCodes
 lake env leanchecker -v ReplicaBounds
 lake env leanchecker -v PolarSigns
 lake env leanchecker -v FourCopies
+lake env leanchecker -v WireMoments
 ```
 
 The formalized statements were checked with at most the standard axioms

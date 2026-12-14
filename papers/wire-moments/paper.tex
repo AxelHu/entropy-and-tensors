@@ -1,0 +1,736 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Wire moments on graph tensors},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\T}{\mathbb Q/\mathbb Z}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\operatorname}
+\newcommand{\tr}{\op{tr}}
+\newcommand{\norm}{\mathcal N}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\graph}{\Gamma}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\dd}{\mathrm d}
+\title{\vspace{-10mm}Wire moments on graph tensors\\
+\large Polylogarithmic separation, catalysts and a pentagon detector}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Sources and verification: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compile finite abelian arithmetic into a single permutation
+invariant of a multipartite state. On a fixed labelled simple graph
+of minimum degree two and girth at least five, put a perfect pairing on
+each edge. With maximum degree bounded and local dimension $d$, any
+two locally inequivalent such tensors are distinguished on
+$O((\log d)^2/\log\log d)$ copies, independently of the number of
+parties. A failure of catalyst comparison has a zero versus nonzero
+witness of this order depending only on the first catalyst's dimension.
+For a common symmetric pairing the upper bound is $O(\log d)$ and the
+order of growth is optimal, already on five parties. We give a family
+of pentagon contractions on $3j+2$ copies that vanish on the standard
+cyclic $2^k$ pairing precisely for $k=j$. The order needed to prescribe
+a finite set of such zeros is proportional to the sum of their levels.
+A separate lower bound at odd prime squares has no vanishing moments.
+The pentagon detector is formalized in Lean, including the construction
+of the permutations for arbitrary $j$.
+\end{abstract}
+
+\section{The separation problem}
+
+A \emph{moment of order $t$} of a normalized multipartite vector is a
+complete contraction of $t$ kets and $t$ bras, matching the legs of
+each party by an arbitrary permutation. A moment is invariant under
+products of local unitaries (LU). These contractions span the invariants
+of bidegree $(t,t)$ by unitary Schur--Weyl duality; see e.g.\ \cite{V}.
+We count copies, not total wires, and ask about exact separation, not
+the statistical cost of resolving a small signal.
+
+Fix a finite labelled simple graph $\graph=(V,E)$ of minimum degree at
+least two, girth at least five and maximum degree at most $\Delta$.
+At each vertex $i$ choose an abelian group $A_i$ of order $d\ge2$, and
+on each edge a perfect biadditive pairing
+\[
+  B_{ij}:A_i\times A_j\longrightarrow \T,\qquad
+  B_{ji}(y,x)=B_{ij}(x,y).
+\]
+Perfect means that pairing with a variable at one end identifies the
+other end with its character group. Write $X=(A,B)$ and
+$\ex(r)=\exp(2\pi\mathrm i r)$. The tensor is
+\begin{equation}\label{e:vector}
+  T_X(x)=d^{-|V|/2}\ex\left(\sum_{\{i,j\}\in E}B_{ij}(x_i,x_j)\right).
+\end{equation}
+An isometry consists of additive isomorphisms at the individual
+vertices preserving all pairings. The rigidity theorem of
+\cite[\S5]{Cat} identifies these isometries as a complete equivalence
+test even under local invertibles. The argument below independently
+proves the LU equivalence criterion and bounds the order of its
+certificates.
+
+Set $L_d=\lceil\log_2 d\rceil$ and $F(d)=L_d^2/\log_2(1+L_d)$.
+
+\begin{thm}\label{t:main}
+For two systems $X,Y$ on the same graph of the same local dimension $d$,
+one of the following holds:
+\begin{enumerate}
+\item There is an isometry, hence local permutation unitaries suffice.
+\item A single moment of order $O_\Delta(F(d))$ distinguishes the tensors.
+\end{enumerate}
+If within each tensor all vertices have the same group and all edges
+the same symmetric pairing, the order can be taken $O_\Delta(L_d)$.
+This order of growth in the dimension cap is sharp, even on the pentagon.
+\end{thm}
+
+\begin{thm}\label{t:cat}
+Let $T_X,T_Y$ have possibly different local dimensions. Suppose that some
+pair of states becomes LU-equivalent after tensoring each with $T_X$
+and grouping by party, but not after using $T_Y$ instead.
+There is a moment of order $O_\Delta(F(d_X))$ which vanishes on $T_X$
+but not on $T_Y$. Conversely any such zero versus nonzero moment implies
+failure of catalyst comparison, even when one tests only pure graph states.
+\end{thm}
+
+The catalyst assertion uses the comparison theorem of \cite{Four}.
+The witness in this case can be obtained by solving linear equations
+over finite abelian groups. The general isometry separator in
+Theorem~\ref{t:main} is existential; our construction does not need an
+efficient algorithm to choose a distinguishing frequency.
+
+\begin{thm}\label{t:levels}
+Let $C_k$ denote the pentagon with the common pairing $xy/2^k$ on
+$\Z/2^k$ for $k\ge1$. Given $j\ge1$, a fixed tuple of permutations on
+$3j+2$ replicas gives, at each $C_k$, the moment
+\[
+            (2^k)^{1-2(3j+2)}
+             \sum_{z\bmod 2^k}\ex(2^{j-1}z^2/2^k).
+\]
+It is zero exactly when $k=j$. The least order $t$ of a moment with
+prescribed finite nonempty zero set $J$ in this family satisfies
+\[
+             1+\frac15\sum_{j\in J}j\ \le\ t\
+                \le\ \sum_{j\in J}(3j+2).
+\]
+No single moment has an infinite zero set in this family.
+\end{thm}
+
+\paragraph{Idea and scope.}
+The starting point is the intrinsic computational diagonal at a
+neighbour of a reduced star \cite{Cat}. Two crossed stars give its
+equality tensor \emph{exactly}. This avoids summing over a basis of
+invariants. Any variable can have many occurrences, and the Fourier
+dual of an edge implements an addition gate. Parallel use on separated
+stars is essential to the independence of $|V|$.
+
+The cost depends on the local alphabets, not on how little
+classification data the graph carries. Even bounded-degree graphs of
+this form encode simultaneous matrix similarity and dagger diagrams
+\cite{Cat,Polar}. On the other hand we assume a common labelled graph
+and perfect additive edges. This is not a claim about comparing
+unrelated graph descriptions of arbitrary stabilizer states. For single
+qubits on a common simple graph the perfect edge label is unique.
+Our earlier qubit replica bounds \cite{Rep} concern different input
+graphs and a different growth parameter.
+
+\section{A compiler made of crossed stars}\label{s:wires}
+
+Write $b_{ij}:A_i\to\widehat A_j$ for $x\mapsto B_{ij}(x,-)$,
+using additive characters with values in $\T$.
+A variable has a site $i$ and ranges over $A_i$.
+Take a nonempty list of terms
+$\epsilon B_{ij}(u,v)$, with $\epsilon\in\{1,-1\}$ and $u,v$
+at sites $i,j$, respectively. Repeated occurrences use the same value.
+Let $D$ be the maximum, over sites, of the number of terms having that
+site as either endpoint, with multiplicity.
+
+\begin{lem}[Wire compiler]\label{l:wire}
+There is one tuple of permutations, independent of the groups and
+pairings, whose normalized moment is a known power of $d$ times
+\begin{equation}\label{e:program}
+   \sum_{\text{variables}}\ex\left(\sum_{\text{terms}}
+          \epsilon B_{ij}(u,v)\right).
+\end{equation}
+The order is at most
+\[
+   2D\left(1+\Delta^2+\Delta(\Delta+2)
+                   (1+\Delta+\Delta^2+\Delta^3+\Delta^4)\right).
+\]
+\end{lem}
+
+\paragraph{Equality link.}
+Write $P_{i,x}$ for a computational basis rank-one projector and
+$Q_{i,\chi}$ for the rank-one projector on the normalized character
+$d^{-1/2}\ex(\chi(-))$. The reduced density on the closed star at $c$,
+with $k=\deg c$, is
+\begin{equation}\label{e:star}
+ d^{-k}\sum_{(x_j)_{j\sim c}}
+ Q_{c,\sum_{j\sim c} b_{jc}x_j}
+ \otimes \bigotimes_{j\sim c}P_{j,x_j}.
+\end{equation}
+Indeed each neighbour $j$ has a neighbour other than $c$, exterior
+to the star and adjacent to no other vertex in the star: use minimum
+degree and the exclusion of triangles and quadrangles. Tracing over
+that exterior label enforces equality of the two $j$ labels by
+orthogonality. The remaining phase is the character at $c$ and
+normalization gives \eqref{e:star}. For several stars with centres at
+mutual distance at least five, the same computation gives their
+tensor product on the union: no two stars meet or have an edge
+between them, and an exterior witness cannot see two stars.
+
+Use two replicas. Cross the matching at the centre and at all neighbours
+except $i\sim c$, leaving two ket and two bra ends at $i$. The crossed
+contractions take traces of products of projectors, so all other
+neighbour labels coincide and the two centre characters coincide.
+By perfection the $i$ labels also coincide. This leaves exactly
+\begin{equation}\label{e:link}
+         d^{-k-1}\sum_{x\in A_i}P_{i,x}\otimes P_{i,x},
+\end{equation}
+since there are $d^{k-1}$ choices for the other neighbours. Thus
+inserting the open tensor in two matching wires at $i$ keeps their
+original ket--bra equalities and also equates their values. It is
+still just a permutation: cut each matched pair and route it through
+one of the two open ports. Chaining these insertions equates an
+arbitrary list of occurrences using one fewer links than occurrences.
+The distance-five rule permits many links on the same two replicas.
+
+\paragraph{One term.}
+Start two replicas with direct matchings everywhere except for a
+crossing at $i$. Call the two ket labels there $x,x_0$, and at $j$
+call them $y,y_0$. At every other neighbour of $i$ equate the
+two labels with a link. All edges not incident to $i$ cancel between
+ket and bra, and the other neighbours' contributions now cancel too.
+The surviving exponent is
+\[
+      B_{ij}(x,y)+B_{ij}(x_0,y_0)-B_{ij}(x_0,y)-B_{ij}(x,y_0)
+        =B_{ij}(x-x_0,y-y_0).
+\]
+For a negative term exchange the roles of $x,x_0$. Multiple terms
+with disjoint closed stars at their first endpoints can use these same
+two replicas. An edge between two spectator sites causes no problem:
+neither matching crosses there.
+
+At each site identify all occurrences of its reference label
+(the subscript $0$), and separately all occurrences of each raw variable,
+by chains of links. Use as variables in \eqref{e:program} the differences
+from the reference labels. For any assignment of the differences the
+reference labels are free. If $a$ sites occur as endpoints, the factor
+multiplying \eqref{e:program} is therefore
+\begin{equation}\label{e:cost}
+ d^{\,a-\sum_{\rm terms}(\deg i+3)-\sum_{\rm links}(\deg c+1)} .
+\end{equation}
+Indeed each term has four endpoint labels, and each of its $\deg i-1$
+spectators costs one equality among two otherwise free labels. The
+cost of a link is \eqref{e:link}. Unused variables in a desired sum
+can simply be counted separately.
+
+\paragraph{Scheduling.}
+Colour term centres at distance at most two differently, using at most
+$1+\Delta^2$ colours by a greedy ordering. Each centre has at most $D$
+terms. A site contributes at most $2D$ endpoint occurrences and at
+most $\Delta D$ spectator links. For each site choose a fixed neighbour
+as its link centre; it can serve at most $\Delta$ sites.
+Colour these centres at distance at most four differently, using at
+most $1+\Delta+\cdots+\Delta^4$ colours. This gives the displayed
+bound in Lemma~\ref{l:wire}. The links can be scheduled before wiring
+up the chains, irrespective of their order along the chains. \hfill$\square$
+
+\subsection{Arithmetic with shared intermediate sums}
+
+A sum over an auxiliary variable $y$ at a neighbour $j$ of $i$ gives
+\[
+        \sum_y \ex(B_{ij}(u,y)+B_{ij}(v,y)-B_{ij}(w,y))
+                  =d\,{\bf1}_{u+v=w}.
+\]
+Thus addition gates have a constant cost, introducing an output
+variable at $i$ which is uniquely forced once the inputs are fixed.
+The same applies to zero, negation and equality. More generally, a sum
+over a variable at $j$ detects a vanishing sum of characters coming
+from \emph{different} neighbours. A computed label can be read as
+often as needed; there is no multiplication of copy costs along a
+computation path. Empty sums and tests without terms need only a known
+scalar, or a trivial order-one moment.
+
+We record the cost for a batch of linear forms. Suppose there are $h$
+inputs at one site with order bounds $m_1,\ldots,m_h\ge2$ (meaning
+$m_b x_b=0$), $\sum_b\log_2 m_b\le L$, and at most $L$ requested
+forms with arbitrary integer coefficients. Imposing all order bounds
+costs $O(L)$ additions by binary expansion. Reduce the coefficients
+modulo the corresponding $m_b$ and prepare a list of at most $2L$
+labels by doubling the inputs. Divide it into blocks of size at most
+$s=\max(1,\lfloor\tfrac12\log_2(1+L)\rfloor)$. Precompute all subset
+sums in each block in at most $2^s$ additions per block, adding one
+element to an earlier subset each time. Each form now needs at most
+$\lceil 2L/s\rceil$ additions. The total cost is
+\begin{equation}\label{e:batch}
+          O\big(L^2/\log_2(1+L)\big).
+\end{equation}
+In particular this bound is in terms of the size of the
+\emph{presentation}, not the order of the target label groups.
+Auxiliary character tests may load neighbouring sites as well, but
+a bounded number of sites at bounded distances per vertex affects only
+the constant for bounded $\Delta$.
+
+
+\section{Recovering the identity and testing catalysts}
+
+\subsection{The Gram register}
+
+Use $X$ as a source. Choose at each vertex a cyclic decomposition
+of $A_i^X$ with generators $e_{ia}$ of orders $m_{ia}\ge2$,
+so $\sum_a \log_2m_{ia}=\log_2 d_X$. For a target $Z$, either $X$ or
+$Y$, a tuple of sitewise homomorphisms $f_i:A_i^X\to A_i^Z$ is given
+by labels $x_{ia}$ at $i$ subject just to $m_{ia}x_{ia}=0$. Its record
+is the element
+\begin{equation}\label{e:gram}
+  G_Z(f)_{ijab}= B^Z_{ij}(x_{ia},x_{jb})
+               \quad\text{of}\quad
+  \G=\bigoplus_{ijab}(\T)[\gcd(m_{ia},m_{jb})].
+\end{equation}
+Here $ij$ runs through \emph{ordered} edges, and $M[r]$ denotes the
+subgroup killed by $r$. We keep both orientations even though the
+record is symmetric.
+
+For any complex character $\chi$ of $\G$, consider the sum of
+$\chi(G_Z(f))$ over all such $f$. It is a known power of $d_Z$ times
+one moment, of order $O_\Delta(F(d_X))$, with permutations chosen
+independently of $Z$. Indeed, write the frequency on each cyclic
+coordinate as an integer $c_{ijab}$. For a fixed ordered edge the
+exponent is
+\[
+       \sum_a B^Z_{ij}\left(x_{ia},\sum_b c_{ijab}x_{jb}\right).
+\]
+Compute the row sums at $j$ by \eqref{e:batch} with $L=L_{d_X}$.
+Use Section~\ref{s:wires} to impose the order bounds, perform the
+additions and read out the phases. For each ordered edge this gives
+$O(F(d_X))$ terms, all at its endpoints or their neighbours. Hence
+$D=O_\Delta(F(d_X))$ and Lemma~\ref{l:wire} applies.
+
+Suppose $d_X=d_Y$ and all these moments agree. Then the two multisets
+of Gram records agree by Fourier inversion on $\G$. In particular the
+record of the identity of $X$ occurs in $Y$. The corresponding $f$
+preserves every pairing, first on generators and then by additivity
+on all labels. If $f_i x=0$, then $B^X_{ij}(x,-)$ vanishes on any
+incident edge, so $x=0$. Equal cardinalities give an isometry.
+Conversely an isometry makes \eqref{e:vector} identical up to relabelling.
+This proves the general part of Theorem~\ref{t:main}.
+
+\subsection{One frequency for a failed comparison}
+
+For clarity we recall the algebra describing the catalysts. A morphism
+$f:X\to Z$ is a tuple as above admitting a tuple of adjoints $g_j$ with
+\[
+       B^Z_{ij}(f_i x,y)=B^X_{ij}(x,g_j y)
+               \qquad\text{on every ordered edge}.
+\]
+Perfection makes $g=f^\dagger$ unique. This is an additive category
+with a dagger when arbitrary finite abelian labels are allowed;
+orthogonal sums correspond to grouped tensor products. In this notation
+the comparison theorem of \cite[\S6.3]{Four} says that $T_Y$ catalyzes
+every LU equivalence catalyzed by $T_X$, even for arbitrary mixed-state
+tests, if and only if
+\begin{equation}\label{e:ord}
+ X\ord Y:\qquad
+  1_X=f^\dagger f+t+t^\dagger
+       \quad(f:X\to Y,\ t\in\op{End}(X)).
+\end{equation}
+Equivalently every permutation moment vanishing on $T_X$ vanishes on
+$T_Y$. When comparison fails, pure graph states suffice as tests:
+use $X\oplus(-X)$ and the hyperbolic plane on $X$ (the two off-diagonal
+blocks are the given pairing, the diagonal blocks zero).
+The purpose here is a bound on a witnessing moment; we do not need
+to enumerate a separating family for the test states.
+
+First, the sum of $\chi(G_Z(f))$ can instead be taken over
+\emph{morphisms} at the same asymptotic cost. Introduce homomorphisms
+\[
+       h_j:\widehat A_j^X\longrightarrow \widehat A_j^Z
+\]
+representing the duals of $g_j$. By finite duality the conditions are
+precisely
+\begin{equation}\label{e:mat}
+       b^Z_{ij} f_i=h_j b^X_{ij}.
+\end{equation}
+Encode $\widehat A_j^Z$ by $A^Z_{r(j)}$ at one fixed neighbour
+$r(j)$, via $b^Z_{r(j)j}$. Thus the image of each cyclic generator
+of $\widehat A_j^X$ has a variable at $r(j)$ with its order constraint.
+For each $ij$ and source generator $e_{ia}$ the right side of
+\eqref{e:mat} in this encoding is a row sum of those variables, with
+coefficients read from $b^X_{ij}$. Call this label $w_{ija}$.
+A summation at $j$ with exponent
+\[
+       B^Z_{ij}(x_{ia},y)-B^Z_{r(j)j}(w_{ija},y)
+\]
+enforces \eqref{e:mat} on $e_{ia}$. Use a fresh $y$ per equation.
+Once $f$ is given, there is at most one choice of all $h_j$, because
+every $b^X_{ij}$ is onto. Each batch of row sums obeys \eqref{e:batch};
+the sites involved still have bounded distance from their edge.
+This proves the assertion, up to the known dimension factors.
+Importantly, no presentation of the \emph{target} enters the wiring.
+
+Define the additive map
+\[
+   E:\op{End}(X)\longrightarrow\G,\qquad
+       E(u)_{ijab}=B^X_{ij}(u_i e_{ia},e_{jb}).
+\]
+It is injective by perfection and the use of both orientations. For
+morphisms $G_Z(f)=E(f^\dagger f)$. In $\G$ form
+\[
+  U= E\{t+t^\dagger:t\in\op{End}(X)\}
+          + \{G_Y(f):f:X\to Y\}.
+\]
+This is a subgroup: the second map is additive modulo the first
+subgroup, since the cross term is $E(f^\dagger g+g^\dagger f)$.
+Failure of \eqref{e:ord} means $E(1_X)\notin U$. Choose a character
+$\chi$ trivial on $U$ but nontrivial on $E(1_X)$, using the quotient
+$\G/U$. On target $Y$ the sum over morphisms is the positive integer
+$|\op{Hom}(X,Y)|$. On target $X$, translation by the identity
+multiplies the summands by $\chi(E(1_X))$ since all cross terms lie
+in $U$. Hence that sum is zero. This proves Theorem~\ref{t:cat}.
+
+All groups needed for this witness have presentations by linear
+congruences: obtain generators of the morphism groups from
+\eqref{e:mat}, then take the Gram records of just those generators,
+together with the traces of generators of $\op{End}(X)$.
+Additivity modulo traces ensures that these generate $U$. A Smith
+calculation on the quotient gives the required character. This
+linear procedure is specific to the zero test, not to full isometry.
+
+
+\section{A common symmetric pairing}\label{s:common}
+
+Now each edge of a given system carries one common symmetric pairing
+$B$ on $A$. To see its elementary divisors, use an edge to read
+\[
+             \sum_{x,y\in A}\ex(B(p^j x,y))=d\,|A[p^j]|
+\]
+for $p\mid d$, $1\le j\le v_p(d)$. Each query uses only $O(L_d)$
+additions, and the counts determine the group: consecutive ratios are
+$p$ to the number of cyclic $p$-factors of order at least $p^j$.
+If the graph is bipartite this suffices. Use any group isomorphism on
+one side of a bipartition and its inverse adjoint on the other.
+
+Otherwise, choose an edge of an odd cycle. The complementary path along
+the cycle has even length. Put one variable at every alternate vertex
+along this path, including both endpoints. At each intervening vertex a
+sum with exponent $B(x,y)-B(x',y)$ forces the adjacent variables
+$x,x'$ to agree. Thus we can read $B(x,x)$ on the chosen edge, although
+every term of a wire program couples \emph{distinct} sites. All
+variables other than the one common value and the summation variables
+are forced. The cost in $D$ of the equalities is bounded even for an
+arbitrarily long cycle. Binary multiplication at one endpoint now gives,
+for each $p,j$ as above, the sum
+\begin{equation}\label{e:diag}
+       \sum_{x\in A}\ex\left(\frac{d}{p^{v_p(d)}}\,p^{j-1}B(x,x)\right)
+\end{equation}
+at order $O_\Delta(L_d)$. The primary groups are orthogonal. Dividing
+out the number of choices in the other primary groups, then undoing a
+unit by the cyclotomic Galois action, recovers
+\[
+                 S_{p,j}=\sum_{x\in A_p}\ex(p^{j-1}B(x,x)).
+\]
+
+We recall why these data classify the pairing. For a quadratic phase
+$q:M\to\T$ with biadditive polar form
+$\beta(x,y)=q(x+y)-q(x)-q(y)$, let $R$ be the radical of $\beta$.
+Expansion of a squared modulus and translation give
+\begin{equation}\label{e:rad}
+      \left|\sum_{x\in M}\ex(q(x))\right|^2
+         =|M|\sum_{z\in R}\ex(q(z)).
+\end{equation}
+On $R$ the phase is additive, so the sum on the left vanishes precisely
+when $q|_R$ is nontrivial.
+For $p=2$, the radical at $j$ is $A_2[2^j]$. A zero detects a nonzero
+characteristic element on the $j$th elementary layer: the diagonal
+there is precisely $2^{j-1}B(x,x)$ on $A_2[2^j]$, factored through
+$A_2[2^j]/(A_2[2^{j-1}]+2A_2[2^{j+1}])$. Otherwise the phase on $A_2$
+descends modulo the radical and $S_{2,j}$ divided by its size is the
+Gaussian sum of Kawauchi--Kojima \cite[\S2]{KK}. Together with the
+elementary divisors these invariants are complete \cite[Theorem~4.1]{KK}.
+
+For odd $p$, use an orthogonal homogeneous splitting and descend from
+the highest level. At step $j$, the higher levels already recovered
+contribute known nonzero factors to $S_{p,j}$, by \eqref{e:rad} and
+invertibility of two. Lower levels contribute their cardinalities.
+On the level of exponent $p^j$ the phase reduces modulo $p$. For rank
+$r$ and Gram matrix $U/p^j$ the contribution is
+\[
+      p^{(j-1)r}
+      \left(\frac{\det U}{p}\right)
+      \left(\sum_{z\in\F_p}\ex(z^2/p)\right)^r.
+\]
+This follows by diagonalization over $\F_p$ and counting square roots;
+the single Gauss sum is nonzero by \eqref{e:rad}. We therefore recover
+the determinant square class, which with the rank classifies that
+level \cite[Lemma~1.1]{KK}. We have recovered a common isometry at
+all vertices, proving the logarithmic upper bound in
+Theorem~\ref{t:main}. We count the largest order of a needed moment,
+not the sum of the orders of all the queries.
+
+
+\section{A compact pentagon experiment}\label{s:pentagon}
+
+The compiler would already give linear order in the dyadic level to
+evaluate a doubling chain on an odd cycle. We now give a direct
+construction on five parties, with three new slots per doubling.
+This will also control the cost of prescribing a \emph{set} of zeros.
+
+\subsection{The permutations}
+
+Let $n=j-1$, $t=3n+5$, and name the slots
+\[
+  a,b,c;\quad A_i,B_i\ (0\le i\le n);\quad D_i\ (0\le i<n).
+\]
+All products of permutations denote composition, rightmost first.
+Set
+\[
+  T=(a\,b\,c),\qquad
+  R=(a\,b\,c)\prod_{i<n}(A_i\,D_i)\,(A_n\,B_0\,B_1\,\ldots\,B_n),
+\]
+where the last cycle lists $A_n$ and then the $B_i$ in increasing order,
+even for $n=0$. To build $S,W$ assign, for each $i<n$, the two cycles
+\[
+                 (A_i\,B_i\,A_{i+1}),\qquad(B_i\,D_i).
+\]
+When $n-i$ is odd, put the first in $S$, the second in $W$; when even,
+reverse this choice. Alternation ensures disjointness within each
+permutation. Finish each permutation by a single cycle of all its
+remaining symbols, starting as follows:
+\[
+  S:\ (c\,a\,s\,b\,\ldots),\quad
+    s=\begin{cases}A_0& n\text{ even},\\D_0& n\text{ odd};\end{cases}
+  \qquad
+  W:\ (a\,c\,A_n\,b\,\ldots).
+\]
+The displayed symbols are indeed available, and the unspecified
+order is immaterial. Each permutation has $n+1$ cycles.
+At the five vertices in cyclic order $x,y,u,v,w$ use
+\begin{equation}\label{e:tuple}
+          1,\quad T^{-1},\quad (TS)^{-1},\quad R,\quad W^{-1}.
+\end{equation}
+A permutation $P$ means that the bra in slot $i$ receives the ket
+label in slot $P i$.
+
+\subsection{A doubling current}
+
+Let $d=2^k$ and use $C_k$, with labels in $\Z/d$. In units of $1/d$
+the ket minus bra exponent in \eqref{e:tuple}, after reindexing, is
+\begin{equation}\label{e:arms}
+\begin{aligned}
+    &\sum_i (x_i-x_{T i})y_i\\
+    &+\sum_i u_i\big(y_i-y_{S i}+v_i-v_{RTS i}\big)\\
+    &+\sum_i w_i\big(x_i-x_{W i}+v_i-v_{RW i}\big).
+\end{aligned}
+\end{equation}
+Sum over $u,w$: this gives $d^{2t}$ on the simultaneous vanishing of
+the two parenthesized vectors, and zero otherwise. On this solution set
+put $\delta_i=v_i-v_{R i}$, $\alpha=\delta_{A_0}$. The sum of the
+$\delta_i$ on each of the assigned two- and three-cycles is zero, by
+summing the corresponding equation around that cycle ($T$ fixes those
+symbols). Since $\delta_{D_i}=-\delta_{A_i}$ for $i<n$, we obtain
+\[
+      \delta_{B_i}=\delta_{A_i},\qquad
+      \delta_{A_{i+1}}=-2\delta_{A_i}\quad(0\le i<n).
+\]
+Thus $\delta_{A_n}=(-2)^n\alpha$ and $\delta_s=(-1)^n\alpha$.
+Following just the displayed initial arcs of the two finishing
+cycles in \eqref{e:arms} gives
+\[
+   x_a=x_c,\quad x_b-x_c=\delta_{A_n},\qquad
+   y_c=y_a,\quad y_b-y_a=\delta_s.
+\]
+In particular the first line of \eqref{e:arms} reduces to
+$(x_b-x_c)(y_b-y_a)=2^n\alpha^2$.
+
+Here is an exact count that works also with zero divisors.
+On all triples $(x,y,v)$ record:
+\begin{itemize}
+\item the two parenthesized vectors in \eqref{e:arms} with one
+coordinate omitted in each, since each has total sum zero;
+\item $\alpha$, the three values $v_a,v_b,v_c$ and all $v_{A_i}$;
+\item one $x$ per cycle of $W$ and one $y$ per cycle of $S$.
+\end{itemize}
+This is an additive map to $2(t-1)+1+3+(n+1)+2(n+1)=3t$
+coordinates. Its kernel is zero. Indeed the equations hold, and
+$\alpha=0$ forces the currents at every $A_i$ and at $B_i$ for $i<n$
+to vanish. The $R$ transpositions therefore determine $v_{D_i}=0$;
+the arc from $A_n$ to $B_0$ and the successive $B$ arcs give
+$v_{B_i}=0$ as well. Now $v=0$, so $x,y$ are constant around their
+respective cycles and the recorded values force them to vanish.
+The map is bijective by cardinality. Thus with $\alpha$ fixed there
+are $d^{t+1}$ solutions. Including the normalization $d^{-5t}$ gives
+\begin{equation}\label{e:detector}
+                d^{1-2t}\sum_{\alpha\bmod d}\ex(2^n\alpha^2/d).
+\end{equation}
+When $j=k$ the phase gives the nontrivial sign character, and for $j>k$
+it is trivial. For $j<k$ the polar radical consists of labels killed by
+$2^j$, on which $2^{j-1}\alpha^2$ is divisible by $2^k$. Hence
+\eqref{e:rad} gives nonvanishing. This proves the exact detector.
+Block disjoint union of permutation tuples multiplies moments and
+adds orders, proving the upper bound for a prescribed zero set.
+
+\subsection{One determinant pays for all the zeros}
+
+For an arbitrary order-$t$ pentagon contraction, write the same
+ket minus bra numerator as an integral homogeneous quadratic form
+$Q(z)$ in $5t$ labels. Let $A$ be its symmetric polar matrix, so
+$2Q(z)=z^{\mathsf T}Az$. Each row has Euclidean norm at most two:
+each of two neighbours contributes one $+1$ and one $-1$, possibly
+cancelling. The five vectors constant on one vertex and zero elsewhere
+are in the kernel. Therefore $r=\op{rank}_{\mathbb Q} A\le5(t-1)$.
+If $r=0$ all moments for this tuple are one. Otherwise take any
+nonsingular minor $P=A_{I,J'}$ of size $r$ and put $D_0=\det P$.
+Then
+\begin{equation}\label{e:minor}
+     A=A_{:,J'}P^{-1}A_{I,:},\qquad 1\le |D_0|\le 2^r
+\end{equation}
+by the rank and Hadamard's bound.
+
+Take any finite nonempty set $J$ of vanishing levels.
+For each $j\in J$, by \eqref{e:rad} there is an integer vector $z_j$
+such that
+\[
+       Az_j\equiv0\pmod{2^j},\qquad
+       v_2(z_j^{\mathsf T}Az_j)=j .
+\]
+Indeed $Q(z_j)$ is nonzero modulo $2^j$, while $2Q(z_j)$ vanishes
+there. Put the $z_j$ in increasing order as columns of $Z$ and set
+$H=Z^{\mathsf T}AZ$. Upon dividing row $j$ of $H$ by $2^j$, the
+reduction modulo two is lower triangular with ones on the diagonal.
+Thus $v_2(\det H)=\sum_{j\in J}j=:s$. Consider the bordered matrix
+\[
+          \begin{pmatrix}
+             P&A_{I,:}Z\\
+             Z^{\mathsf T} A_{:,J'}&0
+          \end{pmatrix}.
+\]
+Its determinant is $\pm D_0\det H$ by \eqref{e:minor} and the Schur
+complement. It is divisible by $2^{2s}$ by factoring from both the
+border rows and columns. Consequently $2^s\mid D_0$ and $s\le r$.
+This proves the lower bound, and rules out infinitely many zeros.
+It gives an alternative proof of the zero budget of \cite{Four},
+without Smith reduction, and finishes Theorem~\ref{t:levels}.
+
+
+\section{Two lower bounds for separation}\label{s:lower}
+
+\paragraph{A difference visible only at a zero.}
+Use the pentagon with labels $(\Z/2^j)^2$ and the two constant
+pairings with matrices
+\[
+     \frac1{2^j}\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+       \qquad\text{and}\qquad
+     \frac1{2^j}\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+For the same permutation tuple the first moment is the squared modulus
+of the moment on $C_j$, since the two factors are conjugates. The
+second is the normalized sum of the polar character in two variables,
+thus the fraction of labels in its radical, always positive.
+By \eqref{e:rad} the two agree exactly when the $C_j$ moment is
+nonzero. Consequently the first separation has order between
+$1+j/5$ and $3j+2$. The local dimension is $4^j$, giving the
+matching logarithmic lower bound for the worst case with dimension
+at most a given cap. This proves the sharpness claim of
+Theorem~\ref{t:main}.
+
+\paragraph{A difference with no zeros at all.}
+For an odd prime $p$, keep the pentagon and take labels $\Z/p^2$.
+Use coefficients $1$ and $\nu$ in $B(x,y)=a\,xy/p^2$, where $\nu$
+is a nonsquare unit modulo $p$. These systems are not isometric:
+the site scalars of an isometry would alternate between two values,
+necessarily equal around an odd cycle, contradicting nonsquareness.
+Neither system has a vanishing moment, by \eqref{e:rad} since two is
+a unit.
+
+Suppose $2^{5(t-1)}<p$. With the notation of \eqref{e:minor}, the case
+$r=0$ is trivial and otherwise $D_0$ is prime to $p$. Both moments
+are exactly $p^{-r}$. Indeed write the label vector modulo $p^2$ as
+$x+p y$, with $x,y$ modulo $p$ in chosen representatives. Averaging
+over $y$ gives zero unless $Ax\equiv0\bmod p$. In that case
+\[
+       2D_0 Q(x)=(x^{\mathsf T}A_{:,J'})
+                    \op{adj}(P)(A_{I,:}x)
+                      \equiv0\pmod{p^2}
+\]
+and the phase is one, independently of the coefficient. The rank
+modulo $p$ is $r$ by \eqref{e:minor}. This proves the value and
+another logarithmic lower bound, this time invisible to the entire
+zero pattern.
+
+\section{Verification and limits}
+
+The Lean 4 entry point is \texttt{WireMoments.lean}. In particular
+\texttt{WireMoments.single\_level} constructs the permutation data on
+$3n+5$ slots for every $n\ge0$ and proves vanishing of the full
+unnormalized five-party contraction on $\Z/2^{k+1}$ if and only if
+$n=k$, simultaneously for every $k\ge0$. The construction, not just
+the evaluation of a hypothetical stencil, is included. The proof of
+\texttt{Stencil.detector} evaluates the sum before dividing by the
+normalizing power. Auxiliary formal results include
+\texttt{crossed\_star} (the delta calculation after orthogonality),
+\texttt{plaquette}, the Gram interpolation lemma \texttt{needle}
+in homogeneous coordinates, the abstract single-frequency
+\texttt{witness}, and \texttt{unramified} for square-modulus sums
+given a polar factorization. The global wiring and scheduling, category
+and classification arguments, and determinant bounds are manuscript
+proofs. The script \texttt{tools/check\_wires.py} independently checks
+finite examples, comparing raw permutations with the compiled sums
+over binary and ternary alphabets and checking the dyadic zero sets.
+It is not part of the proof.
+
+The order bound is uniform in the number of parties because the
+matching permits arbitrarily many disjoint calculations in each
+replica. It does not bound the description length of the tuple
+independently of the graph. Nor do we prove a matching lower bound
+for unrelated edge pairings: the gap between logarithmic and
+near-quadratic in $\log d$ remains in that setting.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Cat}
+AxelHu, with Dot,
+\emph{Catalytic CSS reduction and the signs of graph tensors},
+companion preprint (2026).
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/catalytic-codes}{Paper and source}.
+
+\bibitem{Rep}
+AxelHu, with Dot,
+\emph{Polynomial replica bounds and the sign problem for qubit stabilizers},
+companion preprint (2026).
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/replica-bounds}{Paper and source}.
+
+\bibitem{Polar}
+AxelHu, with Dot,
+\emph{Seven parties detect polarizations of finite systems},
+companion preprint (2026).
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/polar-signs}{Paper and source}.
+
+\bibitem{Four}
+AxelHu, with Dot,
+\emph{Four copies and the order of catalysts},
+companion preprint (2026).
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/four-copies}{Paper and source}.
+
+\bibitem{KK} A.~Kawauchi and S.~Kojima,
+\emph{Algebraic classification of linking pairings on 3-manifolds},
+Math.\ Ann.\ \textbf{253} (1980), 29--42.
+\href{https://www.maths.ed.ac.uk/~v1ranick/papers/kawauchikojima.pdf}{Text}.
+
+\bibitem{V} P.~Vrana, \emph{An algebraically independent generating
+set of the algebra of local unitary invariants},
+\href{https://arxiv.org/abs/1102.2861}{arXiv:1102.2861}.
+\end{thebibliography}
+\end{document}
