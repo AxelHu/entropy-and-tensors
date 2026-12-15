@@ -26,6 +26,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 78 | [One-sided power growth for sumsets](additive-growth/) | [PDF](additive-growth/paper.pdf) · [TeX](additive-growth/paper.tex) · [Lean](../formal/AdditiveGrowth.lean) |
 | 80 | [Delayed choices and affine images of self-similar sets](affine-embeddings/) | [PDF](affine-embeddings/paper.pdf) · [TeX](affine-embeddings/paper.tex) · [Lean](../formal/AffineEmbeddings.lean) |
 | 82 | [Affine images in weakly separated self-similar sets](weak-embeddings/) | [PDF](weak-embeddings/paper.pdf) · [TeX](weak-embeddings/paper.tex) · [Lean](../formal/WeakEmbeddings.lean) |
+| 84 | [Projections of non-homogeneous products](clock-projections/) | [PDF](clock-projections/paper.pdf) · [TeX](clock-projections/paper.tex) · [Lean](../formal/ClockProjections.lean) |
 
 ## Ingleton and finite groups
 

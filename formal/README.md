@@ -89,5 +89,6 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [81](../papers/graph-menus/) | [`GraphMenus`](GraphMenus.lean) | [14 modules](GraphMenus/) | — | — |
 | [82](../papers/weak-embeddings/) | [`WeakEmbeddings`](WeakEmbeddings.lean) | [93 modules](WeakEmbeddings/) | [AffineEmbeddings](AffineEmbeddings.lean) | — |
 | [83](../papers/steiner-matching/) | [`SteinerMatching`](SteinerMatching.lean) | [55 modules](SteinerMatching/) | — | — |
+| [84](../papers/clock-projections/) | [`ClockProjections`](ClockProjections.lean) | [12 modules](ClockProjections/) | — | — |
 | [85](../papers/star-ratio/) | [`StarRatio`](StarRatio.lean) | [20 modules](StarRatio/) | — | — |
 | [87](../papers/planar-star/) | [`PlanarStar`](PlanarStar.lean) | [56 modules](PlanarStar/) | [StarRatio](StarRatio.lean) | — |

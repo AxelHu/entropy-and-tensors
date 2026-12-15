@@ -178,6 +178,11 @@ formalization.
   and the open set condition. Its [audit](weak-embeddings/Audit.lean)
   covers 182 modules including [78](additive-growth/) and 80. The
   separate stationary and intersection arguments are paper proofs.
+- [84](clock-projections/) proves a finite prediction and return
+  estimate in [Lean](clock-projections/Statement.lean), with a common
+  cut for all the tested forms. The asymptotic projection and fibre
+  bounds are paper proofs. The higher moments use the pairwise
+  arithmetic condition (F), not just the absence of exact resonances.
 
 ## Tensor and code arguments
 
