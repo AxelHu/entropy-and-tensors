@@ -171,6 +171,13 @@ formalization.
   [audit](affine-embeddings/Audit.lean) checks the 88-module closure.
   The intersection consequence in the paper uses the separate
   theorem of Feng, Huang and Rao and is not part of that formalization.
+- [82](weak-embeddings/) generalizes [80](affine-embeddings/) to
+  bounded clustering, with the absence of line segments as the
+  precise obstruction criterion. The forward and converse implications
+  are proved in Lean, including the reductions from weak separation
+  and the open set condition. Its [audit](weak-embeddings/Audit.lean)
+  covers 182 modules including [78](additive-growth/) and 80. The
+  separate stationary and intersection arguments are paper proofs.
 
 ## Tensor and code arguments
 

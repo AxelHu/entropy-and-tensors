@@ -1,0 +1,1376 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Affine images in weakly separated self-similar sets},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\state}{\mathcal S}
+\newcommand{\code}{\mathcal C}
+\newcommand{\logcard}[1]{\log\left|#1\right|}
+\newcommand{\capn}{\mathsf P}
+\newcommand{\cyl}{\mathcal W}
+\newcommand{\lang}{\mathcal L}
+\newcommand{\Past}{\mathcal F}
+\newcommand{\Good}{\mathsf G}
+\newcommand{\Law}{\mathcal L\!aw}
+\newcommand{\given}{\,\vert\,}
+\newcommand{\TV}{\mathrm{TV}}
+\title{\vspace{-11mm}Affine images in weakly separated\\self-similar sets}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $Y$ be a self-similar set with weak separation. Suppose that
+$Y$ contains no nondegenerate line segment. If an affine map
+sends a self-similar set $X$ into $Y$ and is nonconstant there,
+each contraction ratio of $X$ has a positive integer power equal
+to the ratio of a word defining $Y$. In particular the conclusion
+of the Feng--Huang--Rao conjecture holds for weakly separated,
+totally disconnected targets. No separation is required of the
+source. For the nonconstant-image statement the exclusion of
+segments is necessary.
+
+Two different gaps appear in the proof. One protects membership
+in a cylinder; the other protects the choice of address when
+cylinders overlap. In a stationary limit both gaps are positive
+almost surely, even when tested against the entire past. A delay
+in reading the target then gives times at which the whole source
+is admissible and its conditional future is exactly a sequence
+of independent fair bits. We combine this with a translation
+capacity argument and obtain uniform estimates for intersections.
+\end{abstract}
+
+\section{Results}
+
+Let $X\subset E$ and $Y\subset F$ be nonempty compact attractors
+of finite systems of contracting similarities on finite-dimensional
+real normed spaces. Write $\phi_i(x)=p_i+\alpha_i U_i x$
+and $\psi_j(y)=q_j+\beta_j V_j y$, with $0<\alpha_i,\beta_j<1$
+and surjective linear isometries $U_i,V_j$. Notation for words
+is multiplicative: $\psi_{uv}=\psi_u\psi_v$, $\beta_{uv}=\beta_u\beta_v$,
+and $\beta_\varnothing=1$. For $0<r<1$ let
+$\cyl(r)$ consist of the shortest prefixes with ratio at most $r$.
+Write $b=\min_j\beta_j>0$, so $br<\beta_v\le r$ for $v\in\cyl(r)$.
+The cut at one consists only of the empty word.
+
+We use the following bounded clustering condition on the target:
+for some $M$, every closed ball of radius $r\le1$ meets $\psi_v Y$ for at
+most $M$ \emph{distinct maps} $\psi_v$, $v\in\cyl(r)$.
+At radius $Cr$ instead of $r$ there is a bound $M_C$ by covering.
+Word multiplicities need not be bounded.
+
+\begin{thm}\label{main}
+Under bounded clustering, the following are equivalent.
+\begin{enumerate}
+\item $Y$ contains no nondegenerate line segment.
+\item For every system defining a self-similar set $X$ as above,
+if $f(X)\subset Y$ for an affine map $f$ with $|f(X)|>1$, then
+for each $i$ there is an integer $h>0$ and a nonempty word $v$
+such that
+\begin{equation}\label{goal}
+                        \alpha_i^h=\beta_v .
+\end{equation}
+\end{enumerate}
+\end{thm}
+
+Thus each $\log\alpha_i$ must lie in the nonnegative rational
+cone of the $\log\beta_j$. The reverse implication is immediate:
+on a segment place a two-endpoint Cantor set of ratio in $(0,1/2)$
+avoiding the countably many allowed values. The forward implication
+is the substance of the paper.
+
+The usual weak separation property, that the identity is not an
+accumulation point of the distinct nonidentity maps
+$\psi_u^{-1}\psi_v$ \cite[Definition 1.2]{FHOR}, implies bounded
+clustering. Indeed normalize the target ball by a translation
+and dilation to the unit ball. The normalized similarities under
+consideration lie in a compact family, with scales in $[b,1]$
+and bounded translation parts. Too many would give two distinct
+maps with relative map arbitrarily close to the identity.
+The open set condition also suffices directly: a fixed ball
+in the open set has disjoint images under the cut words, of radii
+comparable to $r$, and the relevant images lie in a ball of radius
+$O(r)$.
+
+\paragraph{Relation to the embedding conjecture.}
+Theorem~\ref{main} gives the conclusion of Feng, Huang and Rao
+\cite[Conjecture 1.2]{FHR} when the totally disconnected target
+has weak separation. It allows arbitrary source overlaps and
+singular affine maps. It also applies to every Euclidean
+self-similar target of Assouad dimension less than one, by
+\cite[Theorems 1.3 and 1.4]{FHOR} after restricting the system
+to the affine span of the target. Indeed the restricted maps
+are still similarities with the same scales, so bounded clustering
+can be applied in the smaller space. If necessary project the
+original affine map to this affine span; its values on $X$
+are unchanged. A singleton target is trivial.
+We do not remove all hypotheses on the overlaps of the target.
+In particular this is not the full conjecture for totally
+disconnected self-similar sets.
+
+\paragraph{Why new arguments are needed.}
+Under strong separation, the argument in~\cite{DC} uses the fact
+that a whole small source cylinder can be placed in a single
+target cylinder whose scale is comparable to its own. Moreover,
+the target address can then be read with a uniform margin.
+With overlaps neither statement is available. We will obtain both,
+with high probability, after taking a stationary limit and delaying
+the target by a fixed number of input letters. A separate conditional
+law keeps track of the initial translations that are still possible.
+This is important: a single typical trajectory need not preserve
+the large packing numbers of the space of affine maps.
+We also need a bound at the exceptional observation times,
+because the delay before an input choice is detected is not known.
+
+Section~\ref{conseq} gives a uniform power estimate for
+self-similar measures and a dimension gap for intersections.
+We use natural logarithms.
+
+\section{Geometric preliminaries}\label{prelim}
+
+Assume $Y$ contains no nondegenerate segment.
+
+\begin{lem}\label{zoom}
+For any sequence of translates of dilates of $Y$, a subsequential
+limit in a fixed bounded window is contained in a finite union
+of points and similarity images of $Y$. More precisely, for any
+bounded ball $B$ one can pass to a subsequence and find such a
+union containing every subsequential limit of points chosen in
+$B$ from the corresponding sets.
+\end{lem}
+\begin{proof}
+We may work in the unit ball by changing the normalization. For
+bounded dilations this is compactness, allowing zero as a limiting
+scale and discarding sets missing the window. For dilations
+$\lambda\to\infty$ take the target cut at $1/\lambda$. At most
+$M$ distinct pieces meet the window; after dilation their scales
+belong to $[b,1]$ and their translation parts are bounded. Pass to
+a convergent subsequence of the finite lists. The proof works
+unchanged with an additional isometry at each step.
+\end{proof}
+
+For nonempty finite $s$-separated sets $B,A_i\subset F$, write
+$S=B+\sum_i A_i$, with any finite number of summands.
+The following estimate applies to \emph{any} similarity copy $Y'$
+of $Y$. Some $c>0$, $C<\infty$ and $\nu\in(0,1)$ give
+\begin{equation}\label{sumsets}
+         \log|B|+c\sum_i\log|A_i|\le \log H+C
+\end{equation}
+whenever $s>0$, $S$ lies within $\nu s$ of $Y'$ and $H$ balls
+of radius $s$ cover $S$. This is the simultaneous growth
+theorem of~\cite{AG}. For its hypothesis, some $m$ and $\eps>0$
+must exclude progressions $y+jv$ ($0\le j\le m$, $v\ne0$)
+lying within $\eps\|v\|$ of $Y$, with $y\in Y$.
+Otherwise take $m\to\infty$ and $\eps\to0$, translate $y$
+to zero and scale by $1/(m\|v\|)$. Pass to a limiting direction.
+Lemma~\ref{zoom} would cover a unit segment by a finite union
+of points and copies of $Y$, impossible by the Baire category
+theorem. The constants are independent of the similarity copy.
+
+\paragraph{Binary reduction.}
+It suffices to consider two source maps with the same ratio
+$\alpha<b$. Indeed, fix one original generator $A$ of ratio $a$
+and fixed point $x\in X$. Choose a word map $B$ of ratio $b_0$
+with $f(Bx)\ne f(x)$, using density of the word orbit.
+For every large $m$ the maps $A^m B$ and $BA^m$ have common ratio
+$a^m b_0<b$, and their attractor in $X$ has nonconstant image
+because the two pieces tend to points distinguished by $f$.
+Thus $m\log a+\log b_0$ belongs to the target cone for all large
+$m$. This implies $\log a$ does too: remove rational dependencies
+by subtracting from each representation a multiple of a relation
+until a coefficient vanishes, passing to an unbounded subsequence
+using the same remaining generators. Once the list is independent,
+the coordinates are affine functions of $m$ with rational
+coefficients by taking two values of $m$, and their slopes
+must be nonnegative. Clear denominators to get~\eqref{goal}.
+
+Accordingly fix the binary system and assume for a contradiction that
+\begin{equation}\label{nr}
+                       \alpha^h\ne\beta_v
+              \qquad(h\ge1,\ v\text{ any word}).
+\end{equation}
+Write $\Omega=\{0,1\}^{\mathbb N}$, $\lambda$ for fair product
+measure, $\pi_X:\Omega\to X$ for the coding map, and $\pi_Y$
+for the analogous target coding. Fix $z\in X$, put
+$D\ge\max(1,\diam X,\diam Y)$, and let $H_X=\lin(X-X)$.
+Each $U_i$ maps $H_X$ onto itself. For an affine map $a$
+write $L_a$ for its linear part, $\|a\|_X=\max_X\|a(x)\|$,
+$\osc_X a=\max_{x,y\in X}\|a(x)-a(y)\|$.
+Choosing a basis from $X-X$ gives a constant $C_1\ge1$ with
+\begin{equation}\label{basis}
+             \|L_a|_{H_X}\|\le C_1\osc_X a\le 2C_1\|a\|_X .
+\end{equation}
+In particular, for some fixed $d$, samples $x_j$ drawn one from
+each $\phi_j X$ with $|j|=d$ give
+$\|a\|_X\le2\max_j\|a(x_j)\|$: take $2C_1 D\alpha^d\le1/2$.
+
+\section{Retaining the initial translations}\label{pool}
+
+Fix a constant $\kappa>0$ not exceeding
+$\|L_f|_{H_X}\|/\|L_f\|$ for the nonconstant map in the binary
+problem. A state $(\rho,a)$ at parameter $0<\theta\le1$ is
+\emph{legal} if
+\begin{equation}\label{legal}
+   \theta\le\rho\le\theta/b,\qquad
+   \|L_a\|\le\rho,\qquad \|L_a|_{H_X}\|\ge\kappa\rho,
+              \qquad a(X)\subset Y .
+\end{equation}
+Call $\theta$ admissible if there is such a state. There is at
+least one admissible parameter: precompose $f$ with a sufficiently
+long source word and use its resulting operator norm for
+$\rho=\theta$.
+
+For integer $T\ge1$ put $\tau_T=\alpha^T$. Define
+$\capn_{T,\theta}$ to be the maximum log cardinality of a finite
+nonempty collection of legal states with the following properties:
+\begin{itemize}
+\item the scalar $\rho$ is the same for all members;
+\item every pair satisfies $\osc_X(a-a')\le\tau_T/4$;
+\item the anchors $a(z)$ are $\tau_T$-separated.
+\end{itemize}
+Packing in $Y$ gives existence of the maximum for admissible
+$\theta$ and, uniformly in $\theta$,
+\begin{equation}\label{capdef}
+   0\le\capn_{T,\theta}\le C_2(T+1),\qquad
+   d_\theta:=\limsup_{T\to\infty}\capn_{T,\theta}/T\le C_2.
+\end{equation}
+We will show that for any admissible $\theta$ one can find
+another admissible $\theta'$ with $d_{\theta'}\ge d_\theta+c_*$
+for a constant $c_*>0$ independent of $\theta$. This will be
+the contradiction.
+
+\paragraph{Reading a point instead of a set.}
+Fix $\theta$ and take $T\to\infty$ on a subsequence realizing
+the upper limit. Independently sample a uniform member
+$(\rho_0,f_0)$ of a maximizing collection and a sequence
+$\omega$ with law $\lambda$. Fix an order on the target alphabet.
+Use the lexicographically least address of
+$y_0=f_0\pi_X(\omega)$; this is Borel by testing membership
+in the compact cylinders. Every finite subword is irreducible:
+there is no smaller word defining the same similarity. Indeed
+neither word can properly extend the other, since all ratios
+are strictly below one, and a replacement would decrease the
+address. Distinct irreducible words therefore define distinct
+maps.
+
+For $t\ge1$ let $v_t$ be the prefix at the cut
+$\rho_0\alpha^t/\theta$, and $v_0=\varnothing$. Write
+$v_{t+1}=v_t w_t$ and set
+\begin{equation}\label{actual}
+  \rho_t=\rho_0\alpha^t/\beta_{v_t},\qquad
+  f_t=\psi_{v_t}^{-1}f_0\phi_{\omega_{[0,t)}},\qquad
+  y_t=f_t\pi_X(\omega_{[t,\infty)})\in Y .
+\end{equation}
+The $w_t$ are nonempty since $\alpha<b$; their lengths are
+bounded by a fixed $C_0$. Each $f_t$ satisfies all parts
+of~\eqref{legal} except possibly the last one, by invariance
+of $H_X$. The maps belong to a fixed compact set since they
+take some value in $Y$ on $X$ and their linear parts are bounded.
+
+Take the two-sided path with records $(\omega_t,w_t,\rho_t,f_t)$,
+using a fixed padding on negative indices. Shift the origin to
+a uniform independent time $t\in[0,T)$ and pass to a weak limit
+on the compact metrizable path space. Write $\Pi$ for the limiting
+law. It is stationary and the bits are still fair and independent
+of one another. Under $\Pi$ use $w_{[i,j)}$ for the concatenation
+from $i$ through $j-1$, and similarly for input words. For every
+$i<j$, writing $u=\omega_{[i,j)}$, $v=w_{[i,j)}$,
+\begin{equation}\label{trans}
+  f_j=\psi_v^{-1}f_i\phi_u,\qquad
+  \rho_j=\rho_i\alpha^{j-i}/\beta_v,\qquad
+  b\alpha^{j-i}\le\beta_v\le\alpha^{j-i}/b .
+\end{equation}
+These closed relations persist in the limit, as do the coding
+of $y_i$ by the forward target letters and the irreducibility
+of all finite subwords. Almost surely $v$ is precisely the
+cut prefix at $\rho_i\alpha^{j-i}/\theta$. This holds before
+the limit and could fail only at a threshold tie. By~\eqref{nr}
+and~\eqref{trans}, the scalar cannot repeat along any path.
+Stationarity therefore excludes any atom of $\rho_i$, and
+there are only countably many possible ties.
+
+\begin{lem}[An information bound]\label{pastMI}
+With $\Past_i$ generated by the maps and scalars through $i$ and
+the input and output words strictly before $i$,
+\[
+              I_\Pi(\Past_i;\omega_{[i,\infty)})\le C_3.
+\]
+\end{lem}
+\begin{proof}
+In the finite experiment at the random origin, include the
+chosen time, initial state and input prefix in the information.
+These are independent of the future bits. Given them there are
+at most $M_D$ possibilities for $v_t$: the cut cylinders must
+meet the common set $f_0\phi_{\omega_{[0,t)}}X$, of diameter
+at most $D\rho_0\alpha^t$, and the words are irreducible.
+The entire record through the origin is determined after giving
+$v_t$, since its intermediate cuts are known. This bounds the
+mutual information by $\log M_D$. The bound passes to the limit
+by lower semicontinuity of relative entropy under weak
+convergence, applied to the joint law and the product of
+marginals. Equivalently use the variational formula for relative
+entropy with continuous tests on compact spaces.
+\end{proof}
+
+\paragraph{Remembering the collection.}
+In taking the weak limit also retain, as a random probability
+measure $Q$, the conditional law of the shifted \emph{whole path}
+given $t$, $\omega_{[0,t)}$ and $v_t$. This is possible by compactness
+of the space of probability measures. The limiting path conditional
+on $Q$ has law $Q$: test this first against continuous functions
+of the path and of $Q$ and pass to the limit. Stationarity of
+the pair is not asserted or needed.
+
+Almost surely two paths sampled independently from $Q$ agree in
+input and output words at all negative times and in scalars
+through time zero. Moreover the two time-zero maps differ by
+a constant on $X$. In fact before taking the limit the difference
+has oscillation at most $\alpha^{T-t}/(4b)$ on $X$,
+by~\eqref{trans} and the common prefix. This tends to zero in
+probability. The assertions follow since the law of two samples
+from the random measure also converges weakly. At every earlier
+time the difference is still constant on $X$: the composition
+of an affine difference with $\phi_u$ is constant on $X$ only
+if the difference is constant on $X$, by invariance of $H_X$.
+
+For each $N\ge1$ use a translated grid $G_N$ of cubes in fixed
+coordinates on $F$ of side comparable to $\tau_N$ and diameter
+at most $\tau_N$. Choose its translation to have null boundary
+for the law of $f_0(z)$ under $\Pi$. Only finitely many cells
+are needed on the compact range. Here $f_0$ means the map at
+the new origin.
+
+\begin{lem}[Information in a translation]\label{poolincome}
+There is a constant $C_4$ independent of $N$ such that
+\[
+                 \E H_Q(G_N(f_0(z)))\ge N d_\theta-C_4 .
+\]
+\end{lem}
+\begin{proof}
+Return to the original time coordinates of the finite experiment
+and set $H_t=H(v_t\mid\omega)$, conditioning on the entire input.
+Given $\omega$, the prefix $v_t$ and the cell of $f_t(z)$,
+the values of $y_t$ in~\eqref{actual} have diameter at most
+$\tau_N+\alpha^{T-t}/(4b)$, since the argument is common.
+For $0\le t\le T-N$ this is $O(\tau_N)$, so the number of
+continuations to $v_{t+N}$ is bounded by a system constant:
+the next cut is common and of size at least $\tau_N$, and
+the continuing words are irreducible. The longer word determines
+the shorter one. Dropping the future bits from the conditioning
+of the cell entropy thus gives
+\[
+  H_{t+N}-H_t\le
+  H(G_N(f_t(z))\mid\omega_{[0,t)},v_t)+C_4 .
+\]
+For $t<N$ we have $H_t=O_N(1)$. For $T-N<t\le T$ we have
+$H_t\ge\capn_{T,\theta}-O_N(1)$: fixing $\omega,v_t$ puts all
+initial values $y_0$ in a cylinder of diameter at most
+$D\alpha^t/b$, hence the initial anchors in a set of diameter
+at most $D\alpha^t/b+\tau_T/4$, by the oscillation restriction.
+Packing bounds the number of possible initial states.
+Sum the displayed inequalities, telescope and divide by $T$.
+The average of the right-hand cell entropies, extended to all
+$t<T$ by nonnegativity, is the expected conditional-law entropy.
+It converges to the left side of the lemma since almost surely
+$Q$ gives zero mass to the grid boundaries, and the entropy of
+a fixed finite grid is bounded and continuous at such measures.
+\end{proof}
+
+\section{Two past gaps}\label{twogaps}
+
+A point may have multiple target addresses, and a word may be
+replaceable by another one with exactly the same map. The two
+issues are handled separately. Let $\lang$ consist of two-sided
+sequences of target \emph{letters} all of whose finite subwords
+are irreducible. This is a closed shift-invariant set, and the
+concatenation of the $w_i$ belongs to it almost surely. At a
+target boundary write $p$ for the entire left-infinite sequence
+of letters. A continuation is \emph{compatible} with $p$ if
+the concatenation belongs to $\lang$.
+
+For a nonempty word $v$, put
+\[
+ R(p,v)=\{\pi_Y(\xi):\xi\text{ compatible with }p,\ %
+                                 \xi\text{ does not start with }v\}.
+\]
+This is compact. For $x\in F$ define
+\begin{equation}\label{gap}
+ g(p,v;x)=\beta_v^{-1}\dist\bigl(\psi_v x,\,
+                       (Y\setminus\psi_vY)\cup R(p,v)\bigr),
+ \qquad
+ G_i(x)=\inf_{l\ge1}g(p_{i-l},w_{[i-l,i)};x),
+\end{equation}
+where $p_j$ ends just before $w_j$. An empty set has distance
+$+\infty$. These functions are measurable and their truncations
+at any fixed height are $1$-Lipschitz in $x$. For measurability
+of the second distance one can use compactness of the graph
+of compatible continuations at fixed $v$. The two sets in the
+distance protect, respectively, membership in a cylinder and
+identification of the prefix. Neither is required to contain
+the other.
+
+\begin{lem}\label{positive}
+Under $\Pi$ we have $G_i(y_i)>0$ almost surely.
+\end{lem}
+\begin{proof}
+We first exclude contacts at any single step. Along the forward
+path consider the times $0\le j<T$ with
+$y_j\in\overline{Y\setminus\psi_{w_j}Y}$. Put
+$v_j=w_{[0,j)}$ in this proof. For each such time choose
+a point of $\psi_{v_j}Y\setminus\psi_{v_{j+1}}Y$ within
+$\beta_{v_T}$ of $y_0$. Give it an address starting in $v_j$
+and stop at the cut $\beta_{v_T}$. The maps obtained at the
+different times are distinct: every later cylinder is inside
+$\psi_{v_{j+1}}Y$, whereas the one chosen at $j$ is not.
+Hence there are at most $M$ such times. Likewise consider
+$y_j\in R(p_j,w_j)$. Prepend $v_j$ to a compatible rival
+address of this same point and stop at $\beta_{v_T}$.
+It differs from the true address somewhere in $w_j$, and
+the first disagreement survives the cut since proper prefixes
+of $v_T$ have larger ratio. The resulting words for different
+$j$ are distinct and irreducible, so again there are at most
+$M$ such times. By stationarity, both events have probability
+zero. Taking countably many shifts rules out all such contacts.
+
+There is then no contact for any fixed longer word $v=w_{[i-l,i)}$.
+For the complement this follows by following a sequence of
+external points to the first child they leave, passing to a
+subsequence with the same exit step and undoing the common
+prefix. For the compatible competitor use the step of first
+disagreement; compactness gives an actual competing address
+in case of distance zero.
+
+We verify that taking the infimum over $l$ does not reintroduce
+contacts. Work in the closed unit ball about $y_i$, in the
+coordinates after undoing $\psi_v$. For the complement the
+normalized sets are
+\[
+            \psi_v^{-1}Y\setminus Y
+              =\bigcup_{u\in\cyl(\beta_v)}
+                       \bigl(\psi_v^{-1}\psi_uY\setminus Y\bigr).
+\]
+At most $M$ distinct normalized maps meet the ball.
+When a longer past is used, prepending the added letters to $u$
+still gives a cut word at the new ratio and gives the very same
+normalized map. Thus these finite lists of maps increase by
+inclusion and eventually stabilize.
+
+For the second set use the same cut $\beta_v$ on the rival
+addresses. Each prefix $u$ is different from $v$ and irreducible,
+and one must retain only the points from compatible extensions
+of $u$. There are at most $M$ relevant prefixes. Upon prepending
+the new portion of the actual past each such prefix survives,
+with exactly the same set of possible right tails: the entire
+left-infinite history to which that tail is attached is unchanged.
+The normalized compact pieces therefore persist, and again
+their lists stabilize. This proves the lemma.
+\end{proof}
+
+\section{Delaying the target}\label{delay}
+
+The parameter $\theta$ has been fixed. We next fix $\eta,g,m$
+in this order; only then will a resolution $K$ be chosen.
+The angular tolerance $\delta$ and the minimum age $R$ may
+depend on $K$, and the block length $n$ and last age will
+be chosen after both of them.
+
+Fix a small $\eta\in(0,1/20)$, to be chosen independently of
+$\theta$. Choose $0<g<1$ with
+$\Pi\{G_0(y_0)\le 6g\}<\eta$, then a positive integer $m$
+so large that $D\theta\alpha^m/b<g$. Delay the target by
+$m$ input times, writing
+\begin{equation}\label{lag}
+ \theta'=\alpha^m\theta,\quad
+ r_i=\alpha^m\rho_{i-m},\quad
+ h_i=\psi_{w_{[i-m,i)}}f_i=f_{i-m}\phi_{\omega_{[i-m,i)}},\quad
+ \widehat w_i=w_{i-m}.
+\end{equation}
+The relations~\eqref{trans} and the cut rule still hold for
+the lagged record $(\omega,\widehat w,r,h)$ with parameter
+$\theta'$. All bounds in~\eqref{legal} except membership in
+$Y$ hold, and
+\[
+ h_i\pi_X(\omega_{[i,\infty)})=y_{i-m},\qquad
+                              \diam h_i(X)<g .
+\]
+Let $\A_i$ be the past of this lagged record, including $h_i,r_i$
+and excluding the letters at $i$. Say $i$ is \emph{good} if
+$G_{i-m}(h_i z)>4g$ and \emph{safe} if $G_{i-m}(h_i z)>2g$.
+Both are past events. The probability of a good time is at least
+$1-\eta$.
+
+\begin{lem}\label{safe}
+Almost surely at every safe time $i$ one has $h_i(X)\subset Y$.
+At good times the conditional distribution of the entire future
+input given $\A_i$ is exactly $\lambda$.
+\end{lem}
+\begin{proof}
+We have $\A_i\subset\Past_i$, so Lemma~\ref{pastMI} gives a
+finite bound on $I(\A_i;\omega_{[i,\infty)})$. In particular
+the conditional future law given $\A_i$ is almost surely
+absolutely continuous with respect to $\lambda$.
+For a fixed past let
+$D_i=\{\xi:h_i\pi_X(\xi)\in Y\}$. The sampled future lies
+in $D_i$ almost surely. By martingale convergence for the
+fair binary cylinders, the relative $\lambda$-mass of $D_i$
+in the cylinder of the first $l$ sampled bits tends to one.
+Indeed this holds at $\lambda$-almost every point of $D_i$
+and hence under the conditional law.
+
+By stationarity, looking back $l$ steps instead, we obtain
+\begin{equation}\label{density}
+ \lambda\{\xi:h_{i-l}\phi_{\omega_{[i-l,i)}}\pi_X(\xi)\in Y\}
+                      \longrightarrow 1\quad\text{in probability}.
+\end{equation}
+On the safe event the set inside has to be contained in $D_i$.
+In fact its tested values are $\psi_v h_i\pi_X(\xi)$, with
+$v=\widehat w_{[i-l,i)}$, and these cannot belong to
+$Y\setminus\psi_vY$ by the first gap in~\eqref{gap}.
+Thus $\lambda(D_i)=1$ almost surely on this event. Since $D_i$
+is closed and $\lambda$ has full support, this proves the first
+assertion. In particular $\theta'$ is admissible.
+
+For the second assertion condition on
+$\mathcal B_l=\A_{i-l}\vee\sigma(\omega_{[i-l,i)})$.
+On a conditional fibre containing a good realization, all
+typical realizations must have the same intervening output $v$.
+Indeed the possible coded target points at time $i-l$ all lie
+in $\psi_v h_i(X)$, computed using the good realization,
+and the second gap excludes every compatible continuation
+not beginning with $v$. The cut thresholds are fixed by the
+old scalar, so the entire output history through that cut
+is determined. The intervening maps and scalars follow by
+the update rule. Rigorously, two conditionally independent
+samples agree in their entire lagged past through $i$ whenever
+the first is good, almost surely. Therefore every event in
+$\A_i$ intersected with the good event is $\mathcal B_l$-measurable
+modulo null sets, by testing its conditional variance.
+
+Independence of the input bits, the chain rule and stationarity
+give
+\[
+ I(\mathcal B_l;\omega_{[i,\infty)})
+ =I(\A_0;\omega_{[0,\infty)})-I(\A_0;\omega_{[0,l)})\to0 .
+\]
+Every event just described is therefore independent of the
+future input, proving the assertion.
+\end{proof}
+
+\paragraph{Blocks with a protected output.}
+At a good start $i$ call an input word $u$ of length $n$
+\emph{qualified} if there exists a word $v$ at the cut
+$r_i\alpha^n/\theta'$ with the following properties.
+Put $p=p_{i-m}$ and $h_u=\psi_v^{-1}h_i\phi_u$. We require
+\begin{equation}\label{qualified}
+    h_u(X)\subset Y,\qquad
+    g(p,v;h_u(x))\ge 2g\ \ (x\in X),
+\end{equation}
+and require that some point of $h_i\phi_u(X)$ have a compatible
+address beginning with $v$.
+This depends only on the past and the proposed word $u$.
+The conditions are measurable: compatible witnesses are tested
+by a compact projection, and the distance condition may be
+tested on a countable dense set in $X$. The word $v$ is unique
+by the second gap, and every typical realization with this
+input emits $v$. Conversely if both endpoints of an actual
+block are good, its input is qualified by Lemma~\ref{safe} and
+the diameter bound.
+
+Write $U_i$ for the qualified length-$n$ words, empty at other
+starts. By Lemma~\ref{safe} and stationarity,
+\begin{equation}\label{mass}
+               \Pi\{|U_i|\ge 2^{n-1}\}\ge1-3\eta .
+\end{equation}
+Indeed the mass of good starts with an unqualified sampled
+word is at most $\eta$. If $u,u'$ are qualified with different
+outputs, a compatible witness for $u'$ belongs to $R(p,v)$.
+The entire set $h_i\phi_{u'}(X)$ has diameter at most
+$g\alpha^n$, but we need its diameter in units of $\beta_v$.
+In these units it is at most
+$D r_i\alpha^n/\beta_v\le D\theta'/b<g$ by the cut rule.
+Consequently
+\begin{equation}\label{sep}
+      \|h_i\phi_u(x)-h_i\phi_{u'}(x)\|\ge gb\alpha^n
+                                    \qquad(x\in X).
+\end{equation}
+
+\section{Distinguishing the outputs}\label{rare}
+
+Fix $n\ge1$. Consider two input words $u,u'$ of length $n$
+and words $v,v'$ of target length at most $C_0 n$, with
+$\beta_v=\beta_{v'}$. For an integer $j\ge0$ the associated
+test of an affine map $f$ is
+\begin{align}
+ \|\psi_v^{-1}f\phi_u-\psi_{v'}^{-1}f\phi_{u'}\|_X
+           &\le\alpha^j,\label{test}\\
+ \|f\phi_u(x)-f\phi_{u'}(x)\|&\ge gb\alpha^n
+                            \qquad(x\in X).\label{different}
+\end{align}
+The following return argument is from~\cite{DC}; we include it
+to make clear that recurrence of the legal states alone is not
+being assumed.
+
+\begin{lem}[Incompatible return]\label{flat}
+Let $S$ be an affine subspace of $\Aff(E,F)$ on which the two
+maps in~\eqref{test} agree on $X$, and suppose $S$ contains a map
+$f$ satisfying~\eqref{different}. For any words $a,w$, put
+$P=\phi_{ua}$, $Q=\psi_w$. Then the affine automorphism
+$G(h)=Q^{-1}hP$ cannot map $S$ into itself.
+\end{lem}
+
+\begin{proof}
+If it did, finite dimension would give $G(S)=S$.
+Let $x\in X$ be fixed by $\phi_a\phi_u$, and put
+$z_0=\phi_u x$, $z_1=\phi_{u'}x$. Thus $Pz_0=z_0$.
+Since the two target ratios agree, for every $h,k\in S$ we have
+\begin{equation}\label{metricpair}
+ \|h(z_0)-k(z_0)\|=\|h(z_1)-k(z_1)\|.
+\end{equation}
+Indeed one can apply the respective inverse target maps at the two
+points, use agreement on $x$, and cancel the identical scale factors.
+
+Write $p=\alpha^{|ua|}<1$, $q=\beta_w$, $U$ for the linear isometry
+of $P$ after removal of $p$, and $e=z_0-z_1$. Apply
+\eqref{metricpair} to $G^{-l}h=Q^lhP^{-l}$ and $G^{-l}k$.
+At $z_0$ their distance is $q^l\|h(z_0)-k(z_0)\|$.
+Subtract the evaluations at $z_1$ and use the triangle inequality:
+\[
+ (q/p)^l\|(L_h-L_k)U^{-l}e\|
+       \le 2q^l\|h(z_0)-k(z_0)\|.
+\]
+The powers of a linear isometry in finite dimension return
+arbitrarily late to the identity: take differences of far-apart
+indices of a convergent subsequence in the compact isometry group.
+It follows that $L_h e=L_k e$ for all $h,k\in S$.
+
+In particular, comparing $G^l f$ with $f$ yields
+\[
+                    \|L_f U^l e\|=(q/p)^l\|L_f e\|.
+\]
+The factor $\|L_f e\|$ is nonzero by~\eqref{different}.
+The left side is bounded and returns arbitrarily close to that
+positive value. Hence $q=p$, contradicting~\eqref{nr}.
+No negative iterate used here needs to satisfy~\eqref{legal}.
+\end{proof}
+
+
+\begin{lem}\label{rarity}
+For each fixed $n$, the probability that time zero is good and
+$h_0$ passes any of the tests above tends to zero as $j\to\infty$.
+\end{lem}
+\begin{proof}
+There are only finitely many tests and they decrease to exact
+tests. Suppose one exact test occurs at good times with positive
+probability. Within its affine agreement locus choose a flat $S$
+of least dimension still giving positive probability, retaining
+the good event and~\eqref{different}. By Lemma~\ref{safe} the
+event together with the next $n$ input letters being $u$ also
+has positive probability. Two visits to this latter event
+at distance at least $n$ occur with positive probability by
+recurrence. Fix the distance and the intervening words $ua,w$
+of input and output on a positive-probability subevent. The first
+map is in $S\cap G^{-1}S$, a strictly smaller flat by
+Lemma~\ref{flat}, a contradiction.
+\end{proof}
+
+\paragraph{A uniform entropy rate.}
+At a good start $i$ with $|U_i|\ge2^{n-1}$ take $u$ uniform on
+$U_i$. The entropy of its output $v_u$ satisfies
+\begin{equation}\label{income}
+                  H(v_u)\ge h n-O_{\theta'}(1)
+\end{equation}
+for a fixed $h>0$ independent of the choice of $\theta,g,m$.
+Indeed for any prefix $a$ of length $l$, the diameter of
+$h_i\phi_a(X)$ is at least $\kappa r_i\alpha^l/C_1$
+by~\eqref{basis}. Take $d_0$ so large that
+$2D\alpha^{d_0}<\kappa/(2C_1)$. Two subcylinders an additional
+$d_0$ levels down have images a distance at least
+$\kappa r_i\alpha^l/(2C_1)$ apart, by taking cylinders of two
+points realizing the diameter. For a fixed output the images of
+all qualifying inputs lie in one set of diameter at most
+$D r_i\alpha^n/\theta'$. Thus for $n-l$ larger than a constant
+depending on $\theta'$, at least one of the $2^{d_0}$ branches
+is absent. Iterating bounds the multiplicity by
+\[
+       2^n(1-2^{-d_0})^{n/d_0-O_{\theta'}(1)} ,
+\]
+which gives~\eqref{income} with
+$h=-\log(1-2^{-d_0})/d_0$.
+
+\paragraph{Labels at a variable resolution.}
+Partition the linear isometries of $F$ into finitely many Borel
+sets of operator-norm diameter at most $\delta$, writing $\pi$
+for the class. First label $u$ by
+$(\beta_{v_u},\pi(V_{v_u}^{-1}))$.
+On each class refine by the following rule, using fixed coordinates
+on the finite-dimensional space of affine restrictions to $X$,
+with norm $\|\cdot\|_X$. The maps $h_u$ from~\eqref{qualified}
+are bounded there. Start from a fixed cube containing them,
+use nested dyadic grids with consistent boundary conventions,
+and split a cell into its children while the set of maps in
+the cell has diameter greater than $\alpha^q$. Write $\code_q(u)$
+for the complete label including the stopping cell, and $H_q$
+for its entropy under the same uniform law. Then
+\begin{align}
+    H_q&=O_{q,\delta}(\log(n+2)),\label{coarse}\\
+    H_q&\ge h n-O_{\theta'}(1)
+          \quad\text{if $h_i$ passes no test at $(n,q)$}.\label{fine}
+\end{align}
+For the first inequality there are polynomially many ratios,
+by letter counts, and only bounded depth of refinement at
+fixed $q$. For the second, a label determines the output:
+two distinct outputs with that label would pass~\eqref{test}
+and~\eqref{different} by~\eqref{sep}.
+
+\section{Observing old choices}\label{observation}
+
+For a positive integer $K$ set
+\begin{equation}\label{scales}
+      N=4K,\qquad s=2\tau_N,\qquad S_K=\alpha^K/b.
+\end{equation}
+In a nonempty finite set a mesh means a maximal $s$-separated
+subset. Thus all points are within $s$ of this subset. We can
+use a fixed greedy order of the indexing words for all choices.
+
+Take a good start $i$ with $|U_i|\ge 2^{n-1}$. Suppose its
+actual block $u$ is qualified and let $l,w$ be the input
+and lagged output words in the next $a$ steps, where $a\ge d$
+is called the age. To any qualified replacement $u'$ with
+\begin{equation}\label{match}
+               \code_{a+K}(u')=\code_{a+K}(u)
+\end{equation}
+assign the translation
+\begin{equation}\label{effect}
+      e(u')=\beta_w^{-1} V_w^{-1}
+                  (h_{u'}-h_u)(\phi_l z),\qquad \|e(u')\|\le S_K .
+\end{equation}
+The bound follows from~\eqref{trans} and~\eqref{match}.
+Denote a mesh of these translations by $A_{i,a}$.
+Use $A_{i,a}=\{0\}$ when the start is not good, the size
+condition fails, or $u$ is not qualified. All tests here are
+on the original trajectory, not on the path after a substitution.
+
+\begin{lem}\label{guard}
+At the starts under consideration with $|U_i|\ge2^{n-1}$,
+for all sufficiently large $K$ and all $a\ge d$,
+\[
+ H_{a+2K}-H_{a+K}\le
+ C_5\,\E\bigl(\log|A_{i,a}|\mid\A_i,\ u\in U_i\bigr)
+\]
+with a system constant $C_5$.
+\end{lem}
+\begin{proof}
+Given the past and qualification, $u$ is uniform on $U_i$ and
+the following $a$ bits are independent fair bits, by
+Lemma~\ref{safe}. Fix a representative $u$ of a coarse
+$\code_{a+K}$-class, and fix all except the first $d$ bits
+of $l$, writing $l=j l_0$ for each of the $2^d$ possible
+guards. For each guard take any typical following record
+with that input. Its output $w$ may depend on bits beyond $l$.
+
+For every $u'$ in this class round its translation to the mesh
+for each guard and form the tuple of all the rounded values.
+If two alternatives give the same tuple, the difference
+$\Delta$ of their maps satisfies
+\[
+   \|\Delta(\phi_j\phi_{l_0}z)\|\le 2s\alpha^a/b
+      \quad (|j|=d),\qquad
+   \|\Delta\|_X\le4s\alpha^a/b<\alpha^{a+2K}
+\]
+by the samples in Section~\ref{prelim}, for all large $K$.
+A set of this diameter can meet at most a fixed number $C_6$
+of fine labels inside the coarse class. Indeed every fine label
+stops by the first dyadic level at which the cell diameter in
+the restriction norm is at most $\alpha^{a+2K}$; the cell side
+there is comparable to this quantity. Moreover, if the coarse
+class splits into more than one fine label, then it has diameter
+greater than $\alpha^{a+2K}$ by the stopping rule. Thus at least
+two tuples occur in that case, and
+\[
+  \log\#\{\text{fine labels in the class}\}
+  \le (1+\log C_6/\log 2)
+            \sum_{|j|=d}\log|\text{mesh for }j|.
+\]
+The same bound holds trivially if there is no split. The use
+of the stopping rule avoids an additive constant at each age.
+
+Average over the following records for each guard, then over
+the fixed tail $l_0$ and the representative $u$. The fine
+partition refines the coarse one, and the displayed left side
+bounds the entropy conditional on the coarse class. This proves
+the lemma with $C_5=2^d(1+\log C_6/\log 2)$.
+\end{proof}
+
+\begin{lem}\label{slide}
+There is a constant $\gamma>0$ independent of
+$\theta,g,m,\eta$. For all sufficiently large $K$, every
+$\delta>0$ and integer $R\ge d$, one can choose integers
+$n>R$ and $J\ge K$, and a finite collection $\mathcal I$
+of block starts, such that their ages $a_i=-i-n$ at time zero
+belong to $[R,R+J)$, the starts are separated by at least $2n$,
+and
+\begin{equation}\label{gain}
+                   \E_\Pi\sum_{i\in\mathcal I}\log|A_{i,a_i}|
+                           \ge \gamma K .
+\end{equation}
+\end{lem}
+\begin{proof}
+First choose $n>R$ large enough that~\eqref{coarse} is at most
+$hn/4$ for $q\le R+2K$ and~\eqref{fine} gives $3hn/4$ whenever
+it applies. Next choose $j$ by Lemma~\ref{rarity} so that the
+probability there is below $1/4$. Choose $J\ge K$ so large
+that $R+J+K\ge j$. At least half the starts in probability
+satisfy~\eqref{mass}'s size requirement and pass no test at
+$(n,j)$. At each such start
+\[
+          \sum_{a=R}^{R+J-1}(H_{a+2K}-H_{a+K})\ge Khn/2 ,
+\]
+by cancellation. The conditional probability of qualification
+there is at least $1/2$. Thus Lemma~\ref{guard} gives
+$\sum_{a=R}^{R+J-1}\E_\Pi\log|A_{0,a}|\ge Khn/(8C_5)$.
+Move each observation to time zero by stationarity and keep
+the best residue class of ages modulo $2n$. This gives~\eqref{gain}
+with $\gamma=h/(16C_5)$.
+\end{proof}
+
+\section{Simultaneous substitutions and the rate contradiction}\label{joint}
+
+Return to the joint limiting law of $Q$ and the path. Conditional
+on $Q$ the observed path is itself a sample from $Q$.
+Call other typical samples \emph{alternative paths}. We work
+pointwise for almost every observed path and $Q$, restricting
+the alternatives to a set of full $Q$-measure. The histories of
+input and output words are common up to time zero, as are the
+scalars. In the lagged coordinates each alternative has maps
+$\widetilde h_j$ such that, for all $j\le0$,
+\begin{equation}\label{peer}
+   \widetilde h_j-h_j\text{ is constant on }X,\qquad
+   \|\widetilde h_j-h_j\|_X\le C_7\alpha^{-j}.
+\end{equation}
+In fact constancy follows from Section~\ref{pool}
+and~\eqref{lag}. At zero the bound follows from compactness;
+at earlier times apply~\eqref{trans} and increase $C_7$ by a
+factor $1/b$. We take the observed path itself as an allowed
+alternative too.
+
+Write $p=Q\{0\text{ is good}\}$. If $p>0$, let $B$ be a
+maximal $s$-separated set of the anchors $\widetilde h_0 z$
+from the good alternatives. If $p=0$ take just $B=\{h_0 z\}$.
+Then
+\begin{equation}\label{masscost}
+ H_Q(G_N(f_0(z)))\le\log|B|+(1-p)C_8 N+O_m(1).
+\end{equation}
+Indeed on the good part we cover the lagged anchors by $|B|$
+balls of radius $s$. Undoing the common word $w_{[-m,0)}$
+expands them by at most $\alpha^{-m}/b$, so each meets
+$O_m(1)$ original grid cells. On the rest use ambient packing
+in the full bounded range and allow $\log 2$ for the split.
+The coefficient $C_8$ can be fixed independently of all
+parameters. No measurability of a choice of $B$ is needed.
+
+\paragraph{Parameter order.}
+Take $L=l_0 K$ with $l_0$ a fixed positive integer to be chosen
+below. Take $K$ sufficiently large that
+\[
+                          L S_K\le g/2 .
+\]
+Choose $\delta>0$ small and $R\ge d$ large enough that
+\begin{align}
+ (C_7+L S_K)\alpha^R&<g,\nonumber\\
+ L(2C_1 S_K D\alpha^R+L\delta S_K)+L\delta C_7
+          &\le \min(\nu s,\tau_N/64).\label{changebudget}
+\end{align}
+Only now choose $n,J,\mathcal I$ by Lemma~\ref{slide}.
+
+\begin{lem}\label{simul}
+For any nonempty subcollection $\mathcal I'$ of at most $L$
+starts in $\mathcal I$ with $|A_{i,a_i}|\ge2$, put
+$S=B+\sum_{i\in\mathcal I'} A_{i,a_i}$.
+If $p>0$, this set is within $\nu s$ of $Y$ and is covered by
+$\exp(\capn_{N,\theta'})$ balls of radius $s$. If $p=0$,
+it is within $\nu s$ of a single similarity copy of $Y$
+and can be covered by $\exp(C_9(N+1))$ balls of radius $s$,
+with $C_9$ independent of the parameters.
+\end{lem}
+\begin{proof}
+Use the portion of the path from the first selected start $i_*$
+to time zero, divided into the selected blocks and the intervening
+and terminal gaps. Each gap has length at least $R$.
+For each block choose $e_i\in A_{i,a_i}$ with its replacement
+word $u'$ and replace both input $u$ and output $v_u$
+by $u'$ and $v_{u'}$ computed at the \emph{observed} starting
+map. Leave gaps unchanged. Every block is qualified and starts
+at a good time. Each replacement preserves the input length
+and target ratio and alters the inverse target isometry by
+at most $\delta$. Over any string of whole pieces the isometry
+change is at most $L\delta$, by telescoping.
+
+Starting with $h_{i_*}$, use the update~\eqref{trans} with
+the modified words, and denote the resulting maps at boundaries
+by $h_j'$. No membership in $Y$ is assumed in this calculation.
+To compare the maps at a given boundary $j$, insert the changes
+before $j$ from latest to earliest. When inserting a block ending
+at $e=i+n\le j$, the starting map of that block is the original
+$h_i$. With $l',w'$ the already changed suffix from $e$ to $j$,
+the exact change at $x\in X$ is
+\begin{equation}\label{exactchange}
+              \beta_{w'}^{-1}V_{w'}^{-1}
+                    (h_{u'}-h_u)(\phi_{l'}x).
+\end{equation}
+The translation of the common outer inverse cancels. Since
+$\|h_{u'}-h_u\|_X\le\alpha^{-e+K}$ and
+$\beta_{w'}\ge b\alpha^{j-e}$, the change is at most
+$S_K\alpha^{-j}$. At $j=0$ compare with~\eqref{effect}:
+the two evaluation points share the first $R$ input letters
+and are at distance at most $D\alpha^R$. By~\eqref{basis}
+and the isometry bound the error is at most
+$2C_1 S_K D\alpha^R+L\delta S_K$.
+
+For any chosen anchor in $B$ use a witnessing alternative path,
+with the same modifications starting now at $\widetilde h_{i_*}$.
+Write $\widetilde h'_j$ for the resulting maps at boundaries.
+The difference $\widetilde h'_j-h'_j$ is constant on $X$
+and has the same norm as $\widetilde h_j-h_j$: only the isometry
+applied to the initial constant difference has changed.
+At zero the two constant differences are within $L\delta C_7$
+of each other. Thus
+\begin{align}
+ \|\widetilde h'_j-h_j\|_X
+                &\le (C_7+L S_K)\alpha^{-j}
+                              &&(j\le -R),\label{intermediate}\\
+ \left\|\widetilde h'_0-\widetilde h_0-
+                 \sum_{i\in\mathcal I'}e_i\right\|_X
+                &\le\min(\nu s,\tau_N/64).\label{finalshift}
+\end{align}
+
+\emph{Membership at intermediate boundaries.}
+By~\eqref{peer} and~\eqref{changebudget} the alternative
+is safe at $i_*$, since the target past is common and the
+observed start is good. Its starting map is therefore legal.
+Induct forward. Whenever a piece begins with a legal map, its
+input image lies in $Y$. To prove legality at the end of the
+piece it suffices to show that this image avoids
+$Y\setminus\psi_vY$, where $v$ is the output word of that piece.
+Equivalently we test in coordinates after $\psi_v^{-1}$.
+For a substituted block compare $\widetilde h'_j$ at its end
+with $h_{u'}$ computed at the observed start, which has
+complement gap at least $2g$ by~\eqref{qualified}. The difference
+is at most
+\[
+  \|\widetilde h'_j-h_j\|_X+\|h_u-h_{u'}\|_X
+      \le(C_7+L S_K+\alpha^K)\alpha^{-j}<2g,
+\]
+by~\eqref{intermediate} and the parameter choice. For a gap
+ending at the next selected start $j$, the observed map $h_j$
+has complement gap greater than $3g$ on $X$ by goodness,
+and~\eqref{intermediate} costs less than $g$. This proves the
+induction through the end of the last substituted block.
+All scalar and norm bounds persist by~\eqref{trans} and invariance
+of $H_X$.
+
+\emph{The last gap.}
+For $p>0$ the alternative is good at time zero. Use its own
+complement gap, greater than $3g$ on $X$, and~\eqref{finalshift}:
+the total change from $\widetilde h_0$ is at most
+$L S_K+\tau_N/64<g$ for large $K$. This proves full legality.
+For all choices, the resulting states have the same scalar
+$r_0$ and their oscillation distances from $h_0$ are at most
+$\tau_N/32$ by~\eqref{peer} and~\eqref{finalshift}.
+Take a maximal $\tau_N$-separated subset of their anchors,
+of size at most $\exp(\capn_{N,\theta'})$.
+By~\eqref{finalshift} the anchors are within $\tau_N/64$ of
+the corresponding sums, so this gives the asserted cover
+and proximity to $Y$.
+
+For $p=0$, the input image of the last gap is still in $Y$.
+The output $v$ of that gap is the same for every choice,
+so all resulting anchors lie in $\psi_v^{-1}Y$.
+This suffices for proximity by~\eqref{finalshift}. The sums
+are in a ball of radius $L S_K\le1$ about the original anchor,
+which gives the asserted cover by ambient packing.
+\end{proof}
+
+\paragraph{Conclusion.}
+Increase $C_9$ if needed to dominate $C_2$ in~\eqref{capdef}.
+Choose $l_0$ so large that for all large $K$ we have
+$cL\log2>C_9(N+1)+C$, with the constants of~\eqref{sumsets}.
+By that inequality and Lemma~\ref{simul}, there cannot be $L$
+nonsingleton meshes. Apply the lemma to all nonsingletons.
+When there are none, the $s$-separated set $B$ itself satisfies
+$\log|B|\le\capn_{N,\theta'}$ if $p>0$, by~\eqref{peer}
+and Lemma~\ref{safe}. Consequently in all cases
+\[
+ \log|B|+c\sum_{i\in\mathcal I}\log|A_{i,a_i}|
+     \le \capn_{N,\theta'}+C+(1-p)C_9(N+1).
+\]
+Combine with~\eqref{masscost} to eliminate $B$ before averaging.
+By the sampling property $\E(1-p)\le\eta$.
+Lemmas~\ref{poolincome} and~\ref{slide} give
+\[
+       N d_\theta+c\gamma K\le
+             \capn_{N,\theta'}+\eta(C_8+C_9)N+O_m(1).
+\]
+Here $c,\gamma,C_8,C_9$ depend on neither $\eta$ nor the
+admissible parameter. Choose $\eta$ so that
+$\eta(C_8+C_9)\le c\gamma/8$ and let $K\to\infty$.
+We obtain $d_{\theta'}\ge d_\theta+c\gamma/8$.
+This contradicts~\eqref{capdef} by iteration and proves
+Theorem~\ref{main}.
+
+\section{Consequences for intersections}\label{conseq}
+
+Return to the original systems, without the binary reduction.
+Assume the target has bounded clustering and contains no segment,
+that $|X|>1$, and that~\eqref{goal} fails for at least one source
+generator. Put $H_X=\lin(X-X)$ and
+$L(f)=\|L_f|_{H_X}\|$ for affine maps.
+
+\begin{lem}\label{missing}
+There are $\zeta>0$ and $k\ge1$ such that for every affine $f$
+with $L(f)>0$ some length-$k$ source word $u$ satisfies
+\[
+           \dist(f\phi_u X,Y)\ge\zeta L(f).
+\]
+\end{lem}
+\begin{proof}
+First some point of $f(X)$ must have distance at least
+$2\zeta L(f)$ from $Y$ for a uniform $\zeta>0$.
+Otherwise fix $z\in X$, subtract $f(z)$ and divide by $L(f)$
+in a sequence of counterexamples with $\zeta\to0$. On the
+affine span of $X$ the normalized maps subconverge to a map
+with linear norm one. Lemma~\ref{zoom} puts its image of $X$
+in a finite union of points and similarity copies of $Y$.
+By Baire, one piece contains the image of a nonempty relatively
+open part of $X$, hence of an entire cylinder. On every
+cylinder the map is still nonconstant by invariance of $H_X$.
+Undoing the target similarity and precomposing by the cylinder
+map contradicts Theorem~\ref{main}; the affine map on the span
+can be extended to $E$. Finally choose $k$ so that all source
+cylinders at that level have diameter less than $\zeta$.
+\end{proof}
+
+\begin{cor}\label{smallball}
+For every self-similar probability $\mu$ on $X$ with all weights
+positive, there are $C,\sigma>0$ such that for all affine $f$
+with $L(f)>0$ and all $\delta>0$,
+\[
+   \mu\{x:\dist(f(x),Y)\le\delta L(f)\}\le C\delta^\sigma .
+\]
+\end{cor}
+\begin{proof}
+Use the independent coding measure, without any assumption on
+overlaps. Write $a_*$ for the smallest source ratio and $p_*$
+for the smallest weight. At a prefix of length $l$ apply
+Lemma~\ref{missing} to $f$ composed with that prefix.
+Its restricted norm is at least $a_*^l L(f)$. While
+$\delta<\zeta a_*^l$ the next $k$ letters thus exclude conditional
+mass at least $p_*^k$. Iterate at lengths $0,k,2k,\ldots$.
+\end{proof}
+
+\begin{cor}\label{tangent}
+If a map $f$ defined near $x\in X$ is differentiable at $x$
+and sends $X$ locally into $Y$, then $D_x f$ vanishes on $H_X$.
+\end{cor}
+\begin{proof}
+Consider cylinders through $x$ with ratios $a\to0$.
+On each cylinder the affine approximation at $x$ differs from
+$f$ by $o(a)$ uniformly. If $\|D_x f|_{H_X}\|>0$, use
+Lemma~\ref{missing} on that approximation composed with the
+cylinder map, obtaining a contradiction.
+\end{proof}
+
+\begin{cor}\label{intersection}
+Suppose $X$ is Ahlfors regular of dimension $s_X>0$.
+There is a constant $\sigma>0$ depending only on the systems
+such that for every map $f:E\to F$,
+\[
+ \dim_H\{x\in X:f(x)\in Y,\ f\text{ differentiable at }x,\
+                         D_xf|_{H_X}\ne0\}\le s_X-\sigma .
+\]
+In particular this applies to Euclidean weakly separated
+sources by~\cite[Theorem 2.1]{FHOR} on the affine span.
+\end{cor}
+\begin{proof}
+At each such point $x$ and each sufficiently small radius $r$
+take a cylinder through $x$ contained in $B(x,r/2)$ with ratio
+at least $c_0 r$ for a system constant $c_0>0$, by stopping
+at $r/(3\diam X)$. Apply Lemma~\ref{missing} to the affine
+approximation at $x$ composed with the cylinder map.
+Some point $y$ in that cylinder has affine image at distance
+at least $\zeta c_0 r\|D_x f|_{H_X}\|$ from $Y$.
+Consequently for a fixed $\xi\in(0,1/4)$ and all sufficiently
+small $r$, $X\cap B(y,\xi r)$ misses $f^{-1}Y$:
+use the linear bound on $H_X$ and the differentiability error
+$o_x(r)$. This is a uniform relative hole, although its onset
+scale may depend on $x$.
+
+For clarity, split the indicated set into countably many subsets
+$A$ with uniform onset scale. In each, at scale $r$ below that
+threshold take a maximal $2r$-separated collection in $A$.
+Its $3r$-balls cover the $r$-neighborhood of $A$ in $X$.
+The holes of radius $\xi r/2$ at the chosen points' respective
+centers $y$ are disjoint, lie in that neighborhood and miss
+the $(\xi r/2)$-neighborhood. By regularity they remove a fixed
+positive fraction of its measure. Iterating proves a power
+upper bound for the measure of neighborhoods. One further
+packing by disjoint balls centered on $A$ bounds its upper
+box dimension by $s_X-\sigma$ for some uniform $\sigma>0$.
+Use countable stability of Hausdorff dimension.
+\end{proof}
+
+The assumptions here concern a presentation of each attractor,
+not uniqueness of the presentation. Neither bounded clustering
+nor the exclusion of segments is imposed on the source in
+Theorem~\ref{main}, Lemma~\ref{missing} or
+Corollaries~\ref{smallball} and~\ref{tangent}.
+
+
+\appendix
+\section{The finite proof checked in Lean}\label{appendix}
+
+The accompanying proof in
+\href{\base/tree/main/formal/WeakEmbeddings}{\texttt{WeakEmbeddings}}
+proves Theorem~\ref{main} in both directions, including the
+implications from weak separation and the open set condition
+to the clustering hypothesis. There is a
+\href{\base/blob/main/papers/weak-embeddings/Statement.lean}{statement file}
+using only standard definitions. A weak separation test there is
+a finite nonempty set $Z\subset F$ and a constant $\delta>0$ such that
+\[
+ \max_{z\in Z}\|\psi_u z-\psi_v z\|\ge \delta\beta_u
+ \quad\text{whenever }\psi_u\ne\psi_v.
+\]
+Indeed divide by $\beta_u$ to obtain a basic pointwise neighborhood
+of the identity avoiding the nonidentity relative maps. Here
+maps are compared on all of $F$, not just on $Y$; to work on its
+affine span, one must first restrict the target system.
+For clustering, after rescaling about a ball, all evaluations at
+these finitely many probes are bounded and the tuples of evaluations
+of distinct cut maps are uniformly separated. Under the open set
+condition a single probe at the center of an interior ball suffices
+when comparing words at a common cut.
+
+The formal proof avoids probability on infinite paths.
+We outline the changes to Sections~\ref{pool}--\ref{joint} here.
+In particular it does not require the stationary argument
+or the intersection results in Section~\ref{conseq}.
+
+\paragraph{Finite tests in place of limiting closed sets.}
+Change only the last condition of~\eqref{legal}: at test length $P$
+require that $a\phi_u X$ meet $Y$ for every input word $u$ of length
+$P$. Say that rate $r$ is possible at $\theta$ if for arbitrarily
+large $T$ and \emph{every} $P$ there is a collection as in
+Section~\ref{pool} with this modified condition and cardinality
+$B\ge e^{rT}$. The collection may depend on $P$. The anchor bound
+remains uniform, since each map hits $Y$ somewhere on $X$ and has
+norm of its linear part at most $1/b$. We start at rate zero.
+The goal is to increase $r$ by a fixed positive amount at a
+new parameter $\theta'$.
+
+For the input experiment take $P=T$. For each initial map $f$
+and each word $\omega$ of length $T$, pick a point
+$y\in Y\cap f\phi_\omega X$. All $B2^T$ pairs have equal weight.
+At each time $i$ the target cut is at $s_i=\rho\alpha^i/\theta$,
+with initial scalar $\rho$; use the identity at scales at least
+one. Assign to $y$ a map $p_T$ at the last cut with $y\in p_TY$.
+Read backwards: fix for each distinct map at the next cut one
+parent at the current cut from which it factors by a target word.
+Thus equal records $p_i$ have identical past records, including
+when the words are not unique. The relative map $p_i^{-1}p_j$
+for $i\le j$ is a target word map.
+
+\paragraph{Choosing two memory depths.}
+Write $i-H$ for $\max(0,i-H)$ at the beginning of the experiment.
+At a pair $(f,\omega)$ the gap test at $i$ with memory $H$ and
+lag $m\le H$ compares $p_{i-H}$ to $p_{i-m}$. In the ball about
+$f\phi_{\omega_{[0,i)}}z$ of radius $(16D/b^2)\alpha^i$ require
+both:
+\begin{itemize}
+\item every point of $p_{i-H}Y$ belongs to $p_{i-m}Y$;
+\item every assigned point with the same $p_{i-H}$ has the same
+$p_{i-m}$.
+\end{itemize}
+A failed test requires a failure at a consecutive pair of cuts
+$j,j+1$ with $i-H\le j<i-m$, now allowing the larger ball
+$B(y,(16D/b^2+D/b)s_i)$. For each $i$ the number of such
+indices, even allowing \emph{all} $j<i$, is bounded by twice a
+clustering constant: for the first failure type extend each
+witness inside the parent to the cut at $i$. An earlier witness
+is outside its next cylinder and all later witnesses are inside
+it, so the maps obtained are distinct. For the second type use
+the assigned records at $i$, which determine their own histories.
+
+Average the number of these indices with $i-j\le m$ over the
+uniform pairs and $0\le i<T$. This bounded quantity is increasing
+in $m$. Hence for any $\eta>0$ one can choose $m$ arbitrarily
+large and pass to a subsequence along which, for each fixed
+$H\ge m$, the average failure probability is eventually at most
+$\eta$. For example, take simultaneous subsequential limits for
+the countably many depths and approximate their supremum.
+Put $\theta'=\alpha^m\theta$.
+
+Now fix any testing horizon $W$. Call the pair ready at $i$ if,
+given $f$, the first $i$ input letters and $p_{i-H}$, every
+length-$W$ continuation has probability at least $2^{-W-1}$.
+Use the potential
+\[
+   I_H=T^{-1}\sum_{0\le i<T} H(p_{i-H}\mid f,\omega_{[0,i)}).
+\]
+It is bounded uniformly by clustering, since all points at a
+fixed $f$ and input prefix lie in a ball of radius $(D/b)s_i$.
+By the chain rule, $I_H-I_{H+W}$ dominates the average conditional
+relative entropy of the next $W$ letters from the fair law,
+over $0\le i<T-W$ with denominator $T$. A continuation below
+half price has a fixed positive cost depending only on $W$.
+By the same subsequence argument, for any $\eps>0$ choose $H$
+arbitrarily large so that the mean failure of readiness is
+at most $\eps$. Unlike $\eta$, this error may be made small
+\emph{after} choosing all geometric scales.
+
+\paragraph{Finite observations.}
+At a ready start $i\ge m$ passing the gap test, all samples in
+the conditioning class have the same lagged output map $p_{i-m}$.
+A length-$n$ input is qualified when some sample in that class
+uses it and passes the gap test at $i+n$ relative to the ancestor
+at $i-m$. Thus its normalized image hits $Y$ in at least one
+point. The first half of the gap test protects membership for
+other continuations, while the second forces the same output.
+The gap test at the end with memory $H\ge n+m$ suffices for this
+qualification. If fewer than half of the length-$n$ words qualify,
+readiness places at least a quarter of the mass on unqualified
+words, so such starts have small mean frequency.
+
+The finite substitute for recurrence in Lemma~\ref{rarity}
+marks the visits at which the next $n$ letters also equal the
+prescribed $u$. Readiness retains at least a $2^{-n-1}$ fraction
+in expectation. Of the marked visits, at most
+$(T/L+1)(n+1)$ have no later mark at distance in $[n,L]$,
+by splitting time into length-$L$ intervals. Choose $L$ large.
+A pair of marks gives one of finitely many intersections with
+inverse images of the test under an intervening word.
+For exact equality sets these intersections lie in lower
+dimensional flats, by Lemma~\ref{flat}. Apply induction on
+dimension, using compactness of the bounded state region to
+discard any decreasing closed family whose intersection is
+empty. This gives the rare-test bound uniformly in the
+experiment, up to an additive constant in the number of visits.
+
+At resolution $q$ one may minimize the entropy of the label over
+all partitions with the required common ratio, angular tolerance
+and diameter $\alpha^q$. Refining an optimal coarse partition
+by the tuples in Lemma~\ref{guard} gives an admissible fine
+partition. Thus there is no rounding cost per age. For each
+of the $2^d$ test prefixes use a continuation minimizing the
+mesh size among those available. The lower probability bound
+from readiness on the first $n+d$ letters suffices, with no
+assumption at distance equal to the age. The cancellation
+in Lemma~\ref{slide} now gives a total contribution
+$\gg KnT$ summed over all starts and ages and averaged over
+the experiment. Collect terms at their observation times $t$
+and average over the $2n$ residue classes of starts.
+This leaves $\gg KT$ with blocks in any one class disjoint
+and separated by gaps of length at least $n$.
+
+\paragraph{Returning to the same capacity.}
+At a terminal time $t<T-W$ retain all pairs with the observed
+\emph{entire} input word and the same $p_{t-m}$. Call a pair
+clear when $t\ge m$, its gap test passes at $t$ and it is ready
+at every possible start between $t-Z$ and $t$,
+where $Z=n+R+J$. Use the mesh $B_t$ of normalized anchors of
+clear pairs if the observed pair is clear; otherwise use just
+its own anchor. The expected number of non-clear times is at
+most
+\[
+                  m+\eta T+(Z+1)\eps T .
+\]
+There is no factor $Z$ on the gap error.
+
+With $\mathcal H_t=(\omega,p_{t-m})$, the entropy increase from
+$\mathcal H_t$ to $\mathcal H_{t+N}$ is bounded by
+$\E\log|B_t|+O(1)+O(N)\pr\{t\text{ not clear}\}$. Indeed,
+split by the clear flag. On the clear part each mesh ball
+allows a bounded number of next records by clustering; the
+anchors and actual hits differ by $O(\alpha^W)$ in these
+coordinates, with $W\ge N$. On the other part use the word
+length bound. Telescoping for $N=4K$ gives a lower bound
+$N(\log B-O_{m,W,K}(1))$ for the sum of the increases:
+near the end, fixed history confines the original anchors
+to a ball of radius $O_{m,W,K}(\alpha^T)$ by the oscillation
+bound. Hence only boundedly many initial maps are possible.
+
+For any prescribed terminal test length $P$, first increase it
+so that $\alpha^P$ is sufficiently small compared with
+$\alpha^N$, and take $W\ge Z+P+N$, $H\ge Z+m$. At the first
+selected start, readiness in each retained pair supplies a
+continuation with the altered input and any prescribed final
+$P$ letters, keeping the older record. The gap of the observed
+start puts a hit in its lagged cylinder. The membership
+calculation in Lemma~\ref{simul} transports this hit across
+the altered blocks and gaps, using the retained pair's own
+gap at a clear terminal. In the other case stop the membership
+argument at the last altered block as before. The original
+differences of the normalized maps are now constant only up
+to oscillation $O(\alpha^P)$ at time $t$; this additional
+error fits inside the tolerance by the choice of $P$.
+Thus the resulting maps at a clear terminal pass every
+length-$P$ test. It is immaterial if the witnessing point
+depends on the test word.
+
+If the claimed higher rate $r+c_*$ fails at $\theta'$, for
+each large $N=4K$ choose $P$ witnessing failure there.
+The sumset estimate and the same truncation as in
+Section~\ref{joint} then imply
+\[
+ N(\log B-O_{m,W,K}(1))+c'KT
+ \le T((r+c_*)N+O(1))
+      +O(N)\bigl(m+\eta T+(Z+1)\eps T\bigr),
+\]
+where $c'>0$ and the unindexed constants are uniform.
+Take $c_*$ and $\eta$ sufficiently small, fix $m$ as above,
+then take $K$ large. Choose $P$, the geometric tolerances and
+the block parameters, then $W$, $\eps\ll\eta/(Z+1)$, $H$,
+and finally $T$ arbitrarily large. This contradicts
+$\log B\ge rT$. Iteration finishes the finite proof.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{AG} AxelHu, with Dot, One-sided power growth for sumsets,
+\href{\base/tree/main/papers/additive-growth}{preprint and formal proof}.
+\bibitem{DC} AxelHu, with Dot, Delayed choices and affine images of
+self-similar sets,
+\href{\base/tree/main/papers/affine-embeddings}{preprint and formal proof}.
+\bibitem{FHR} D.-J. Feng, W. Huang and H. Rao,
+Affine embeddings and intersections of Cantor sets,
+\arX{1406.5318}.
+\bibitem{FHOR} J. M. Fraser, A. M. Henderson, E. J. Olson and
+J. C. Robinson, On the Assouad dimension of self-similar sets
+with overlaps, \arX{1404.1016}.
+\end{thebibliography}
+\end{document}
