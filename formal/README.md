@@ -83,4 +83,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [75](../papers/fixed-slices/) | [`FixedSlices`](FixedSlices.lean) | [52 modules](FixedSlices/) | [SimilarityDimension](SimilarityDimension.lean), [SimilaritySlices](SimilaritySlices.lean) | — |
 | [76](../papers/similarity-slices/) | [`SimilaritySlices`](SimilaritySlices.lean) | [24 modules](SimilaritySlices/) | [SimilarityDimension](SimilarityDimension.lean) | — |
 | [77](../papers/critical-slices/) | [`CriticalSlices`](CriticalSlices.lean) | [47 modules](CriticalSlices/) | [FixedSlices](FixedSlices.lean) | — |
+| [78](../papers/additive-growth/) | [`AdditiveGrowth`](AdditiveGrowth.lean) | [22 modules](AdditiveGrowth/) | — | — |
 | [79](../papers/tangent-median/) | [`TangentMedian`](TangentMedian.lean) | [8 modules](TangentMedian/) | — | — |

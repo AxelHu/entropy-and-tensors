@@ -1,0 +1,378 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={One-sided power growth for sumsets},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-11mm}One-sided power growth for sumsets}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose that $B$ uniformly avoids approximate arithmetic progressions
+of a fixed length in a finite-dimensional real normed space. Then
+$|B+A|\ge |B|\,|A|^c$ for every nonempty finite $A$, with no
+regularity, diameter or relative size assumption. At positive
+resolution the expansion property characterizes uniform avoidance.
+If $B+A_1+\cdots+A_n$ stays close to an avoiding set, a single power
+and a single multiplicative loss control the entire product
+$\prod_i|A_i|$ at that resolution, independently of $n$.
+The proof tests several integer slopes on the same pair of
+points, then applies the Petridis form of Pl\"unnecke's inequality.
+\end{abstract}
+
+\section{Three growth statements}
+
+Let $E$ be a finite-dimensional normed space over $\R$.
+Write $\dist(x,y)=\|x-y\|$. We use natural logarithms.
+For an integer $m\ge 1$ and $\eps>0$, a set $Y\subset E$ has
+\emph{avoidance} $(m,\eps)$ if
+\begin{equation}\label{avoid}
+ \forall y\in Y,\ v\ne0,\quad \exists\, 0\le j\le m
+ \quad\forall y'\in Y,\qquad \dist(y+jv,y')>\eps\|v\|.
+\end{equation}
+Here and below $j$ is an integer. The starting point belongs to $Y$;
+allowing all the points of the progression to be perturbed, including
+the first one, changes the tolerance by at most a factor of two.
+Avoidance \emph{above $s$} requires \eqref{avoid} only for
+$\|v\|\ge s$. A set is $s$-separated if distinct points are at
+distance at least $s$. For a finite set $S$ write $S\preceq_r Y$
+if for each $x\in S$ there is $y\in Y$ with $\dist(x,y)\le r$.
+In all three statements finite input sets are nonempty.
+
+\begin{thm}[Finite growth]\label{finite}
+There is $c=c(E,m,\eps)>0$ with the following property for every $s\ge0$.
+If $A,B\subset E$ are finite, $A$ is $s$-separated and $B$ has
+avoidance $(m,\eps)$ above $s$, then
+\[
+                        |B+A|\ \ge\ |B|\,|A|^c .
+\]
+In particular, with $s=0$ there is no condition at all on $A$.
+\end{thm}
+
+\begin{thm}[Criterion at positive resolution]\label{criterion}
+For an arbitrary set $Y\subset E$ the following are equivalent.
+\begin{enumerate}
+\item $Y$ has avoidance $(m,\eps)$ for some $m,\eps$.
+\item There exist $c,C>0$ such that for every $s>0$, for finite
+$s$-separated $A,B$ with $B\subset Y$, and any finite $U$ with
+$B+A\preceq_s U$, one has
+\[
+                         |B|\,|A|^c\ \le\ C |U| .
+\]
+\end{enumerate}
+The constants in the forward implication depend only on $E,m,\eps$.
+In the reverse implication one can take $\eps=1/4$.
+\end{thm}
+
+\begin{thm}[Independent perturbations]\label{many}
+There exist $c,C>0$, depending only on $E,m,\eps$, with the following
+property for each $s>0$ and every finite family of finite $s$-separated
+sets $B,A_1,\ldots,A_n$. Suppose $Y$ has avoidance $(m,\eps)$ and
+\[
+ S=B+A_1+\cdots+A_n,\qquad S\preceq_{\eps s/16}Y,\qquad S\preceq_s U
+\]
+for a finite set $U$. Then
+\begin{equation}\label{manybound}
+                    |B|\prod_{i=1}^n |A_i|^c \ \le\ C |U| .
+\end{equation}
+In particular neither the exponent nor the loss depends on $n$.
+\end{thm}
+
+Theorems~\ref{criterion} and~\ref{many} have different hypotheses:
+the former only constrains $B$, the latter constrains the entire
+sum. In \eqref{manybound} the power on $|B|$ is one. This matters
+if an experiment already has many possible outputs and one wants
+to control the number of additional independent changes it permits.
+
+\paragraph{Context.}
+For subsets of the real line uniform avoidance is equivalent to
+Assouad dimension strictly smaller than one, by Fraser and Yu
+\cite[Theorem 2.4]{FY}. Fraser, Howroyd and Yu
+\cite[Theorem 2.1]{FHY} used an entropy inverse theorem to
+prove growth of box dimension on the line.
+In higher dimensions Shmerkin's inverse theorems \cite[Theorems 1.2
+and 1.5]{S} describe structured subsets in the absence of growth
+of discretized sums or flattening in convolution. His
+Proposition 4.3 treats additive energy under porosity and a size
+hypothesis. For a different quantitative problem, Tyrrell
+\cite[Theorem 1.2]{T} gives growth for $A+A$ on the line with
+sharp order of dependence on a regularity constant.
+Here the power is charged to the cardinality of the unrestricted
+summand, even if it has very few points compared with the number
+of available scales. The proof uses no entropy inverse theorem.
+We do not address optimal dependence on the avoidance parameters.
+
+\section{A finite family of tests}\label{tests}
+
+The next observation is independent of the group operation. Let
+$A,B$ be finite nonempty sets and let $g_i:A\times B\to Z_i$,
+$i\in I$, be a finite family of maps. For fixed $x\in A$
+suppose $b\mapsto g_i(x,b)$ is injective. Assume that for every
+$D\subset A$ with $|D|\ge2$ there are subsets $C,F\subset D$ such that
+\begin{equation}\label{test}
+ |C|\ge |D|/N,\qquad |F|\ge |D|/2,\qquad
+ \forall x\in F,\ b\in B,\quad
+ \exists i\in I:\quad g_i(x,b)\notin g_i(C\times B).
+\end{equation}
+In particular $C,F$ are disjoint. The test index may depend on
+\emph{both} inputs.
+
+\begin{lem}\label{detection}
+For $X,W$ independent and uniform on $A,B$, respectively,
+\[
+ \sum_{i\in I}\log|g_i(A\times B)|
+ \ \ge\ \sum_{i\in I} H(g_i(X,W))
+ \ \ge\ |I|\log |B|+\frac{\log |A|}{2N}.
+\]
+\end{lem}
+
+\begin{proof}
+Induct on $|A|$. For a singleton, injectivity gives the claim.
+Otherwise use \eqref{test} with $D=A$. Put $J=1_{\{X\in C\}}$,
+$p=\pr(J=1)$ and $Z_i=g_i(X,W)$. The part of $I(J;Z_i)$
+with $J=1$ is $p$ times the relative entropy of
+$\mathcal L(Z_i\mid J=1)$ with respect to $\mathcal L(Z_i)$.
+If a probability is supported on a set of reference mass $1-q$,
+its relative entropy is at least $-\log(1-q)\ge q$.
+This follows by conditioning the reference on the set and using
+nonnegativity of relative entropy there. Thus
+\[
+ \sum_i I(J;Z_i) \ \ge\
+ p\sum_i\pr(Z_i\notin g_i(C\times B))
+ \ \ge\ p\,|F|/|A| \ \ge\ 1/(2N).
+\]
+Apply the induction hypothesis to the two conditional experiments
+given $J$. Their weighted mean of the logarithms of the first set
+sizes is $\log|A|-H(J)$, and $H(J)\le\log 2<1$.
+Adding back the mutual information proves the claim.
+\end{proof}
+
+\section{The geometric split and the common subset}
+
+For the hypotheses of Theorem~\ref{finite}, use the tests
+\[
+                     g_j(x,b)=b+jx,\qquad j=0,\ldots,m.
+\]
+The extra zero test causes no difficulty.
+We check \eqref{test} with $N$ depending only on $E,m,\eps$.
+Let $D\subset A$, $|D|\ge2$, and take the least $r$ for which
+some closed ball of radius $r$ centered in $D$ contains strictly
+more than half of $D$. It exists since $D$ is finite, and
+$r>0$, $r\ge s$. Every \emph{open} $r$-ball centered in $D$
+contains at most half of $D$.
+
+Put $u=\min(1,\eps/(m+1))$. A closed ball of radius $r$
+is covered by $N/2$ open balls of radius $ur/2$, for a fixed even
+integer $N$, by compactness of the closed unit ball.
+One of them contains a subset $C$ of $D$ of size at least $|D|/N$,
+with $\diam C<ur$. Fix $z\in C$ and use
+\[
+                      F=\{x\in D:\dist(x,z)\ge r\}.
+\]
+For $x\in F$ and $b\in B$,
+use avoidance with $v=x-z$. If the resulting $j$ allowed
+$b+jx=b'+jc$ for some $b'\in B$, $c\in C$, then
+\[
+                 \dist(b+jv,b')=j\|c-z\|<\eps\|v\|,
+\]
+a contradiction. This proves \eqref{test}.
+
+To pass from the family of tests to one sumset, put
+$K=|B+A|/|B|$ and choose a nonempty $B_0\subset B$ minimizing
+$|B_0+A|/|B_0|$. The Petridis inequality
+\cite[Proposition 2.1 and Theorem 3.1]{P} gives
+\begin{equation}\label{petridis}
+   |B_0+\underbrace{A+\cdots+A}_{j}|
+               \le K^j |B_0| \qquad(j\ge0).
+\end{equation}
+In detail, if the minimum is $\kappa$, adding $A$ to $B_0+U$
+for finite $U$ increases its size by a factor of at most $\kappa$.
+Order the translates $B_0+u$. If $D_u\subset B_0$ is the part
+already covered after translation by $u$, the new contribution
+of $(B_0+A)+u$ is at most
+$|B_0+A|-|D_u+A|\le\kappa(|B_0|-|D_u|)$.
+Summing and iterating proves \eqref{petridis} with the same $B_0$
+at every $j$.
+
+The set $B_0$ inherits avoidance, and $g_j(A\times B_0)$
+is contained in the set on the left of \eqref{petridis}.
+Lemma~\ref{detection} therefore gives
+\[
+ (m+1)\log |B_0|+\frac{\log |A|}{2N}
+ \ \le\ (m+1)\log |B_0|+(m+1)^2\log K .
+\]
+This proves Theorem~\ref{finite} with $c=1/(2N(m+1)^2)$.
+
+\paragraph{Several exact summands.}
+If $A_i$ are $s$-separated and $B+\sum_i A_i$ has avoidance above
+$s$, each partial sum has the same property: a translate of it
+lies in the full sum. Iterating gives
+\begin{equation}\label{iteration}
+               |B|\prod_i |A_i|^c\le |B+\textstyle\sum_i A_i|.
+\end{equation}
+No separation of $B$ or of any partial sum is needed here.
+
+\section{Resolution and arbitrarily many summands}
+
+Here is the stability observation used in both metric statements.
+If $P\preceq_\delta Y$, $Y$ has avoidance $(m,\eps)$, and
+$4\delta\le\eps\rho$, then $P$ has avoidance $(m,\eps/2)$ above
+$\rho$. Indeed, replace the starting point by a point of $Y$
+within $\delta$, apply \eqref{avoid} with the same step, and pay
+at most $2\delta$ for the two endpoint changes. The cost does
+not grow with the length of the progression.
+
+\begin{proof}[Proof of Theorem~\ref{criterion}]
+Write $d=\dim E$. Choose a fixed linear coordinate system and,
+for $s>0$, round all points to the lattice of mesh $s/H$
+in those coordinates. Choose $H$ large enough that the displacement
+is at most $\min(s/4,\eps s/16)$. The two rounded sets
+$A',B'$ are $s/2$-separated and have the original cardinalities.
+The stability observation applies to $B'$ with $\rho=s/2$.
+Theorem~\ref{finite} gives $|B|\,|A|^c\le |B'+A'|$.
+Every rounded sum belongs to the lattice and lies within $2s$
+of some point of $U$. Each such ball contains at most $C$ lattice
+points, by bounding the ranges of the $d$ integer coordinates.
+This proves the forward implication.
+
+For the converse take $m$ with $(m+1)^c>2C$. If avoidance
+fails for $(m,1/4)$, there are points $b_i\in Y$ within
+$\|v\|/4$ of $b+iv$, $0\le i\le m$, with $v\ne0$.
+Set $s=\|v\|/2$,
+\[
+  A=\{iv:0\le i\le m\},\qquad B=\{b_i:0\le i\le m\},\qquad
+  U=\{b+iv:0\le i\le 2m\}.
+\]
+The first two sets are $s$-separated, each of size $m+1$,
+and $B+A\preceq_s U$. This contradicts the expansion inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{many}]
+First translate $B$ to absorb singleton summands; write $n$
+for the remaining number. Round all inputs to the same lattice
+as before, now with mesh $s/(H(n+1))$. Each displacement is at
+most $\min(s/4,\eps s/16)/(n+1)$. Thus all input cardinalities
+are preserved and the rounded sets are $s/2$-separated. Write $S'$
+for the sum of the rounded sets. Then
+\[
+                        S'\preceq_{\eps s/8}Y,\qquad S'\preceq_{2s}U .
+\]
+The first relation gives avoidance $(m,\eps/2)$ above $s/2$.
+Apply \eqref{iteration} to the rounded sets. Each $2s$-ball
+now contains at most $(C_0(n+1))^d$ lattice points. We obtain
+\begin{equation}\label{polynomial}
+ \log |B|+ c_0\sum_i\log |A_i|
+        \le \log |U|+ d\log (C_0(n+1)).
+\end{equation}
+The exponent $c_0>0$ is independent of $n$. Since
+$\sum_i\log |A_i|\ge n\log 2$, the last term is at most
+$\tfrac12 c_0\sum_i\log |A_i|+O_{E,m,\eps}(1)$.
+This proves \eqref{manybound} with $c=c_0/2$.
+\end{proof}
+
+\section{Geometric consequences and limitations}
+
+\paragraph{Chains.}
+A convenient sufficient condition on $Y$ is that for every
+$r>0$ and every finite sequence in $Y$ with successive distances
+at most $r$, the endpoints are at distance at most $Lr$.
+In that case one can take $\eps=1/4$ and any integer
+$m\ge2L+1$: an almost progression of that length gives a chain
+with $r=2\|v\|$ and endpoints at distance at least
+$(m-1/2)\|v\|$. This applies to strongly separated self-similar
+sets. Indeed a first-level gap $g$ separates different children
+of any cylinder of ratio $\beta$ by at least $g\beta$.
+Take the longest common prefix of the endpoints when they are distinct. Exiting the corresponding child in the chain
+requires a step of length at least $g\beta$, and the endpoints
+are at distance at most $\beta\,\diam Y$.
+
+\paragraph{Covering numbers.}
+Write $N_s$ for the least number of closed balls of radius $s$
+covering a bounded set. By taking maximal separated subsets in
+Theorem~\ref{criterion}, for bounded $A,B$, $B\subset Y$, one gets
+\[
+                 N_s(B+A)\ge C^{-1}N_s(B)N_s(A)^c .
+\]
+Conversely, on $s$-separated sets cardinality is at most a constant
+times $N_s$ by finite-dimensional packing, so this formulation
+also characterizes avoidance. In particular, for nonempty bounded
+sets one has
+\[
+ \underline{\dim}_{\rm B}(B+A)\ge
+ \underline{\dim}_{\rm B} B+c\,\underline{\dim}_{\rm B} A,
+ \qquad
+ \overline{\dim}_{\rm B}(B+A)\ge
+ \overline{\dim}_{\rm B} B+c\,\underline{\dim}_{\rm B} A .
+\]
+If $A=B$, both occurrences of lower box dimension on the right
+of the first inequality can instead be replaced by upper box
+dimension when bounding the upper box dimension of $B+B$.
+
+\paragraph{Why approximation matters.}
+Avoiding \emph{exact} progressions alone does not give the metric
+statement. Choose $y_n\in(n,n+1/10)$ successively so as to avoid
+all new three-term exact progressions, a finite list of exclusions
+at each step. The resulting set has progressions of every length
+with arbitrarily small relative error, using index steps tending
+to infinity. Thus it cannot satisfy Theorem~\ref{criterion}(2).
+
+\paragraph{Several tests versus a single entropy gain.}
+The passage from \eqref{test} to one sumset used cardinality.
+It does not give $H(W+X)-H(W)\ge cH(X)$ for independent arbitrary
+laws. Let $X,W$ be Bernoulli with respective parameters
+$p=e^{-k^2}$ and $q=1/k$, $k\to\infty$. Then $W$ has support
+$\{0,1\}$ with avoidance $(2,1/4)$. The output equals $2$ with
+probability $pq$, and given that it is not $2$, the chance of
+$1$ differs from $q$ by $O(p)$. With $h$ the binary entropy
+in nats,
+\[
+  H(W+X)-H(W)\le h(pq)+O(p\log k)=o(h(p)).
+\]
+In contrast, $W+2X$ reveals both inputs. A power bound obtained
+from a single cardinality ratio need not persist with that ratio
+replaced by the entropy increase of the original laws.
+
+\paragraph{Formal scope.}
+The \href{\base/tree/main/papers/additive-growth}{Lean files}
+give end-to-end proofs of Theorems~\ref{finite}, \ref{criterion}
+and~\ref{many}. They include the finite test argument with
+unnormalized Shannon sums, the geometric split, the common-subset
+argument using the mathlib Petridis inequality, the rounding
+and absorption arguments and the implication from the chain
+condition. The further interpretations and examples in this
+section are included for context, not as formalized claims.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{FHY} J. M. Fraser, D. C. Howroyd and H. Yu,
+Dimension growth for iterated sumsets, \arX{1802.03324}.
+\bibitem{FY} J. M. Fraser and H. Yu,
+Arithmetic patches, weak tangents, and dimension, \arX{1611.06960}.
+\bibitem{P} G. Petridis,
+New proofs of Pl\"unnecke-type estimates for product sets in groups,
+\arX{1101.3507}.
+\bibitem{S} P. Shmerkin,
+Inverse theorems for discretized sums and $L^q$ norms of convolutions
+in $\R^d$, \arX{2308.09846}.
+\bibitem{T} F. Tyrrell,
+Sumsets of Ahlfors--David regular sets, \arX{2609.19299}.
+\end{thebibliography}
+\end{document}

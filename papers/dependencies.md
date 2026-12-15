@@ -159,6 +159,12 @@ formalization.
   Its [audit](critical-slices/Audit.lean) adds 48 modules to the 537
   from 75. The nonlinear consequence and planar sharpness example
   are manuscript arguments.
+- [78](additive-growth/) proves one-sided finite power growth, the
+  metric criterion for avoiding approximate arithmetic progressions
+  and the uniform many-summand estimate in Lean, using mathlib's
+  Petridis inequality. Its [audit](additive-growth/Audit.lean)
+  checks all 23 modules. The box-dimension consequences and entropy
+  counterexample are manuscript arguments.
 
 ## Tensor and code arguments
 
