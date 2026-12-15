@@ -61,6 +61,13 @@ formalization.
   optimization, strict margin, quantitative stability, and an
   exterior counting step with coordinate data; the full rates
   and common-core theorem are manuscript arguments.
+- [57](bilinear-moments/) uses the stopping principle of
+  [47](exterior-sieve/) for the whole-set comparison. The
+  separate moment proof uses a filtration of linear relations.
+  Lean proves the explicit finite tableau bound, the profile
+  debit and the row and off-diagonal dimension losses. The
+  cubic refinement, probability estimates and asymptotic
+  formulas are manuscript arguments.
 - [62](padic-overlap/) uses a finite prediction-error estimate for
   p-adic digits. Its proof does not assume a real exact-overlap theorem.
   For general stationary ergodic sources the manuscript requires a

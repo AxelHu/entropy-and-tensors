@@ -1,0 +1,648 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Bilinear null planes: the last bounded moment},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\p}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\R}{\mathrm{reg}}
+\newcommand{\non}{\mathrm{other}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\vbar}{\,\big|\,}
+\renewcommand{\emptyset}{\varnothing}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rel}{\operatorname{Rel}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\im}{\operatorname{im}}
+\title{\vspace{-10mm}Bilinear null planes: the last bounded moment}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026\qquad Preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine all bounded falling factorial moments of the
+number of common totally isotropic $r$-spaces for $m\ge3$
+random alternating bilinear forms over a finite field, at the
+first-moment resonance. At the integer endpoint $t=1+m/2$
+there is a strictly positive, finite correction to the
+Poisson moment. It sums the contributions of small null ambient
+spaces of every fixed excess dimension. A slope filtration of
+linear relations controls bivector relations; a second, off-diagonal
+obstruction eliminates equality in the intermediate range.
+We also show that the entire random set admits an independent
+Bernoulli approximation exactly when $m$ tends to infinity.
+The fixed-$m$ scalar Poisson question is left open.
+\end{abstract}
+
+\section{Statements}
+
+Let $r\to\infty$, $m\ge3$, $q$ a prime power, and put
+\[
+ a=m/2,\qquad \alpha=a+1,\qquad
+ c=a(r-1)\in\mathbb Z,\qquad n=r+c,\qquad C=\binom r2.
+\]
+For uniform $\Theta:\Lambda^2V\to\F_q^m$, $V=\F_q^n$, let
+$\mathcal X$ be the set of $r$-planes $U$ (sites) for which
+$\Theta(\Lambda^2U)=0$. Write $X=|\mathcal X|$ and
+$\mu=\E X=\gauss nr q^{-mC}$ with Gaussian coefficients.
+The moment $(X)_t$ counts ordered tuples of $t$ distinct sites
+in $\mathcal X$. The elementary bounds
+\[
+ q^{j(N-j)}\le \gauss Nj\le 4q^{j(N-j)}
+\]
+hold uniformly, and $1\le\mu\le4$.
+For fixed $q$, $\mu\to C_q=\prod_{i=1}^\infty(1-q^{-i})^{-1}$.
+
+\begin{thm}\label{moment}
+Fix $m\ge3$ and $3\le t\le\alpha$. Write $\delta=\alpha-t$ and
+\[
+ L_d=\gauss n{r+d}\gauss{r+d}d^{\,t}q^{-m\binom{r+d}2}.
+\]
+There is $\eps=\eps(m,t)>0$ such that, uniformly in $q$,
+\[
+ \E(X)_t=\mu^t+\sum_{d=1}^{c}L_d
+                 +O\!\left(q^{-(\delta+\eps)r}\right).
+\]
+For $t=2$ the same statement holds with the sum replaced by
+$q^m L_1$.
+\end{thm}
+
+Indeed $L_d\asymp_t q^{-\delta rd-\alpha d^2}$. For
+$t<\alpha$ the term $d=1$ gives the first correction. For
+$t=\alpha$ and $q$ fixed we obtain
+\[
+ \lim\E(X)_t
+ =C_q^t+C_q\sum_{d=1}^\infty q^{-td^2}
+                  \prod_{j=1}^d(1-q^{-j})^{-t} .
+\]
+So the last bounded moment for even $m$ already differs from
+the Poisson one. This correction has an elementary interpretation:
+choose a single null $(r+d)$-space, then take $t$ sites in it.
+Such spaces occur with probability tending to zero. For $t>\alpha$
+the moment diverges by the $(r+1)$-space obstruction of
+Methawisal \cite[Corollary 7.3]{M}. His Conjecture 8.1 asks
+whether $X$ nevertheless tends in distribution to
+$\operatorname{Poisson}(C_q)$ for fixed $m\ge3$ and $q$.
+Our moment results do not decide this.
+
+\begin{thm}\label{growing}
+Let $\mathcal Y$ contain each site independently with probability
+$q^{-mC}$. Along any sequence as above, with $m,q$ allowed to vary,
+$\tv(\mathcal X,\mathcal Y)\to0$ if and only if $m\to\infty$.
+In the latter case, with logarithms to base $q$,
+\[
+ (1-o(1))\tfrac m2\min(r,\log_q m)
+ \ \le\ -\log_q\tv(\mathcal X,\mathcal Y)
+ \ \le\ (1+o(1))\tfrac m2 r .
+\]
+In particular the exponent is sharp if $\log_q m\ge(1-o(1))r$.
+\end{thm}
+For $m\to\infty$ this implies Poisson approximation for the count
+with mean $\mu$, since the independent count has binomial error
+$O(\mu q^{-mC})$. For fixed $m$ the obstruction to independent
+sites is an entropy deficit, not an obstruction to that scalar law.
+
+\section{A filtration of relations}\label{slopes}
+
+Fix $t\ge3$ and $m$. For a tuple $U_1,\ldots,U_t$ write
+\[
+ W=\sum U_i,\quad w=\dim W,\quad
+ s=tr-w,\quad D=\dim\sum\Lambda^2 U_i,\quad b=tC-D .
+\]
+A tuple of distinct sites is null with probability $q^{-mD}$.
+Thus its contribution relative to the independent weight
+$q^{-mtC}$ is $q^{mb}$. In the proof all costs are in base $q$,
+with constants uniform in $q$. Equivalently, take the $U_i$
+independently uniform among all sites, and estimate
+\[
+ \frac{\E(X)_t}{\mu^t}-1
+ =\E_{\mathbf U}\big[{\bf1}_{\rm distinct}(q^{mb}-1)\big]
+       -\p_{\mathbf U}(\text{repeat}).
+\]
+Repeats have probability $O_t(q^{-rc})$.
+
+Let $E=\{x\in\F_q^t:\sum_i x_i=0\}$, $l=t-1$.
+For $P\le E$ put
+\[
+ \Lx(P)=\left(\bigoplus_{i=1}^t U_i\right)\cap(P\otimes W)
+               \subseteq W^t,\qquad s_P=\dim\Lx(P).
+\]
+This is a functor on the subspace lattice. It preserves intersections
+and is superadditive on sums in the sense
+$\Lx(P)+\Lx(Q)\le\Lx(P+Q)$. Thus
+$s_{P+Q}+s_{P\cap Q}\ge s_P+s_Q$.
+We have $s_E=s$ and $s_P\le r\dim P$ by using pivot
+coordinates of $P$. Define the polygon by
+\[
+ H(x)=\max_{P\le E}(s_P-x\dim P).
+\]
+Off its breakpoints each maximizing space is unique:
+all maximizers form a sublattice and have the same dimension.
+As $x$ decreases the maximizers grow by inclusion, since if
+$P,Q$ maximize at $x>y$, comparison with $P\cap Q,P+Q$
+gives $(x-y)(\dim P-\dim(P\cap Q))\le0$.
+Consequently we have a flag
+\[
+ 0=P_0<P_1<\cdots<P_j=E,\quad
+ d_i=\dim(P_i/P_{i-1}),\quad
+ \lambda_i=(s_{P_i}-s_{P_{i-1}})/d_i ,
+\]
+with $r\ge\lambda_1>\cdots>\lambda_j\ge0$,
+$\sum d_i=l$, $\sum d_i\lambda_i=s$ and
+$H(x)=\sum_i d_i(\lambda_i-x)_+$.
+Call a tuple \emph{balanced} if there is only one slope.
+
+\paragraph{A general alternating prolongation bound.}
+Here is the dimension estimate behind the argument. Let $Y,X$ be
+finite dimensional over $\F_q$, $l=\dim X$, and
+$\A\le\operatorname{Hom}(Y,X)$. Let $\B$ be a space of
+$X$-valued alternating bilinear forms on $Y$ such that
+$B(y,\cdot)\in\A$ for all $B\in\B$ and $y\in Y$. For
+$P\le X$ put $\A_P=\A\cap\operatorname{Hom}(Y,P)$ and
+$s_P=\dim\A_P$. Use the same polygon and flag as above; the
+construction only used supermodularity and $s_0=0$.
+
+\begin{thm}\label{tableau}
+With $b=\dim\B$ and $M=l^2$ we have
+\[
+ b\le \sum_{v=1}^{\dim\A} H(v)+(l+1)^2(M^2+2)+1 .
+\]
+In fact the additive error can be taken $O(l^3)$, of optimal
+order uniformly over all tableaux.
+\end{thm}
+\begin{proof}
+Suppose $l>0$, and take independent uniform $y_1,\ldots,y_N$ in
+$Y$, $N=\dim\A+M+b+1$. Let $L_v$ consist of maps in $\A$
+killing the first $v$ points. Contract the remaining forms successively:
+if $B$ kills $y_1,\ldots,y_{v-1}$, then $B(y_v,\cdot)\in L_v$.
+The final kernel is zero when $L_N=0$, since every row of a
+surviving form is then zero. Thus
+\begin{equation}\label{contract}
+ b\le\sum_{v=1}^N\dim L_v+b\dim L_N.
+\end{equation}
+We have $\dim L_v\ge H(v)$ by restricting to each $\A_P$.
+A map $u\in\A$ survives with probability $q^{-v\dim\im u}$.
+Group by its image, giving
+\[
+ \E q^{\dim L_v}\le\sum_{P\le X}q^{s_P-v\dim P}.
+\]
+Choose one maximizing space at $v$, and let $g_v$ be the gap
+from its score to the best score at any \emph{other dimension}.
+This nonnegative integer occurs at most $(l+1)^2$ times:
+the two dimensions determine the two top intercepts and the
+prescribed difference then determines $v$. All other spaces
+lose at least $g_v$, including those of the same dimension
+as the chosen winner, by taking intersection and sum with it
+and using supermodularity. Since at most $q^M$ spaces occur
+(use $l$ generators),
+\[
+ \E\dim L_v-H(v)
+ \le\min\{M,q^{M-g_v}\}
+\]
+by Jensen for the first bound, and $1+e\le q^e$ for nonnegative
+integral $e$ for the second. The sum of these errors is at most
+$(l+1)^2(M^2+2)$, splitting at $g_v=M$. For $v>\dim\A$ the
+winner is zero, so $H(v)=0$ and $g_v\ge v-\dim\A$.
+In particular $b\E\dim L_N\le1$. This proves the explicit bound.
+
+For the improvement, filter $\A$ by $\A_{P_i}$ and $\B$ by forms
+taking values in $P_i$. On passing to $P_i/P_{i-1}$, the successive
+images still satisfy the row condition. The resulting space of maps
+has dimension $d_i\lambda_i$, with at most $h\lambda_i$ dimensions
+taking values in any $h$-space: lift it to $P_i$ and use the
+maximizer at $x=\lambda_i$. Thus it suffices to treat one slope
+$\lambda$ in dimension $l$ and sum the errors, since
+$\sum_i d_i^3\le l^3$ and the polygons add.
+
+In the one-slope case, put $\rho=|v-\lambda|$. For $\rho\le l+1$
+the previous bound $M$ costs $O(l^3)$ in total. Otherwise group
+the nonleading terms by dimension $h$ if $v>\lambda$, and by
+codimension $h$ if $v<\lambda$. There are at most
+$4q^{h(l-h)}$ in each group, all losing at least $h\rho$.
+The error at $v$ is therefore at most
+$4\sum_{h\ge1}q^{-h(\rho-l)}$, summable with total $O(1)$.
+
+Finally take $Y=X^*$, $\A=\Lambda^2 X$ and $\B=\Lambda^3 X$,
+viewed by contraction as maps and forms, respectively.
+Here $s_P=\binom{\dim P}2$, by expanding in an adapted basis,
+so there is one slope $\lambda=(l-1)/2$. We have
+$\binom l3-l\lambda(\lambda-1)/2=l(l^2-1)/24$, whereas
+\[
+ \sum_{v\ge1}(\lambda-v)_+
+ =\lambda(\lambda-1)/2+\{\lambda\}(1-\{\lambda\})/2
+\]
+with $\{\lambda\}$ the fractional part. This proves optimality
+of the cubic order.
+\end{proof}
+
+\begin{lem}\label{relation}
+Uniformly in the tuple,
+\[
+ b\le\tfrac12\sum_i d_i\lambda_i(\lambda_i-1)+O_t(1).
+\]
+\end{lem}
+\begin{proof}
+Use $Y=W^*$, $X=E$, $\A=\Lx(E)\le\operatorname{Hom}(Y,X)$.
+The space $\B$ consists of tuples $B_i\in\Lambda^2 U_i$
+with $\sum B_i=0$, viewed as $E$-valued alternating forms.
+Contraction gives the row condition also in characteristic two.
+Apply Theorem~\ref{tableau} and sum the polygon.
+\end{proof}
+
+\begin{lem}\label{count}
+For prescribed slopes and multiplicities, the probability of
+the profile times the maximum $q^{mb}$ within it is at most
+$q^{-\mathcal D+O_t(1+s)}$ (the constant may also depend on $m$),
+where
+\begin{equation}\label{debit}
+\mathcal D=
+ \delta\sum_i d_i\lambda_i(r-\lambda_i)
+ +\sum_{i<j}d_i d_j\big[\lambda_i(r-\lambda_i)
+                           +\lambda_j(\lambda_i-\lambda_j)\big].
+\end{equation}
+If the profile is balanced the bound improves to
+$q^{-\delta s(r-s/l)+O_{m,t}(1)}$.
+\end{lem}
+\begin{proof}
+Choose a fixed $B=B(t)$ with $t2^{-B}<1/2$. A uniform
+surjection $V\to X_0$ with $\dim X_0=r+B$ is injective
+on each site simultaneously with probability at least $1/2$:
+use a union bound over their nonzero vectors.
+By symmetry it is enough, up to a factor two, to count tuples
+in this chart for one fixed projection.
+Conditional on injectivity and on the projected sites $X_i$,
+the lifts are independent uniform graphs
+$X_i\to\F_q^{c-B}$. Together they define a uniform map from
+$\bigoplus X_i$. Its kernel contains a flag of dimensions
+$s_{P_i}$, obtained by projecting the $\Lx(P_i)$ componentwise.
+The $i$-th space of this flag lies in
+$(\bigoplus X_h)\cap(P_i\otimes X_0)$ of dimension
+$\le r\dim P_i$. This upper bound uses the ranks $r$, not
+$r+B$, of the $X_h$.
+
+The coefficient flag costs $O_t(1)$; for its projected relation
+flag choose each space over the preceding one by Gaussian counting.
+The probability that a fixed final space is killed is
+$q^{-(c-B)s}$. Thus the log probability is at most
+\[
+ \sum_i d_i\lambda_i\sum_{h\le i}d_h(r-\lambda_h)
+      -(c-B)s+O_t(1).
+\]
+Adding $mb$ via Lemma~\ref{relation} gives \eqref{debit} with
+the stated error. In the balanced case just choose $W$ and the
+sites in it. The log probability is at most
+\[
+ w(n-w)+tr(w-r)-tr(n-r)+O_t(1)
+       =-s(n-tr+s)+O_t(1).
+\]
+Now $mb\le a s(s/l-1)+O_{m,t}(1)$ gives the improvement.
+\end{proof}
+
+\section{Clusters and the two ends}\label{ends}
+
+Suppose $\delta\ge0$. For any fixed large $A$, profiles with
+$\mathcal D>Ar$ cost exponentially little, that is, contribute
+$O(q^{-(\delta+\eps)r})$ to the normalized correction.
+Indeed the error in Lemma~\ref{count} is $O_{m,t}(r)$
+and there are only polynomially many profiles. Choose $A$ large
+enough for this and fix it. For profiles with at least two
+slopes and $\mathcal D\le Ar$, \eqref{debit} gives
+$\lambda_1(r-\lambda_1)\le Ar$; either all slopes are $O(1)$,
+or $\lambda_1=r-O(1)$ and
+$\lambda_j(\lambda_1-\lambda_j)\le Ar$ forces each other
+slope to be $O(1)$ or $r-O(1)$. For a balanced profile and
+$\delta>0$, the same dichotomy follows from the first sum in
+\eqref{debit}.
+
+\paragraph{Near the free end.}
+If $s=O(1)$ then $b=O(1)$ by Lemma~\ref{relation}.
+A positive $b$ requires $s\ge2$ since contracting one nonzero
+bivector relation into $\Lx(E)$ has rank at least two:
+if contraction at $x$ is nonzero at $y$, the row at $y$ is
+nonzero but vanishes at $y$ itself.
+Consequently the ordinary span count in Lemma~\ref{count}
+suffices for $\delta>0$; we give a stronger observation to
+include $\delta=0$.
+
+Realize the sites by independent injections of $\F_q^r$ into
+$V$. Given $w$, the kernel of the concatenated map is a uniform
+$s$-space in $(\F_q^r)^t$ conditioned on meeting each summand
+trivially (by first allowing arbitrary maps). Except for a
+fraction $O_t(q^{s-r})$ this kernel projects \emph{injectively}
+to each coordinate, by a union bound over nonzero vectors.
+This condition implies the one on the summands.
+In that case $b=0$. Indeed let $Z_i\le U_i$ be the images
+of these coordinate projections. By contraction every bivector
+in a relation is supported on the corresponding $Z_i$.
+The first $t-1$ spaces $Z_i$ are in direct sum, and $Z_t$
+is a diagonal copy with invertible projections, by the kernel
+description. The exterior square of such a diagonal has zero
+intersection with the sum of the first $t-1$ exterior squares:
+project to the cross term of the first two coordinates.
+This argument works also for growing $s$ as long as
+$tq^{s-r}$ is small.
+
+\paragraph{Several clusters.}
+Suppose now the total multiplicity of slopes $r-O(1)$ is
+$D_0\ge1$, and all other slopes are bounded.
+Take the flag member $P$ of dimension $D_0$. Then
+$s_P=D_0 r-O(1)$. In pivot coordinates of $P$, $\Lx(P)$
+has bounded codimension in the direct sum of the pivot sites.
+Join a pivot to each nonpivot in whose coordinate expansion
+it has nonzero coefficient. Adjacent sites meet in dimension
+$r-O(1)$: take the relations supported on that pivot among
+the pivot coordinates. Each component contains a nonpivot,
+since $P\le E$. Sites in one component therefore span a space
+of dimension $r+O(1)$, and there are at most $t-D_0$
+components. As $w=(t-D_0)r+O(1)$, equality holds and each
+component contains one nonpivot. Hence $P$ is precisely the
+space of vectors summing to zero on each component.
+
+Write $t_i$ for the component sizes and $r+u_i$ for their
+span dimensions. Thus $s_P=D_0r-\sum_i u_i$.
+Expanding Lemma~\ref{relation} around the two ends gives
+\[
+ b\le D_0 C-r\sum_i u_i+O_{m,t}(1).
+\]
+Choose each component span and its sites independently for an
+upper bound. Its log count is at most
+$(r+u_i)(n-r-u_i)+t_i r u_i+O_t(1)$.
+Subtracting $mD=m(tC-b)$, the resulting total log weight is
+at most
+\[
+ -r\sum_i(\alpha-t_i)u_i+O_{m,t}(1).
+\]
+There is a nonsingleton component, and any such component
+has $u_i\ge1$ by distinctness. If there is more than one
+component this is exponentially negligible as required.
+The single-component case has $w=r+O(1)$.
+
+\paragraph{Near the packed end.}
+First consider $1\le d=w-r\le\sqrt r$ without imposing
+any slope conditions. The $U_i$ have annihilators of
+dimension $d$ in $W^*$. For independent uniform sites in $W$
+these annihilators are in direct sum except with probability
+$O_t(q^{td-w})$. In direct sum the sites are distinct and span $W$,
+and $D=\binom w2$: an alternating form vanishing on all sites
+would have to belong to $U_i^\perp\wedge W^*$ for every $i$.
+In a basis adapted to this direct sum no degree-two monomial
+meets all $t\ge3$ blocks. The contribution of these tuples is
+therefore $(1-O_t(q^{td-w}))L_d$.
+The independent weight on this whole range is
+$q^{-\Omega_{m,t}(r^2)}$ by the span count, since
+$s=lr-d$ and $n-tr+s=c-d$.
+
+It remains to bound tuples with exceptional annihilators.
+For bounded $d$ and every tuple spanning this $W$,
+Lemma~\ref{relation}
+gives $D\ge\binom w2-O_{t,d}(1)$, since all slopes are
+$r-O_{t,d}(1)$: indeed $\sum d_i(r-\lambda_i)=d$.
+Thus for bounded $d$ the exceptional contribution is at most
+$L_d q^{-r+O_{m,t,d}(1)}$.
+
+These estimates finish the proof for $\delta>0$:
+the earlier dichotomy and cluster argument already bound all
+other tuples, and the tail $d>\sqrt r$ of $\sum L_d$ is
+smaller than the error. The surviving contributions have been
+counted by their unique spans. For $\delta=0$ they leave the
+balanced middle range. The near-free and near-packed arguments
+still work up to $s\le\sqrt r$ and $d\le\sqrt r$ respectively
+for balanced profiles, since in this case Lemma~\ref{count}
+gives a uniform $O_{m,t}(1)$ in the exponent. More explicitly,
+for $s\le\sqrt r$ use the exceptional fraction above at fixed
+kernel dimension and the uniform bound on $q^{mb}$ times the
+span probability. For $d\le\sqrt r$ use the exceptional
+fraction inside a given $W$ and multiply by the maximum
+balanced weight times the entire span count, again bounded by
+the same estimate. For clarity, the direct-sum annihilator
+contribution itself is counted without any balance restriction.
+The tail $d>\sqrt r$ of $\sum L_d$ is $q^{-\Omega(r)}$.
+
+\section{A second obstruction for a balanced tuple}
+
+Take $\delta=0$, $s>\sqrt r$ and $w-r>\sqrt r$.
+Fix $W$ and take independent uniform sites in it. We treat
+balanced tuples spanning $W$. Choose
+\[
+ u=\lceil s/l\rceil+B,\qquad v=r-u,\qquad
+ N=lu-s,
+\]
+where $B>l^2+3$ is fixed. Thus $N=O_t(1)$ and both $u,v$
+are $\Omega_t(\sqrt r)$. For each such tuple choose a random
+linear projection $W\to X_0$ with $\dim X_0=u$.
+With probability at least $1/2$ it is onto on every $U_i$
+and the kernels $Z_i$ there are in direct sum. Indeed failure
+of surjectivity costs $O_t(q^{-v})$, and the expected number
+of nonzero ordinary relations killed by the projection is at most
+\[
+ \sum_{0\ne P\le E} q^{s_P-u\dim P}\le q^{l^2-B}
+\]
+by balance ($s_P\le(s/l)\dim P$).
+Thus up to a constant in counting we can work with one fixed
+surjective projection. Split
+\[
+ W=X_0\oplus\bigoplus_{j=1}^t Z_j\oplus Z,\qquad \dim Z=N,
+\]
+choosing the complement from the kernels only. With the kernels
+fixed, each $U_i$ is $Z_i$ plus the graph over $X_0$ of maps
+$G_{ij}:X_0\to Z_j$ ($j\ne i$) and $G_{i0}:X_0\to Z$.
+Set $G_{ii}=0$. Before imposing the span and balance conditions,
+all these graph entries are independent uniform.
+
+Write $B_i\in\Lambda^2 X_0$ for the top blocks of a bivector
+relation. Then
+\[
+ \sum_i B_i=0,\qquad \sum_i G_{i0}B_i=0 .
+\]
+They determine the entire relation: in the $X_0,Z_j$ block
+there is just one unknown mixed term, coming from $U_j$,
+and in the $Z_j,Z_j$ block only the internal bivector of
+$Z_j$ remains afterwards.
+There is also, for $j\ne k$, the constraint
+\begin{equation}\label{cross}
+ \sum_{i\ne j,k}(G_{ij}-G_{kj}) B_i (G_{ik}-G_{jk})^{\mathsf T}=0 .
+\end{equation}
+For example subtract the $X_0$-graphs $G_{kj},G_{jk}$ in
+the $Z_j,Z_k$ coordinates respectively. Now the sites $U_j,U_k$
+make no contribution to that cross block, proving the formula.
+
+Eliminate $B_1$. The map
+\[
+ (x_i)_{i>1}\longmapsto\sum_{i>1}(G_{i0}-G_{10})x_i
+\]
+is onto $Z$ because the sites span $W$.
+The second constraint therefore costs at least $Nu-O_t(1)$
+dimensions on $(B_i)_{i>1}$. To see this, take the $N$ independent
+rows $(\rho_i)_{i>1}$ of the map. Their individual entries
+span a space $Q\le X_0^*$ of dimension at most $lN$.
+Wedge each row componentwise against a basis of a complement of
+$Q$ in $X_0^*$. The resulting equations on $(B_i)_{i>1}$
+are independent, by the direct tensor product description
+of the cross block. We are left with dimension at most
+\[
+ l\binom u2-Nu+O_t(1)=\tfrac12 s(s/l-1)+O_t(1).
+\]
+This matches Lemma~\ref{relation}.
+
+Now use \eqref{cross} with $j=1,k=2$ and vary just
+$B_3=-B_1$ over $\Lambda^2(Q^\perp)$, all others zero.
+These variations obey both preceding constraints.
+Let $p=\lfloor\min(u,v)/2\rfloor$. Except on a fraction
+$q^{-\Omega_t(r)}$ at each fixed choice of the $Z_j$, before
+conditioning on span or balance, both
+$G_{31}-G_{21}$ and $G_{32}-G_{12}$ have rank at least $p+lN$:
+for a uniform $v$ by $u$ matrix the probability of rank at
+most $z=p+lN$ is at most $4q^{-(u-z)(v-z)}$ by choosing its
+image envelope. Use a union bound, not independence from $Q$.
+
+There is a $p$-dimensional quotient of $X_0^*$ killing $Q$
+onto which both row spaces surject. Indeed their images modulo
+$Q$ have dimension at least $p$. While the ambient dimension
+is larger than $p$, divide out a line outside any images
+of dimension exactly $p$; at most two proper subspaces cannot
+cover a vector space. Pull back any alternating form on the
+final quotient to obtain a variation as above. Its values on the
+two row spaces determine it, by surjectivity. Thus \eqref{cross}
+costs at least $\binom p2=\Omega_t(r)$ further dimensions.
+
+For exceptional graphs use just the balanced bound on $b$;
+their proportion saves an exponential factor. For the remaining
+graphs the further rank cost does so. In both cases multiply
+by the count of all sites in all $W$ as in Lemma~\ref{count};
+the bound before this saving was $q^{O_{m,t}(1)}$.
+Summing over the possible $s$ finishes the endpoint proof.
+
+\paragraph{Two sites.}
+For $t=2$ and intersection dimension $j$ the gain is
+$q^{m\binom j2}$ and the probability of meeting in dimension
+at least $j$ is at most $16q^{j(r-j)-cj}$ by choosing the
+intersection. Thus $2\le j\le r-2$ contributes
+$O(rq^{-2(a-1)(r-2)})$. At $j=r-1$ the span has dimension
+$r+1$ and its exterior rank is $\binom{r+1}2-1$.
+Counting the span and the ordered distinct pair of hyperplanes
+gives $q^m L_1$ up to relative error $O(q^{-r})$.
+This proves the remaining case of Theorem~\ref{moment}.
+
+\section{The whole random set}
+
+We prove Theorem~\ref{growing}. First fix $m$ and take
+an integer $T>\alpha^2$. There are at most
+$q^{m\binom n2}$ possible configurations of $\mathcal X$.
+The independent law assigns each configuration of size at least
+$T$ probability at most $q^{-mCT}$. Thus the total independent
+probability of those possible configurations is $o(1)$ in
+this size range, whereas $\p(|\mathcal Y|\ge T)$ stays bounded
+below, by $1\le\mu\le4$ and binomial approximation. This covers
+any bounded-$m$ subsequence after passing to a further subsequence.
+
+Assume now $m\to\infty$. We use the elementary stopping
+argument of \cite[Section 2]{S}. Call a set good if its sites
+are in ordinary direct sum and its size is at most
+$J=\lfloor c/r\rfloor$. On good sets the two laws give the
+same inclusion probabilities, $q^{-mC|A|}$. For a test
+$|f|\le1$ on sets expand by subset inversion and retain only
+terms indexed by good sets. The expectations of these terms
+agree. At a bad set $S$ the absolute error is bounded by
+\[
+ 2\sum_{\substack{A\subseteq S\text{ good},\
+           Y\in S\setminus A\\ A\cup\{Y\}\text{ bad}}}3^{|A|}.
+\]
+Indeed every good subset of $S$ lies inside such an $A$,
+and the sum of absolute inversion coefficients inside $A$ is
+at most $\sum_{B\subseteq A}2^{|B|}=3^{|A|}$.
+For good $S$ the error is zero.
+
+Given $j\le J$ distinct direct sites $U_i$ included, the
+conditional inclusion probability of $Y\notin\{U_i\}$ is at most
+\[
+ q^{-mC+m\sum_i\binom{a_i}2},\qquad a_i=\dim(Y\cap U_i),
+\]
+in either law. Indeed a sum of bivectors on the $U_i$ supported
+in $Y$ must have each summand supported there: contract by
+functionals vanishing on $Y$. If any $a_i>0$, specifying all
+intersections and completing freely gives a total conditional
+sum bounded by
+\[
+ 4\left[\left(1+4\sum_{a'=1}^{r-1}
+ q^{-(m/2-1)a'(r-a')}\right)^j-1\right]
+          \le q^{-(1-o(1))c}
+\]
+uniformly in $j\le J$. If all $a_i=0$, exiting requires meeting
+the span nontrivially or having $j=J$, at conditional cost
+$O(q^{jr-c}+{\bf1}_{j=J})$ by summing over the lines of the span.
+Good sets of size $j$ have total inclusion weight at most
+$\mu^j/j!$, so
+\[
+ \tv(\mathcal X,\mathcal Y)
+ \le q^{-(1-o(1))c}+O\left(
+ \sum_{j=0}^{J}\frac{12^j}{j!}(q^{jr-c}+{\bf1}_{j=J})\right).
+\]
+Here $\log_q(j!)\ge j\log_q m-O(m/\ln q)$ for $j\le J$,
+by the elementary factorial bound. Maximizing the resulting
+affine exponent at an endpoint gives the asserted upper
+bound on distance, since $J\sim m/2$.
+
+For the reverse estimate let $P$ count ordered pairs of
+sites in $\mathcal X$ meeting in dimension $r-1$.
+The exact pair count above gives
+$\E P=q^{-(m/2-1)(r-1)+O(1)}$ uniformly in $m,q$,
+whereas its independent analogue has expectation
+$q^{-m\binom{r-1}2}\E P$.
+Condition on any specified pair of this kind being null,
+with span $R$ of dimension $r+1$.
+For a site meeting $R$ in dimension $j$ the rank discount
+is at most $\binom j2$. Thus the conditional expectation of
+$X$ is at most
+\[
+ 16\sum_{j=0}^r q^{j(r+1-j)-cj+m\binom j2}
+ =16\sum_{j=0}^r q^{j-(a-1)j(r-j)}
+ \le q^{O(r)}.
+\]
+Markov's inequality, summed over such pairs, shows that at
+least half of $\E P$ comes from outcomes with $X\le q^{O(r)}$.
+Hence $\p(P>0)\ge q^{-(1+o(1))c}$, while the corresponding
+independent probability is negligible. This completes the proof.
+
+\paragraph{Formal scope.}
+The companion
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/formal/BilinearMoments}{Lean library}
+proves the explicit finite bound in Theorem~\ref{tableau}, the
+slope estimate for any dominating polygon, the maximizing flag
+on arbitrary integral meshes of spacing $1/m'$ and the deterministic
+part of \eqref{debit}. The mesh can separate the breakpoints
+by taking $m'>l^2$ since their denominators are at most $l$.
+It also proves the graph-chart rank estimate of Section~4,
+including the independent row and off-diagonal costs. The cubic
+refinement, counting, asymptotics and distributional conclusions
+are manuscript arguments.
+
+\begin{thebibliography}{9}
+\bibitem{M} P. Methawisal, \emph{Poisson laws and exterior stability
+for random alternating tensors}, preprint (2026),
+\href{https://arxiv.org/abs/2609.14340}{arXiv:2609.14340}.
+\bibitem{S} AxelHu, with Dot, \emph{A stopped exterior sieve for
+random alternating tensors},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/exterior-sieve}{preprint (2026)}.
+\end{thebibliography}
+\end{document}

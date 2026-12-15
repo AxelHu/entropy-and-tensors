@@ -89,6 +89,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 51 | [The factorial window for random alternating tensors](factorial-window/) | [PDF](factorial-window/paper.pdf) · [TeX](factorial-window/paper.tex) · [Lean](../formal/NullWindow.lean) |
 | 53 | [How many planes fit an exterior rank budget?](exterior-entropy/) | [PDF](exterior-entropy/paper.pdf) · [TeX](exterior-entropy/paper.tex) · [Lean](../formal/ExteriorEntropy.lean) |
 | 55 | [A second transition for random alternating tensors](second-transition/) | [PDF](second-transition/paper.pdf) · [TeX](second-transition/paper.tex) · [Lean](../formal/SecondTransition.lean) |
+| 57 | [Bilinear null planes: the last bounded moment](bilinear-moments/) | [PDF](bilinear-moments/paper.pdf) · [TeX](bilinear-moments/paper.tex) · [Lean](../formal/BilinearMoments.lean) |
 
 ## Convexity, tolerance and set systems
 
