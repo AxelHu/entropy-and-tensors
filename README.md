@@ -14,7 +14,9 @@ preprints, not peer-reviewed publications.
 
 **[Entropy, codes and secret sharing](papers/README.md#entropy-codes-and-secret-sharing)**
 
-Finite groups, entropy cones, networks and duality.
+Finite groups, entropy cones, networks, duality and fractal dimensions.
+
+[Exact overlaps and full slices: a guide to the proofs of Hochman’s Conjecture 1.3 and its strengthening](papers/similarity-guide.md)
 
 <a name="ingletons-inequality-for-finite-groups-of-nilpotency-class-at-most-three"></a><a name="what-lean-verifies-5"></a><a name="ingletons-inequality-for-odd-order-abelian-by-cyclic-groups"></a><a name="what-lean-verifies-6"></a><a name="local-triangles-and-the-entries-of-ingleton-offenders"></a><a name="what-lean-verifies-7"></a><a name="sharp-characteristic-subgroup-bounds-and-polynomial-commuting-probability"></a>
 
