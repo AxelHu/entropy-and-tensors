@@ -44,20 +44,88 @@ path of scales, rather than comparing an eccentric rectangle to
 a cube. A disjoint sample of these blocks provides a perturbation
 at the present scale. The argument combines the threshold method of
 [Kittle and Kogler](https://arxiv.org/abs/2610.10511) with ideas
-from our [earlier](../padic-overlap/) [work](../real-overlap/).
+from our [p-adic](../padic-overlap/) and [real](../real-overlap/) arguments.
 
-**Lean scope.** [Packet](../../formal/DiagonalOverlap/Packet.lean)
-proves the finite selection estimate of §5, from pathwise bounds
-on independent replacement tests to a positive probability of
-selecting total variance in $[1,2]$ on one shared history. It
-allows bands with different block lengths. The sampling law and
-within-band disjointness are proved explicitly; between bands
-one uses disjoint underlying ranges.
-[Saturation](../../formal/DiagonalOverlap/Saturation.lean)
-proves the order-theoretic reduction from a saturated extension
-criterion to the minimum formula.
-[Diagonal](../../formal/DiagonalOverlap/Diagonal.lean)
-proves the invariant-coordinate lemma over any field.
-The analytic inputs, the rectangular variance estimate and its
-application to the coding, the limits and the dimension statements
-are manuscript proofs, not end-to-end formalizations.
+## What Lean proves
+
+**The dimension theorems are manuscript proofs, not end-to-end Lean
+theorems.** No theorem in these modules assumes either dimension
+formula as an axiom. Here is the boundary between the two arguments.
+
+- In §1, [Diagonal](../../formal/DiagonalOverlap/Diagonal.lean)
+  proves the invariant-coordinate lemma for separated lists over any
+  field.
+- In §2, `exact_cut` in [Saturation](../../formal/DiagonalOverlap/Saturation.lean)
+  is an abstract lattice theorem. Under modularity of the prices,
+  submodularity of the information, the bounds in §2 and an explicit
+  extension hypothesis, it proves the minimum formula. The extension
+  hypothesis says that a strict gap to the exact rate in an invariant
+  saturated quotient gives a strictly larger saturated space.
+  Its proof for the coding is in the manuscript.
+- In §5, [PacketBridge](../../formal/DiagonalOverlap/PacketBridge.lean)
+  proves the finite probability estimate and the disjoint packet
+  certificate. [Observation](../../formal/DiagonalOverlap/Observation.lean)
+  proves the selection decision is unchanged if any untested values
+  are replaced.
+  [Conditioning](../../formal/DiagonalOverlap/Conditioning.lean)
+  proves the conditional factorization for an independent product
+  of finite blocks. First report the linear labels, then a cell per
+  block whose grid may depend on the **whole** linear report. Select
+  from these data and reveal discarded blocks. Under this observation
+  the retained blocks still have their own conditional laws.
+  Identifying the data and covariances of the actual affine coding
+  with these finite objects is a manuscript step.
+
+### Finite statement in §5
+
+Use a product of finite laws, allowing different laws at different
+times. In band $i$ with block length $n_i>0$ and absolute start $a_i$,
+a candidate of relative age $j$ uses the window
+$[a_i+j,a_i+j+n_i)$, with independent shifts included among the
+coordinates. Its score $0\le Z_{ij}\le d$ may use all coordinates
+before the window's end. For **each** history, sum the expected scores
+computed by refreshing each candidate's own window independently,
+one at a time. Assume that sum is in $[cn_i/2,Cn_i]$ in each band,
+where $c,C>0$. These input bounds are supplied by the variance
+argument, not by Lean.
+
+The code proves that choosing one random parity of chunks and one
+uniform offset in each retained chunk gives a score of mean at least
+$c/4$ and second moment at most $D=dC/2+2C^2$. It does not impose
+independence between different bands' scores. Suppose each tested
+weight satisfies $rZ_{ij}\le v_{ij}\le1$ with $r\ge0$, and the
+number $M$ of bands satisfies $rMc/8\ge1$. Then:
+
+- `observed_probability` proves a success probability of at least
+  $(c/4)^2/(4D)$ on the common history with its sampling choices.
+- `observed_certificate` proves that on success, when the complete
+  band ranges are disjoint, the algorithm retains disjoint windows
+  of total weight in $[1,2]$.
+- [BitExample](../../formal/DiagonalOverlap/BitExample.lean) supplies
+  a nonconstant fair-bit example with all premises proved for
+  $M\ge8$ and bound $1/160$.
+
+The analytic ingredients, including the rectangular energy
+estimate in §4, rotation averaging, convergence in distribution,
+the entropy limits, and Feng and Hu's dimension formula, are
+not formalized here. The scalar threshold integral has a
+[separate formal proof](../../formal/RealOverlap/TestArea.lean).
+
+### Reproduce the checks
+
+From the repository root with its pinned toolchain and dependencies:
+
+```sh
+lake exe cache get
+lake build DiagonalOverlap
+lake env lean -t0 -DwarningAsError=true papers/diagonal-overlap/Audit.lean
+lake env leanchecker --fresh -v DiagonalOverlap
+```
+
+The standalone [audit](Audit.lean) checks the transitive axioms of
+every declaration in the local import closure, including private
+helpers. It allows only `propext`, `Classical.choice` and `Quot.sound`.
+It also prints the individual axiom reports for selected entry points.
+The last command replays the target with its imported declarations
+in a fresh Lean kernel; this is not a second proof assistant and
+does not check any manuscript-only claim.

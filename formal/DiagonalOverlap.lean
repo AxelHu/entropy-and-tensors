@@ -1,4 +1,6 @@
 import DiagonalOverlap.Packet
+import DiagonalOverlap.BitExample
+import DiagonalOverlap.Conditioning
 import DiagonalOverlap.Saturation
 import DiagonalOverlap.Diagonal
 

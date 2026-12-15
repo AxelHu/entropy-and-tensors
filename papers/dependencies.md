@@ -59,10 +59,13 @@ formalization.
   consequences of the Lean statements alone.
 - [66](diagonal-overlap/) uses the threshold idea from Kittle and
   Kogler and the coding dimension theorem of Feng and Hu. Lean checks
-  disjoint sampling and the second moment from the stated test bounds,
+  absolute-window disjoint sampling and the second moment from the
+  stated test bounds, conditional factorization under adaptive reveal,
   the lattice saturation deduction and the diagonal invariant-space
-  lemma. The analytic estimates, saturation criterion and dimension
-  formulas are manuscript arguments.
+  lemma. A [standalone audit](diagonal-overlap/Audit.lean) checks
+  the axioms of all declarations in the local import closure. The
+  analytic estimates, saturation criterion and dimension formulas
+  are manuscript arguments.
 
 ## Tensor and code arguments
 

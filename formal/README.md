@@ -65,4 +65,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [60](../papers/exact-tuza/) | [`ExactTuza`](ExactTuza.lean) | [48 modules](ExactTuza/) | [ExtremeBalls](ExtremeBalls.lean), [ToleranceClocks](ToleranceClocks.lean) | [56](../papers/tolerance-clocks/), [58](../papers/extreme-balls/) |
 | [62](../papers/padic-overlap/) | [`PadicOverlap`](PadicOverlap.lean) | [19 modules](PadicOverlap/) | — | — |
 | [64](../papers/real-overlap/) | [`RealOverlap`](RealOverlap.lean) | [14 modules](RealOverlap/) | [PadicOverlap](PadicOverlap.lean) | [62](../papers/padic-overlap/) |
-| [66](../papers/diagonal-overlap/) | [`DiagonalOverlap`](DiagonalOverlap.lean) | [16 modules](DiagonalOverlap/) | [PadicOverlap](PadicOverlap.lean) | [62](../papers/padic-overlap/), [64](../papers/real-overlap/) |
+| [66](../papers/diagonal-overlap/) | [`DiagonalOverlap`](DiagonalOverlap.lean) | [23 modules](DiagonalOverlap/) | [PadicOverlap](PadicOverlap.lean) | [62](../papers/padic-overlap/), [64](../papers/real-overlap/) |
