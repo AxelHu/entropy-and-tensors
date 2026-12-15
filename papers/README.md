@@ -92,6 +92,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 55 | [A second transition for random alternating tensors](second-transition/) | [PDF](second-transition/paper.pdf) · [TeX](second-transition/paper.tex) · [Lean](../formal/SecondTransition.lean) |
 | 57 | [Bilinear null planes: the last bounded moment](bilinear-moments/) | [PDF](bilinear-moments/paper.pdf) · [TeX](bilinear-moments/paper.tex) · [Lean](../formal/BilinearMoments.lean) |
 | 59 | [Bilinear null planes: the first exploding moment](bilinear-explosion/) | [PDF](bilinear-explosion/paper.pdf) · [TeX](bilinear-explosion/paper.tex) · [Lean](../formal/BilinearExplosion.lean) |
+| 61 | [Bilinear null planes: the upper tail below the saddle](bilinear-tails/) | [PDF](bilinear-tails/paper.pdf) · [TeX](bilinear-tails/paper.tex) · [Lean](../formal/BilinearTails.lean) |
 
 ## Convexity, tolerance and set systems
 

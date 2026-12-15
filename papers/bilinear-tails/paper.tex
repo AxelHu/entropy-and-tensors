@@ -1,0 +1,633 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Bilinear null planes: the upper tail below the saddle},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\p}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\R}{\mathrm{reg}}
+\newcommand{\non}{\mathrm{other}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\vbar}{\,\big|\,}
+\renewcommand{\emptyset}{\varnothing}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rel}{\operatorname{Rel}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\im}{\operatorname{im}}
+\title{\vspace{-10mm}Bilinear null planes: the upper tail below the saddle}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026\qquad Preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $m\ge3$ independent random alternating bilinear forms over a finite
+field, let $X$ count the common totally isotropic $r$-spaces at the
+first-moment resonance. We determine the probability of reaching a
+fixed fraction of the population in an $(r+j)$-space, with exponentially
+small relative error, for every integer $j$ from one through the saddle
+of the first exploding moment. Conditionally, a single larger null
+space accounts for all but an exponentially small fraction of the
+population. We also compute every real moment between the critical
+order and the first exploding integer, and isolate a critical window
+of width $1/r$ in the order. The main argument transfers a probability
+excess to a tuple and all its one-site deletions using finite Ramsey
+theory. A rank estimate modulo relations missing a site deals with
+tuples whose deletions are nearly free.
+\end{abstract}
+
+\section{Results}
+Fix $m\ge3$. For any prime power $q$ put
+\[
+ a=m/2,\quad \alpha=a+1,\quad l=\lfloor\alpha\rfloor,\quad
+ t=l+1,\quad \beta=t-\alpha\in\{1/2,1\}.
+\]
+Let $r\to\infty$ with $c=a(r-1)$ integral and $n=r+c$. Choose $m$
+independent uniform alternating bilinear forms on $V=\F_q^n$,
+including zero diagonal in characteristic two. A subspace is
+\emph{null} if all restrictions vanish. Call $r$-spaces sites;
+let $X$ be the number of null sites and $\mu=\E X$. Put
+\[
+ A_j=\gauss n{r+j}q^{-m\binom{r+j}2},\qquad
+ Y_j=\gauss{r+j}j,\qquad
+ f_p(x)=(p-\alpha)x-\alpha x^2,\qquad x_*=\frac{\beta}{2\alpha}.
+\]
+Here $A_j$ counts null $(r+j)$-spaces in expectation, $A_0=\mu$,
+and $Y_j$ is the number of sites in one such space. The Gaussian
+coefficients satisfy
+\[
+ 1\le \gauss uv q^{-v(u-v)}\le C_q=\prod_{i=1}^\infty(1-q^{-i})^{-1}<4,
+ \qquad A_jY_j^p\asymp q^{r^2 f_p(j/r)}\quad(0\le p\le t).
+\]
+Constants may depend on $m$ and fixed parameters, never on $q$.
+
+Methawisal \cite{M} identified a divergence obstruction from null
+$(r+1)$-spaces. The bounded integer moments were calculated in
+\cite{B}; the first exploding one in \cite{X}. In particular
+$\E X^t$ is determined by excess dimensions $j=x_*r+O(1)$ up to
+a discrete Gaussian tail. Inverting that moment estimate gives
+sharp probabilities only in a window of width $O(\sqrt r)$
+about $x_*r$. The following result reaches all the way down to
+the first possible larger space.
+
+\begin{thm}\label{tails}
+Fix $0<\eta\le1$. For some $\eps>0$, uniformly for integers
+$1\le j\le x_*r+\eps\sqrt r$,
+\[
+ \p(X\ge\eta Y_j)=A_j(1+O(q^{-\eps r})).
+\]
+Conditionally, except with probability $O(q^{-\eps r})$, there
+is a unique null $(r+j)$-space and at most $q^{-\eps r}Y_j$
+null sites outside it.
+\end{thm}
+
+\begin{thm}\label{real}
+Fix $0<\delta<1$. Uniformly in real $0\le p\le t$, for some $\eps>0$,
+\[
+ \E[X^p; X\ge q^{\delta r}]
+    =S_p+O(q^{-\eps r})(1+S_p),\qquad
+ S_p=\sum_{j=1}^c A_jY_j^p .
+\]
+For some $\delta_0>0$, uniformly for $0<\delta\le\delta_0$,
+\[
+ \E[(X)_t; X\le q^{\delta r}]\le\mu^t+O(q^{-\eps r}),
+ \qquad (X)_t=X(X-1)\cdots(X-t+1).
+\]
+\end{thm}
+
+\begin{cor}\label{cor}
+For each fixed real $\alpha<p\le t$, setting $j_p=(p-\alpha)r/(2\alpha)$,
+\[
+ \E X^p=(1+O(q^{-\eps r}))C_q^{\,p+1}q^{(p-\alpha)^2r^2/(4\alpha)}
+                     \sum_{j\in\mathbb Z} q^{-\alpha(j-j_p)^2}.
+\]
+For fixed $q$ and $u\in\mathbb R$, set
+\[
+ B_q(u)=C_q\sum_{j\ge1}q^{uj-\alpha j^2}
+                       \prod_{i=1}^j(1-q^{-i})^{-\alpha}.
+\]
+Then $\E X^\alpha$ stays bounded and
+\[
+ \lim_{r\to\infty}\big(\E X^{\alpha+u/r}-\E X^\alpha\big)=B_q(u)-B_q(0).
+\]
+For even $m$, $\lim\E X^{\alpha+u/r}=\E Z^\alpha+B_q(u)$
+with $Z$ Poisson of mean $C_q$.
+\end{cor}
+
+Indeed the low part in Theorem~\ref{real} has bounded $t$th
+ordinary moment. For $p>\alpha$ it is negligible, and the product
+formula for the Gaussian coefficients near $j_p$ gives the first
+claim by completing the square. In the critical window the low-part
+difference tends to zero by truncating first at fixed $X$, since
+$\alpha<t$. The sum converges by Gaussian domination. For even
+$m$, apply \cite[Theorem~1.1]{B} and expand the ordinary power.
+These conclusions do not decide scalar Poisson convergence at
+fixed $m$ \cite[Conjecture~8.1]{M}.
+
+
+\section{Rank profiles}
+We recall precisely what we need from \cite[Section~3]{X}.
+Take $p=t$ or $p=l$ and put $h=p-1$, $\gamma=p-\alpha$.
+For an ordered tuple of $p$ sites $U_i$ with span $W$, write
+\[
+  \dim W=(1+d)r,\quad s=h-d,\quad
+  E=\ker(\F_q^p\xrightarrow{\rm sum}\F_q),\quad
+  \A=\ker\big(\bigoplus_i U_i\xrightarrow{\rm sum} W\big)\le E\otimes W .
+\]
+Thus $\dim\A=sr$. The upper concave hull of
+$(\dim P,\dim(\A\cap(P\otimes W))/r)$ over $P\le E$ has slopes
+$\lambda_1,\ldots,\lambda_h$, repeated horizontally, in decreasing
+order, all in $[0,1]$. Put $v_i=1-\lambda_i$.
+Let $\FF$ be the space of alternating forms on $W$ vanishing on each
+$U_i$ and $\B$ the kernel of summation from $\bigoplus_i\Lambda^2U_i$
+to $\Lambda^2W$. Write $F,b$ for their dimensions divided by $r^2$,
+and $kr,Kr$ for the maximum rank in $\FF$ and maximum total rank in
+$\B$, respectively. In particular $k\le2d$ by isotropy.
+
+Group tuples by these data and any further polynomially many
+parameters, such as subset ranks and intersection dimensions.
+There are only $r^{O(1)}$ profiles for fixed $m$; unnormalized
+slope denominators are bounded by $h$. Write $\Phi$ for $r^{-2}$
+times the base-$q$ logarithm of the expected number of ordered
+null tuples in one nonempty profile. For $p\ge3$, we use
+\begin{align}
+ 2F &\le (p/h)d^2+\sum_i(v_i-d/h)^2+O(1/r^2),
+      &2F&\le (d+v_h+O(1/r))k,\label{caps}\\
+ 2b &\le\sum_i\lambda_i\kappa_i+O(1/r),&
+ 0\le\kappa_i&\le\lambda_i,\quad\sum_i\kappa_i\le K\le p.\label{dualcap}
+\end{align}
+For $u=\min(k/2,1)$, the two witness counts give
+\begin{align}
+ \Phi &\le f_p(d)+(m-1)F+k(1+d-k/2)-p u(1-u/2)
+                   +O((1+kr)/r^2),\label{prim}\\
+ \Phi &\le -s(s-\gamma-a/r)+(m-1)b+K(1-d)/2+
+                  K^2(p-4)/(8p)+O((1+Kr)/r^2).\label{dual}
+\end{align}
+These estimates in \cite{X} use only tuple size in the witness
+counts, not positivity of $\gamma$ or the choice of $t$.
+For clarity, in \eqref{dual} we retain the exact Gaussian exponent
+of choosing $W$ and then the $p$ sites, minus $mp\binom r2$,
+namely $-s(s-\gamma-a/r)r^2$. For a relation of total rank $Kr$,
+the symplectic basis counts and the count of an isotropic row
+space have linear errors $O(1+Kr)$, not requiring $O(r)$:
+all symplectic dimensions are at most $Kr$. The ranks and row
+dimension have at most $(1+Kr)^{p+1}$ choices and the witness
+density costs at most $2^{Kr}$, as in \cite{X}. This proves the
+stated error. If $p=2$, necessarily $m=3$ here; direct counting
+of pairs by their $(1-d)r$-dimensional intersection gives
+$\Phi\le-(a-1)d(1-d)+O(1/r^2)$.
+
+\subsection{Balancing the index space}
+The estimates simplify substantially when all subtuples of equal
+size span asymptotically equal dimensions. The following elementary
+fact explains why.
+
+\begin{lem}\label{bal}
+Suppose, along a sequence of tuples, that for each $i$ the
+dimensions of all $i$-site spans agree up to $o(r)$. Then
+$v_j=d/h+o(1)$ for every $j$.
+\end{lem}
+\begin{proof}
+Pass to a convergent subsequence of the normalized dimensions. The
+common limiting dimensions form a concave sequence by submodularity.
+Consequently a group of $i\ge1$ sites spans dimension at least
+$r(1+(i-1)d/h)-o(r)$.
+For $P\le E$ of dimension $u$, let $z_i$ be the images of the
+standard basis in $\F_q^p/P$. They are nonzero. Choose a basis
+from them and take the flag of successive spans of that basis.
+Group the $z_i$ by the first flag step containing them. There are
+$p-u$ nonempty groups. In $\sum_i z_i\otimes U_i$ each group
+increases dimension by at least the rank of its sites: project
+to the corresponding one-dimensional flag quotient. The kernel
+on the direct sum of the sites thus has dimension at most
+\[
+ pr-r(p-u+ud/h)+o(r)=ur(1-d/h)+o(r).
+\]
+This is exactly the desired bound on $\A\cap(P\otimes W)$.
+The loss is uniform in $P$, even over growing fields, and the
+two endpoints agree with the line.
+\end{proof}
+
+\begin{lem}\label{ceil}
+Under the assumptions of Lemma~\ref{bal}, using limiting variables,
+\[
+ \Phi\le\max(0,f_p(d)).
+\]
+For $\gamma\le0$ and $0<d<h$ the inequality is strict.
+\end{lem}
+\begin{proof}
+The case $p=2$ was noted above. At $d=0$ use \eqref{prim} with
+$k=F=0$, and at $d=h$ use $\B$ of limiting dimension zero in
+the free count $-s(s-\gamma)+mb$. Assume $0<d<h$.
+Now $2hF\le(h+1)d\min(d,k)$, $2hb\le s\min(s,K)$ and
+$m-1=2h-2\gamma-1$.
+
+Suppose $h\ge3$ and let $D=(h+1)/4$. For $d\le D$ and $k\le2$,
+the rank term in \eqref{prim} is
+$k(d-(h-1)/2)+(h-3)k^2/8\le-(D-d)k$.
+Insert $k\ge2hF/((h+1)d)$ here and maximize the resulting
+affine function over $0\le2hF\le(h+1)d^2$. The endpoints are
+$f_p(d)$ and
+\[
+       -\frac{(1-\gamma)ds}{h}
+                -\frac{(h-3)d(h-2d)}{4h}.
+\]
+For $k>2$ the rank term is at most $((1+d)^2-p)/2$,
+giving $\Phi\le-(1-\gamma)ds/h-s(h-3d)/(2h)$.
+Here $D\le h/3$. For $d\ge D$, the rank term in
+\eqref{dual} is at most $-(d-D)K/2$. Optimizing the resulting
+piecewise linear bound at $K=0,s$ gives either $-s(s-\gamma)$
+or $-(1-\gamma)ds/h-(h-3)(d-h/4)s/(2h)$. These imply the claim,
+since $s\ge\gamma$ from the ambient dimension.
+
+For $h=2$ we have $\gamma\le1/2$. If $d\le1/2$ use
+$k(d-1/2)-k^2/8\le k(d-1/2)$; the analogous affine endpoints
+are $f_p(d)$ and $-(1/2-\gamma)ds/2$. For $1/2\le s\le3/2$
+it suffices to show nonpositivity of the dual bound at
+$\gamma=1/2$: changing back decreases it by
+$(1/2-\gamma)(s-2b)\ge(1/2-\gamma)ds/2$. For $K\le s$
+it is at most $(s-1/2)(K-s)$, and for $K\ge s$ at most
+$(s-1)(K-s)/2-K^2/24$. This is nonpositive for $s\le1$
+and otherwise at most $(s-1)(s-3/2)$ by completing the square.
+Finally $s<1/2$ entails $\gamma\le0$ and then
+$\Phi\le-s^2+3b\le-s^2/4$.
+\end{proof}
+
+
+\section{Deleting a site: the free end}\label{free}
+Now take $p=t$, write $\A_i$ for the relations missing site $i$
+and $\A_0=\sum_i\A_i$ (sites indexed from one). Put $e=\dim\A_0/r$.
+A small $e$ permits a stronger bound than \eqref{dualcap}.
+
+\begin{lem}\label{shadow}
+With this notation,
+\[
+  (t-2)Kr\le2\sum_i\dim\A_i,\qquad
+  2t b\le K(s+4t^2 e).
+\]
+\end{lem}
+\begin{proof}
+For $(B_i)\in\B$ consider the block diagonal bivector on the
+direct sum of all sites except $i$. Its pushforward under summation
+is $-B_i$. Projecting and restricting to the dual image lose at
+most $\dim\A_i$ each, so
+$\sum_j\rank B_j\le2\rank B_i+2\dim\A_i$. Sum in $i$.
+
+Contracting the $B_i$ with a functional on $W$ gives a relation;
+let $C:W^*\to\A/\A_0$ be the resulting map modulo $\A_0$.
+It kills every $\ker B_i$ since then the relation misses a site.
+Thus the row space $R=\im C^*$ lies in each $\im B_i$ by skew
+symmetry. In particular $R\subseteq T=\bigcap U_i$. Conversely,
+if $B_i x\in T$, the pair relation supported at $i$ and another
+site with this vector and its negative belongs to $\A_0$, since
+$t\ge3$. Subtracting it leaves a relation missing $i$. Hence
+$C x=0$ in this case and $\dim T\le er$ by the pair relation
+embedding. Since $R\subseteq B_i(\ker C)$ and $C$ factors through
+$B_i$, we get $2\rank C\le\rank B_i$ for all $i$.
+Thus $\rank C\le Kr/(2t)$.
+
+Recall that a linear family of maps between spaces of dimensions
+$u,v$ with rank at most $k$ has dimension at most $k(u+v)$.
+Choose a member of maximal rank and restrict all maps to a
+complement of its kernel; a map vanishing there has image in the
+chosen image, by adding it to that member. This proves the estimate
+over any field. The family of $C$'s therefore costs at most
+$Ksr^2/(2t)$ dimensions, since the row and target spaces have
+dimensions at most $er$ and $(s-e)r$. In the kernel $C=0$, each
+$B_i$ is supported on the projection of $\A_0$ to its site. The
+same rectangular estimate gives at most $2teK r^2$ more dimensions.
+\end{proof}
+
+\begin{cor}\label{freecost}
+There are constants $\tau,\eps>0$ such that profiles with every
+$\dim\A_i\le\tau r$ and $K>0$ satisfy $\Phi\le-\eps/r$.
+For $K=0$ the expected count of all such tuples is at most $\mu^t$,
+and every profile has $\Phi\le O(1/r^2)$.
+\end{cor}
+\begin{proof}
+The last assertion follows by independence of all restriction
+equations when $\B=0$. Otherwise argue by contradiction along
+a sequence with $\dim\A_i=o(r)$ and $\Phi\ge-o(1/r)$.
+Then $e,K,b=o(1)$ and by \eqref{dual} and $s\ge\beta+a/r$ we
+must have $s\to\beta$. Substituting Lemma~\ref{shadow} into
+\eqref{dual} gives
+\[
+ \Phi\le\frac K2\left[\frac{(m-1)\beta}{t}+1-a+o(1)\right]
+                 +O(1/r^2).
+\]
+The limiting bracket is strictly negative: substitute
+$m=3$ or use $l\ge3$, $\beta\le1$ and
+$(2l-2\beta-1)\beta<(l+1)(l-\beta-1)$.
+Since $Kr\ge2$ this contradicts the assumed lower bound.
+\end{proof}
+
+We can already prove the low-part estimate of Theorem~\ref{real}.
+A null ordered tuple of $l$ distinct sites with relation dimension
+$>\tau r$ will be called exceptional. For the expectation of their
+number on $X\le q^{\delta r}$ we claim a bound $O(q^{-\eps r})$
+for any fixed $\delta<1$. Indeed \cite[Theorem~1.1]{B} gives the
+total expectation as
+\[
+ \mu^l+\sum_{j=1}^c A_jY_j^l+O(q^{-\eps r})
+\]
+when $l\ge3$; for $l=2$ the entire correction is $O(q^{-\eps r})$
+and the sum can be omitted.
+Independent uniform sites are distinct with relation dimension
+$\le\tau r$ except with probability $O(q^{-\Omega(r)})$:
+generate them by independent random columns in $V$ and condition
+each block to have full rank. An $n$ by $lr$ matrix having
+nullity $\ge h$ costs at most $4q^{-h(n-lr+h)}$ by counting
+$h$-spaces in the kernel, and $n\ge lr-a$. The expected number
+of these nonexceptional null tuples is at least
+$\mu^l(1-O(q^{-\Omega(r)}))$ by the free lower bound on nullity
+probability. Also for $l\ge3$ and $1\le j\le\xi r$ with $\xi>0$
+sufficiently small, almost all tuples in a fixed $(r+j)$-space
+are distinct and span it, with error $O(q^{-\Omega(r)})$ (already
+two annihilators are disjoint with this probability). Their relation
+dimension exceeds $\tau r$, decreasing $\tau$ if necessary.
+Counting them in null spaces uses the whole sum above up to
+exponentially small error: the exact span avoids overcounting and
+$j>\xi r$ costs $O(q^{-\Omega(r^2)})$. None of these tuples in
+null spaces occur on the low event, since $Y_j\ge q^r$.
+Subtracting proves the claim.
+
+On that event an exceptional tuple has at most $q^{\delta r}$
+extensions to $t$ sites in each position. Take $\delta_0$ sufficiently
+small and apply Corollary~\ref{freecost} to the remaining tuples,
+summing polynomially many profiles when $K>0$.
+
+
+\section{Deleting a site: the clustered end}\label{cluster}
+Here are two rank observations useful at the other endpoint.
+First, for any three sites $A,B,C$ with span $W$ of dimension
+$(1+z)r$, define $P$ by
+$\dim(A\cap B\cap C)=(1-2z+P)r$. Then
+\[
+ N=(A\cap B)+((A+B)\cap C),\quad
+ \dim N=(1+z-P)r,\quad 0\le2P\le3z .
+\]
+Indeed use the dimension formula and $A\cap B\cap C\subseteq N$.
+Every form vanishing on the three sites vanishes on $N$:
+$A\cap B$ is in the radical on $A+B$. Choose $Pr$ vectors from
+the sites spanning $W$ modulo $N$. Contraction with these vectors
+determines the form since $N$ is null, and every resulting row
+vanishes on a site. Thus $F\le Pz$. For $z\le1/2$ this gives
+\begin{equation}\label{triple}
+ \Phi_3\le f_3(z)-P(1-(m+2)z+P)+O(1/r^2).
+\end{equation}
+In the free count of triples within $W$, require first a common
+subspace of dimension $u=(1-2z+P)r$. Choosing it costs at most
+$4q^{u(\dim W-u)}$ possibilities and each site containing it loses
+$uzr$ in the exponent up to $O(1)$. Hence the net cost is
+$uPr+O(1)$. Now use the $mF$ credit for the vanishing conditions.
+
+Second, for a tuple of $p$ sites, delete one site $U$ and let $S$
+be the span of the others, of dimension $(1+z)r$. Then
+\begin{equation}\label{pair}
+                           k\ge2(d-z).
+\end{equation}
+Indeed pair $W/S$ injectively with the dual of $W/U$ and pull
+back the resulting alternating cross form along the surjection
+$W\to W/S\oplus W/U$.
+
+\begin{lem}\label{local}
+There is no sequence of distinct-site $t$-tuples with the following
+properties:
+\begin{enumerate}
+\item Equal-size subset ranks agree up to $o(r)$,
+$\lim d<\beta/\alpha$, and $0\le x\le x_*$ may vary with $r$.
+\item At the full tuple and all its one-site deletions the
+respective profile exponents satisfy
+$\Phi_p\ge f_p(x)-o(1/r)$.
+\item $k>0$ at the full tuple. No subspace of the span with
+dimension at least $(1+x)r$ is forced null by the sites, meaning
+null for all forms in $\FF$.
+\end{enumerate}
+Here the profiles for triples include $P$ above.
+\end{lem}
+\begin{proof}
+Pass to subsequences so all normalized parameters converge.
+For $m=3$, apply \eqref{triple} at $z=d$. Its right side is
+\[
+       f_3(d-P)-P(1/2-3P/2)+O(1/r^2).
+\]
+Here $P\le3d/2\le3/10+o(1)$, $Pr\ge1$ since $F>0$, and
+$d-P<x$ by the forced subspace $N$. The increase of $f_3$ up to
+$x_*$ gives a contradiction.
+
+Suppose $m\ge4$. We first show that every one-site deletion has
+\begin{equation}\label{drop}
+                          z\le x+o(1/r).
+\end{equation}
+It suffices to consider $z\ge x$; then the scalar space for this
+deletion is nonzero since otherwise $S$ would be forced null.
+Whenever a tuple has $p=h+1\ge4$ sites, balanced limiting slopes
+and excess $y\le1/2$, \eqref{caps} and \eqref{prim} imply, with
+$k'$ its own normalized scalar rank,
+\begin{equation}\label{gap}
+ \Phi_p\le f_p(y)-k'\big(G(h,\gamma,y)+o(1)\big)+O(1/r^2),\qquad
+ G(h,\gamma,y)=\frac{h-1}{2}-
+                    \frac{(h+1)(5h-4\gamma-2)y}{4h}.
+\end{equation}
+Indeed use $k'\le2y$ in $(h-3)(k')^2/8$ and $v_h=y/h+o(1)$.
+For the deletion, $p=l$, $\gamma=\beta-1$, $y=z$. When $l\ge5$,
+$G(l-1,\beta-1,z)$ is strictly positive in the limit:
+$lz\le\beta$ and
+$(5l-4\beta-3)\beta\le5l-7<2(l-1)(l-2)$.
+This also holds for $l=4$, $m=7$, since $z\le1/9$.
+Then $k'r\ge2$ contradicts the required exponent by monotonicity
+of $f_l$. If $l=4,m=6$, the gap is $1-13z/3$.
+For limiting $z$ in $[3/13,1/4]$, even using $k'\le2z$ gives
+\[
+ -4z^2+2z(13z/3-1)<-1/16\le f_l(x).
+\]
+For smaller limits the gap suffices.
+
+For $l=3$ use \eqref{triple}, where $Pr\ge1$ in the case
+$z\ge x$. If $m=5$ then $z\le1/7$ in the limit, and the coefficient
+$1-7z$ stays strictly positive since $\lim z\le\lim d<1/7$.
+If $m=4$, the same argument applies below $1/6$. Above $1/6$
+the limiting upper bound
+$-3z^2+9(z-1/6)^2$ is strictly below $-1/12\le f_l(x)$
+until $1/3$, which is excluded. At a limiting value of $1/6$
+the inequalities force $x\to1/6$. Since $x\le1/6$, the possible
+positive correction is at most $9(z-x)^2$, whereas the loss
+$3(z^2-x^2)$ is at least a positive constant times $z-x$.
+This proves \eqref{drop} also there.
+
+Finally use \eqref{gap} on the full tuple. Its gap satisfies,
+strictly at the limit,
+\[
+            2G(l,\beta,d)>\beta-\alpha d>0 .
+\]
+For the first inequality multiply the difference by $2l$ to
+get $2l(l-1-\beta)-[3l^2-l-6+(1-\beta)(2l+4)]d$.
+Use $ld<\beta$ in the limit and
+$2l^2(l-2)-(3l^2-l-6)=(l-3)(2l^2-l-2)\ge0$;
+the slack $2l^2(1-\beta)$ absorbs $(1-\beta)(2l+4)$.
+By \eqref{pair} and \eqref{drop}, $2(d-x)\le k+o(1/r)$.
+If $d\ge x$, then
+$f_t(d)-f_t(x)\le(d-x)(\beta-\alpha d)$;
+otherwise $f_t(d)\le f_t(x)$. In both cases \eqref{gap} and
+$kr\ge2$ give a contradiction.
+\end{proof}
+
+
+\section{Extracting a tuple from a large population}
+Call a null space $W$ of dimension $r+j$, $j\ge1$, \emph{good}
+if at most $q^{-\kappa r}Y_j$ null sites lie outside it.
+Here $\kappa>0$ is a small fixed constant. By the intersection
+count in \cite[Section~5]{X}, conditionally on $W$ being null,
+\[
+  \E[X-Y_j\mid W\text{ null}]/Y_j
+   \le16 r q^{-\min(rj,j+(a-1)(r-1))}.
+\]
+Taking $\kappa$ sufficiently small, each such $W$ fails goodness
+with conditional probability $O(q^{-\kappa r})$. Two distinct good
+spaces are impossible for large $r$: the larger (break ties
+arbitrarily) has a fraction at least $1-q^{-r}$ of its sites
+outside the smaller. Thus
+\begin{equation}\label{good}
+ \p(\text{a good $(r+j)$-space exists})
+                   =A_j(1+O(q^{-\kappa r})).
+\end{equation}
+Write $D$ for the event that no good space exists.
+
+\begin{lem}\label{pick}
+For fixed $0<\eta\le1$, $\delta>0$, some $\eps>0$ works uniformly
+for real $\delta/r\le x\le x_*$:
+\[
+ \p(X\ge\eta q^{xr^2}, D)
+               \le q^{-\alpha x(1+x)r^2-\eps r}.
+\]
+\end{lem}
+\begin{proof}
+On $D$ the probability that a null space of dimension at least
+$(1+x)r$ exists is $O(q^{-\kappa r})\sum_{j\ge xr} A_j$,
+which is negligible at the asserted scale on decreasing $\eps$.
+If the result failed, we would have a sequence on which the
+remaining event $D'$ has probability at least
+$q^{-\alpha x(1+x)r^2-o(r)}$. Pass to $x\to x_0$.
+
+Condition on $D'$ and sample an ordered tuple of $t$ distinct
+null sites uniformly. With probability at least $q^{-o(r)}$
+all equal-size subset ranks agree within $o(r)$. To see this,
+color subsets of each size up to $t$ by their normalized span
+dimension binned to mesh $1/L$. Iterating finite Ramsey for each
+size gives a constant $R=R(m,L)$ such that any $R$-subset contains
+a $t$-subset monochromatic at each size. Double counting gives a
+fraction at least $1/\binom Rt$. Let $L$ grow so slowly that
+$\log R=o(r)$; there are enough sites since $X\ge\eta q^{\delta r}$.
+
+At each size $p=l,t$, the marginal tuple in any set of positions
+is uniform on distinct null $p$-tuples for the sampled outcome.
+For a fixed profile, the unconditional expected number of null
+tuples is $q^{r^2\Phi_p}$. Hence its chance in that marginal,
+under the conditional sampling above, is at most
+\[
+        O_{\eta,t}(1)q^{r^2(\Phi_p-f_p(x))+o(r)}
+\]
+by dividing by $\p(D')$ and the lower bound for $(X)_p$.
+Exclude profiles with $\Phi_p<f_p(x)-\lambda_r/r$ where
+$\lambda_r\downarrow0$ sufficiently slowly that $\lambda_r r$
+dominates the two $o(r)$ losses and $\log r$. Since there are
+only polynomially many profiles, some tuple satisfies both the
+rank and profile requirements.
+
+We may moreover demand $k>0$ for this tuple. Indeed $k=0$
+forces its span to be null, with excess $1\le i<xr$ by $D'$
+and distinctness. No such space is good. The expected number of
+these tuples on $D'$ is at most
+\[
+ O(q^{-\kappa r})\sum_{1\le i<xr} A_i Y_i^t
+       \le O(r q^{-\kappa r}) q^{r^2 f_t(x)}
+\]
+by monotonicity, so excluding them in the sampling costs
+exponentially little. No subspace of dimension $\ge(1+x)r$ is
+forced null either.
+
+Take limits of the normalized data. If $x_0>0$,
+Lemma~\ref{ceil} at $p=t$ and $f_t(x_0)>0$ imply
+$0<\lim d<\beta/\alpha$. If $x_0=0$ and $\lim d>0$, every
+deletion has positive limiting excess by concavity. At $p=l$ we
+have $\gamma\le0$ and $\lim\Phi_l\ge0$, so Lemma~\ref{ceil}
+requires limiting excess $l-1$ for every deletion. Thus all
+$\dim\A_i=o(r)$. Corollary~\ref{freecost} contradicts
+$\Phi_t\ge f_t(x)-o(1/r)$ since $f_t(x)\ge\beta\delta/(2r)$.
+In all remaining cases $\lim d<\beta/\alpha$ and
+Lemma~\ref{local} supplies the contradiction.
+\end{proof}
+
+\section{Recovering the tail and the moments}
+For $j\le x_*r$ apply Lemma~\ref{pick} at $x=j/r$, $\delta=1$.
+On $D^c$ the good space must have excess at least $j$ to meet
+the threshold, since $Y_{j-1}/Y_j\le q^{-r}$. The sum of $A_i$
+over $i>j$ is $O(q^{-\alpha r})A_j$. Equation~\eqref{good}
+and uniqueness now prove Theorem~\ref{tails} in this range;
+at the right edge use \cite[Theorem~1.2]{X}.
+
+For Theorem~\ref{real} every good space meets the threshold,
+and on its event $Y_j\le X\le(1+q^{-\kappa r})Y_j$. The
+contribution on $D^c$ is therefore $S_p(1+O(q^{-\kappa r}))$.
+On $D$ below $q^{x_*r^2}$, split the range starting at
+$q^{\delta r}$ into factors of two. Each slice starting at
+$q^{xr^2}$ contributes at most $2^t q^{r^2 f_p(x)-\eps r}$
+by Lemma~\ref{pick}. Above $q^{x_*r^2}$ use
+\[
+ \E[X^t;D]\le O(q^{-\eps r})q^{r^2 f_t(x_*)}.
+\]
+This follows by subtracting the good contribution from
+\cite[Theorem~1.1]{X}. Multiplication by
+$q^{(p-t)x_*r^2}$ gives the same bound as for a slice at
+$x=x_*$. Finally
+\[
+ \max_{0\le x\le x_*} q^{r^2 f_p(x)}
+                  \le q^{\alpha/4}(1+S_p)
+\]
+by rounding the maximizing nonnegative excess to the nearest
+integer. The number of slices is $O(1+r^2\log q)$, absorbed
+with the rounding cost by decreasing $\eps$.
+This completes the proof.
+
+\paragraph{Formal scope.}
+The accompanying
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/formal/BilinearTails}{Lean library}
+proves the finite relation bound of Lemma~\ref{bal}, the
+rank estimates of Lemma~\ref{shadow}, the forced triple and
+cross-pairing estimates in Section~\ref{cluster}, and the
+principal real-variable inequalities in the two profile arguments.
+The application to profiles, finite-field counts, compactness,
+Ramsey extraction and probability estimates are manuscript proofs.
+
+\begin{thebibliography}{9}
+\bibitem{M} P. Methawisal, \emph{Poisson laws and exterior stability
+for random alternating tensors}, preprint (2026),
+\href{https://arxiv.org/abs/2609.14340}{arXiv:2609.14340}.
+\bibitem{B} AxelHu, with Dot, \emph{Bilinear null planes:
+the last bounded moment},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/bilinear-moments}{preprint (2026)}.
+\bibitem{X} AxelHu, with Dot, \emph{Bilinear null planes:
+the first exploding moment},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/bilinear-explosion}{preprint (2026)}.
+\end{thebibliography}
+\end{document}

@@ -74,6 +74,11 @@ formalization.
   row budgets, a rank-density lemma and the variational bound
   from the normalized profile inequalities. The translation
   to counts, moments and tails is in the paper.
+- [61](bilinear-tails/) uses the moment counts of
+  [57](bilinear-moments/) and the profile estimates and saddle window
+  of [59](bilinear-explosion/). New finite rank bounds and profile
+  inequalities are formalized; the Ramsey and tail arguments are
+  in the manuscript.
 - [62](padic-overlap/) uses a finite prediction-error estimate for
   p-adic digits. Its proof does not assume a real exact-overlap theorem.
   For general stationary ergodic sources the manuscript requires a
