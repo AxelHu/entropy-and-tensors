@@ -1,0 +1,674 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Two Poisson moments beyond explosion for bilinear null planes},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\p}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\R}{\mathrm{reg}}
+\newcommand{\non}{\mathrm{other}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\vbar}{\,\big|\,}
+\renewcommand{\emptyset}{\varnothing}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rel}{\operatorname{Rel}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\im}{\operatorname{im}}
+\title{\vspace{-10mm}Two Poisson moments beyond explosion for bilinear null planes}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026\qquad Preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed number $m\ge3$ of independent uniform alternating
+bilinear forms, at the first-moment resonance, the count $X$ of
+common totally isotropic $r$-planes has exploding moments starting
+at order $t=\lfloor1+m/2\rfloor+1$. Remove outcomes with
+$X\ge q^{\delta r}$ for sufficiently small fixed $\delta>0$.
+We prove exponential agreement of the factorial moment
+\emph{measures} with independent sampling through order $t+1$,
+and an upper bound through at least $t+2$. Consequently, every
+weak limit of the original count has the Poisson moments through
+$t+1$. The proof combines a one-site extension estimate, a
+simultaneous rank bound for injectively linked alternating matrix
+spaces, and two small-parameter rigidity arguments.
+\end{abstract}
+
+\section{Results}
+Fix $m\ge3$. Put
+\[
+ a=m/2,\qquad \alpha=a+1,\qquad l=\lfloor\alpha\rfloor,
+ \qquad t=l+1,\qquad \beta=t-\alpha.
+\]
+Let $r\to\infty$ with $c=a(r-1)$ integral. Put $n=r+c$,
+$V=\F_q^n$ and $C=\binom r2$, for any prime power $q$.
+Let $\mathcal X$ be the set of $r$-spaces on which $m$ independent
+uniform alternating bilinear forms on $V$ all vanish identically.
+Alternating includes zero diagonal, even in characteristic two.
+Call $r$-spaces sites and the elements of $\mathcal X$ null sites.
+Write $X=|\mathcal X|$. Then
+\[
+  \mu=\E X=\gauss nr q^{-mC}\le4,\qquad
+  \lim_{r\to\infty}\mu=C_q:=\prod_{i\ge1}(1-q^{-i})^{-1}
+\]
+for fixed $q$. We use $\gauss Nj$ for Gaussian binomial
+coefficients, between $q^{j(N-j)}$ and $4q^{j(N-j)}$.
+
+Here and below \emph{negligible} means $O(q^{-\eps r})$ for
+some $\eps>0$ independent of $r,q$. Define
+\[
+ P=\begin{cases}
+ t+2 &m=3,4,\\
+ \lceil a^2+2\rceil-1 &m\ge5 .
+ \end{cases}
+\]
+In particular, $P\ge t+2$. For an ordered tuple $\mathbf U$ of $p$
+distinct sites put
+\[
+  w_p(\mathbf U)=\p(\mathbf U\subset\mathcal X,\ X<q^{\delta r}),
+  \qquad w_p^0=q^{-pmC}.
+\]
+
+\begin{thm}\label{main}
+For sufficiently small fixed $\delta>0$, uniformly in the field,
+\[
+ \sum_{\mathbf U}|w_p(\mathbf U)-w_p^0|
+     \ \text{is negligible}\quad(1\le p\le t+1).
+\]
+The same holds with absolute value replaced by positive part
+for $1\le p\le P$. In particular,
+\[
+ \E[(X)_p;X<q^{\delta r}]
+  \begin{cases}
+     =\mu^p+O(q^{-\eps r}) & 1\le p\le t+1,\\
+     \le\mu^p+O(q^{-\eps r}) & t+2\le p\le P,
+  \end{cases}
+\]
+where $(X)_p=X(X-1)\cdots(X-p+1)$.
+\end{thm}
+
+\begin{cor}\label{weak}
+At fixed $q$, every subsequential limit in law of $X$ has
+the same first $t+1$ moments as a Poisson variable of mean $C_q$.
+\end{cor}
+\begin{proof}
+The laws are tight by the first moment. Replacing $X$ by zero
+on the discarded event does not change any weak limit, and gives
+a uniformly bounded $(t+2)$nd ordinary moment. Now apply uniform
+integrability through $t+1$.
+\end{proof}
+
+For example, $m=3$ gives four Poisson moments despite explosion
+from the third onwards. For even $m$ even the last bounded moment of
+the original count differs in the limit from the Poisson value.
+Methawisal \cite[Corollary~7.3]{M} established the obstruction
+from a single larger null space. The counts in
+\cite{B,X,T} describe the last bounded moment, the first exploding
+one and the upper tail; \cite[Theorem~1.2]{T} gives the scalar
+upper bound after truncation at order $t$. Neither the earlier
+results nor the finite orders here decide the scalar convergence
+conjecture \cite[Conjecture~8.1]{M}.
+
+\section{Ordinary and alternating relations}
+For sites $U_1,\ldots,U_p$ put
+\[
+ \A=\ker\left(\bigoplus_i U_i\longrightarrow V\right),\qquad
+ \B=\ker\left(\bigoplus_i\Lambda^2 U_i
+                     \longrightarrow\Lambda^2 V\right),
+ \qquad b=\dim\B ,
+\]
+with both maps given by addition. The probability of simultaneous
+nullity is exactly $w_p^0 q^{mb}$ by counting independent
+restrictions. Thus to estimate expected counts we may sample
+independent uniform sites, keep the indicated distinct tuples,
+weight by $q^{mb}$ and multiply by $\mu^p$.
+Write $\A_i$ for the ordinary relation space missing index $i$,
+viewed as a subspace of $\A$.
+
+Fix a sufficiently small constant $\gamma>0$ depending on $m$,
+and put $L=\lfloor\sqrt{\gamma r}\rfloor$, except that $L=0$
+for $m=3$. Call a $t$-tuple \emph{generic} if its sites span $V$,
+are pairwise disjoint outside zero, each $\dim\A_i\le L$, and
+the $\A_i$ have direct sum in $\A$.
+
+\begin{lem}\label{typical}
+Independent sites form a generic $t$-tuple except with negligible
+probability. Every generic tuple has $b=0$. For sufficiently small
+fixed $\delta>0$ the expected number of nongeneric distinct null
+$t$-tuples on $X<q^{\delta r}$ is negligible.
+\end{lem}
+
+\begin{proof}
+Generate by independent random columns, conditioning each block
+of $r$ columns to have rank $r$. Pairwise disjointness and
+spanning fail with negligible probability by the linear margins
+$n-2r$ and $tr-n$. Before the block conditioning, given spanning,
+the kernel is uniform of dimension $s=tr-n=\beta r+a$.
+Generate it by stacking $t$ independent $r$ by $s$ matrices and
+conditioning on full column rank, an event of probability tending
+to one. In these coordinates the $\A_i$ are the kernels of the
+individual blocks. Nullity at least $h=L+1$ costs at most
+$4q^{-h(r-s+h)}$ by counting $h$-spaces in a kernel. Without
+conditioning on full column rank, the kernels given their
+dimensions are independent uniform subspaces, so with all
+dimensions $\le L$ their failure to sum directly costs at most
+$O(q^{tL-s})$, by exposing them in order.
+
+For a relation $(B_i)$ of bivectors let
+$f:V^*\to\A$ be the tuple of contractions, writing
+$B_i:V^*\to U_i$. Then $f(U_i^\perp)\subset\A_i$.
+Any two of these annihilators sum to $V^*$; hence the image lies
+in every pair sum $\A_i+\A_j$. Their intersection is zero by
+directness and $t\ge3$.
+
+For the last assertion we detail which estimates from \cite{T}
+are needed. By its near-free corollary in Section~3, tuples with
+$b>0$ and all $\dim\A_i\le\tau r$ for a fixed sufficiently small
+$\tau>0$ have negligible total expected count, summing only
+polynomially many profiles. For $b=0$ nongenericity costs the
+ordinary probability already estimated. If some $\dim\A_i>\tau r$,
+the $l$ remaining sites give an exceptional tuple. As proved at
+the end of that section, the expected count of such null $l$-tuples
+below $q^{r/2}$ is negligible: subtract the typical contribution
+and the tuples spanning larger null spaces from the last bounded
+moment in \cite{B}. Each such tuple has at most $tq^{\delta r}$
+extensions on the event under consideration. Take $\delta$ small.
+\end{proof}
+
+\section{Extending a generic tuple}\label{ext}
+\begin{thm}\label{one}
+Without any truncation, the expected number of distinct null
+$(t+1)$-tuples with the first $t$ sites generic and $b>0$
+is negligible.
+\end{thm}
+
+Let $H$ be the additional site and $\pi:V\to V/H$ the quotient.
+For the old tuple $U_1,\ldots,U_t$ use $\A,\A_i$ as before,
+but $b$ will refer to the enlarged tuple. Put
+\[
+ E=\bigcap_i\pi U_i,\quad e=\dim E,\quad
+ e_i=\dim\bigcap_{j\ne i}\pi U_j,
+\]
+\[
+ h_i=\dim(U_i\cap H),\quad H_0=\sum_i h_i,\quad
+ D=\sum_i h_i(r-h_i).
+\]
+Set $V_i=U_i\cap\pi^{-1}E$ of dimension $h_i+e$.
+Write $R$ for the ordinary relation space of the $V_i$ and
+$\rho=\dim R$. Then
+\[
+ \rho\le\beta r+a,\qquad H_0+le\le r+\rho,
+\]
+since $R\subset\A$ and $\sum V_i$ lies in a space of dimension
+$r+e$.
+
+\begin{lem}\label{break}
+For some $u,\lambda\ge0$ with $u+\lambda=\rho$,
+$u\le\min_i h_i+L$ and $\lambda\le e$, one has
+\[
+ b\le \sum_i\binom{h_i}2 + L\sum_i e_i + eu+\binom\lambda2 .
+\]
+\end{lem}
+\begin{proof}
+Restrict the tuple $f$ of old contractions to $Y=H^\perp$; it maps
+to $\A$ as the $H$-component contracts to zero there. The latter
+component is determined by the others. If $f=0$ on $Y$, the old
+bivectors are supported on $U_i\cap H$, costing the first sum.
+
+Put $Y_i=Y\cap U_i^\perp$, $D'=\sum Y_i$. Then $f(Y_i)\subset\A_i$
+and $f$ vanishes on $Y_i\cap\sum_{j\ne i}Y_j$ by directness.
+The restriction to $D'$ therefore costs at most $L\sum e_i$:
+omitting $Y_i$ gives codimension $e_i$ in $Y$. For the remaining
+maps, vanishing on $D'$, each old contraction has image inside
+$V_i$ by skew symmetry and $(D')^\perp=\pi^{-1}E$.
+Thus $f$ factors as $E^*\to R$.
+
+Project $R$ via an index of minimum $h_i$, then by $\pi$ to $E$.
+The kernel has dimension $u\le h_i+\dim\A_i$; let $\lambda$ be
+the rank. Composing $f$ gives an alternating map $E^*\to E$
+supported on the fixed $\lambda$-space, costing $\binom\lambda2$.
+The remaining maps land in the $u$-dimensional kernel.
+\end{proof}
+
+For independent sites, fix $H$. After choosing $E$, choose the
+span of all $V_i$ inside $\pi^{-1}E$, then the $V_i$ in that span
+and extend individually to sites. With $w_i=h_i+e$ and
+$z=\sum w_i-\rho$, the base-$q$ log of the probability for
+these parameters is at most
+\begin{align}
+ &e(c-e)+z(r+e-z)+\sum_i w_i(z-w_i)-c\sum_i w_i+O(1)\notag\\
+ &=e(c-e)-\sum_i(h_i+e)((a-1)r-a+h_i)
+              -\rho(r-H_0-le+\rho)+O(1).\label{count}
+\end{align}
+We add $mb$ using Lemma~\ref{break} and prove a negative linear
+bound when $b>0$. All parameters have only polynomially many choices.
+
+\paragraph{Three old sites ($m=3$).}
+Now $L=0$. Put $W=H_0-3u\ge0$. Including the last term
+of \eqref{count}, the exponent up to $O(1)$ is at most
+\[
+ -D/2-(e-\rho)W-(e-\rho)^2
+ +3\rho^2/2-\rho r+3u^2/2+3e-3(\rho-u)/2.
+\]
+For $\rho=0$ this is at most $-D/2+9/4$; $b>0$ requires
+some $h_i>0$, so $D\ge r-1$ by distinctness.
+Otherwise $\rho\le r/2+3/2$. If $e\ge\rho$, then
+$r-h_i\ge e\ge u$, so $D\ge3u^2$. Use
+$3e-(e-\rho)^2\le3\rho+9/4$. If $e<\rho$, then
+$\rho-e\le u$, $H_0\le r+u$, $W\le r-2u$ and
+$u\le h_i\le r-u$. Thus
+\[
+ -D/2+(\rho-e)W+3u^2/2
+ \le -3u(r-u)/2+u(r-2u)+3u^2/2
+ =u(u-r/2)\le3\rho/2 .
+\]
+In both cases the bound is at most $-\rho r/4+7\rho+9/4$.
+
+\paragraph{At least four old sites ($m\ge4$).}
+Dropping the nonpositive $\rho$-term, using $\lambda\le e$ and
+writing $h=\min_i h_i$, the exponent up to $O(1)$ is at most
+\[
+ -(a-1)D-[l(a-1)-1]re
+  +(m-t)eh+(a-1)e^2+lae+meL+mL\sum_i e_i .
+\]
+Since $h+e\le r$, $m\ge t$ and
+$l(a-1)-1>\max(m-t,a-1)$, this is at most
+\[
+             -\kappa(D+re)+mtL \max_i e_i
+\]
+for some $\kappa>0$. If $h_i>r/2$ put $u'=r-h_i\ge1$.
+Then $D\ge ru'/2$, all $e_j\le u'$ for $j\ne i$, and
+$e_i\le u'+L$. Indeed two other sites are disjoint,
+and their projected intersection has dimension at most
+$\dim(H\cap(U_j+U_k))\le u'+L$, by the ordinary relation bound
+for three old sites. Take $\gamma$ sufficiently small to absorb
+the $L^2$ error.
+
+Otherwise $D\ge rH_0/2$. With $M=\max e_i$, this suffices
+if $H_0+e\ge c_0 M$ for any fixed $c_0>0$ (if all these
+parameters vanish then $b=0$). In the opposite case use a
+different count: the existence of a common $M$-space in $l$ projected sites
+has probability at most
+\[
+ O(1)q^{M(c-M)-lM(c-r)}.
+\]
+Indeed, given their dimensions the projected sites are independent
+uniform and have dimension at most $r$. Here $(l-1)a-l>0$,
+while $mb=O((H_0+e)^2+LM)$ by Lemma~\ref{break}.
+Since $M\le r$, taking $c_0$ small again saves a linear exponent.
+This proves Theorem~\ref{one}.
+
+\section{A simultaneous rank estimate}
+Call a tuple a \emph{circuit} if $b>0$ but each single deletion
+has zero alternating relation space. Thus every projection from
+$\B$ to a component is injective. We need an estimate uniform
+even when the maximum total rank stays bounded.
+
+\begin{thm}\label{sim}
+Let $L$ be a $b$-dimensional linear space of tuples of $p$
+alternating $r$ by $r$ matrices, projecting injectively to every
+component. Let $R$ be the largest sum of ranks in one tuple.
+Over $\F_q$,
+\[
+ 2pb\ \le\ rR+\min\{pr\log_q(r+1),\,4p^2R^2\}.
+\]
+The bound with the second error term holds over any field.
+In particular $2pb\le rR+o(rR)$ for fixed $p$ and $R>0$.
+\end{thm}
+
+\begin{proof}
+First consider one component space $L_i$. Write
+$d(x)=\dim L_i x$. For every basis $(x_j)$ we have
+\[
+                    2b\le\sum_j d(x_j).
+\]
+Indeed at step $j$ evaluate at $x_j$ the forms vanishing on
+all earlier basis vectors, and separately those vanishing on
+all later ones. These two images in $L_i x_j$ are disjoint:
+a common value vanishes on the earlier and later vectors by skew
+symmetry, and on $x_j$ by alternation. The two sums of image
+dimensions each telescope to $b$.
+
+Consequently the vectors with $d(x)\le h$ span a space of
+dimension $d_h$ with $2b\le d_h h+(r-d_h)r$, by extending a
+basis from these vectors. Thus $d_h-h\le r-2b/r$. For a uniform
+tuple $(B_i)$ of $L$,
+\[
+ \E |\ker B_i|=\sum_x q^{-d(x)}
+         \le (r+1)q^{r-2b/r}.
+\]
+Jensen's inequality gives $\E\rank B_i\ge2b/r-\log_q(r+1)$.
+Sum and bound the average total rank by its maximum.
+
+For the second estimate fix a maximizing tuple $(B_i)$.
+Take complements $P_i$ to their radicals; the restrictions are
+nondegenerate. Pass to the subspace of $(C_i)\in L$ vanishing
+on $P_i\times P_i$ for every $i$, at cost at most $pR^2$
+in codimension. Each $B_i+C_i$ has rank at least $\dim P_i$
+and hence exactly that rank by maximality. The maps
+\[
+                F_i(C):x\longmapsto C_i(x,\cdot)|_{P_i}
+\]
+still project the residual space injectively to each component.
+In fact if $F_i(C)=0$, then $B_i+C_i$ agrees with $B_i$ on
+$P_i$, and that image is the full image of both. Thus $C_i$
+has image there, and it annihilates $P_i$, forcing $C_i=0$.
+Moreover $2\rank F_i(C)\le\rank C_i$ since $P_i$ projects to an
+isotropic space in the nondegenerate quotient of $C_i$.
+
+In this rectangular family choose $C$ maximizing the total
+rank of the $F_i(C)$; its value is at most $R/2$.
+Choose complements to the kernels of $F_i(C)$ and pass to
+increments $Z$ for which each $F_i(Z)$ vanishes on the chosen
+complement, at cost at most $pR^2$ again. Then $F_i(C+Z)$ has
+image containing that of $F_i(C)$; by maximality they are equal.
+Every $F_i(Z)$ now has image in this fixed space. The smallest
+of these spaces has dimension at most $R/(2p)$, and injectivity
+there bounds the final dimension by $rR/(2p)$. Adding both costs
+proves the theorem. For the last assertion one may switch bounds
+at $R=\sqrt r$.
+\end{proof}
+
+\section{Two low-dimensional deficiencies}\label{small}
+For $m=3,4$ we impose extra tests on tuples of size $t+1$,
+to use on deletions from a circuit of size $p=t+2$. They depend
+only on the sites, not on the forms.
+
+\paragraph{$m=4$, $p=6$.}
+Here $n=3r-2$. Set $k=\lfloor r/4\rfloor$.
+For each labeling $i,j,z_1,z_2,z_3$ of five sites require
+a $k$-space $P\le U_i^*$ such that the following two spaces,
+for $s=2,3$, together span at least $2(k-2)$ dimensions:
+\[
+ D_s=\{\lambda|_{U_j}:\lambda\in (U_{z_1}+U_{z_s})^\perp,\
+                                      \lambda|_{U_i}\in P\}.
+\]
+This holds except with negligible probability for independent
+sites. Given disjoint $U_i,U_{z_1}$, fix any such $P$. The
+ambient conditions before imposing $U_{z_s}^\perp$ give a
+space of dimension $r+k-2$. The two intersections have
+dimension at least $k-2$ each, and their common intersection
+is zero except with negligible probability by a union bound over
+nonzero functionals. Restriction to the independent $U_j$ is
+injective on a selected sum of dimension $2(k-2)$ except with
+negligible probability by the same count.
+
+Suppose all five-site deletions pass and all four-site subsets
+are generic. In a circuit kill the rows of $B_i$ on $P$ at
+cost at most $kr$. The rows of $B_j$ on $D_s$ then land in
+$U_j$ intersected with the sum of the two sites outside
+$\{i,j,z_1,z_s\}$, by the contraction equation. This intersection
+has dimension at most $L$ by genericity. Killing the indicated
+rows for both $s$ costs at most $2Lr$ more. Projection to $B_j$
+is injective. The remaining alternating forms factor through a
+quotient of dimension at most $r-2(k-2)$. Hence
+\[
+              b\le kr+2Lr+\binom{r-2(k-2)}2
+                     \le (3/8+o(1))r^2 .
+\]
+
+\paragraph{$m=3$, $p=5$.}
+Here $n=(5r-3)/2$. For index $i$ and two others $j,k$ put
+\[
+ D_{jk}=\{\lambda|_{U_i}:\lambda\in(U_j+U_k)^\perp\}.
+\]
+For every labeling of four sites $i,j,k,h$ require
+$\dim(D_{jk}\cap D_{jh})\le\lceil\sqrt r\rceil$. This fails
+only negligibly often under independent sampling. Indeed, given
+a generic triple $j,k,h$, the two ambient annihilators have direct
+sum of dimension $r-3$. Restriction to the independent $U_i$
+loses more than $\sqrt r$ dimensions with negligible probability,
+by counting subspaces in the kernel as in Lemma~\ref{typical}.
+
+Suppose all four-site deletions pass and all triples are generic.
+For fixed $i$ we have six spaces $D_{jk}$ of dimension $(r-3)/2$.
+Pair them by complementary index sets among the four other sites:
+call the pairs $(P,X'),(Q,Y'),(Z,W)$. Two spaces not paired meet
+in dimension $O(\sqrt r)$. Moreover $B_i$ vanishes across every
+paired pair by the bivector relation: one of the two covectors
+annihilates each other site.
+
+Select disjoint subspaces of $P,Q$ of equal dimension
+$d=r/2-O(\sqrt r)$ and on their sum use coordinates $(x,y)$.
+Restricting $B_i$ there loses at most $O(r^{3/2})$ dimensions.
+In these coordinates $X',Y',Z,W$ agree, up to codimension
+$O(\sqrt r)$, with graphs
+\[
+          (I,A),\quad (B,I),\quad (I,D),\quad (I,C')
+\]
+respectively. Indeed intersect each with the coordinate sum;
+the indicated coordinate projection has kernel of dimension
+$O(\sqrt r)$ by transversality to the other axis. Choose a
+complement and extend the resulting map. Since $W$ and $X'$
+are not paired, $C'-A$ has nullity $O(\sqrt r)$ and admits an
+invertible rank-$O(\sqrt r)$ repair $J$.
+
+Write the restricted alternating matrix in blocks
+$\left(\begin{smallmatrix}L'&M\\-M^\top&R'\end{smallmatrix}\right)$.
+At cost $O(r^{3/2})$ further dimensions we have
+\begin{align*}
+ L'+MA&=0,\qquad R'=M^\top B,\qquad MJ=M(C'-A),\\
+ L'+MC'-D^\top M^\top+D^\top R'C'&=0 .
+\end{align*}
+Indeed each cross equation already vanishes on a fixed product
+of subspaces of codimension $O(\sqrt r)$ per axis: killing the
+remaining rows and columns costs $O(r^{3/2})$. The repair costs
+at most $d\rank(J-C'+A)$.
+
+Now $S=MJ$ determines all blocks and satisfies
+\[
+ S=D^\top M^\top(I-BC'),\qquad
+                 S(x,y)=S((I-BC')y,J^{-1}Dx).
+\]
+In any such linear family with $S(x,y)=S(Gy,Fx)$, exposing
+the rows in order costs at most $d,d-1,\ldots,1$ dimensions.
+Indeed the maps zero on the first $j$ rows take their next row
+in the annihilator of the inverse image under $G$ of the first
+$j$ coordinate directions, a space of codimension at least $j$
+in the dual. By injectivity of projection to $B_i$ this gives
+\[
+                      b\le d(d+1)/2+O(r^{3/2})
+                            \le (1/8+o(1))r^2 .
+\]
+
+\section{Counting circuits}
+\begin{thm}\label{circuit}
+For $t+2\le p\le P$ the expected number of ordered null
+circuits passing all tests of Section~\ref{small} with all
+$t$-subsets generic is negligible, without truncation.
+\end{thm}
+\begin{proof}
+Write $w=n/r$, $d=w-1$, $B=b/r^2$, and $K=R/r$ for the
+maximum total rank in $\B$ divided by $r$. Thus $2/r\le K\le p$.
+Theorem~\ref{sim} gives
+\[
+                        B\le K/(2p)+o(K).
+\]
+For fixed values of these integer ranks, let $\Phi$ denote the
+logarithm to base $q$ of the expected count, divided by $r^2$.
+The dual count of \cite[Section~3]{X}, retaining the clipped
+endpoint and using the error in \cite[Section~2]{T}, gives
+\begin{equation}\label{dual}
+ \Phi\le(m-1)B+K(1-d)/2+K^2(p-4)/(8p)
+        -(K-2w)_+^2/8+O((1+Kr)/r^2).
+\end{equation}
+For clarity, double count a tuple and a maximal relation of
+component ranks $k_i r$ summing to $Kr$. There are at least
+$q^b2^{-Kr}$ maximal relations in each tuple: the product of
+one witnessing minor per component is a nonzero polynomial
+function of degree $Kr$, and a nonzero finite difference lowers
+degree and at most doubles support. Represent each bivector by
+an injective matrix pushing forward the standard symplectic
+bivector, dividing by its symplectic group of size
+$q^{k_i^2r^2/2+O(1+k_i r)}$. The concatenated matrix has isotropic
+row span in dimension $Kr$, since the bivectors sum to zero.
+For row rank $yr$ the choice of this span and the rows costs at
+most $q^{y(K-3y/2+w)r^2+O(1+Kr)}$: choose an orthogonal frame
+and divide by the number of bases. Containment of the columns
+in the corresponding sites costs $q^{-dKr^2+O(1)}$ in probability.
+Use $\sum k_i^2\ge K^2/p$ and maximize the quadratic at
+$y=\min(K/2,w)$. Together with the weight $q^{mb}$ this gives
+\eqref{dual}; the number of rank choices is at most $(1+Kr)^{p+1}$.
+
+The right side of \eqref{dual} is bounded by $-\eps K$ for some
+fixed $\eps>0$ and all large $r$. To see this we may replace
+$d,w$ by $a,\alpha$ at cost $o(K)$. As $K\to0$ the limiting
+coefficient of $K$ is at most
+$(m-1)/(2p)+(1-a)/2<0$ for the indicated orders.
+It remains to check strict negativity for $0<K\le p$ using
+limiting inequalities; this suffices by compactness.
+
+For $m\ge5$, substituting $B\le K/(2p)$ gives for
+$K\le2\alpha$ the upper bound
+\[
+            K\left(\frac{m-1}{2p}+\frac{1-a}{2}
+                             +\frac{K(p-4)}{8p}\right).
+\]
+If $p\le2\alpha$ the bracket at $p$ is
+$(p-2)(p-2m+2)/(8p)<0$. Otherwise check the interval
+$2\alpha\le K\le p$, where the bound becomes
+\[
+          K\left(1+\frac{m-1}{2p}\right)-\frac{K^2}{2p}
+                                          -\frac{\alpha^2}{2}.
+\]
+This increases to $(p-a^2-2)/2<0$, also settling the earlier
+interval by monotonicity of the bracket.
+
+For $m=4,p=6$ the first bracket vanishes only at $K=p$;
+there use $B\le3/8$ instead of $1/2$ by Section~\ref{small}.
+For $m=3,p=5$ the corresponding estimate is
+\[
+              -K/4+K^2/40+2\min(K/10,1/8)<0
+\]
+by convexity on the two pieces, checking $0,5/4,5$ and
+excluding zero. This proves the claimed bound. Since $Kr\ge2$,
+summing gives the theorem.
+\end{proof}
+
+\section{Returning from tuples to the population}
+Call a $t$-tuple regular if generic. At sizes $p>t$ require
+every $t$-subset generic, all the applicable tests of
+Section~\ref{small} passed on every $(t+1)$-subset, and $b=0$.
+Regularity descends under deletion down to order $t$.
+Let $A_p$ count the ordered distinct regular null $p$-tuples.
+For $t\le p\le P$,
+\begin{equation}\label{reg}
+             \E A_p=\mu^p+O(q^{-\eps r}).
+\end{equation}
+Indeed independent uniform sites are regular except with negligible
+probability. The ordinary tests and distinctness fail negligibly.
+If any alternating relation occurs, a minimal one has support
+at least $t+1$ after the ordinary tests. Theorems~\ref{one}
+and~\ref{circuit} apply, since the unweighted probability of such
+a configuration is bounded by its expected null count divided
+by the corresponding power of $\mu$. On regular tuples the
+weight is exactly one.
+
+Let $D_t$ count ordered null $(t+1)$-tuples with a regular first
+$t$-tuple but not regular themselves. We have
+\begin{equation}\label{dt}
+                           \E D_t=O(q^{-\eps r}).
+\end{equation}
+For $b>0$ this is Theorem~\ref{one}; otherwise the ordinary
+probability estimate suffices. Similarly the expected number of
+nonregular null $p$-tuples, $t+2\le p\le P$, with all deletions
+regular is negligible, by Theorem~\ref{circuit}.
+
+On $X<Q=q^{\delta r}$ every nonregular tuple of size $p$
+from $t$ to $P$ contains a minimal nonregular subtuple of
+size at least $t$. By Lemma~\ref{typical}, \eqref{dt} and the
+preceding observation the latter have negligible expected count
+on this event. At most $P! Q^{P-t}$ completions are possible,
+so for sufficiently small $\delta$ nonregular tuples still have
+negligible expected count. On regular tuples $w_p\le w_p^0$.
+This proves the positive-part assertion in that range.
+
+It remains to show that regular mass is not lost by truncation
+at $p=t,t+1$. For the former use
+\[
+               A_t(X-t)=A_{t+1}+D_t .
+\]
+For the latter let $F$ count ordered null $(t+2)$-tuples with
+all deletions regular. Then $\E F=O(1)$ by \eqref{reg} and
+Theorem~\ref{circuit}. We have
+\[
+              A_{t+1}(X-t-1)\le F+(t+1)XD_t.
+\]
+Indeed any bad deletion must omit one of the first $t+1$
+positions, leaving $t$ regular old sites and one new site.
+Divide on $X\ge Q$, using $X-t-1\ge X/2$. The lost expectations
+are negligible by \eqref{dt} and the factor $2/Q$ on $F$.
+Since nonregular tuples are also negligible under the unweighted
+measure, this proves absolute agreement at both orders.
+
+Finally take $p\le l$. Put $Y_j=\gauss{r+j}j$ and
+$N_j=\gauss n{r+j} q^{-m\binom{r+j}2}$. By
+\cite[Theorem~1.1]{B}, the total excess of the untruncated weights
+over the free weights is
+\[
+              \sum_{j=1}^c N_jY_j^p+O(q^{-\eps r}).
+\]
+For $p=1,2$ the displayed sum is negligible; so is the pair
+correction in \cite{B}. The entire sum is bounded, since its
+terms are $O(q^{-(\alpha-p)rj-\alpha j^2})$.
+The scalar truncated mass is $\mu^p+O(q^{-\eps r})$ by subtracting
+\cite[Theorem~1.2]{T}: replacing $X^p$ by $(X)_p$ on $X\ge Q$
+costs only $O(1/Q)$ in expectation. For $p<\alpha$ this already
+suffices, since positive excess cannot increase under truncation.
+For $p=\alpha$ use once more the exceptional $l$-tuple estimate
+in Lemma~\ref{typical}. The complement of the exceptional tuples
+has negligible positive excess even before truncation: the
+untruncated sum above is accounted for by exceptional tuples
+spanning larger null spaces, as at the end of Section~3 of
+\cite{T}. Thus the positive excess below $Q$ is negligible
+in all cases. Agreement in total mass now bounds the negative
+part as well, completing Theorem~\ref{main}.
+
+\paragraph{Formal scope.}
+The accompanying
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/formal/BilinearBulk}{Lean library}
+proves the finite contraction bound of Lemma~\ref{break} in
+linear-map coordinates, the two dimension estimates underlying
+Theorem~\ref{sim} (level sets and the simultaneous small-rank
+bound), the two-window and repaired graph bounds, and principal
+scalar inequalities for the three-site extension and the circuit
+gap. The finite-field counts, expectation and asymptotic
+arguments, genericity and graph reductions, and transfer to
+the population are manuscript proofs.
+
+\begin{thebibliography}{9}
+\bibitem{M} P. Methawisal, \emph{Poisson laws and exterior stability
+for random alternating tensors}, preprint (2026),
+\href{https://arxiv.org/abs/2609.14340}{arXiv:2609.14340}.
+\bibitem{B} AxelHu, with Dot, \emph{Bilinear null planes:
+the last bounded moment},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/bilinear-moments}{preprint (2026)}.
+\bibitem{X} AxelHu, with Dot, \emph{Bilinear null planes:
+the first exploding moment},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/bilinear-explosion}{preprint (2026)}.
+\bibitem{T} AxelHu, with Dot, \emph{Bilinear null planes:
+the upper tail below the saddle},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/bilinear-tails}{preprint (2026)}.
+\end{thebibliography}
+\end{document}

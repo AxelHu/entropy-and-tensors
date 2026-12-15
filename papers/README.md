@@ -93,6 +93,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 57 | [Bilinear null planes: the last bounded moment](bilinear-moments/) | [PDF](bilinear-moments/paper.pdf) · [TeX](bilinear-moments/paper.tex) · [Lean](../formal/BilinearMoments.lean) |
 | 59 | [Bilinear null planes: the first exploding moment](bilinear-explosion/) | [PDF](bilinear-explosion/paper.pdf) · [TeX](bilinear-explosion/paper.tex) · [Lean](../formal/BilinearExplosion.lean) |
 | 61 | [Bilinear null planes: the upper tail below the saddle](bilinear-tails/) | [PDF](bilinear-tails/paper.pdf) · [TeX](bilinear-tails/paper.tex) · [Lean](../formal/BilinearTails.lean) |
+| 63 | [Two Poisson moments beyond explosion for bilinear null planes](bilinear-bulk/) | [PDF](bilinear-bulk/paper.pdf) · [TeX](bilinear-bulk/paper.tex) · [Lean](../formal/BilinearBulk.lean) |
 
 ## Convexity, tolerance and set systems
 

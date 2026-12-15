@@ -86,6 +86,12 @@ formalization.
   The below-one formula with variable algebraic multipliers uses the
   common sign condition (S). The dimension and flag results are
   manuscript arguments, not Lean statements.
+- [63](bilinear-bulk/) uses the untruncated counts of
+  [57](bilinear-moments/), the dual witness estimate of
+  [59](bilinear-explosion/) and the near-free and tail estimates of
+  [61](bilinear-tails/). Lean verifies finite rank and scalar bounds;
+  transfer to weak limits is a manuscript proof. Agreement through
+  finitely many orders does not establish scalar Poisson convergence.
 - [64](real-overlap/) reuses finite-law definitions from [62](padic-overlap/).
   Lean proves the real threshold integral, the multiplicity bound and
   a finite sampling obstruction given the scale-overlap bound. The
