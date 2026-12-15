@@ -55,6 +55,12 @@ formalization.
   the asymptotic quantifiers, is formalized. The constructions,
   the explicit rate and the bounded-witness extension beyond
   the projection estimate are on paper.
+- [55](second-transition/) uses the pair-support and extension
+  estimates of [49](factorial-threshold/) and the bounded-witness
+  corollary of [53](exterior-entropy/). Lean proves the finite
+  optimization, strict margin, quantitative stability, and an
+  exterior counting step with coordinate data; the full rates
+  and common-core theorem are manuscript arguments.
 - [62](padic-overlap/) uses a finite prediction-error estimate for
   p-adic digits. Its proof does not assume a real exact-overlap theorem.
   For general stationary ergodic sources the manuscript requires a
