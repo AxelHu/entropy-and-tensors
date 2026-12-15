@@ -95,3 +95,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [89](../papers/polygon-star/) | [`PolygonStar`](PolygonStar.lean) | [42 modules](PolygonStar/) | [PlanarStar](PlanarStar.lean) | — |
 | [91](../papers/vertex-pairs/) | [`VertexPairs`](VertexPairs.lean) | [10 modules](VertexPairs/) | — | — |
 | [93](../papers/reuleaux-gaps/) | [`ReuleauxGaps`](ReuleauxGaps.lean) | [22 modules](ReuleauxGaps/) | — | — |
+| [95](../papers/plane-diameter/) | [`PlaneDiameter`](PlaneDiameter.lean) | [54 modules](PlaneDiameter/) | [SteinerMatching](SteinerMatching.lean) | — |

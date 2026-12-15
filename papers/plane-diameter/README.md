@@ -1,0 +1,62 @@
+<!-- 95 convex -->
+# The largest mean distance in the plane
+
+[All papers](../README.md) · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean entry](../../formal/PlaneDiameter.lean) · [Statement](Statement.lean) · [Audit](Audit.lean)
+
+Two points are drawn independently from the **same** probability
+distribution. Both the distribution and its supporting planar set of
+diameter one are up to us. The Reuleaux triangle attains the largest
+possible expected distance. It is the unique maximizing convex body of
+constant width one, up to congruence.
+
+This proves [Finch's shape conjecture, 1.3](https://arxiv.org/abs/2612.01755).
+There is a quantitative loss. If $r$ is the minimum enclosing radius,
+the maximum expectation is at least
+$(\pi-6\arccos(1/(2r)))/6000$ below the optimum, hence at least
+$0.003(1/\sqrt3-r)$ below it. This does not require knowing the
+maximizing charge, studied [separately](../reuleaux-gaps/README.md).
+A constant-width body within $\varepsilon$ of optimal has Hausdorff
+distance at most $6000\varepsilon$ from a copy of the triangle.
+
+Three contacts with the minimum enclosing circle constrain the shape.
+We enlarge the competitors, even allowing diameter greater than one.
+Interpolating the *positions* of boundary points, rather than their
+energies, controls the loss quadratically. A square-spaced mesh reaches
+all the way to the limiting shape, without a punctured neighbourhood
+left over.
+
+## Verification
+
+The result combines Lean, an external finite computation and a short
+rounding argument. It is **not** an end-to-end Lean check of the
+numerical tables.
+
+* The [statement](Statement.lean) uses Euclidean distance and the
+  supremum over Borel probability measures. The example body's
+  compactness, convexity, width and diameter are unconditional.
+  Maximality, the circumradius estimate and constant-width uniqueness
+  take one hypothesis: [Tables](../../formal/PlaneDiameter/Tables.lean).
+  Lean proves the geometric reduction, interpolations, measure
+  approximation, signed quadratic upper bound and error propagation.
+  It reuses the negative-type proof from [Steiner matching](../steiner-matching/).
+* [Table.lean](../../formal/PlaneDiameter/Table.lean) spells out the
+  integer charges, matrix accuracy and row tests required. Run
+  [diameter.py](diameter.py) with NumPy installed. The floating-point
+  solve only proposes charges. Acceptance of the lower bound and
+  all 292 upper bounds (up to symmetry) uses integers and rational
+  comparisons, with strict slack greater than $10^{-7}$.
+  The manuscript justifies the Taylor enclosures, the endpoint
+  identifications and symmetry reduction.
+* The equality description for arbitrary compact sets via the support
+  of the maximizing measure, and the Hausdorff consequence, are
+  paper arguments.
+
+Run from the repository root:
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 papers/plane-diameter/diameter.py
+lake build PlaneDiameter
+lake env lean -t0 -DwarningAsError=true papers/plane-diameter/Statement.lean
+lake env lean -t0 -DwarningAsError=true papers/plane-diameter/Audit.lean
+lake env leanchecker --fresh -v PlaneDiameter
+```

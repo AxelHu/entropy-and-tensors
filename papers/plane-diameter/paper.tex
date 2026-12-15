@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The largest mean distance in the plane},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\M}{M^+}
+\newcommand{\D}{\mathbb D}
+\newcommand{\dd}{\,dt}
+\title{\vspace{-10mm}The largest mean distance in the plane}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant,
+in the research, writing and verification.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Among planar convex bodies of constant width one, the Reuleaux triangle uniquely
+maximizes the expected distance between two independent samples from an
+optimally chosen probability measure. We give a linear stability estimate in
+terms of the circumradius deficit. The proof enlarges each competitor to a
+three-parameter intersection of disks, which need no longer have diameter
+one. Convexity in point positions then reduces the sharp inequality, including
+all arbitrarily close competitors, to 292 finite inequalities. We supply an
+integer-arithmetic check. No knowledge of the optimizing measure on the
+Reuleaux triangle is needed.
+\end{abstract}
+
+\section{Statement}
+For a compact planar set $X$ write
+\[
+ I(\mu)=\iint |x-y|\,d\mu(x)\,d\mu(y),\qquad
+ \M(X)=\max_{\mu\ {\rm probability\ on}\ X} I(\mu).
+\]
+Let $R$ be the solid Reuleaux triangle of width one, the intersection of
+three closed unit disks centred at the vertices of an equilateral triangle
+of side one. Write $M_*=\M(R)$. Our main result is as follows.
+
+\begin{thm}\label{main}
+Let $X$ be compact of diameter one, with minimum enclosing radius $r$.
+Then $1/2\le r\le1/\sqrt3$ and
+\[
+  \M(X)\le M_*-\frac{\theta}{6000}
+  \le M_*-\frac{3}{1000}\left(\frac{1}{\sqrt3}-r\right),
+  \qquad\theta=\pi-6\arccos\frac{1}{2r}.
+\]
+In particular the only maximizer among bodies of constant width one,
+up to congruence, is $R$.
+\end{thm}
+
+This proves the shape conjecture in Finch \cite[Conjecture~1.3]{F},
+with uniqueness understood among constant-width bodies. The boundary has
+the same maximum as the solid. For arbitrary compact sets, equality
+$\M(X)=M_*$ means, more precisely, that after a rigid motion $X\subset R$
+and $X$ contains the support of the unique maximizing probability on $R$.
+This is not a claim about the distinct rendezvous-value problem.
+
+We record the elementary tools used below. The maximum exists by compactness;
+finite probability distributions suffice for computing the supremum by
+approximation. Passing to the convex hull does not change the value: each
+point may be replaced by a distribution on the original set with the same
+mean, using convexity of distance and independent replacements.
+The kernel of distance is strictly conditionally negative definite. Indeed,
+for a signed measure $\sigma$ of mass zero in one dimension one has
+$I(\sigma)=-2\int\sigma((-\infty,t])^2\dd$ by cutting the line at $t$.
+Average over directions in the plane. Equality would force the projections
+to vanish in almost all directions, hence everywhere, and $\sigma=0$ by
+Fourier uniqueness. This gives strict concavity on the affine space of
+mass-one measures, and the following finite upper bound. For a distance
+matrix $D$ on $n$ points and any real vector $w$ of sum one, not necessarily
+nonnegative,
+\begin{equation}\label{dual}
+ \max_{p\ge0,\ \sum p_i=1}p^TDp
+ \le 2\max_i(Dw)_i-w^TDw .
+\end{equation}
+Apply the sign property to $p-w$. In particular the uniform measure on
+a circle maximizes the energy there (its potential is constant), giving
+$4r/\pi$ for a disk of radius $r$ by integration.
+
+\section{A family with three dents}
+Identify the plane with $\mathbb C$. Centre the minimum enclosing disk
+at the origin. Its contact points have the origin in their convex hull;
+otherwise shifting towards that hull would reduce the radius. If $r=1/2$,
+the disk bound suffices, using $M_*\ge2/3$ from the three vertices.
+Otherwise, two contact points cannot be antipodal, so three contact
+points surround zero by Carath\'eodory's theorem.
+Write them $-r e^{i\phi_j}$ in cyclic order, $j=0,1,2$.
+With $\beta=\arccos(1/(2r))$ we have
+\[
+ 0<\phi_{j+1}-\phi_j\le\pi-2\beta,
+ \qquad \phi_3=\phi_0+2\pi ,
+\]
+since successive angular differences are at most $\pi$ and the chords
+have length at most one. Thus $\beta\le\pi/6$ and $r\le1/\sqrt3$.
+Set $\theta=\pi-6\beta$. There exist $k_j\ge0$ of sum one with
+\[
+ \phi_{j+1}-\phi_j=4\beta+\theta(1-k_j).
+\]
+Indeed the three deficits from $\pi-2\beta$ sum to $\theta$.
+Rotating the configuration, we may take
+\begin{equation}\label{phi}
+ \phi_j=\frac{2\pi j}3+\theta\frac{k_j-k_{j-1}}3,
+ \qquad \beta=\frac{\pi-\theta}{6},\qquad
+ r=\frac1{2\cos\beta}
+\end{equation}
+with indices on $k$ read modulo three.
+
+Enlarge $X$ to the intersection $K(\theta,k)$ of its enclosing disk with
+the three unit disks at the contact points. A unit disk clips the enclosing
+circle exactly at angular distances less than $2\beta$ from $\phi_j$,
+by $2r\cos(\alpha/2)>1$. These three clips are disjoint. The part inside
+each clipped arc consists of the following unit arc, with the remaining
+outer arcs between successive clips:
+\begin{align}
+ X_{j,t}&=e^{i\phi_j}\big(e^{it\beta}-r\big), & -1\le t\le1,\notag\\
+ Y_{j,t}&=r\exp\!\left(i\left((1-t)(\phi_j+2\beta)
+                   +t(\phi_{j+1}-2\beta)\right)\right), &0\le t\le1.\label{lab}
+\end{align}
+Indeed $e^{\pm i\beta}-r=r e^{\pm 2i\beta}$; along a radius a
+unit disk containing both endpoints contains the whole segment.
+Zero-length arcs cause no problem. At $\theta=0$ the three unit arcs
+alone give the Reuleaux triangle. If $\theta\ge 28^2/500$, then
+$\beta<0.263$ and $r<0.52$; the disk bound $4r/\pi<0.663$ suffices
+since $M_*\ge2/3$ by the three vertices and $\theta\le\pi$.
+This also covers $r=1/2$ directly without choosing three contacts.
+It remains to consider $0\le\theta\le28^2/500$.
+
+\section{Interpolating coordinates}
+Let $V(\theta,k)=\M(K(\theta,k))$.
+We use the following simple rule. Suppose every point of one labelled
+configuration is within $\epsilon$ of the average of its counterparts
+in finitely many configurations with probabilities $p_i$. Then its
+maximum energy is bounded by the same average of the other maximum
+energies plus $2\epsilon$. Indeed take any finitely supported distribution
+on labels, use the triangle inequality for each pair, then average.
+The probabilities $p_i$ must be common to all labels. If the labels
+are instead replaced independently by distributions on a single new
+set, the same $2\epsilon$ loss applies.
+
+\paragraph{Changing $\theta$.}
+For fixed $k$ every point in \eqref{lab} has second derivative with
+respect to $\theta$ of norm at most $2/5$. In fact $|\phi'_j|\le1/3$,
+$|\beta'|=1/6$, $r\le0.58$, $|r'|\le1/18$ and
+$r''=r(1+2\tan^2\beta)/36<0.027$. The first line costs at most
+\[
+ (1/3+1/6)^2+0.58/9+2/(3\cdot18)+0.027<2/5,
+\]
+and the second at most $0.58(2/3)^2+4/(3\cdot18)+0.027<2/5$.
+Consequently on an interval $[a,b]$ the loss in energy from
+linear interpolation between the two endpoint configurations is at most
+\[
+ (2/5)(\theta-a)(b-\theta)
+ \le(2/5)(\sqrt b-\sqrt a)^2\theta.
+\]
+Here the coordinate error is bounded by half the second derivative
+bound times $(\theta-a)(b-\theta)$, by Taylor's theorem. The last
+inequality reduces to $(\theta-\sqrt{ab})^2\ge0$.
+
+\paragraph{Changing $k$.}
+For a fixed $\theta$, triangulate the simplex of the $k_j$ by the grid
+of mesh $1/m$ parallel to its edges. At the vertices of any one little
+triangle the phases $\phi_j$ have range at most $2\theta/(3m)$ by
+\eqref{phi}. Each label in \eqref{lab} undergoes only a rotation, through
+an affine angle with at most this range; its norm is at most $r$.
+The coordinate error in barycentric interpolation is at most $r/2$
+times the variance of that angle, hence at most $r\theta^2/(18m^2)$.
+Thus the loss in energy is at most $\theta^2/(15m^2)$.
+
+\paragraph{Taking a finite subset.}
+A circular arc of radius at most one and angular span at most $s$ lies
+within $s^2/8$ of the chord at corresponding linear parameters by the
+same second derivative estimate. Replacing by endpoints independently
+costs at most $s^2/4$ in energy.
+
+\section{The finite comparisons}
+For $1\le n\le28$ take
+\[
+ \theta_n=n^2/500,\qquad m_n=\lceil n/2\rceil,\qquad
+ k=(a,b,c)/m_n\quad(a\ge b\ge c\ge0,\ a+b+c=m_n)
+\]
+with integers $a,b,c$. Cyclic permutation and reflection realize all
+permutations of $k$ up to congruence, so this gives all grid cases.
+Subdivide each $X$ arc into $\lceil524/n\rceil$ equal parts, and each
+$Y$ arc into $\lceil n(1-k_j)\rceil$ equal parts, omitting collapsed arcs.
+The angular step is at most $n/500$ in both cases, since $2\beta\le\pi/3$.
+Take all left endpoints of the parts, calling the finite set $G(n,k)$.
+At $\theta=0$ take instead 300 parts on each unit arc to give $G_0$.
+
+\begin{lemma}\label{cert}
+For $A=0.6675276$ the following integer-certified inequalities hold:
+\[
+ \M(G_0)> A,\qquad
+ \M(G(n,k))< A-\theta_n/500
+ \quad\text{for each of the 292 cases above}.
+\]
+\end{lemma}
+
+\begin{proof}
+The accompanying \texttt{diameter.py} is the complete check. Here are
+its precision details. It represents coordinates by integer multiples
+of $1/T$, $T=10^{14}$, and uses $S=10^{28}$ for intermediates.
+Use $\lfloor S\pi\rfloor=31415926535897932384626433832$ (for instance
+by the alternating series in Machin's formula). Evaluate the angles
+using this replacement by rational operations and round down on the
+$S$ grid. Each angle differs from the true one by at most $5/S$.
+For sines and cosines add Taylor terms through degree 79, each rounded
+down on that grid. Since $7^{80}/80!<1/S$, each error is at most
+$50/S$. Inverting $2\cos\beta$ and rounding adds at most $100/S$ error
+in $r$. By \eqref{lab}, after final rounding each coordinate error
+is at most $2/T$. An integer square root then gives a distance matrix
+$\widehat D$ in units of $1/T$, with all entry errors at most $7/T$.
+
+For each case the script proposes integer charges $z$ of sum $Q=10^{12}$
+and checks $\sum |z_i|\le2Q$. Floating point is used only to propose a
+vector, not for any validation. For $G_0$ nonnegativity is checked as
+well. With $y=\widehat D z$ and $e=z^Ty$, the lower and upper checks
+respectively are
+\[
+  \frac{e}{TQ^2}-10^{-11}>A,\qquad
+  \frac{2Q\max_i y_i-e}{TQ^2}+10^{-11}<A-\theta_n/500 .
+\]
+These suffice by \eqref{dual} with $w=z/Q$, since the total effect of
+the distance errors on the upper bound is at most $8\cdot7/T$.
+All comparisons use only integers. The smallest slack is greater
+than $10^{-7}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At the grid points of Lemma~\ref{cert}, the subdivision loss is
+at most $(n/500)^2/4=\theta_n/2000$. Passing to all $k$ costs
+at most $\theta_n^2/(15m_n^2)\le\theta_n/1875$. Hence at all
+the $\theta_n$,
+\[
+ V(\theta_n,k)\le M_*-\left(\frac1{500}
+                 -\frac1{2000}-\frac1{1875}\right)\theta_n .
+\]
+The same is true at $\theta_0=0$ by equality. On any intervening
+interval, interpolation costs at most $\theta/1250$, leaving
+$V(\theta,k)\le M_*-\theta/6000$. Crucially, this includes the
+first interval, whatever the distance to the Reuleaux triangle.
+The circumradius bound follows from $|r'|\le1/18$.
+
+At equality $\theta=0$, so $X\subseteq R$ up to a rigid motion.
+Uniqueness of the maximizing probability gives the claimed support
+criterion. In the constant-width case inclusion itself gives equality
+of the bodies by comparing the two opposite support functions.
+\end{proof}
+
+\paragraph{A stability consequence.}
+In fact if $X$ is a body of constant width one, the Hausdorff distance
+from some congruent copy of $R$ is at most $6000(M_*-\M(X))$.
+For $r>1/2$ this follows from $X\subset K(\theta,k)$: every point
+in \eqref{lab} has speed at most one for $0\le\theta\le\pi$.
+Thus in the corresponding alignment the support function of $X$
+exceeds that of $R$ by at most $\theta$, and the reverse inequality
+follows by using the opposite normal. The disk case follows directly.
+
+\paragraph{Verification scope.}
+The accompanying Lean development proves the maximum, circumradius
+estimate and constant-width uniqueness from the finite tests
+\texttt{PlaneDiameter.Tables}. These tests include grid coverage
+and the entrywise accuracy of the integer distance matrices.
+The numerical verification and rounding analysis above are external
+to Lean.
+
+\begin{thebibliography}{9}
+\bibitem{F} S. Finch, \emph{When Positivity Matters II: Reuleaux Triangle},
+\href{https://arxiv.org/abs/2612.01755}{arXiv:2612.01755}, 2026.
+\end{thebibliography}
+\end{document}

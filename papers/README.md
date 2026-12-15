@@ -125,3 +125,4 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 89 | [The sharp planar star ratio at every cardinality](polygon-star/) | [PDF](polygon-star/paper.pdf) · [TeX](polygon-star/paper.tex) · [Lean](../formal/PolygonStar.lean) |
 | 91 | [Short stars and long matchings: the simplex is not extremal](vertex-pairs/) | [PDF](vertex-pairs/paper.pdf) · [TeX](vertex-pairs/paper.tex) · [Lean](../formal/VertexPairs.lean) |
 | 93 | [Six gaps and infinitely many sign changes on the Reuleaux triangle](reuleaux-gaps/) | [PDF](reuleaux-gaps/paper.pdf) · [TeX](reuleaux-gaps/paper.tex) · [Lean](../formal/ReuleauxGaps.lean) |
+| 95 | [The largest mean distance in the plane](plane-diameter/) | [PDF](plane-diameter/paper.pdf) · [TeX](plane-diameter/paper.tex) · [Lean](../formal/PlaneDiameter.lean) |
