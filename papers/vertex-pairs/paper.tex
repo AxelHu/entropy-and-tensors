@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hmargin=.96in,vmargin=.88in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Short stars and long matchings: the simplex is not extremal},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\lean}[1]{\href{\base/blob/main/formal/VertexPairs/#1.lean}{\texttt{#1}}}
+\title{\vspace{-10mm}Short stars and long matchings:\\the simplex is not extremal}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+How long can a shortest star centred at a site be compared to a longest perfect
+matching? We show that the regular simplex lower bound $2d/(d+1)$ is not
+sharp in any Euclidean dimension $d\ge2$. In the plane 54 sites suffice to
+beat $4/3$ by the diameter bound alone. A matching price certificate on
+138 sites gives a ratio greater than $1.33507$. The three finite bounds,
+including passage to distinct sites, have Lean proofs.
+\end{abstract}
+
+\section{Two different comparisons}
+For a set $P$ of an even number of distinct sites let
+$S(P)=\min_{p\in P}\sum_{x\in P}|x-p|$, and let $M(P)$ be the maximum
+total length of a perfect matching. Write $\eta_d=\sup S(P)/M(P)$ for
+$P\subset\R^d$. Taking two copies of each vertex of a regular simplex,
+then separating copies slightly, gives the lower bound $2d/(d+1)$.
+Fekete and Meijer \cite[Table~1 and \S7]{FM} give $4/3$ and $3/2$ in
+dimensions two and three and suggest that their lower bounds should all
+be tight. See also \cite[pp.~1--2]{DTX}. For the star-to-matching
+comparison with the centre \emph{restricted to a site}, they are not.
+This is separate from both numbered conjectures in \cite[\S7]{FM}.
+
+\begin{thm}\label{t}
+In every Euclidean dimension $d\ge2$ there is a set of $40(d+1)^2$
+distinct sites with
+\[
+    \frac{S(P)}{M(P)}>\frac{2(d+1/6000)}{d+1}.
+\]
+There are planar examples of 54 sites with ratio $>1.334639$, and
+138 sites with ratio $>1.33507$.
+\end{thm}
+
+We first give configurations with multiplicities. For each centre and
+each matching the desired strict comparison is open in the labelled
+configuration space. There are only finitely many choices, and
+configurations with distinct sites are dense, so every strict bound
+below holds for distinct sites with the same cardinality.
+
+\paragraph{A six-position example.}
+At each vertex of a unit equilateral triangle put 17 sites; at each of
+the three arc midpoints of its Reuleaux triangle put one.
+The distance from an arc midpoint to the opposite vertex is one,
+to either endpoint is $a=\sqrt{2-\sqrt3}$ and to another midpoint
+is $b=\sqrt3-1$. Thus $M\le27$, whereas the only two possible star costs
+are
+\[
+   34+1+2a,\qquad 17(1+2a)+2b .
+\]
+Both exceed $27\cdot1.334639$, using $a>0.517638$ and $b>0.73205$.
+This proves the 54-site assertion.
+
+\section{All dimensions}
+Put $n=d+1$ and take $n$ simplex vertices $v_i$ with
+$\langle v_i,v_j\rangle=(\delta_{ij}-1/n)/2$, obtained by centring the
+coordinate vectors and dividing by $\sqrt2$. Place one additional site
+at
+\[
+    w_{ij}=(v_i+v_j)/\sqrt2
+\]
+for every \emph{ordered} pair $i\ne j$. Include $m=39n+1$ copies of
+each $v_i$, giving $N=40n^2$ sites in total. From the Gram matrix,
+\begin{align*}
+ |v_k-w_{ij}|^2
+   &=1-\frac{3/2-\sqrt2}{n}-\frac{\delta_{ki}+\delta_{kj}}{\sqrt2},\\
+ |w_{ij}-w_{kl}|^2
+   &=1-\tfrac12(\delta_{ik}+\delta_{il}+\delta_{jk}+\delta_{jl}).
+\end{align*}
+In particular the diameter is one. Call $1-|x-y|$ the deficit.
+For a fixed edge site its total deficit to one copy of each vertex is
+at most $1-g$, where $g=7/600$. Indeed for a vertex not on the edge
+its distance is at least $1-0.045/n$; for an endpoint the distance
+is at least $1/2+0.04(1-2/n)$. Both follow by squaring and using
+$1.414\le\sqrt2\le1.416$. Hence the total deficit is at most
+\[
+  (n-2)\frac{0.045}{n}
+  +2\left(\frac12-0.04(1-2/n)\right)
+     =1-0.035(1-2/n)\le1-g .
+\]
+By symmetry, a vertex has total deficit at most $(n-1)(1-g)$
+to all the edge sites. An edge site has zero deficit to disjoint pairs,
+deficit $1-1/\sqrt2<0.30$ to $4(n-2)$ pairs meeting it once, and
+deficit one to its own two orientations.
+Consequently the total deficit at any centre is at most
+\[
+ \max\{m+(n-1)(1-g),\,m(1-g)+1.2(n-2)+2\}
+      <40n(1-1/6000)\qquad(n\ge3).
+\]
+Subtract from $N$ and use $M\le N/2$ to prove the first assertion.
+
+\paragraph{Optimizing the proportions.}
+This construction has a larger asymptotic gain than the round constants
+in Theorem~\ref{t}. Let $p$ be the fraction of all mass placed uniformly
+on the edge sites, the rest uniform on the vertices. Write $A$ for the sum
+of distances to the $n$ vertices from an edge site minus $d$, and
+$B$ for $d$ minus $n$ times the mean edge-to-edge distance. Thus
+\[
+ B=3-2\sqrt2+(2\sqrt2-2)/d,\qquad
+ A\ \longrightarrow\ a_*=2\sqrt{1-1/\sqrt2}-1-(3/2-\sqrt2)/2 .
+\]
+The mean distances from vertex and edge centres, multiplied by $n$, are
+$d+pA$ and $d+(1-p)A-pB$. Equalize them with $p=A/(2A+B)$,
+approximate by rational proportions, clear denominators and perturb.
+This gives
+\[
+ \eta_d\ge\frac2{d+1}\left(d+\frac{A^2}{2A+B}\right),\qquad
+ \liminf_{d\to\infty}\left(\frac{d+1}{2}\eta_d-d\right)
+ \ge\frac{a_*^2}{2a_*+3-2\sqrt2}>0.006.
+\]
+
+\section{A planar certificate with unequal prices}
+A diameter argument can leave slack. Give each site at position $p_i$
+a price $r_i\ge0$ such that $|p_i-p_j|\le r_i+r_j$. Then $M\le\sum_i m_i r_i$
+where $m_i$ is the multiplicity. The positions below are rounded integer
+coordinates: there are three large clusters at the vertices of a triangle,
+with three points moved slightly in from each Reuleaux arc. Its inward
+points cost less to match than the vertices.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$x_i$&$y_i$&$m_i$&$r_i$\\
+\midrule
+-50000000&-28867513&43&50000001\\
+45807222&-1502147&1&49638785\\
+36201486&20900938&1&49536904\\
+21602714&40421291&1&49638785\\
+50000000&-28867513&43&50000001\\
+-21602714&40421291&1&49638785\\
+-36201486&20900938&1&49536904\\
+-45807222&-1502147&1&49638785\\
+0&57735027&43&50000001\\
+-24204508&-38919145&1&49638785\\
+0&-41801875&1&49536904\\
+24204508&-38919145&1&49638785\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is a short integer-only check. Set
+$D_{ij}=(x_i-x_j)^2+(y_i-y_j)^2$ and $l_{ij}=\lfloor\sqrt{D_{ij}}\rfloor$.
+Direct substitution gives
+\[
+ \max_{i,j}(l_{ij}-r_i-r_j)=-2,\quad
+ \sum_i m_i r_i=6\,896\,443\,551,\quad
+ \min_j\sum_i m_i l_{ij}=9\,207\,239\,960 .
+\]
+The first identity verifies the prices. The last two give $S/M>1.33507$,
+proving the remaining assertion. The maximum value of $\eta_2$ remains open.
+
+\paragraph{Formal scope.}
+\lean{Ratio}, \lean{Triangle} and \lean{Dual} prove the three finite
+assertions of Theorem~\ref{t}. The matching length in the Lean inequalities
+is half the sum of the distances to permutation partners. The first two
+constructions even work with an arbitrary partner map. \lean{Table}
+checks integer inequalities with the kernel; \lean{Perturb} eliminates
+multiplicities. The optional asymptotic optimization is a paper argument.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{FM} S. P. Fekete and H. Meijer,
+\emph{On minimum stars and maximum matchings}, Discrete Comput. Geom.
+\textbf{23} (2000), 389--407.
+\href{https://doi.org/10.1007/s004540010007}{doi:10.1007/s004540010007}.
+\bibitem{DTX} A. Dumitrescu, C. D. T\'oth and G. Xu,
+\emph{On stars and Steiner stars. II},
+\href{https://arxiv.org/abs/0806.4858}{arXiv:0806.4858}.
+\end{thebibliography}
+\end{document}

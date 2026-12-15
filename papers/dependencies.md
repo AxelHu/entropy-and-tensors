@@ -449,3 +449,8 @@ formalization.
   and a stronger contact inequality. The [audit](polygon-star/Audit.lean)
   covers 121 local modules, including the packed polynomial checks.
   The coefficient counts and asymptotic expansion are not proof inputs.
+- [91](vertex-pairs/) gives three distinct-point counterexamples for
+  site stars versus maximum matchings. The first two use diameter and
+  the last uses vertex prices. The [audit](vertex-pairs/Audit.lean)
+  covers 11 local modules, independent of [83](steiner-matching/).
+  The asymptotic proportions calculation is not a proof input.

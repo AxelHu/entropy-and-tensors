@@ -123,3 +123,4 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 85 | [The star Steiner ratio in dimensions three and higher](star-ratio/) | [PDF](star-ratio/paper.pdf) · [TeX](star-ratio/paper.tex) · [Lean](../formal/StarRatio.lean) |
 | 87 | [The planar star Steiner ratio is $4/\pi$](planar-star/) | [PDF](planar-star/paper.pdf) · [TeX](planar-star/paper.tex) · [Lean](../formal/PlanarStar.lean) |
 | 89 | [The sharp planar star ratio at every cardinality](polygon-star/) | [PDF](polygon-star/paper.pdf) · [TeX](polygon-star/paper.tex) · [Lean](../formal/PolygonStar.lean) |
+| 91 | [Short stars and long matchings: the simplex is not extremal](vertex-pairs/) | [PDF](vertex-pairs/paper.pdf) · [TeX](vertex-pairs/paper.tex) · [Lean](../formal/VertexPairs.lean) |
