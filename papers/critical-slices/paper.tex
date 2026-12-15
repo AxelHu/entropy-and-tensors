@@ -1,0 +1,647 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=.88in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A principal ideal of critical projections of self-similar sets},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\dim_{\mathrm H}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\lean}[1]{\href{\base/blob/main/formal/CriticalSlices/#1.lean}{\texttt{#1}}}
+\newcommand{\view}[1]{\href{\base/blob/main/papers/critical-slices/#1.lean}{\texttt{#1.lean}}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-10mm}A principal ideal of critical projections of self-similar sets}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a self-similar set of Hausdorff dimension $D$, call a set of
+points negligible if it can be covered by countably many sets of
+dimension strictly below $D$. We ask when projection along a
+subspace $W$ can lose the full $\dim W$ dimensions after discarding
+a negligible set. For affinely irreducible systems with dimension
+drop and no exact overlaps, the answer is exactly the subspaces of
+one nonzero proper invariant space. One deletion works simultaneously
+inside this space, and there is a uniform positive gap outside it,
+even for non-invariant directions. The proof passes from entropy to
+two estimates for sparse rows of a grid, then uses a finite choice
+of rotations at every node of a tree. The theorem is formalized in Lean.
+\end{abstract}
+
+\section{Which projections lose as much dimension as possible?}
+
+Let $X$ be the attractor of finitely many similarities
+\[
+ f_a(x)=b_a+r_a U_a x\qquad(a\in\A)
+\]
+on a real Euclidean space $E$ of dimension $d$, with $0<r_a<1$
+and $U_a$ orthogonal. Let $D=\dd X$, and let $\sum_a r_a^s=1$.
+Throughout, $\dd$ denotes Hausdorff dimension. Write $\pi_W$
+for the orthogonal projection \emph{along} a linear subspace $W$,
+thus onto $W^\perp$. We compare the numbers
+\[
+        c_W(Y)=\dim W+\dd \pi_W Y,\qquad Y\subseteq X.
+\]
+These are nondecreasing in $W$ under inclusion. Indeed,
+$\dd Z\le\dd\pi_T Z+\dim T$ for bounded $Z$, by covering over a
+ball of radius $r$ in the projection with $O(r^{-\dim T})$ balls
+of comparable radius. For $W\le V$ apply this with $Z=\pi_W Y$
+and $T=V\cap W^\perp$.
+
+Call $Y\subseteq X$ a \emph{carrier} if
+\[
+          X\setminus Y\subseteq\bigcup_{j=1}^\infty Z_j,
+          \qquad \dd Z_j <D\quad\text{for each }j.
+\]
+For $D>0$ every carrier has dimension $D$, so $c_W(Y)\ge D$.
+A subspace $W$ is \emph{critical} if some carrier attains
+$c_W(Y)=D$. Being a carrier requires more than having full dimension;
+it requires retaining almost all the mass of \emph{every} probability
+on $X$ vanishing on sets of dimension below $D$. No measurability
+assumptions on $Y$ are needed, with null sets understood in outer measure.
+
+The problem is motivated by the invariant slices in Hochman's
+Conjecture 1.3 and the question following it \cite{H}.
+A full-dimensional compact set of full slices was obtained in
+\cite{F}; here we identify its direction by a universal property.
+This is a question of \emph{maximal loss}, different from criteria
+ensuring preservation of dimension for a projected self-similar
+measure, as in Algom--Shmerkin \cite{AS}. The distinction between
+$\pi_W X$ and the projection of a carrier is necessary, as shown in
+Section~\ref{example}.
+
+\begin{thm}\label{main}
+Suppose that the system preserves no nonempty proper affine subspace,
+that the maps associated with distinct words of the same length are
+distinct, and that $D<\min(d,s)$. Then there is a nonzero proper
+linear subspace $V$, invariant under every $U_a$, with the following
+properties.
+\begin{enumerate}
+\item There is a carrier $Y_*$ with $c_W(Y_*)=D$ for every $W\le V$.
+\item For some $\eta>0$, if $W\not\le V$ then
+$c_W(Y)\ge D+\eta$ for \emph{every} carrier $Y$.
+\item Put $k=\dim V$ and
+$G=\{x\in X:\dd(X\cap(x+V))=k\}$.
+We can take $G\subseteq Y_*$. There is a compact $F\subseteq G$ with
+$\dd F=c_V(F)=D$ and $\dd(F\cap(x+V))=k$ for every $x\in F$.
+\end{enumerate}
+\end{thm}
+
+In particular the critical directions form the principal ideal
+$[0,V]$ in the entire lattice of linear subspaces, so $V$ is unique
+and intrinsic to $X$. We do not require $W$ to be invariant, and
+$\eta$ does not deteriorate as $W$ approaches a critical subspace.
+We do not assert that $G$ itself is a carrier. A Borel carrier
+containing $G$ can also be used: in the proof below the discarded
+sets can be covered by Borel sets of the same dimension and the
+projection of $G$ by a Borel set of dimension $D-k$. Add the inverse
+image of the latter within $X$.
+
+\section{A direction common to near maximizers}\label{lock}
+
+We detail the inputs from \cite{F,SD}. Logarithms are natural.
+Write $f_w=f_{a_1}\circ\cdots\circ f_{a_n}$ for a word
+$w=a_1\cdots a_n$, with ratio $r_w$, rotation $U_w$ and
+length $\ell_w=-\log r_w$. Let $C_w=r_w^{-1} f_w(0)$.
+Fix an integer $R\ge1$ large enough that $\|b_a\|\le(1-r_a)R$
+for all $a$. In particular $X\subseteq\overline B(0,R)$.
+Use a fixed orthonormal coordinate system and write $[x]$ for
+the vector of integer parts.
+
+A block $P$ chooses a nonempty word by a random symbol $i$
+on a finite alphabet with positive probabilities. An auxiliary
+message $m(i)$ specifies the number of original letters; the pair
+of word and message determines $i$. Write
+$\chi_P=\E\ell_w$ and $a_P=H(i\mid m(i))$ for its mean length
+and entropy credit. A \emph{plan} is a block with $a_P>D\chi_P$
+whose list contains a word $u$ and all $ua$, $a\in\A$.
+Cancellation of the invertible $f_u$ preserves affine irreducibility
+and the list of invariant subspaces. For invariant $S$ define
+\begin{align*}
+ R(P,S)&=H([\pi_S C_w]\mid r_w),\\
+ q_P(S)&=\dim S+\lim_{n\to\infty} R(P^n,S)/(n\chi_P),&
+ d_P&=q_P(0),
+\end{align*}
+where $P^n$ concatenates independent copies. The conditional
+entropy of the same reading for two independent blocks satisfies
+\begin{equation}\label{read}
+ R(PQ,S)\ge R(P,S)+R(Q,S)-C
+\end{equation}
+with $C$ depending only on $d,R$. Indeed, condition on both ratios.
+From the combined reading the first is determined up to bounded
+ambiguity, and given the first word the second reading is determined
+up to bounded ambiguity. The identity is
+$\pi_S C_{uv}=r_v^{-1}\pi_S C_u+U_u\pi_S C_v$.
+The limit defining $q$ therefore exists.
+
+For plans, $d_P$ is the Hausdorff dimension of the associated
+Bernoulli measure, hence $d_P\le D$. By the formula of \cite{SD}
+applied on each quotient,
+\begin{equation}\label{formula}
+ q_P(S)=\min_{T\supseteq S}\big(\dim T+h_P(T)/\chi_P\big),
+ \qquad h_P(T)=\lim_n n^{-1}H(f_{w,T}:w\sim P^n),
+\end{equation}
+where $T$ ranges over invariant spaces and $f_{w,T}$ is the
+entire map induced on the quotient. Since the messages give the
+word boundaries, freeness gives $h_P(0)\ge a_P$. Thus every plan
+has $q_P(S)=d_P$ at some nonzero invariant $S$. Also
+\begin{equation}\label{join}
+   d_P+q_P(S+T)\le q_P(S)+q_P(T).
+\end{equation}
+Indeed the two readings jointly determine the reading modulo
+$S\cap T$ up to bounded ambiguity, and either one determines
+the reading modulo $S+T$ with bounded ambiguity. Use entropy
+submodularity, the rank identity, and $q_P(S\cap T)\ge d_P$.
+
+We recall the mixing argument because the order of quantifiers
+will be important. For blocks $P,Q$ and $\alpha,\beta>0$ form
+$M_j$ from $j!\lfloor\alpha j\rfloor$ copies of $P$, then
+$j!\lfloor\beta j\rfloor$ of $Q$, then one optional letter
+(empty or any $a$ with positive probabilities) specified by
+its message. All choices are independent and all messages retained.
+If
+\[
+     \alpha(a_P-D\chi_P)+\beta(a_Q-D\chi_Q)>0 ,
+\]
+these are eventually plans. For invariant $S_j\to S$,
+\begin{equation}\label{mix}
+ \liminf_j q_{M_j}(S_j)\ge
+ \frac{\alpha\chi_P q_P(S)+\beta\chi_Q q_Q(S)}
+      {\alpha\chi_P+\beta\chi_Q}.
+\end{equation}
+Here $q$ on the right only needs the reading formula. Indeed, any
+fixed $m$ divides both run lengths eventually. For $P^m,Q^m$ the
+readings at $S_j$ determine those at $S$ with an entropy cost
+bounded independently of $m$ once $j$ is sufficiently large
+depending on $m$. Apply \eqref{read} to these pieces, then let $m$
+increase. This works along any subsequence. One must not assume
+continuity of the exact coincidences in \eqref{formula}.
+
+A \emph{pack} consists of words of common length $L$ in the
+logarithmic sense with normalized centers at pairwise distances
+greater than $g=2R+d+2$. A uniform pack of size $M$ has
+$d_P=(\log M)/L\le D$ by separation: a string of choices can be
+read from its last normalized cell, and the uniform law gives the
+lower bound on the dimension of its limit set in $X$.
+Packs of constant letter count with $d_P$ arbitrarily close to $D$
+exist by grouping the $n$-letter words by letter multiplicities and
+residues of $[C_w]$ modulo $g+1$ and retaining one word per cell.
+Otherwise these polynomially many groups give a cover of $X$ with
+dimension below $D$. The pack has credit $\log M$ with constant
+message. Mixing as in \eqref{mix} with a small fraction of the
+original alphabet with probabilities $r_a^s$ (credit $s\chi$)
+gives $\sup_{P\text{ plan}}d_P=D$.
+
+\begin{prop}\label{costs}
+There are an invariant $V$ of rank $1\le k\le D$ and $\delta>0$
+such that
+\begin{enumerate}
+\item for every $t>0$, all plans sufficiently close to $D$
+in dimension have $q_P(V)\le D+t$;
+\item there are plans arbitrarily close to $D$ for which
+$q_P(S)>D+\delta$ simultaneously for all invariant $S\not\le V$.
+\end{enumerate}
+For this same $V$, the assertions on $F,G$ in
+Theorem~\ref{main} hold, including $c_V(G)=D$.
+\end{prop}
+\begin{proof}
+Take the largest $k$ for which, for every $t>0$, every plan
+sufficiently close to $D$ admits an invariant $S$ with
+$\dim S\ge k$ and $q_P(S)\le d_P+t$. Then $1\le k\le D$.
+There is $c>0$ and there are arbitrarily near-maximizing
+\emph{scarce} plans for which all invariant spaces of dimension
+greater than $k$ cost more than $d_P+c$. At a scarce plan there
+is at most one witness at tolerance $c/2$, by \eqref{join}.
+
+For any $t>0$, every two sufficiently near-maximizing plans admit
+a common witness at tolerance $t$. Indeed mix them in equal mean
+time proportions. Apply the defining property of $k$ at tolerance
+$t/4$ to the mixtures, which by \eqref{mix} at zero have sufficiently
+high dimension. Pass to a convergent subsequence of witnesses
+by compactness, and apply \eqref{mix} again. The two nonnegative
+excesses at the limiting space sum to at most $t$ if the original
+dimensions exceed $D-t/4$.
+
+Pairing at tolerance $c/2$ therefore gives the same unique
+witness $V$ on all sufficiently good scarce plans. For arbitrary
+$t\le c/2$ pair any sufficiently good plan with a sufficiently good
+scarce plan at tolerance $t$. By uniqueness the shared witness
+must be $V$. This proves the first assertion. On a scarce plan
+with $q_P(V)\le d_P+c/2$, any invariant $S\not\le V$ must satisfy
+$q_P(S)>d_P+c/2$ by \eqref{join} applied to $V+S$.
+Take $\delta=c/4$ and $d_P>D-c/4$.
+
+Finally, on these scarce plans $q_P(V)=k+h_P(V)/\chi_P$
+by \eqref{formula}, as all strict superspaces cost more.
+Thus $d_P$ approaches $D$ and the exact price tends to $D$.
+These are precisely the hypotheses of the pack extraction
+and compact construction of \cite[Sections 5--6]{F}. They give
+the stated compact $F$ and the estimate on $G$.
+\end{proof}
+
+\section{Discarding only countably many dimension deficits}
+
+For invariant $S$ consider a list of words of bounded letter
+count $n$. Group the list by the \emph{key} consisting of the
+multiplicities of the original letters, and the residues of both
+\[
+               Q=[C_w],\qquad P=[\pi_S C_w]
+\]
+modulo $g+1$, coordinate by coordinate. There are
+$O((n+1)^{|\A|})$ keys, each with a fixed logarithmic length $L$.
+In one key, distinct $Q$ cells are separated by more than $g$ in
+center distance and distinct $P$ cells by more than $g$ in
+projected center distance. Thus $Q$ determines $P$ inside the key.
+Call $P$ a row and count its load in \emph{distinct} $Q$ cells.
+A key has at most $e^{DL}$ such cells by the pack bound.
+For a threshold $b$ call rows of load at most $e^{bL}$ sparse.
+The number of other rows is at most $e^{(D-b)L}$.
+
+\begin{lem}\label{few}
+For $S=V$ and $b=k-\eps$ with $\eps>0$, there exist $u>0$ and
+$L_0$ such that in each key of length $L\ge L_0$ the number of
+cells $Q$ on sparse rows is at most $e^{(D-u)L}$.
+\end{lem}
+\begin{proof}
+Otherwise there are arbitrarily long packs $B$ of size $M$,
+one word for each sparse $Q$ cell in a single key, with
+$(\log M)/L$ tending to $D$. Giving them the uniform law yields
+\[
+ R(B,V)=H(P)\ge\log M-bL,\qquad
+ q_B(V)\ge k+(\log M-bL-C)/L
+\]
+by \eqref{read}. Thus $\liminf q_B(V)\ge D+\eps$. The original
+letter counts are constant. For any fixed small $\theta>0$
+mix each sufficiently good $B$ with the alphabet of weights
+$r_a^s$ in mean time proportions $1:\theta$.
+The credit condition holds eventually since $\theta(s-D)>0$.
+By \eqref{mix}, first making $\theta$ small and then taking long
+packs and sufficiently many repetitions gives plans arbitrarily
+close to $D$ with price at $V$ greater than $D+\eps/2$.
+This contradicts Proposition~\ref{costs}.
+\end{proof}
+
+Apply this to the list of all words with $n$ letters.
+A single $Q$ cell in a key covers the corresponding cylinder
+pieces by a ball of radius $(R+d)e^{-L}$, and a single row
+gives the analogous cover of their projections. The limsup
+of pieces on sparse rows has dimension at most $D-u$
+(decrease $u$ if necessary). Indeed, at any larger exponent
+the sum of powers of diameters over all $n$ converges by the
+polynomial key bound and $L\ge n\min_a\ell_a$.
+For the same reason the limsup of the projections of the other
+pieces has dimension at most $D-k+\eps$.
+
+Remove the first limsup for each $\eps=1/j$, $j\ge1$. This
+leaves a carrier whose image along $V$ has dimension at most
+$D-k$. Adjoin $G$, using Proposition~\ref{costs}. The resulting
+$Y_*$ satisfies $c_V(Y_*)=D$ and hence $c_W(Y_*)=D$ for
+every $W\le V$. In particular the deletion is independent of $W$.
+
+\section{Sparse packs outside the critical space}
+
+The converse cannot follow merely from a large projected entropy
+for a sequence of measures. Each of those measures may be supported
+on a set we are allowed to discard. We need a single code of
+dimension $D$ with a bound on local multiplicities.
+
+\begin{lem}\label{many}
+If $S\not\le V$ is invariant of rank $m$, then there are arbitrarily
+long packs of size $e^{(D-o(1))L}$ whose projected rows are separated
+as above and all have load at most $e^{(m-\delta/2)L}$.
+\end{lem}
+\begin{proof}
+Put $b=m-\delta/2$. If the claim fails, there are $u>0$ and
+$L_0$ such that for every list and every key of length $L\ge L_0$
+the number of distinct $Q$ cells on sparse rows is at most
+$e^{(D-u)L}$. Otherwise one could retain one word per such cell.
+Fix $\theta>0$ so that $\theta b\le u$.
+
+Take any plan $B$ and the list of its $n$-fold concatenations.
+Write $J$ for the key. Original letter counts are $O_B(n)$
+and at least $n$. Under the product law, for all sufficiently
+large $n$,
+\begin{equation}\label{charge}
+ H(Q\mid r_w)+\theta H(P\mid r_w)
+ \le [D+\theta(D-b)]\E L+(1+\theta)(H(J)+\log 2).
+\end{equation}
+Indeed reveal the key and one bit specifying sparsity. In the
+sparse case the two entropy terms before weighting are bounded
+by $(D-u)L$ and $DL$. In the other case use $DL$ and
+$(D-b)L$ instead. Both yield the displayed bound. The second
+case is absent if $b>D$.
+
+Divide by $n\chi_B$ and pass to the limit. As $H(J)=O_B(\log n)$,
+\[
+       d_B+\theta(q_B(S)-m)\le D+\theta(D-b).
+\]
+This is impossible for $d_B>D-\theta\delta/2$ and
+$q_B(S)>D+\delta$, available by Proposition~\ref{costs}.
+\end{proof}
+
+\section{From invariant spaces to arbitrary lines}\label{turns}
+
+Fix a unit vector $z\notin V$, put $L_z=\R z$, and let $K$ be
+the closed rotation group generated by the $U_a$. Let
+\[
+             S=\operatorname{span}(Kz),\qquad m=\dim S.
+\]
+Thus Lemma~\ref{many} applies to $S$. The next argument turns
+a saving in $S$ into a saving along $L_z$. We allow the current
+orientation $h\in K$ to be given before choosing a word.
+
+For $T\le E$ write
+$B_T(x,a)=\{y:\|\pi_T(y-x)\|\le a\}$.
+Fix the aperture $a=2R+1$. There are a finite list $\mathcal H$
+of words and a number $\kappa>0$ such that for every $h\in K$
+and every proper subspace $T<S$ we may choose $w\in\mathcal H$
+with
+\begin{equation}\label{angle}
+      \|\pi_T v\|\ge\kappa,\qquad v=(hU_w)^{-1}z.
+\end{equation}
+Indeed positive words are dense in $K$ by compactness (the
+inverse of each generator is a limit of nonnegative powers).
+For any unit vector $e\in S$ a choice makes
+$|\langle v,e\rangle|>0$. Use compactness in $(h,e)$, then
+take $e$ normal to $T$ in $S$.
+
+There is a constant $C_0\ge1$, independent of the pack and $h$,
+with both of the following properties:
+\begin{enumerate}
+\item In a pack of Lemma~\ref{many}, any $B_S(x,ma)$ contains
+at most $C_0 e^{(m-\delta/2)L}$ normalized centers. Indeed its
+projection meets only boundedly many separated rows.
+\item If \eqref{angle} holds, any intersection
+$B_{\R v}(x,a)\cap B_T(y,ma)$ contains at most $C_0$
+normalized centers. A difference $u$ of two points in this
+intersection satisfies
+\[
+  \|u\|\le\|\pi_{\R v}u\|+
+      \kappa^{-1}\big(\|\pi_T u\|+\|\pi_{\R v}u\|\big),
+\]
+so use separation in $E$.
+\end{enumerate}
+
+Choose once and for all
+\[
+    \eta=\min\{1,\delta/(4(2d+1))\},\qquad M=e^{(1-\eta)L}.
+\]
+Only how large $L$ has to be, not $\eta$, may depend on $z$.
+
+\begin{lem}\label{prune}
+Let $A$ be the normalized centers of a sufficiently long pack of
+Lemma~\ref{many}. For every $h\in K$ there are $w\in\mathcal H$
+and $A'\subseteq A$ with $|A'|\ge |A|/(m+1)$ such that any
+subset of $A'$ of projected diameter at most $a$ along
+$\R(hU_w)^{-1}z$ has size at most $M$.
+\end{lem}
+\begin{proof}
+Suppose no such choice exists. Start with $A_0=A$ and $T_0=0$.
+At step $j<m$ choose $v$ by \eqref{angle} for $T_j$. Delete
+every $x\in A_j$ with $|A_j\cap B_{\R v}(x,a)|\le M$.
+The deleted set itself satisfies the desired diameter condition,
+so has size less than $|A|/(m+1)$. Let $A_{j+1}$ be the remainder
+and $T_{j+1}=T_j+\R v$, of dimension $j+1$.
+
+Inductively every $x\in A_j$ satisfies
+\[
+         |A\cap B_{T_j}(x,ja)|\ge (M/C_0)^j.
+\]
+For a retained $x$, count pairs of a neighbor $y\in A_j$
+in $B_{\R v}(x,a)$ and an original point $u\in A$ in
+$B_{T_j}(y,ja)$. There are at least $M(M/C_0)^j$ pairs,
+each $u$ occurs at most $C_0$ times by the second property,
+and each lies in $B_{T_{j+1}}(x,(j+1)a)$. This proves the
+induction. But $A_m$ is nonempty and $T_m=S$, contradicting
+the first property since
+$(M/C_0)^m>C_0 e^{(m-\delta/2)L}$ for large $L$.
+\end{proof}
+
+\section{One code that survives every permissible deletion}
+
+For each accuracy $t>0$ choose a long pack as in Lemma~\ref{many}
+so that Lemma~\ref{prune} applies. Let
+$B=\sum_{w\in\mathcal H}\ell_w$.
+For each initial orientation $h$ choose $w,A'$ as in the latter
+lemma and retain exactly $\lceil |A|/(m+1)\rceil$ members of $A'$.
+Use the words
+\[
+       w\,u\,w',\qquad C_u\in A',
+\]
+after this thinning, where $w'$ is the concatenation in some fixed
+order of all the menu words except the chosen one. All branches have
+the same logarithmic length $T=L+B$. We may arrange the common
+number of children $N$ to satisfy $\log N\ge(D-t)T$ by taking $L$
+large. The padding is after the variable word, not before it.
+
+In coordinates of the parent cylinder the different children,
+including all tails in $X$, are separated by more than $e^{-T}$
+by the pack separation. After applying the initial rotation $h$,
+any set of projected diameter at most $e^{-T}$ along $L_z$
+can meet at most $e^{(1-\eta)T}$ children. Indeed, undo $h$
+and $f_w$, and divide by $e^{-L}$. The projected diameter bound
+becomes at most one, while replacing each point by its normalized
+center adds at most $2R$ to that diameter. Lemma~\ref{prune}
+applies precisely in the resulting direction.
+
+Use such stages for $t=1,1/2,1/3,\ldots$, repeating each
+sufficiently often so that the successive lengths $T_i$ satisfy
+$T_{n+1}=o(H_n)$, where $H_n=\sum_{i\le n}T_i\to\infty$.
+For instance ensure before moving to accuracy $1/(j+1)$ that
+the accumulated length exceeds $j$ times the next stage length;
+take all lengths at least one. At each node use the current
+product rotation for $h$. Assign equal probabilities to the
+children at that node and project infinite paths to $X$.
+
+Any set of diameter at most $e^{-H_n}$ meets at most one
+level $n$ cylinder; a projected set of this diameter meets
+at most $e^{(1-\eta)H_n}$ projected cylinders, by multiplication
+of the sibling bounds through the tree. The mass per cylinder
+is at most $e^{-(D-o(1))H_n}$. Interpolating between successive
+levels gives a probability vanishing on all sets of dimension
+below $D$, whose projection along $L_z$ vanishes on all sets
+of dimension below $D-1+\eta$. In outer-measure terms these
+statements follow directly by covering the corresponding
+preimages in path space by cylinders. Consequently every carrier
+$Y$ satisfies
+\[
+                \dd\pi_{L_z}Y\ge D-1+\eta.
+\]
+For $W\not\le V$ take such a unit vector $z\in W\setminus V$.
+Monotonicity gives $c_W(Y)\ge c_{L_z}(Y)\ge D+\eta$,
+completing the proof of Theorem~\ref{main}.
+
+\newpage
+\section{A local nonlinear consequence}\label{nonlinear}
+
+The proof gives a test using the derivative at just one point.
+The following refinement is an argument on paper.
+
+\begin{prop}
+With the same $V$ and $\eta$, let $f:U\to\R^p$ be $C^1$ on an open
+set $U\subseteq E$. Suppose that at some $x_0\in U\cap X$ the
+kernel $W$ of $Df(x_0)$ is not contained in $V$. Then every carrier
+$Y$ satisfies
+\[
+             \dd f(Y\cap U)+\dim W\ \ge\ D+\eta.
+\]
+No constant-rank hypothesis is imposed on $f$.
+\end{prop}
+\begin{proof}
+Write $w=\dim W$. Select $d-w$ independent components of the
+derivative and append $w-1$ fixed linear forms so the combined
+map $q:U\to\R^{d-1}$ has kernel of its derivative at $x_0$ a line
+not contained in $V$. In a sufficiently small closed ball around
+$x_0$ inside $U$, its derivative has rank $d-1$, all nonzero
+singular values are at least $\lambda>0$, and its kernel lines
+stay away from the lines of $V$. Their transforms by all
+$h\in K$ therefore belong to a compact family $\mathcal L$
+of lines not contained in $V$. Start inside a fixed cylinder
+about $x_0$ whose enclosing ball (the image of
+$\overline B(0,R)$) is inside this neighborhood.
+
+At any fixed accuracy $t>0$ and for any direction in $\mathcal L$
+the preceding construction with initial rotation identity supplies
+a stage of some length $T\ge1$, $N\ge e^{(D-t)T}$ children, and
+the sibling bounds for diameter $e^{-T}$. For projected diameter
+$\frac12 e^{-T}$ the bound persists in a neighborhood of the
+direction: changing the orthogonal projection by operator norm
+at most $e^{-T}/(4R)$ suffices on the enclosing ball of radius $R$.
+Thus a finite list of stages suffices at each accuracy; denote
+their maximum length by $T_{\max}(t)$.
+
+At a node of cumulative length $H$ and rotation $h$, use
+the pulled-back line $h^{-1}\ker Dq(x)$ for a point $x$ in its
+enclosing ball. For $H$ sufficiently large depending only on $t$,
+the oscillation of the derivative on the ball is at most
+$\lambda e^{-T_{\max}(t)}/(8R)$ by uniform continuity.
+For two points in that ball whose images under $q$ are within
+$\lambda e^{-H-T}/4$, the mean value estimate now bounds
+their distance modulo $\ker Dq(x)$ by $e^{-H-T}/2$.
+Undoing the node map gives exactly the required sibling bound.
+
+Take accuracies tending to zero slowly with $H$, so the
+oscillation condition always holds and $T_{\max}(t)=o(H)$.
+This is possible by fixing increasing thresholds for $H$ for
+each of the accuracies $1/j$; extend the initial cylinder by
+a fixed prefix if necessary. Give equal probabilities to
+siblings. To test a set of diameter $\lambda e^{-u}/4$ in
+the image, branch while $H+T\le u$ and stop otherwise.
+Every stopping node has $H=u-o(u)$ uniformly as $u\to\infty$.
+The total weight $e^{-(1-\eta)H}$ of surviving nodes does not
+increase under branching, so at most $O(e^{(1-\eta)u})$ stopping
+nodes survive. Each has mass at most $e^{-Du+o(u)}$.
+In the domain use diameter $e^{-u}$ and at most one surviving
+child per node. As before this gives $\dd q(Y\cap U)\ge D-1+\eta$.
+Projection away from the appended coordinates and the cylinder
+bound of Section~1 give
+$\dd q(Y\cap U)\le\dd f(Y\cap U)+w-1$.
+\end{proof}
+
+\section{Why a countable union is necessary}\label{example}
+
+We give a planar example for which neither keeping the whole set
+nor deleting a single set of dimension strictly below $D$ works.
+Use nine maps
+\[
+   (x,y)\longmapsto (x/4+a_i,\ y/4+b_{ij}),
+   \qquad a_0=3/4,\quad a_1=0.
+\]
+Column $0$ has a single letter, column $1$ has eight. Choose
+the nine $b_{ij}$ linearly independent over the rationals. There
+are no equal-length exact overlaps: a word's vertical translation
+determines the finite base-four indicator sequence for each
+letter. The fixed points are not collinear, so the system is
+affinely irreducible.
+
+Set $h(p)=-p\log p-(1-p)\log(1-p)$, with the usual endpoint
+convention. Among words of length $n$ with $pn$ letters from
+column $1$, the number of column strings is at most $e^{nh(p)}$.
+Each column string costs at most $O(\min(4^n,8^{pn}))$ balls of
+radius $O(4^{-n})$, by covering its vertical strip or by counting
+words. Thus
+\[
+ D\le\max_{0\le p\le1}\frac{h(p)+\min(\log4,p\log8)}{\log4}
+     =1+\frac{h(2/3)}{\log4}<\min(2,\log_4 9).
+\]
+The maximum occurs at $2/3$ since the numerator increases
+up to that point and decreases thereafter.
+
+For $0<p\le2/3$, take the Bernoulli law with that probability
+of column $1$ and uniform choices within the column. In
+\eqref{formula} the unreduced entropy rate is $h(p)+p\log8$,
+and modulo the vertical line $V_0$ the rate is $h(p)$.
+For any other line it is at least $p\log8$: given the column
+string, the quotient translation determines the full word.
+The minimum therefore gives dimension $(h(p)+p\log8)/\log4$.
+In particular the displayed upper bound is attained. The projection
+of this law along $V_0$ has dimension $h(p)/\log4$.
+
+Now let $\dd Z<D$. Choose $p<2/3$ sufficiently close to $2/3$
+that $Z$ has zero outer measure for this law. Then
+\[
+   \dd\pi_{V_0}(X\setminus Z)\ \ge\
+   h(p)/\log4\ >\ D-1 .
+\]
+Along any other line the projected law already has dimension at
+least $p\log8/\log4$, which also exceeds $D-1$ for $p$ close
+enough to $2/3$. Furthermore, even for countably many exceptional
+sets of dimension below $D$, the law at $p=2/3$ shows that every
+other line has projected dimension one on every carrier. Therefore
+the unique space in Theorem~\ref{main} is $V_0$, and precisely
+the distinction between one deficit and a countable family of
+deficits is needed here.
+
+\section*{Formal verification}
+Theorem~\ref{main} is checked end to end. The separately compiled
+\view{Statement} spells out its hypotheses and conclusions in
+ordinary mathlib terms. The proof is in \lean{Critical} and
+\lean{Canonical}; it includes the measure and compact-set
+arguments of \cite{SD,F} through their Lean dependencies.
+The nonlinear consequence in Section~\ref{nonlinear}, the example
+in Section~\ref{example}, the Borel refinement and
+the interpretation in terms of uniqueness are manuscript arguments.
+
+\begin{itemize}
+\item \lean{Lock}, \lean{Rigid} and \lean{Rich} implement the
+uniform price argument. \lean{Budget}, \lean{Minimal} and
+\lean{Stratum} give a common carrier. \lean{Nest} handles
+monotonicity.
+\item \lean{TwoRates} proves \eqref{charge}. \lean{Crossing},
+\lean{Extract} and \lean{Chase} produce the sparse packs.
+\item \lean{Guards}, \lean{Angles}, \lean{Growth} and
+\lean{Prune} give the finite rotation and counting lemmas.
+\lean{Sprout}, \lean{Adaptive}, \lean{Readout} and \lean{Absolute}
+turn them into a bound on all carriers.
+\end{itemize}
+The independent \view{Audit} checks local declarations and
+transitive axiom dependencies. These checks concern the formal
+statements; they do not certify a priority claim.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{AS} A. Algom and P. Shmerkin,
+On the dimension of orthogonal projections of self-similar
+measures, \arX{2407.16262}.
+\bibitem{SD} AxelHu, with Dot,
+\href{\base/tree/main/papers/similarity-dimension}{A finite-word proof of the similarity dimension formula},
+preprint, 2026.
+\bibitem{F} AxelHu, with Dot,
+\href{\base/tree/main/papers/fixed-slices}{One invariant direction and a compact core of full slices},
+preprint, 2026.
+\bibitem{H} M. Hochman,
+On self-similar sets with overlaps and inverse theorems for entropy
+in $\R^d$, \arX{1503.09043}, v2.
+\end{thebibliography}
+\end{document}

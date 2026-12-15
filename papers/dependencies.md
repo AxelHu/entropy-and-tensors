@@ -153,6 +153,12 @@ formalization.
   ball comparisons give full slices without importing a dimension
   conservation theorem. Its [audit](similarity-slices/Audit.lean)
   includes the 459 modules from 74 and 25 further modules.
+- [77](critical-slices/) imports [75](fixed-slices/) and proves the
+  critical projection criterion for all linear subspaces, including
+  the uniform gap and one carrier attaining all critical prices.
+  Its [audit](critical-slices/Audit.lean) adds 48 modules to the 537
+  from 75. The nonlinear consequence and planar sharpness example
+  are manuscript arguments.
 
 ## Tensor and code arguments
 

@@ -27,6 +27,10 @@ Neither positive volume in the slices nor this property at every
 point of $X$ is asserted. The parameter set in the second equality
 is the projection of the good points, not of the entire attractor.
 
+[A subsequent criterion](../critical-slices/) singles out a canonical
+choice of this direction by testing projections of the attractor
+after deleting countably many sets of strictly smaller dimension.
+
 ## Why one direction is possible
 
 An [almost sure statement for a single law](../similarity-slices/)

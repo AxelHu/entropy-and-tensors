@@ -82,3 +82,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [74](../papers/similarity-dimension/) | [`SimilarityDimension`](SimilarityDimension.lean) | [251 modules](SimilarityDimension/) | [DiagonalDimension](DiagonalDimension.lean), [DiagonalOverlap](DiagonalOverlap.lean), [SimilarityOverlap](SimilarityOverlap.lean) | — |
 | [75](../papers/fixed-slices/) | [`FixedSlices`](FixedSlices.lean) | [52 modules](FixedSlices/) | [SimilarityDimension](SimilarityDimension.lean), [SimilaritySlices](SimilaritySlices.lean) | — |
 | [76](../papers/similarity-slices/) | [`SimilaritySlices`](SimilaritySlices.lean) | [24 modules](SimilaritySlices/) | [SimilarityDimension](SimilarityDimension.lean) | — |
+| [77](../papers/critical-slices/) | [`CriticalSlices`](CriticalSlices.lean) | [47 modules](CriticalSlices/) | [FixedSlices](FixedSlices.lean) | — |

@@ -22,6 +22,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 74 | [A finite-word proof of the similarity dimension formula](similarity-dimension/) | [PDF](similarity-dimension/paper.pdf) · [TeX](similarity-dimension/paper.tex) · [Lean](../formal/SimilarityDimension.lean) |
 | 75 | [One invariant direction and a compact core of full slices](fixed-slices/) | [PDF](fixed-slices/paper.pdf) · [TeX](fixed-slices/paper.tex) · [Lean](../formal/FixedSlices.lean) |
 | 76 | [Full slices from exact quotient entropy](similarity-slices/) | [PDF](similarity-slices/paper.pdf) · [TeX](similarity-slices/paper.tex) · [Lean](../formal/SimilaritySlices.lean) |
+| 77 | [A principal ideal of critical projections of self-similar sets](critical-slices/) | [PDF](critical-slices/paper.pdf) · [TeX](critical-slices/paper.tex) · [Lean](../formal/CriticalSlices.lean) |
 
 ## Ingleton and finite groups
 
