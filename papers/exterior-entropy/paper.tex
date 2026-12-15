@@ -1,0 +1,483 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,top=0.87in,bottom=0.87in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={How many planes fit an exterior rank budget?},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\p}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\R}{\mathrm{reg}}
+\newcommand{\non}{\mathrm{other}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\vbar}{\,\big|\,}
+\renewcommand{\emptyset}{\varnothing}
+\title{\vspace{-10mm}How many planes fit an exterior rank budget?}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026\qquad Preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many $r$-planes can one accommodate if their $k$-th exterior
+powers must fit in a prescribed number of dimensions?
+For every fixed $k\ge2$, over arbitrary finite fields and without
+an ambient dimension restriction, we determine the least possible
+rank to relative error tending to zero as $r$ grows. There are two
+regimes: fill a small Grassmannian, or vary just the last direction.
+They exchange at $\log_q N\sim k^{1/(k-1)}r^{2+1/(k-1)}$ for $N$
+planes. We also prove a uniform version charging only for exterior
+dimensions in excess of the cost of ordinary span. In bounded
+linear ambient dimension a bounded sample suffices to witness the
+nonlinear bound up to arbitrary absolute error.
+\end{abstract}
+
+\section{Two ways to pack planes}
+Fix $k\ge2$. Let $\FF$ consist of $N\ge1$ distinct $r$-dimensional
+subspaces of a vector space over a finite field $\F_q$, $r\ge k$.
+Set
+\[
+ W=\sum_{Y\in\FF}Y,\quad w=\dim W,\quad
+ A=\sum_{Y\in\FF}\Lambda^kY,\quad D=\dim A,\quad C=\binom rk .
+\]
+All logs are to base $q$. A subspace in the family is called a site.
+Our results are uniform even when both $q$ and the ambient dimension
+are allowed to grow arbitrarily fast with $r$.
+\begin{thm}\label{rank}
+For $s=r^{-2}\log N$,
+\[
+ \frac DC-1\ \ge\ (1-o_k(1))
+        \min\big\{(1+s)^k-1,\ kr s\big\}
+\]
+as $r\to\infty$. For $\log N/r\to\infty$ this
+bound on the excess over $1$ is attained up to a factor $1+o_k(1)$.
+\end{thm}
+Indeed take $a=\lceil sr\rceil$ and use any $N$ sites inside
+$r+a$ dimensions. This gives $D/C\le\binom{r+a}k/C$, attaining
+the first branch up to lower-order terms. Or take
+$a=\lceil sr^2\rceil$ and use $N$ sites containing one fixed
+$(r-1)$-space in dimension $r+a$. Then
+\[
+ D\le\binom{r-1}k+(a+1)\binom{r-1}{k-1}
+       = C(1+ka/r),
+\]
+sharp on the second branch. The crossing follows by equating
+the two terms. In particular one must account for a change of
+extremal geometry even when $k=2$. For very small $N$ the
+integer steps in the ambient size can matter: already two
+distinct sites force at least $C+\binom{r-1}{k-1}$ dimensions.
+
+The ordinary span can be expensive in its own right.
+Adding a site which increases ordinary dimension by $d$ increases
+exterior dimension by at least
+\begin{equation}\label{gain}
+ C-\binom{r-d}k\ \ge\ (1-(1-d/r)^k)C\ \ge\ d C/r.
+\end{equation}
+Indeed exterior powers preserve intersections by an adapted basis.
+Thus $D/C-w/r$ is nonnegative and monotone under adding sites.
+Direct sums of unrelated sites can have zero cost on this scale.
+For the interpolation parameter $0\le\lambda\le1$ put
+\[
+ P_\lambda=\frac DC-1-\lambda\left(\frac wr-1\right),
+ \qquad s_\lambda=\frac1{r^2}\log\frac N{(w/r)^\lambda}.
+\]
+Both are nonnegative. We use the abbreviations
+\[
+ F_\lambda(t)=(1+t)^k-1-\lambda t,
+ \qquad H_\lambda(t)=\min\{F_\lambda(t),(k-\lambda)r t\}.
+\]
+\begin{thm}\label{main}
+Uniformly in $\FF,q,\lambda$,
+\[
+ P_\lambda\ \ge\ (1-o_k(1)) H_\lambda(s_\lambda).
+\]
+\end{thm}
+Theorem~\ref{rank} is the case $\lambda=0$. Both branches remain
+sharp when charging for width. For example, use the two full
+families above with $a/r$ converging to a positive constant for the first or
+$a/r^{2+1/(k-1)}$ tending to infinity for the second. The correction inside the
+logarithm is essential at $\lambda=1$; even arbitrarily many
+direct-sum sites then have zero pressure.
+
+Our starting point is the sharp \emph{linear} inequality
+from \cite[Section 2]{F}:
+\begin{equation}\label{linear}
+ P_1\ge\frac{(k-1)r}{r+2(k-1)}s_1 .
+\end{equation}
+It controls the sparse end but at $s_1$ of constant order the
+curvature in Theorem~\ref{main} matters. The key distinction here
+is between lines having many extensions in the family, to which we
+apply induction one exterior degree lower, and numerous lines having
+few extensions, which can be projected out in long batches. The
+latter mechanism sets the second branch rather than merely giving an
+error estimate.
+
+\section{The effective ambient space}
+
+For integers $b\ge a\ge0$ we will use
+\begin{equation}\label{grass}
+ q^{a(b-a)}\le\gauss ba\le 4q^{a(b-a)}
+\end{equation}
+for the number of $a$-planes in dimension $b$, from the product
+formula and $\prod_{i\ge1}(1-2^{-i})>1/4$.
+
+\begin{lem}\label{localize}
+Some subfamily of size at least $Nr/(2w)$ spans at most
+$r(1+rCP_1)$ dimensions.
+\end{lem}
+\begin{proof}
+Greedily process the sites in any order. Keep a site only if
+it adds exterior dimensions relative to the previous kept ones. Of these, put sites disjoint from
+the earlier ordinary span in one list, and all others in another.
+Thus the first list $V_1,\ldots,V_b$ forms a direct sum. The second
+list has length $p\le rCP_1$: indeed if a kept site increases
+ordinary span by $0<d<r$, its pressure increment from
+\eqref{gain} is at least $d(r-d)/r^2\ge1/(rC)$ when $r$ is
+sufficiently large, and at $d=0$ the gain is at least $1/C$.
+For all $r\ge k$ the former bound also follows from
+$r\binom{r-d}k\le(r-d-1)C$.
+Write $T$ for the joint span of the second list, of dimension
+at most $pr$, and project onto each $V_i$ along all the other
+direct pieces and a fixed complement of their sum.
+
+If a site $Y$ projects with rank at least $k$ to $V_i$, then
+$Y\le V_i+T$. Otherwise contract its exterior power by a
+functional annihilating $V_i+T$ but nonzero on $Y$.
+After projection to $V_i$ all the kept exterior powers give
+zero, yet the contraction on $Y$ projects onto the
+$(k-1)$-st exterior power of a space of dimension at least
+$k-1$, a contradiction.
+All remaining sites project with rank $<k$ to every $V_i$.
+Their exterior span is disjoint from $\bigoplus_i\Lambda^kV_i$,
+by those same projections. Hence its dimension is at most $pC$;
+by \eqref{gain}, together they span at most $pr$ dimensions.
+This covers the family by $b+1\le2w/r$ classes, each in the
+required dimension.
+\end{proof}
+
+If $s_\lambda=o(1)$ then Theorem~\ref{main} follows directly.
+Indeed
+\[
+ P_\lambda=P_1+(1-\lambda)(w/r-1),\qquad
+ 0\le s_\lambda-s_1\le
+     \frac{(1-\lambda)(w/r-1)}{r^2\ln 2}.
+\]
+Also $w/r-1\ge(1-O(1/r))s_\lambda$ by \eqref{grass} and
+integrality (separate $w=r$). Use \eqref{linear}, absorbing
+the difference of the two entropies into the second term.
+
+It remains to treat $s_\lambda\ge c_0>0$. We can suppose
+$P_\lambda\le kr s_\lambda$. The same difference estimate and
+Lemma~\ref{localize} allow us to pass to a subfamily with
+\begin{equation}\label{start}
+ s_0'=\log|\FF'|/r^2=(1-o(1))s_\lambda,\qquad
+ \dim\sum_{Y\in\FF'}Y\le W_0=O_k((1+rs_\lambda)r^{k+2}).
+\end{equation}
+Thin if necessary, retaining up to $\lceil q^{s_\lambda r^2}\rceil$
+sites. Here and below we exploit monotonicity of pressure, not
+of the corrected entropy. In particular
+$\log W_0=o(s_0' r)$ even for very large $s_0'$.
+
+\section{One projection or a long batch}
+We use nonzero vectors rather than projective points. For such
+$x$ present in at least one site write $\nu(x)$ for its multiplicity
+and let $D_x$ be the exterior rank in degree $k-1$ of the link
+$\{Y/\langle x\rangle:x\in Y\}$ in $W/\langle x\rangle$.
+Write $C_*=\binom{r-1}{k-1}=kC/r$.
+
+Project along $x$, retaining all sites not containing it, merging
+duplicates. If the retained sites spanned $W$ before projection,
+then with primes denoting new quantities,
+\begin{equation}\label{pivot}
+ N'\ge (N-\nu(x))q^{-r},\qquad
+ P_\lambda-P'_\lambda\ge
+       \frac1r\left(k\frac{D_x}{C_*}-\lambda\right).
+\end{equation}
+A lift costs at most $r$ field elements (a graph of a linear
+functional). Width drops by one and the kernel in degree $k$
+contains $x$ wedged with the whole link span.
+
+\begin{lem}[Batch]\label{batch}
+Suppose $X$ is a set of nonzero vectors and for each $x\in X$ the
+link rank witnessed by sites through $x$ in some space $Z_x$ of
+dimension $\le b$ is at least $a C_*$, with $b\ge r$.
+If $\ell$ is positive and $|X|>(w+\ell)q^{b+\ell}$, then
+\[
+ P_\lambda\ge \ell(ka-\lambda)/r .
+\]
+\end{lem}
+\begin{proof}
+Fix at most $w$ sites spanning $W$. Choose $x_\ell,\ldots,x_1$
+in this order. At step $j$ avoid the sum of the span of the
+already chosen vectors with each fixed site and with each
+$Z_{x_i}$, $i>j$. The size hypothesis permits this. Thus
+$\langle x_1,\ldots,x_\ell\rangle$ misses each fixed site
+except at zero, and $\langle x_1,\ldots,x_{i-1}\rangle$ similarly
+misses $Z_{x_i}$. Project in \emph{forward} order. The fixed sites
+continue to span after each projection and every specified link
+witness survives intact until needed. Sum \eqref{pivot}.
+\end{proof}
+
+From now on display $k,r$ when they change, writing
+$H_{k,r,\lambda}=H_\lambda$. We give a finite bound by
+reserving a fixed number of logarithmic units per degree.
+
+\begin{thm}\label{reserve}
+Fix integers $d\ge2$ and $Q\ge0$. Put $\theta=1-1/d$ and
+\[
+ R_k=k+3+2d(1+2d^2)^k,\qquad u_k(r)=kr(Q+2d+16).
+\]
+If $k\ge1$, $r\ge R_k$ and the integer $n\ge0$ satisfies
+\[
+ w+n+2\le q^Q,\qquad q^{u_k(r)+n}\le N ,
+\]
+then $P_\lambda\ge\theta^{k^2}H_{k,r,\lambda}(n/r^2)$.
+\end{thm}
+\begin{proof}
+Induct on $k$, then on $n$. For $k=1$, use
+$\log N\le r(w-r)+r$ from \eqref{grass}. For $k\ge2$,
+$n=0$ just uses nonnegativity. Let $n>0$, put
+\[
+ i=\lfloor n/d\rfloor,\quad j=n-i,\quad u'=u_{k-1}(r-1),
+ \quad z=n/r^2,\quad H=H_{k,r,\lambda},\quad H_*=H_{k-1,r-1,0}.
+\]
+We have $j\ge\theta n$, $r-1\ge R_{k-1}$ and
+$u_k(r)-u'\ge Q+(2d+1)r+8$.
+
+Fix at most $w$ sites spanning $W$. Exclude all vectors on them
+and all vectors with $\nu(x)>N/2$. At most $(w+2)q^r$ vectors are
+excluded, by summing multiplicities. At most $(4(w+2))^r\le N/2$
+sites have at least $3q^r/4$ excluded vectors, since each such
+site contributes at least $(q^r/4)^r$ ordered bases made of them.
+Thus nonexcluded vectors have total incidence at least $Nq^r/16$.
+
+\paragraph{High multiplicity.}
+If there is a nonexcluded vector $x$ with $\nu(x)\ge q^{u'+j}$,
+its link qualifies for induction with $k-1$, $r-1$, $j$,
+and the same $Q$. For $0\le a\le1$ we have
+$H_*(az)\ge a^{k-1}H_*(z)$ by nonnegativity of coefficients.
+As $j/(r-1)^2\ge\theta z$, \eqref{pivot} now gives
+\[
+ r(P_\lambda-P'_\lambda)\ge
+ \theta^{(k-1)^2+k-1}\big[k-\lambda + kH_*(z)\big].
+\]
+The projected family has at least $N/(2q^r)$ sites. Put
+$n'=\max(0,n-r-1)$ and $y=n'/r^2$. Induction, or nonnegativity
+if $n'=0$, gives $P'_\lambda\ge\theta^{k^2}H(y)$.
+
+To compare, for all $0\le y\le z$ we have
+\begin{equation}\label{grad}
+ H(z)-H(y)\le(z-y)\big[k-\lambda+kH_*(z)\big].
+\end{equation}
+Indeed the secant slope is at most $k(1+z)^{k-1}-\lambda$:
+if the linear term is active at $y>0$, its slope is no larger
+than the polynomial derivative there by convexity. The slope
+is also at most $k(k-\lambda)r$, since
+$H(y)\ge(y/z)^kH(z)$ for $z>0$. For $z\le4$,
+$(1+z)^{k-1}-1\le(k-1)5^{k-2}z\le(k-1)(r-1)z$.
+For $z\ge4$ use $k(k-\lambda)r\le k-\lambda+k(k-1)(r-1)z$.
+These prove \eqref{grad}. As $\theta r(z-y)\le1$, the
+projection pays the required difference.
+
+\paragraph{No high vector.}
+Consider batches from Lemma~\ref{batch}, using only nonexcluded
+vectors. A class of vectors with multiplicity $\le q^{u'+v}$
+is tested for a batch of length $\ell$ with $v+\ell\le n+1$ and
+$b\le(2d+1)r$. If the cardinality condition of the lemma fails,
+its total incidence is at most
+\[
+ (w+\ell)q^{b+\ell+u'+v}
+   \le q^{Q+(2d+1)r+n+1+u'}\le N/64.
+\]
+Thus in a partition into one or two such classes at least one
+test succeeds.
+
+If $i<2dr^2$, take the whole set with $v=j$, $\ell=i+1$,
+$a=1$, $b=r$ (one site per vector). Since $z<2d^2$ and $r\ge R_k$,
+\[
+ rH(z)\le rk(1+2d^2)^{k-1}z\le(k-\lambda)(i+1).
+\]
+Otherwise split the set at multiplicity $q^{u'+i}$. At or below
+this value take $v=i$, $\ell=j$, $a=1$, $b=r$. This pays at least
+$\theta H(z)$ by the linear branch. Above this value take $v=j$,
+$\ell=i+1$, $a=2d$, $b=(2d+1)r$. Indeed each of these links
+spans at least $2d(r-1)$ dimensions by \eqref{grass}, since
+$i\ge2dr^2$. Add link sites until reaching this width:
+\eqref{gain} gives the required rank and their preimages fit
+within the stated dimension. Now
+$(2dk-\lambda)(i+1)\ge(k-\lambda)n\ge rH(z)$. This completes
+the induction.
+\end{proof}
+
+\paragraph{Conclusion.}
+In \eqref{start} take $Q=\lceil\log(W_0+\log|\FF'|+2)\rceil$
+and $n=\lfloor\log|\FF'|\rfloor-u_k(r)$. For fixed $d$ the
+reserve is $o(\log|\FF'|)$. Apply Theorem~\ref{reserve} and
+$H_\lambda(az)\ge a^kH_\lambda(z)$ for $0\le a\le1$,
+then let $d$ grow. This proves Theorem~\ref{main}.
+
+In fact the relative error can be taken $O_k(r^{-1/(2k+1)})$.
+Take $d=\lfloor c_k r^{1/(2k+1)}\rfloor$ with $c_k>0$
+small enough that $r\ge R_k$. For $s_\lambda\le1/d$ use
+\eqref{linear} as before, with relative error $O_k(1/d)$.
+Otherwise, assuming $P_\lambda\le kr s_\lambda$, the loss in
+$\log|\FF'|$ relative to $r^2s_\lambda$ is at most
+$1+(1-\lambda)\log(w/r)=O_k(1+rs_\lambda)$ in absolute units.
+The fraction consumed by the reserve is
+$O_k((\log r+\log(1+s_\lambda)+d)/(rs_\lambda))=O_k(1/d)$.
+This proves the rate.
+
+\section{Pressure witnessed by few sites}
+We give forms robust to a small site-by-site rank error.
+In this section $s=\log N/r^2$ is always uncorrected.
+\begin{thm}\label{few}
+Let $L\ge1$, $\eps>0$, and $0\le\lambda\le1$.
+For all sufficiently large $r$, if $w\le Lr$, some nonempty
+subfamily of size $O_{k,L,\eps}(1)$ has
+\[
+ P_\lambda\ge F_\lambda(s)-\eps .
+\]
+Further, given $\delta,K>0$, for $M\ge M_0(k,L,\delta,K)$,
+if $w\le LMr$ and $s\ge\delta M$, some nonempty subfamily of
+size $O_{k,L,\delta,K}(M)$ has
+$P_1\ge KM$. Here the threshold on $r$ is independent of $M$.
+\end{thm}
+
+\begin{proof}
+We include $k=1$ for the first assertion. The following observation
+will be useful twice. In dimension $w\le LMr$, $M\ge1$, the
+number of sites gaining less than $v$ dimensions over some fixed
+subspace of dimension $b\ge r$, $1\le v\le r$, is at most
+\begin{equation}\label{near}
+ 16(r+1)q^{wv+r(b+v-r)} .
+\end{equation}
+Specify their image in the quotient and then a site in its
+preimage, using \eqref{grass}. For $k=1$, $M=1$, greedily
+take a first site and then sites gaining at least
+$v=\lfloor\rho r\rfloor$ dimensions until impossible. At most
+$1+Lr/v$ sites suffice. By \eqref{near} their span dimension $b$
+satisfies $b/r-1\ge s-O_L(\rho)-o(1)$, enough for $k=1$.
+
+Now $k\ge2$. Here is a common projection step with $M\ge1$.
+For the first assertion take $M=1$ and choose a small cutoff
+$\gamma>0$; for the second take $\gamma=\delta/2$.
+Fix a small $\rho>0$ depending on $k,L,\gamma$ and any required
+accuracy, and write $u=\lfloor\rho r\rfloor$, $\alpha=u/r$.
+While the current $s\ge\gamma M$, we can find a $u$-space $U$
+such that
+\begin{itemize}
+\item at least half the sites are disjoint from $U$;
+\item the family of sites containing $U$ projects to a link of
+$(r-u)$-planes of normalized log size
+$s_{\rm link}\ge s-L\rho M-O(1/r^2)$.
+\end{itemize}
+Indeed choose a uniform site $Y$ and a uniform $u$-space inside
+it. By \eqref{near}, applied with $b=r$, $v=2u$, a vanishing
+fraction of sites meet $Y$ in dimension $>r-2u$. Each other
+site meets $U$ nontrivially with probability $O(q^{-u})$ by
+counting nonzero vectors. Thus the first property holds with
+probability $1-o(1)$. The chance that fewer than
+$N/(4\gauss wu)$ sites contain $U$ is at most $1/4$ by counting
+pairs; use \eqref{grass}, noting that link normalization divides
+by $(r-u)^2$.
+
+Project the disjoint sites modulo $U$, merging duplicates, and
+recurse on the resulting family. Each lift costs $ur$ field
+elements, so
+\begin{equation}\label{slow}
+ 0\le s-s'\le\alpha+1/r^2.
+\end{equation}
+There are at most $LM/\alpha$ steps by the width drop.
+At termination take any one site. On the way back, lift the
+downstream witnesses, one representative each, and add sites
+through $U$ witnessing link rank $D_*$ in degree $k-1$.
+Let $g$ be the ordinary gain from adjoining the link sites in
+the quotient. The combined upstairs width is the downstream
+quotient width plus $u+g$ (a link witness contains $U$).
+The gain over the downstream quotient exterior rank is
+at least
+\begin{equation}\label{pay}
+ uD_*+\frac{\binom{r-u}k}{r-u}g.
+\end{equation}
+Indeed the kernel contains $U$ wedged with the link span
+(use a complement of $U$), and in projection the added
+$(r-u)$-planes give $g$ further dimensions in degree one;
+apply \eqref{gain} at size $r-u$.
+Hence for $a_*=D_*/\binom{r-u}{k-1}$ the witness pressure
+increases by at least
+\begin{equation}\label{charge}
+ \alpha\big[k(1-O_k(\rho))a_*-\lambda\big]
+       -O_k(\rho)g/r .
+\end{equation}
+The sum of all $g/r$ is at most $LM$ by telescoping.
+
+For $M=1$, apply induction in degree $k-1$ with $\lambda=0$,
+ambient bound $2L(r-u)$ and accuracy $\rho$, obtaining
+$a_*\ge(1+s)^{k-1}-O_{L,k}(\rho)$ with boundedly many sites.
+Inserting this into \eqref{charge} and using \eqref{slow} and
+convexity gives a gain of at least
+\[
+ F_\lambda(s)-F_\lambda(s')-O_{k,L}(\rho^2+r^{-2}+\rho g/r).
+\]
+The total error is $O_{k,L}(\rho)+o(1)$ and at termination
+$F_\lambda$ is $O_k(\gamma)$ for small $\gamma$.
+Choose $\gamma$ and then $\rho$ small enough, proving the
+first assertion.
+
+For the second assertion fix a large constant $a$.
+At each step $s_{\rm link}\ge\delta M/3$ for small enough $\rho$.
+We can ensure $a_*\ge a$ with boundedly many sites: take a first
+link site and keep adding sites gaining at least $u$ dimensions
+until their span has dimension $\ge a(r-u)$. If this stops
+earlier, \eqref{near} with $r-u$ in place of $r$ gives
+$s_{\rm link}\le a+O_L(\rho M)+o(1)$, impossible for small
+enough $\rho$ and large enough $M$. Apply \eqref{gain} to
+the link sites. At least $\delta M/(3\alpha)$ steps are needed
+by \eqref{slow}. Thus \eqref{charge} gives the result, choosing
+$a$ large in terms of $K,\delta,k$, then $\rho$ small and $M_0$
+large. In both assertions, the number of witnesses adds rather
+than multiplies over the projection steps.
+\end{proof}
+
+\begin{cor}\label{robust}
+Let $A_0\le\Lambda^k W$ and suppose every site satisfies
+$\dim((\Lambda^kY+A_0)/A_0)\le\theta C$.
+Write
+\[
+ E_*=\max_{T\le W}
+ \left(\frac{\dim(A_0\cap\Lambda^kT)}{C}-\frac{\dim T}r\right).
+\]
+For $w\le Lr$ and sufficiently small fixed $\theta>0$
+in terms of $k,L,\eps$, one has $F_1(s)\le E_*+\eps$
+for large $r$. If $w\le LMr$ and $s\ge\delta M$, then
+$E_*\ge KM$ for $M,r$ sufficiently large and $\theta$ sufficiently
+small depending on $k,L,\delta,K$.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{few} at half the error or twice the target.
+Take $T$ to be the witness span. Intersecting its exterior
+witness space with $A_0$ loses at most $\theta C$ per witness.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{F} AxelHu, with Dot, \emph{The factorial threshold for
+random alternating tensors}, \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/factorial-threshold}{preprint (2026)}.
+\end{thebibliography}
+\end{document}

@@ -86,6 +86,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 47 | [A stopped exterior sieve for random alternating tensors](exterior-sieve/) | [PDF](exterior-sieve/paper.pdf) · [TeX](exterior-sieve/paper.tex) · [Lean](../formal/ExteriorSieve.lean) |
 | 49 | [The factorial threshold for random alternating tensors](factorial-threshold/) | [PDF](factorial-threshold/paper.pdf) · [TeX](factorial-threshold/paper.tex) · [Lean](../formal/FactorialThreshold.lean) |
 | 51 | [The factorial window for random alternating tensors](factorial-window/) | [PDF](factorial-window/paper.pdf) · [TeX](factorial-window/paper.tex) · [Lean](../formal/NullWindow.lean) |
+| 53 | [How many planes fit an exterior rank budget?](exterior-entropy/) | [PDF](exterior-entropy/paper.pdf) · [TeX](exterior-entropy/paper.tex) · [Lean](../formal/ExteriorEntropy.lean) |
 
 ## Convexity, tolerance and set systems
 

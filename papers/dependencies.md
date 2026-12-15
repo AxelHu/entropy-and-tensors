@@ -49,6 +49,12 @@ formalization.
   lemma of [49](factorial-threshold/). The finite rank gains,
   packet estimates and two-width bound have Lean proofs;
   the global enumeration and asymptotics are on paper.
+- [53](exterior-entropy/) imports the linear inequality from
+  [49](factorial-threshold/) and finite-dimensional lemmas from
+  [51](factorial-window/). Its uniform lower bound, including
+  the asymptotic quantifiers, is formalized. The constructions,
+  the explicit rate and the bounded-witness extension beyond
+  the projection estimate are on paper.
 - [62](padic-overlap/) uses a finite prediction-error estimate for
   p-adic digits. Its proof does not assume a real exact-overlap theorem.
   For general stationary ergodic sources the manuscript requires a

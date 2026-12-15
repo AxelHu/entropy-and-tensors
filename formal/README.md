@@ -60,6 +60,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [50](../papers/tolerance-trees/) | [`ToleranceTrees`](ToleranceTrees.lean) | [12 modules](ToleranceTrees/) | — | — |
 | [51](../papers/factorial-window/) | [`NullWindow`](NullWindow.lean) | [34 modules](NullWindow/) | [FactorialThreshold](FactorialThreshold.lean) | [49](../papers/factorial-threshold/) |
 | [52](../papers/leray-colours/) | [`LerayColours`](LerayColours.lean) | [49 modules](LerayColours/) | — | — |
+| [53](../papers/exterior-entropy/) | [`ExteriorEntropy`](ExteriorEntropy.lean) | [44 modules](ExteriorEntropy/) | [ExteriorSieve](ExteriorSieve.lean), [FactorialThreshold](FactorialThreshold.lean), [NullWindow](NullWindow.lean) | [49](../papers/factorial-threshold/) |
 | [54](../papers/tolerance-pairs/) | [`TolerancePairs`](TolerancePairs.lean) | [18 modules](TolerancePairs/) | [ToleranceTrees](ToleranceTrees.lean) | — |
 | [56](../papers/tolerance-clocks/) | [`ToleranceClocks`](ToleranceClocks.lean) | [34 modules](ToleranceClocks/) | [ToleranceTrees](ToleranceTrees.lean) | — |
 | [58](../papers/extreme-balls/) | [`ExtremeBalls`](ExtremeBalls.lean) | [31 modules](ExtremeBalls/) | [ToleranceClocks](ToleranceClocks.lean), [ToleranceTrees](ToleranceTrees.lean) | [56](../papers/tolerance-clocks/) |
