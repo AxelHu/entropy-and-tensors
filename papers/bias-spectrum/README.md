@@ -1,4 +1,4 @@
-<!-- 35 descent -->
+<!-- 35 laws -->
 # The bias spectrum of multilinear maps of finite abelian groups
 
 [All papers](../README.md) · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean entry](../../formal/BiasSpectrum.lean) · [Modules](../../formal/BiasSpectrum/)

@@ -1,4 +1,4 @@
-<!-- 44 descent -->
+<!-- 44 laws -->
 # Exact finite models for polynomial laws and systems of equations
 
 [All papers](../README.md) · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean entry](../../formal/PolynomialSpectrum.lean) · [Modules](../../formal/PolynomialSpectrum/)

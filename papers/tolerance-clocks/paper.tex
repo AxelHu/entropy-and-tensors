@@ -1,0 +1,443 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=0.98in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Interval clocks and convex tolerance in all dimensions},
+ pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\T}{\mathcal T}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-10mm}Interval clocks and convex tolerance\\in all dimensions}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the nerve of a finite family of convex sets in $\mathbb R^d$,
+we prove the Kim--Lew collapse bound $\eta(d+1,t+1)-1$ at every
+tolerance $t$. The bound also holds for deletion with nonnegative
+integer costs and budget $t$. Our proof orders \emph{all} subfamilies,
+including the infeasible ones, by a monotone score with interval
+fibres. Greedily selecting scores after deletion gives a critical
+hypergraph. Its support determines the new interval, and a single
+short edge saves the last unit in the collapse bound. The same
+construction gives a direct colourful theorem with one common
+deletion budget.
+\end{abstract}
+
+\section{Results}
+
+Let $K$ be a down-set in $2^V$, where $V$ is finite. An elementary
+$d$-collapse removes a face $B$ of size at most $d$ lying in a
+unique maximal face $M$, together with all its cofaces: it removes
+the interval $[B,M]$. The empty free face is allowed. Call $K$
+\emph{$d$-collapsible} if such steps reduce it to the void family.
+For $t\ge0$ an integer and $w_i\in\mathbb Z_{\ge0}$ define
+\[
+ \T_t^w(K)=\left\{S\subseteq V:
+   S\setminus D\in K\ \text{for some }D\subseteq S
+               \text{ with }\sum_{i\in D}w_i\le t\right\}.
+\]
+Write $\T_t(K)$ for unit costs. A cost greater than $t$ forbids
+deletion. For a family $(C_i)_{i\in V}$ the nerve $K$ consists of
+the subfamilies with nonempty intersection, including the empty
+subfamily. Thus $S\in\T_t^w(K)$ means that some point misses sets
+of total cost at most $t$ in $S$.
+
+Write $\eta(r,k)$ for the largest size of the union of the edges
+of an $r$-uniform hypergraph with transversal number $k$ dropping
+on removal of any edge. Put $h=\eta(d+1,t+1)$.
+
+\begin{thm}\label{main}
+For any finite family of convex sets in $\mathbb R^d$ with nerve
+$K$, the complex $\T_t^w(K)$ is $(h-1)$-collapsible.
+\end{thm}
+
+For unit costs this proves Conjecture~1.4 of Kim and Lew
+\cite{KL} on all $d$-representable inputs. Their conjecture is for
+all $d$-collapsible inputs, and their Conjecture~1.3 concerns
+$d$-Leray inputs. We do not prove either conjecture in full.
+Wegner's theorem \cite{W} gives $d$-collapsibility of the input.
+The tolerant Helly bound $h$ of Montejano and Oliveros \cite{MO}
+controls the sizes of minimal nonfaces; our goal is the stronger
+conclusion of actual collapses. For $t=1$ the bound is sharp by
+the convex examples of \cite[Theorem~3.2]{MO}, see also \cite{KL}.
+
+\begin{cor}\label{rainbow}
+Colour the sets arbitrarily. Suppose that in every subfamily
+of at most $h$ sets of pairwise distinct colours there is a point
+missing sets of total cost at most $t$. Then, after discarding at
+most $h-1$ colours, there is a \emph{single} point missing sets of
+total cost at most $t$ among \emph{all} remaining sets.
+\end{cor}
+
+The proof in Section~\ref{colour} applies more generally to
+matroids. In particular, for $d=2,t=1$, we have $\eta(3,2)=6$
+\cite{KL}. With six nonempty classes every partial rainbow extends
+to a full one. This gives a direct proof of \cite[Corollary~6.6]{KL}
+for unit costs, as asked at the end of that paper, without a
+homological argument.
+
+\section{Interval clocks}
+
+An \emph{interval clock} on $V$ is a monotone map $g$ on $2^V$
+into a linearly ordered set such that each attained value $i$
+has a fibre
+\begin{equation}\label{clock}
+              g(S)=i\quad\Longleftrightarrow\quad
+                      B_i\subseteq S\subseteq M_i.
+\end{equation}
+We call $B_i$ its basis. A \emph{presentation at $d$} of $K$
+is a clock such that membership in $K$ is constant on fibres,
+all bases have size at most $d+1$, and bases belonging to $K$
+have size at most $d$. Only finitely many scores occur, so they
+can always be replaced by their ranks.
+
+Such a presentation gives a $d$-collapse: remove the face fibres
+one at a time in descending order. When processing $i$, every
+remaining face containing $B_i$ has score $i$ by monotonicity,
+so $M_i$ is its unique possible maximal face. The point of a
+presentation is that it also orders the \emph{nonfaces} into
+intervals with small bases. An ordinary collapse by itself does
+not supply these data.
+
+\begin{thm}\label{transfer}
+If $K$ has a presentation at $d$, then $\T_t^w(K)$ has a
+presentation at $\eta(d+1,t+1)-1$.
+\end{thm}
+
+We prove the unit-cost case first. We will use the following
+elementary facts about critical hypergraphs.
+
+\begin{lem}\label{padding}
+Let $(E_i)_{i\in I}$ be a finite family of nonempty sets of
+size at most $r$. Assume that no set of size at most $t$ meets
+every $E_i$, but for each $i$ there is a set $D_i$ of size at
+most $t$ missing $E_i$ and meeting all other $E_j$.
+Then, writing $P=\bigcup_i E_i$,
+\[
+ D_i\subseteq P,\qquad \abs P\le\eta(r,t+1).
+\]
+The inequality is strict if any $\abs{E_i}<r$.
+\end{lem}
+
+\begin{proof}
+Adding an element of $E_i$ to $D_i\cap P$ gives a transversal,
+so $D_i$ already uses all $t$ places in $P$. The hypotheses
+for uniform edges are precisely criticality at $t+1$. For
+nonuniform edges pad each edge privately to size $r$. The same
+witnesses work. A transversal of the enlarged family projects
+to one no larger by replacing each new vertex by a fixed old
+vertex of its edge. Thus the padded family is critical, and
+padding any short edge increases the support.
+
+For completeness, the extremum defining $\eta(r,t+1)$ is finite.
+Even just requiring the witnesses $D_i$ bounds the number of edges
+by $N_t$, where $N_0=1$ and $N_{s+1}=1+rN_s$. Indeed, fix one
+edge. Group all others according to a chosen vertex of this edge
+in their witness. Within one group all edges miss that vertex, so
+it can be removed from the witnesses. This gives the recursion,
+and the support has size at most $rN_t$. Conversely $t+1$
+disjoint $r$-sets show that $\eta(r,t+1)\ge t+1$ for $r\ge1$.
+\end{proof}
+
+\section{Selecting a critical family of scores}
+
+Fix a clock $g$ as in \eqref{clock}. Given $S\subseteq V$, start
+with no marks. Among all $D\subseteq V$ of size at most $t$
+meeting every basis marked so far, choose one minimizing
+$g(S\setminus D)$. Mark this score $i$, with basis $B_i$, and
+keep the witness $D_i=D$. Repeat until there is no eligible $D$.
+Allowing labels outside $S$ in $D$ is harmless.
+
+The first step is always possible. Scores increase strictly:
+the pool of eligible deletions shrinks, and any deletion yielding
+score $i$ must miss $B_i$. Hence the procedure terminates. Write
+$I$ for the nonempty set of marks. It has the following properties:
+\begin{align}
+ &\text{no set of size at most $t$ meets every $B_i$ for $i\in I$;}
+                                                         \label{cover}\\
+ &\text{for each $i\in I$ some $\abs{D_i}\le t$ satisfies }
+   B_i\subseteq S\setminus D_i\subseteq M_i,\quad
+   D_i\cap B_j\ne\varnothing\quad(j\in I\setminus\{i\}).
+                                                         \label{private}
+\end{align}
+Indeed the stopping rule gives \eqref{cover}. Earlier bases
+are hit by construction. A later basis $B_j$ lies in $S$ and
+cannot be contained in $S\setminus D_i$, since otherwise
+$j=g(B_j)\le i$.
+
+\begin{lem}\label{unique}
+Conditions \eqref{cover}--\eqref{private} uniquely determine the
+set of marks $I(S)$. If $S\subseteq T$ and $I(S)\ne I(T)$, the
+first score in their symmetric difference belongs to $I(S)$.
+\end{lem}
+
+\begin{proof}
+Let $I,J$ satisfy the conditions for $S,T$ respectively.
+For $j\in J\setminus I$ the corresponding witness $D'_j$
+misses some $B_i$, $i\in I$, by \eqref{cover}. Now
+$B_i\subseteq S\subseteq T$, so $B_i\subseteq T\setminus D'_j$
+and $i\le j$. Equality is excluded by $j\notin I$. Moreover
+$i\notin J$, since $D'_j$ hits every other basis indexed by $J$.
+Thus every element of $J\setminus I$ has a smaller element of
+$I\setminus J$. This proves the comparison. Taking $S=T$ and
+interchanging the roles proves uniqueness.
+\end{proof}
+
+For $I=I(S)$ record
+\[
+   P_I=\bigcup_{i\in I}B_i,\qquad Q_I=\bigcap_{i\in I}M_i,\qquad
+   A(S)=P_I\cup(S\setminus Q_I).
+\]
+Our new score is the pair $(I(S),A(S))$. Compare marks at their
+first difference, presence preceding absence; for equal marks
+order the second components by any linear extension of inclusion.
+The score is monotone by Lemma~\ref{unique}.
+
+\begin{lem}\label{fibre}
+The fibre of the new score of $S$ is the interval
+\[
+                         [A(S),\,S\cup Q_I].
+\]
+\end{lem}
+
+\begin{proof}
+Any $T$ with the same score contains $A(S)$ and has
+$T\setminus Q_I\subseteq A(S)\subseteq S$. Conversely let $T$
+be in the displayed interval. Every old witness $D_i$ still
+works: $B_i$ lies in $T$ and misses $D_i$, while
+$T\setminus D_i\subseteq(S\setminus D_i)\cup Q_I\subseteq M_i$.
+Condition \eqref{cover} is unchanged, so $I(T)=I$.
+Finally $T\setminus Q_I=S\setminus Q_I$, giving the same second
+component as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{transfer}, unit costs]
+Let $g$ present $K$ at $d$. A subfamily $S$ is in $\T_t(K)$
+if and only if $B_i\in K$ for some $i\in I(S)$. Indeed any
+successful deletion misses some marked basis by \eqref{cover},
+and conversely $D_i$ works by \eqref{private} and constancy
+of membership on the old fibre. Membership is therefore constant
+on each new fibre.
+
+If every marked basis is nonempty, Lemma~\ref{padding} gives
+$D_i\subseteq P_I$ for all $i$. Since $S\setminus M_i\subseteq D_i$,
+this implies $A(S)=P_I$. The same lemma bounds its size by
+$h=\eta(d+1,t+1)$, strictly if $S\in\T_t(K)$ because at least
+one marked basis then has size at most $d$.
+
+If a marked basis is empty, no other mark can occur: its witness
+would have to hit that empty basis. Thus $I=\{i\}$ and
+$A(S)=S\setminus M_i\subseteq D_i$ has size at most $t<h$.
+This is the reason for the second component of the new score.
+Lemma~\ref{fibre} now gives a presentation at $h-1$.
+\end{proof}
+
+\paragraph{Optimization interpretation.}
+A clock is a strongly nondegenerate LP-type objective with
+locality at \emph{all} values: at score $i$ precisely the labels
+outside $M_i$ increase the value. Conversely, if every attained
+value has a unique minimal basis and locality holds even at the
+bottom, each value has an interval fibre: starting with its basis,
+add any number of individually nonviolating labels, using locality
+at each step. The bottom-value proviso matters in conventions
+such as \cite[Definition~1]{G}. For the optimized objective
+$\min_{\abs D\le t}g(S\setminus D)$, compare
+\cite[Theorem~1 and Lemma~9]{G}. Here the first mark is exactly
+this optimum. Thus with original basis size bounded by $r\ge1$,
+our new clock refines the optimized objective with basis size at
+most $\eta(r,t+1)$: use the void family and $d=r-1$. This is a
+bound for a refinement having interval fibres, not merely for
+the number of extreme constraints.
+
+\section{Nonnegative integer costs}
+
+Let $f:W\to V$ be any map of finite sets. We need two operations
+which do not increase the presentation parameter.
+
+\begin{lem}\label{copies}
+If $K$ on $V$ has a presentation at $d$, then so does
+$\{S\subseteq W:f(S)\in K\}$. If $L$ on $W$ has a presentation
+at $d$, then so does $\{S\subseteq V:f^{-1}(S)\in L\}$.
+\end{lem}
+
+\begin{proof}
+For the first operation start with the score $i=g(f(S))$.
+Fix an order on each fibre of $f$. For each $v\in B_i$ record
+the first representative $s_v\in S$ over $v$. Refine equal
+scores by these tuples, with earlier representatives giving
+higher scores, using any linear extension of the componentwise
+order. This is monotone. The resulting fibre has bottom
+$\{s_v:v\in B_i\}$ and top $f^{-1}(M_i)$ minus all representatives
+strictly preceding $s_v$ over each $v\in B_i$. Thus basis size
+is unchanged.
+
+For the second operation use $i=g(f^{-1}(S))$ with the clock of
+$L$. The new bottom and top are
+\[
+           f(B_i),\qquad \{v:f^{-1}(\{v\})\subseteq M_i\}.
+\]
+This time the basis can shrink. In both cases membership is
+constant on each fibre.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{transfer}]
+Replace label $i$ by $w_i$ copies, apply the unit-cost theorem
+on the copies and then group them back using inverse images.
+This gives the weighted complex. Indeed one may delete every copy
+of each label paid for. Conversely, from a deletion of copies,
+keep the labels with a surviving copy. All other labels in the
+tested set have been fully paid for, including labels of cost
+zero. The two operations of Lemma~\ref{copies} prove the result.
+\end{proof}
+
+\section{From convex sets to a clock}
+
+\begin{thm}\label{geometry}
+The nerve of any finite family of convex sets in $\mathbb R^d$
+has a presentation at $d$.
+\end{thm}
+
+\begin{proof}
+We give the construction also for empty, unbounded or nonclosed
+sets. Choose one witness for each nonempty intersection, including
+one for the empty subfamily. Let $X$ be the convex hull of all
+these points. Replace $C_i$ by the convex hull $P_i$ of the
+chosen points belonging to $C_i$. This is contained in $C_i$
+and preserves every required witness, hence the nerve. The set
+$X$ is nonempty compact convex, and every $P_i$ is compact.
+
+Write $\Delta_i(x)$ for distance to $P_i$ if $P_i\ne\varnothing$,
+and for the constant $1$ otherwise. These functions are continuous
+and convex. For every nonface $S$ the maximum of $\Delta_i$ over
+$i\in S$ has positive minimum on $X$. Choose a common $L>0$ so
+that all these minima multiplied by $L$ exceed $3$. Take
+$q(x)=\epsilon\lVert x\rVert^2$, with $\epsilon>0$ small enough
+that $0\le q<1$ on $X$. For offsets $1<r_i<2$ let
+\[
+ f_i(x)=q(x)+L\Delta_i(x)-r_i,\qquad
+ g(S)=\min_{x\in X}\max\bigl(\{q(x)\}\cup\{f_i(x):i\in S\}\bigr).
+\]
+Every objective in the minimum is continuous and strictly convex,
+so its minimizer is unique. The score is monotone and nonnegative.
+For a face, a common witness makes every ordinary term $f_i$
+negative, so $g(S)<1$. For a nonface $g(S)>1$.
+
+\smallskip
+\noindent\emph{Breaking ties.}
+Choose the offsets to minimize the number of ordered pairs
+$(S,T)$ with equal scores. This is a minimum of a nonempty set
+of nonnegative integers. We claim that
+\begin{equation}\label{ties}
+ g(S)=g(T),\quad i\in S\setminus T\quad\Longrightarrow\quad
+                       g(S\setminus\{i\})=g(S).
+\end{equation}
+Suppose instead that omission of $i$ decreases the value.
+Increase $r_i$ by a sufficiently small positive amount $\delta$
+to remain below $2$ and preserve every strict comparison.
+This is possible because all scores change by at most $\delta$.
+The score of $T$ stays fixed. At the old minimizer of $S$ the
+changed term is now strictly below $g(S)$. Move a sufficiently
+small positive fraction of the way towards the old minimizer
+of $S\setminus\{i\}$. The changed term stays strictly below
+$g(S)$ by continuity, and every other term, including $q$, is
+strictly below $g(S)$ by convexity. Hence the score of $S$
+decreases strictly, contradicting the minimal number of ties.
+
+\smallskip
+\noindent\emph{Intervals.}
+For an attained value $u$ take an inclusion-minimal subfamily
+$B$ with that score. By \eqref{ties} it lies in every subfamily
+with score $u$. Let $x_B$ be its unique minimizer. Any such
+subfamily has the same minimizer, since its minimizer also
+attains the minimum for $B$. Consequently the fibre is precisely
+\[
+                   [B,\{i:f_i(x_B)\le u\}].
+\]
+
+\smallskip
+\noindent\emph{Basis sizes.}
+The strict sublevels on $X$ at height $u$ for the terms $q$
+and $f_i$, $i\in B$, have empty intersection. By Helly's theorem,
+at most $d+1$ of them already have empty intersection. Every
+ordinary term must occur in this certificate: removing it
+strictly decreases the minimum by minimality of $B$. Hence
+$\abs B\le d+1$. When $B$ is a face, all ordinary terms are
+simultaneously negative at a witness, while $u\ge0$. Therefore
+the certificate must include $q$ too, giving $\abs B\le d$.
+\end{proof}
+
+Theorems~\ref{geometry} and~\ref{transfer} give a presentation
+of the weighted tolerant nerve at $h-1$. Removing the face
+fibres in descending order proves Theorem~\ref{main}.
+
+\section{One common face}\label{colour}
+
+\begin{lem}\label{hereditary}
+Let $L$ have a presentation at $D$ on $V$. Suppose $\mathcal M$
+is a nonempty hereditary family on $V$ and each of its members
+of size at most $D+1$ is in $L$. Then there are $B\in\mathcal M$
+of size at most $D$ and $T\in L$ with $B\subseteq T$ such that
+\[
+                 B\cup\{x\}\in\mathcal M\quad\Longrightarrow\quad x\in T.
+\]
+In particular if $\mathcal M$ is a matroid with rank function
+$\rho$, then $\rho(V\setminus T)\le D$.
+\end{lem}
+
+\begin{proof}
+Every $S\in\mathcal M$ lies in $L$: its basis belongs to
+$\mathcal M$, has size at most $D+1$, and has the same membership
+in $L$. Choose a highest score attained on $\mathcal M$,
+and let $B,T$ be the bottom and top of its fibre. The bottom
+belongs to $\mathcal M$ and is a face of $L$, hence $\abs B\le D$.
+Any permitted one-element extension of $B$ has the same score
+and so lies in $T$. For a matroid an independent set of size
+greater than $\abs B$ outside $T$ would augment $B$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{rainbow}]
+Use the lemma for $L=\T_t^w(K)$, $D=h-1$, and the family of
+subsets with pairwise distinct colours. Every label whose colour
+does not occur on $B$ lies in $T$. A witness for $T$ works for
+all of them together.
+\end{proof}
+
+\paragraph{Verification.}
+The Lean library \texttt{ToleranceClocks} proves the finiteness
+and padding statements, the greedy construction, the two transfer
+theorems (\texttt{transfer}, \texttt{weighted\_transfer}), the
+convex presentation (\texttt{convex\_clock}) and its consequences
+(\texttt{convex\_tolerance}, \texttt{convex\_weighted},
+\texttt{collapse}). The hereditary, matroidal and colourful
+forms are \texttt{neighbours}, \texttt{matroid} and
+\texttt{colourful}. The geometric statements use an arbitrary
+finite-dimensional real inner product space. The LP-type
+interpretation and literature comparisons are explanatory.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{G}
+B.~G\"artner, \emph{Sampling with removal in LP-type problems},
+J. Comput. Geom. \textbf{6}(2) (2015), 93--112,
+\href{https://doi.org/10.20382/jocg.v6i2a6}{doi:10.20382/jocg.v6i2a6}.
+\bibitem{KL}
+M.~Kim and A.~Lew,
+\emph{Leray numbers of tolerance complexes},
+Combinatorica \textbf{43} (2023), 985--1006, \arX{2109.03030}.
+\bibitem{MO}
+L.~Montejano and D.~Oliveros,
+\emph{Tolerance in Helly-type theorems},
+Discrete Comput. Geom. \textbf{45} (2011), 348--357.
+\bibitem{W}
+G.~Wegner, \emph{$d$-collapsing and nerves of families of convex sets},
+Arch. Math. (Basel) \textbf{26} (1975), 317--321.
+\end{thebibliography}
+\end{document}

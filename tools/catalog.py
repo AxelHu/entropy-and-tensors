@@ -20,6 +20,8 @@ TOPICS = {
     'tpp': 'Triple products and character bounds',
     'tensors': 'Graph tensors, catalysts and isometry',
     'descent': 'Covers and rank descent',
+    'laws': 'Bias and polynomial laws',
+    'convex': 'Convexity, tolerance and set systems',
 }
 LINK = re.compile(r'\]\(([^)\s]+)\)')
 LOCAL = re.compile(r'https://github\.com/AxelHu/entropy-and-tensors/(?:tree|blob)/main/([^}\s)#]+)')

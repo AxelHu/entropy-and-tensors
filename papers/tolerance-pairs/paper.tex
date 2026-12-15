@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=0.91in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Five labels suffice for one deletion in a two-collapsible complex},
+ pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\T}{\mathcal T}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-10mm}Five labels suffice for one deletion\\
+ in a two-collapsible complex}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the $d=2,t=1$ case of the Kim--Lew collapsibility
+conjecture, including deletion restricted to any specified labels.
+For each elementary collapse we keep the original free face,
+select one outside label, and spend at most two more labels.
+The last step works because the alternatives for a deletion
+form two clique complexes glued along a clique. The bound is
+sharp even with only two labels authorized for deletion.
+\end{abstract}
+
+\section{Statement and strategy}
+
+Let $K\subseteq 2^V$ be a downward closed family on a finite
+ground set. We allow the void family and unused labels. An elementary
+$d$-collapse removes a face $A$ of size at most $d$ and all its
+cofaces, provided it belongs to a unique maximal face $B$.
+The removed family is the interval $[A,B]$ in the Boolean lattice.
+The empty free face is permitted. If such steps reduce $K$ to
+the void family, call $K$ \emph{$d$-collapsible}. For $D\subseteq V$
+put
+\[
+ K^D=K\cup\{S\subseteq V:S\setminus\{i\}\in K
+                      \text{ for some }i\in S\cap D\}.
+\]
+Thus $K^V$ is the usual one-tolerance complex $\T_1(K)$.
+
+\begin{thm}\label{main}
+If $K$ is $2$-collapsible, $K^D$ is $5$-collapsible.
+In general $4$ does not suffice, even when $\abs D=2$.
+\end{thm}
+
+Kim and Lew proved that $\T_1(K)$ is $5$-Leray for $2$-collapsible
+input \cite[Theorem~1.6]{KL} and conjectured the corresponding
+collapse bound $\eta(3,2)-1=5$ as part of \cite[Conjecture~1.4]{KL}.
+Here $\eta$ is the Erd\H os--Gallai number. The lower bound for
+unrestricted deletion is known even for nerves of planar convex
+sets \cite[Theorem~3.2]{MO}. The present proof uses the outside-label
+decomposition underlying \cite[Section~4]{KL}. Instead of bounding
+relative homology, we remove each outside piece by actual elementary
+collapses. We do not address higher dimensions or larger tolerances here.
+
+\section{An outside link}
+
+Let $B\in K$ and $x\notin B$. On $B$ put
+\[
+       J=\{S\subseteq B:S\cup\{x\}\in K\}.
+\]
+Write $ij$ for an edge if $\{i,j\}\in J$, allowing $i=j$.
+Thus loops distinguish actual vertices from unused labels.
+A clique is a set on which all pairs, including loops, are edges.
+In particular the empty set is a clique.
+
+\begin{lem}\label{structure}
+Suppose $K$ is $2$-collapsible.
+Every nonempty clique is in $J$. Moreover on every $W\subseteq B$,
+an integer function $w(i,j)$ of ordered pairs which is a difference
+of potentials on each face of $J[W]$ is a difference of a single
+potential on all the edges of $J[W]$.
+\end{lem}
+
+Here $J[W]=J\cap 2^W$. Being a difference on $S$ means
+$w(i,j)=g(j)-g(i)$ for all $i,j\in S$, with $g$ possibly depending
+on $S$. The edge assertion also follows from the usual Leray
+bound by writing $K[W\cup\{x\}]$ as a simplex and a cone glued
+along $J[W]$. We give an elementary proof.
+
+\begin{proof}
+Any nonface $R$ of a $2$-collapsible complex contains a nonface of
+size at most three. Indeed, consider the first collapse $[A,C]$.
+If $A\subseteq R$, adjoin to $A$ any label of $R\setminus C$;
+otherwise continue on the remaining complex, which agrees on $R$.
+The void family has the empty nonface. A nonface $S\cup\{x\}$
+with $S\subseteq B$ therefore contains an obstruction involving
+$x$ and at most two other labels, proving the clique assertion.
+
+Fix $W$ and $w$. In the whole collapse sequence we work backwards.
+At each stage $H$ we construct a function $f$ on ordered pairs in
+$W$, a difference on every face of $H[W]$, and with $f(i,j)=w(i,j)$
+if $\{x,i,j\}\in H$. At the void family take zero. On restoring an
+interval $[A,C]$, put $P=C\cap W$.
+
+If $x\notin A$, we need only change pairs containing $A$.
+If $x\in C$, use $w$ on $P$, which is a difference there and
+already agrees with $f$ on all old pairs there. If $x\notin C$,
+no link edges are added; extend the old values on $P$ to a
+difference on $P$. For $p\in P\setminus A$ take the potential
+$i\mapsto f(p,i)$: every old pair in $P$ forms an old face with $p$.
+If $P\subseteq A$, only old loops can occur when a new pair is
+present, since $\abs A\le2$; zero then suffices. If no new pairs
+are present, no change is required: any new face on $W$ would
+contain $A$ and hence a new pair unless it is empty.
+
+If $x\in A$, no face on $W$ is added. Both $f$ and $w$ are
+differences on $P$; let $t$ be a potential there for $w-f$.
+The labels in $P$ previously joined to $x$ form a clique in
+the old link, since $A$ consists of $x$ and at most one other
+label. Hence $t$ is constant there. Normalize it to vanish there,
+extend it by zero outside $P$, and add its difference to $f$.
+This preserves all old link values and gives the required new ones.
+
+At the end $W$ itself is a face of $K$, so the resulting potential
+on $W$ gives the conclusion.
+\end{proof}
+
+\section{Elimination}
+
+Call $i$ \emph{simplicial} in $Y$ if all its neighbours in $Y$
+form a clique, with the convention above for loops.
+
+\begin{lem}\label{peo}
+In $J[Y]$, for every clique $C$ not containing $Y$, there
+is a simplicial label in $Y\setminus C$. Also, the common
+neighbours of any two nonadjacent distinct labels form a clique.
+\end{lem}
+
+\begin{proof}
+Say $W$ separates $a,b\in W$ if an integer function $p$ on $W$
+is constant across every edge there but $p(a)\ne p(b)$. If
+distinct labels $u,v$ outside $W$ each destroy separation when
+added individually, they must be adjacent. Otherwise extend $p$
+arbitrarily to $u$. On $W\cup\{u\}$ take the difference of $p$,
+and on $W\cup\{v\}$ take zero. These prescriptions agree on
+edges of $W$ and every face lies in one side. By
+Lemma~\ref{structure} they have a common potential $g$. Thus $g$
+is constant across edges on the $v$-side and $g-p$ on the $u$-side.
+Both take equal values at $a,b$, a contradiction. Taking
+$W=\{a,b\}$ for a nonedge gives the common-neighbour assertion.
+
+For the first assertion induct on $\abs Y$. An unused label works
+immediately; so does any label outside $C$ if $Y$ is a clique.
+Otherwise take a nonedge $a,b$ and a maximal $W\subseteq Y$
+separating $a,b$. By the preceding paragraph $Y\setminus W$ is
+a clique. Some nonempty level set of $p$ on $W$ misses $C$,
+since $p$ is constant on $W\cap C$. Apply induction on this
+level set together with $Y\setminus W$, prescribing the latter
+clique. The resulting label has no neighbours in any other
+level set, so it works in $Y$ as well.
+\end{proof}
+
+\section{Lifting a collapse}
+
+An ordered interval removal of a family means a partition into
+intervals such that no member of an earlier interval lies inside
+a member of a later interval. Its cost is bounded by $k$ if
+all bottom sets have size at most $k$. In a down-set this
+gives a $k$-collapse, and a final subfamily (closed upwards within
+that down-set) may be processed first in the same way.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lift each collapse $[A,B]$ of the current $K$ to a removal of
+$K^D\setminus (K\setminus[A,B])^D$. Every member contains $A$
+and uses at most one label outside $B$. Inside $B$ the difference
+is $[A,B]$ if $A\cap D=\varnothing$ and empty otherwise.
+Process this inside part last.
+
+Fix $x\in D\setminus B$. The corresponding outside part consists of
+\[
+    A\cup\{x\}\cup Z,\qquad Z\subseteq B\setminus A,\quad
+    Z\notin U,\qquad
+    U=\bigcup_{i\in A\cap D}
+       \{Z\subseteq B\setminus A:(A\setminus\{i\})\cup Z\in J\}.
+\]
+Indeed deleting $x$ works in $K$, and a deletion working after
+the collapse must remove a label of $A$. Different outside parts
+are incomparable. The outside link lemmas apply at this stage,
+because the unused suffix of the collapse sequence is still a
+$2$-collapse.
+
+On every nonempty $Y\subseteq B\setminus A$ there exist $v\in Y$
+and a set $N$ such that for $v\in Z\subseteq Y$,
+\begin{equation}\label{test}
+                      Z\in U\iff Z\subseteq N .
+\end{equation}
+For the void family take $N=\varnothing$. For a singleton $A$
+with its deletion allowed, use a simplicial label in $J[Y]$
+and take its neighbours as $N$ by Lemmas~\ref{structure}
+and~\ref{peo}. For $A=\{a,b\}$ we have $ab$ a nonedge in $J$:
+otherwise $A\cup\{x\}\in K$. Let $P$ be the neighbours of $a$
+in $Y$ if $b\in D$, and empty otherwise; define $Q$ symmetrically.
+A nonempty $Z\subseteq Y$ lies in $U$ precisely when it is a
+clique contained in $P$ or in $Q$. Their intersection is a clique.
+If $P\setminus Q$ is nonempty, use Lemma~\ref{peo} to find a
+simplicial label of $P$ outside $Q$; take as $N$ its neighbours
+in $P$. The symmetric choice works for $Q\setminus P$. If $P=Q$,
+take a label outside $P$ with $N=\varnothing$, or any label with
+$N=Y$ when $P=Y$.
+
+Now remove the $Z$ containing $v$ and failing \eqref{test} on
+the right. Order $Y\setminus N$; split by its first label $u$
+present in $Z$. These are intervals with bottom $\{u,v\}$
+(discard empty intervals) and top $Y$ minus the preceding labels.
+Process them in that order, then recurse without $v$. For $Y$
+empty there is at most the empty set to remove. Restoring the
+mandatory $A\cup\{x\}$ costs at most $2+1+2=5$ in all.
+
+For sharpness take two centres $a,b$, each with two private labels.
+Forbid the pair of centres and each triple consisting of a centre
+and its own private pair. This complex is $2$-collapsible:
+for each centre remove its pair with its first private label,
+then the centre alone. The rest is a simplex. With both centres
+authorized the full six-set cannot be repaired, but every proper
+subset can: find an incomplete triple and delete the other centre
+if present. Thus the output is a simplex boundary, where no face
+of size at most four is free.
+\end{proof}
+
+\paragraph{Verification.}
+The Lean library \texttt{TolerancePairs}, using definitions from \texttt{ToleranceTrees}, proves the restricted
+upper bound (\texttt{pairs}), its unrestricted form
+(\texttt{kim\_lew\_two}) and the sharp examples
+(\texttt{sharp\_restricted}, \texttt{sharp}). For an empty free
+face it directly processes the simplex with its authorized
+outside extensions. The edge argument uses \texttt{exact\_link},
+\texttt{split\_extra} and \texttt{outside}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KL}
+M.~Kim and A.~Lew,
+\emph{Leray numbers of tolerance complexes},
+Combinatorica \textbf{43} (2023), 985--1006, \arX{2109.03030}.
+\bibitem{MO}
+L.~Montejano and D.~Oliveros,
+\emph{Tolerance in Helly-type theorems},
+Discrete Comput. Geom. \textbf{45} (2011), 348--357.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={All tolerances for one-collapsible complexes},
+ pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\T}{\mathcal T}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-10mm}All tolerances for one-collapsible complexes}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the $d=1$ case of the Kim--Lew collapsibility conjecture:
+for every $t\ge0$, the $t$-tolerance complex of a $1$-collapsible
+complex is $(2t+1)$-collapsible. The bound is sharp. We remove one
+leaf bag at a time. In the remaining tree a failed test can be
+inherited from the parent bag except for labels entering the tree
+there. Counting these entries once gives a bound independent of
+branching. The argument also allows positive integer costs on labels.
+\end{abstract}
+
+\section{Statement}
+
+A simplicial complex $K$ on a finite set $V$ is a downward closed
+family of subsets of $V$. We allow the void family and do not
+require all singletons to be faces. An elementary $d$-collapse
+deletes a face $A$ of cardinality at most $d$ and all its cofaces,
+provided $A$ lies in a unique maximal face $B$. Thus the removed
+family is the interval $[A,B]=\{S:A\subseteq S\subseteq B\}$.
+The empty face is permitted, and $K$ is $d$-collapsible if such
+steps reduce it to the void family. For an integer $t\ge0$ put
+\[
+   \T_t(K)=\{S\subseteq V:\text{ some }F\in K\text{ satisfies }
+              F\subseteq S,\ \abs{S\setminus F}\le t\}.
+\]
+
+\begin{thm}\label{main}
+If $K$ is $1$-collapsible, then $\T_t(K)$ is $(2t+1)$-collapsible
+for every $t\ge0$. This cannot be reduced to $2t$ for any $t$.
+\end{thm}
+
+Kim and Lew \cite[Conjecture~1.4]{KL} ask for the
+$(\eta(d+1,t+1)-1)$-collapsibility of $\T_t(K)$ when $K$ is
+$d$-collapsible. Here $\eta$ is the Erd\H os--Gallai number and
+$\eta(2,t+1)=2t+2$, so Theorem~\ref{main} gives the entire case
+$d=1$. Kim and Lew proved the corresponding Leray bound
+\cite[Theorem~1.5]{KL}. Selvaraja \cite[Theorems~5.9 and 5.11]{S}
+proved collapsibility for $t\le3$ or $\dim K\le4$, and for all $t$
+for clique complexes of subtree graphs of spiders. We impose no
+such restrictions and do not address the general $d$ case.
+
+\section{Bags and intervals}
+
+Write $2^X$ for the simplex on a set $X\subseteq V$. A \emph{tree
+of bags} is a tree whose nodes carry sets $X\subseteq V$, with a
+running intersection condition: all bags containing a given
+label induce a connected subtree, or there are no such bags. We
+identify nodes with their bags when this causes no confusion.
+
+\begin{lem}\label{bags}
+Every nonvoid $1$-collapsible complex is a union $\bigcup_{X\in\B}2^X$
+over a tree of bags.
+\end{lem}
+
+\begin{proof}
+Induct on a collapse sequence. If its first free face is empty the
+complex is a simplex. Otherwise it is $\{v\}$ with unique maximal
+coface $X$. The rest of the complex, after removing all faces
+containing $v$, contains $X\setminus\{v\}$. By induction it has a
+tree of bags; choose a bag $P$ containing $X\setminus\{v\}$.
+Attach $X$ to $P$ as a leaf. No old bag contains $v$, and every
+label shared with any old bag belongs to $P$, proving the condition.
+\end{proof}
+
+For the moment let $w:V\to\mathbb Z_{>0}$, with
+$w(S)=\sum_{v\in S}w(v)$. Use the weighted tolerance
+$\T^w_t(K)$ defined by replacing $\abs{S\setminus F}$ by
+$w(S\setminus F)$ in the definition. For a union of simplices
+we have the useful equivalence
+\begin{equation}\label{witness}
+ S\in\T^w_t(K)
+   \quad\Longleftrightarrow\quad
+   w(S\setminus X)\le t\ \text{ for some bag }X .
+\end{equation}
+Indeed, if $X$ is fixed, the best face it supplies is $S\cap X$.
+
+\paragraph{Ordering the deletions.}
+We use a simple rule for constructing collapses. Partition a
+complex into a list of intervals $[L,U]$ such that no member of
+an earlier interval is contained in a member of a later one.
+If $\abs L\le D$ throughout, the list is a $D$-collapse sequence:
+at its turn the only remaining cofaces of $L$ are precisely
+$[L,U]$. In particular intermediate pieces of a partition need not
+themselves be complexes.
+
+One way to produce such a list is to ask whether $v\in S$, and put
+the yes branch before the no branch, recursively. For two different
+leaves of the decision tree the first separating question supplies
+a label present in the earlier face and absent from the later one.
+At any stage the positive answers enlarge the mandatory set $L$;
+the negative answers shrink the allowed set $U$. An interval is
+output when all remaining choices between $L$ and $U$ work. Branches
+with no possible face are discarded.
+
+\section{Proof by scanning the remaining tree}
+
+We prove the weighted conclusion with the same bound. There is
+nothing to do for the void family. Given a tree as in
+Lemma~\ref{bags}, remove a leaf $X$, writing $\B'$ for the remaining
+tree. With one bag, remove that bag and take $\B'$ empty. We process
+first the faces $S$ of the tolerance complex for which
+\begin{equation}\label{new}
+ w(S\setminus X)\le t,\qquad w(S\setminus Y)\ge t+1
+                  \quad\text{for every }Y\in\B'.
+\end{equation}
+No such face is contained in a face witnessed by an old bag
+$Y\in\B'$. The latter faces can therefore be left for induction
+on the number of bags.
+
+Group the faces in \eqref{new} by $A=S\setminus X$ in order of
+decreasing $\abs A$, breaking ties arbitrarily. This respects
+the required order since inclusion of faces implies inclusion of
+their outside sets. For a fixed $A$, start with
+\[
+                         L=A,\qquad U=A\cup X .
+\]
+Every choice $L\subseteq S\subseteq U$ already satisfies the first
+condition of \eqref{new}. We will force the other conditions by
+asking membership questions, maintaining the interval of possible
+choices. If there are no old bags we output this interval directly.
+
+\paragraph{Forcing a single failure.}
+For the current bag $Y$, ask about as-yet undecided labels in
+$U\setminus Y$ until $w(L\setminus Y)\ge t+1$. If
+$w(U\setminus Y)\le t$, discard the branch. Thus the surviving
+intervals are exactly the choices making $Y$ fail, and once a
+failure has been forced it cannot be undone by later questions.
+Each positive answer adds at least one to the weight outside $Y$,
+so the number of new mandatory labels on a branch at this step
+is at most
+\begin{equation}\label{cost}
+                       \max\{0,t+1-w(L\setminus Y)\},
+\end{equation}
+using $L$ just before the step.
+
+\paragraph{The first bag.}
+Root $\B'$ at the neighbour $P$ of the removed leaf and scan in
+any order with parents before children. At $P$ the bound
+\eqref{cost} is $t+1-w(A\setminus P)$.
+
+\paragraph{All other bags.}
+Suppose $Y$ has parent $Z$ in this rooted tree. We know
+$w(L\setminus Z)\ge t+1$, so the number of new mandatory labels at
+$Y$ is at most
+\[
+                   w\bigl(L\cap(Y\setminus Z)\bigr).
+\]
+Indeed these are the only labels whose contribution to failure at
+$Z$ can be lost at $Y$. Running intersection gives
+$X\cap Y\subseteq Z$, so all these labels belong to $A$.
+Moreover, any label in $Y\setminus Z$ appears in no earlier bag
+of the scan: the path from $Y$ to such a bag passes through $Z$.
+The sets $A\cap(Y\setminus Z)$ are therefore pairwise disjoint
+and all contained in $A\setminus P$.
+
+Consequently the final mandatory set on every branch satisfies
+\[
+ \abs L
+ \le \abs A + \bigl(t+1-w(A\setminus P)\bigr)+ w(A\setminus P)
+ \le 2t+1 .
+\]
+At this point the entire remaining interval satisfies \eqref{new}.
+Ordering the yes branches first gives the required interval list
+inside each outside set $A$. The order on the outside sets and
+then the leaf induction complete the collapse. Taking $w\equiv1$
+proves the upper bound of Theorem~\ref{main}.
+
+\paragraph{Sharpness.}
+Use the example of Kim and Lew \cite[Section~1]{KL}: let
+$V=A\sqcup B$ with $\abs A=\abs B=t+1$ and
+$K=2^A\cup2^B$. This is $1$-collapsible, by removing vertices
+of $A$ one at a time and then the simplex on $B$. With unit costs,
+\eqref{witness} gives all proper subsets of $V$ and not $V$ itself.
+Every face with at most $2t$ labels lies in two or more maximal
+faces of this boundary. No elementary $2t$-collapse can start.
+
+\section{Formal verification}
+
+The Lean development \texttt{ToleranceTrees} proves both assertions
+of Theorem~\ref{main} for finite ground sets from the definitions.
+It does not assume an external characterization of $1$-collapsible
+complexes. In particular:
+\begin{itemize}
+\item \texttt{one\_bags} derives the bag system from the collapse
+sequence. The formal version uses a running intersection order:
+each arriving bag has one predecessor containing its entire
+intersection with the union of the earlier bags.
+\item \texttt{force} implements the membership questions.
+\texttt{Scan.remove} maintains an upper bound on the cardinality of
+$L$ plus the number of still allowed labels that occur in the scanned
+tree but have not yet been seen. Each new positive answer can be
+charged to a label leaving that reserve.
+\item \texttt{one\_tolerance} proves the collapse bound, and
+\texttt{sharp} verifies the example for every $t$. The extension
+to positive integer costs is a manuscript argument.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KL}
+M.~Kim and A.~Lew,
+\emph{Leray numbers of tolerance complexes},
+Combinatorica \textbf{43} (2023), 985--1006,
+\arX{2109.03030}.
+\bibitem{S}
+S.~Selvaraja,
+\emph{Tolerance complexes of chordal graphs and squarefree symbolic powers},
+\arX{2611.14384}.
+\end{thebibliography}
+\end{document}

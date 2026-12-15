@@ -195,3 +195,32 @@ formalization.
   The effective estimates, finite-ring and ordinary-field versions,
   and separate linear blocks for joint and Boolean spectra are
   manuscript arguments; see §7 for the precise formal scope.
+- [46](nilpotent-systems/) transfers the equation probabilities of
+  [44](polynomial-spectrum/) to nilpotent group actions. The incidence
+  and fixed-point equalities for single tests do not use a coding
+  classification. The manuscript uses the minimum-weight theorem
+  of Delsarte, Goethals and MacWilliams for prime rigidity, and
+  Kasami–Tokura for the scalar binary step of the small-motion list.
+
+## Convexity, tolerance and set systems
+
+- [48](valued-hulls/) works over valuation rings. The partition,
+  colourful and selection proofs need no general-position hypothesis.
+  The colour-profile result in §6 is a manuscript argument under
+  breadth, not an invocation of the corresponding Leray bound.
+- [50](tolerance-trees/) and [54](tolerance-pairs/) prove collapse
+  bounds directly. The latter imports interval-removal definitions
+  and lemmas from the former. [52](leray-colours/) instead works
+  over a field from augmented cochains; its main proof includes
+  the union bound. The two applications in §5 use external results
+  on Stanley–Reisner rings and topological colourful Helly.
+- [56](tolerance-clocks/) uses the collapse language of
+  [50](tolerance-trees/) and proves the existence of an interval
+  presentation for convex nerves. No such presentation is assumed
+  for arbitrary collapsible input. [58](extreme-balls/) uses the
+  same critical-family parameter and constructs Euclidean examples.
+- [60](exact-tuza/) proves the exact short-side extremum by a
+  finite argument, independently of the asymptotic estimates in
+  the literature. Its geometric consequences use [56](tolerance-clocks/)
+  and [58](extreme-balls/). The LP-type interpretation and passage
+  from collapsibility to a Leray bound are manuscript arguments.

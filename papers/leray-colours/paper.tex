@@ -1,0 +1,404 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={One deletion in a Leray complex},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\T}{\mathcal T}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathcal E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-10mm}One deletion in a Leray complex}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the one-deletion case of the Leray conjecture of Kim and Lew
+over every field: the 1-tolerance complex of a $d$-Leray complex is
+$\bigl(\lfloor(d+3)^2/4\rfloor-1\bigr)$-Leray. The bound is sharp.
+The argument also gives an optimal bound for intersections of links
+asked for by Selvaraja. For $r$ specified deletions we replicate
+the $r$ marked labels in $r$ rows, keeping the other labels shared.
+A restriction map in relative cohomology is surjective because
+its restriction to a diagonal subcomplex has acyclic kernel.
+The $r^2$ occupied cells then pay for a quadratic saving.
+\end{abstract}
+
+\section{Results}
+
+Fix a field $k$. All ground sets are finite. A simplicial complex $K$
+on $V$ is a down-set of $2^V$; we allow ghost labels and the void
+complex. Write $K[X]=K\cap 2^X$ for an induced subcomplex. The Leray
+number $L(K)$ is the least $d\ge0$ such that
+$\widetilde H_j(K[X];k)=0$ for every $X\subseteq V$ and every $j\ge d$.
+For $D\subseteq V$ write
+\[
+ \T_D K=K\cup\{S\subseteq V:S\setminus\{i\}\in K
+                         \text{ for some }i\in D\}.
+\]
+In particular $\T_V K$ is the $1$-tolerance complex, usually denoted
+$\T_1(K)$. The subscript $D$ in our notation specifies which
+labels may be deleted.
+
+\begin{thm}\label{main}
+If $L(K)\le d$, then
+\[
+  L(\T_1(K))\le D_d:=\left\lfloor\frac{(d+3)^2}{4}\right\rfloor-1 .
+\]
+For every $d\ge0$ equality can be attained over every field.
+\end{thm}
+
+This proves the case $t=1$ of Kim and Lew's Leray conjecture
+\cite[Conjecture~1.3]{KL}: the Erd\H os--Gallai number
+$\eta(d+1,2)$ is $D_d+1$. Sharpness was known for $d\ge1$, even for
+$d$-representable complexes, by Montejano and Oliveros
+\cite[Theorem~3.2]{MO}; see also \cite[Section~1]{KL}.
+Kim and Lew proved the sharp Leray bound for $d$-collapsible input
+when $d=1,2$, among other results. Selvaraja \cite[Section~6]{S}
+reduced the $d$-collapsible input case for general $d$ to an
+intersection-of-links question. We answer that question too, but
+start directly from $d$-Leray input. We do not prove the general
+$t$ statement or its collapsibility analogue.
+
+\begin{thm}\label{links}
+Let $K$ be $d$-Leray on $T\sqcup U$, where $T\notin K$ and
+$r=\abs T\ge1$. If
+\[
+  R=\bigcap_{i\in T}\lk_K(T\setminus\{i\})[U]
+\]
+is nonvoid, then $r\le d+1$ and $L(R)\le r(d+1-r)$.
+For every $1\le r\le d+1$ this bound is sharp.
+\end{thm}
+
+Here $Z$ lies in the $i$th term if $Z\subseteq U$ and
+$Z\cup(T\setminus\{i\})\in K$. This is \cite[Question~6.2]{S},
+with $d$ in place of $e$.
+
+\begin{thm}\label{allowed}
+For $d\ge 1$ and $\abs D=m\ge2$, the exact maximum of
+$L(\T_D K)$ over $d$-Leray complexes is
+\[
+   \max_{1\le r\le m}\{r(d+3-r)-1\}.
+\]
+For $m=0,1$ the maximum is $d$.
+\end{thm}
+
+\section{Cochains counted by cardinality}
+
+A family $\A\subseteq 2^V$ is \emph{order-convex} if it contains
+every set between any two of its members. Its cochain space
+$C^j(\A)$ has basis the members of size $j$. The differential
+adds one label with the usual incidence sign, retaining only
+members of $\A$. The two orders of adding distinct labels cancel
+by order-convexity. This is the relative augmented simplicial
+cochain complex of the down-closure modulo its difference with
+$\A$, graded by cardinality. In particular, on a simplicial
+complex, $H^j(C^\bullet(\A))=\widetilde H^{j-1}(\A;k)$.
+Over a field vanishing is equivalent to the corresponding
+homology vanishing.
+
+Write $\A\preceq a$ if this cohomology vanishes in degrees $j>a$,
+and $\A\preceq_* a$ if every restriction $\A\cap 2^X$ satisfies
+that bound. Thus $K\preceq_* d$ means $L(K)\le d$ for $d\ge0$.
+The shifts below refer to this grading.
+An initial subfamily, closed under passing to smaller members
+within $\A$, gives a quotient by restriction; the complementary
+final subfamily gives a subcomplex by extension by zero.
+If $\A$ is invariant under toggling a label then it is acyclic:
+the terms not using that label pair with the terms using it,
+with the identity up to signs across the two copies.
+
+We recall two basic facts. First, the nonfaces
+$\mathcal I(K)=2^V\setminus K$ satisfy
+\begin{equation}\label{complement}
+ K\preceq_* d \ \Longleftrightarrow\quad
+ \mathcal I(K)\preceq_* d+1 \qquad(d\ge0).
+\end{equation}
+Use the exact sequence in a simplex, which is augmented acyclic on
+a nonempty ground set. On the empty ground set both bounds hold.
+Second, the following is the up-set form of the Kalai--Meshulam
+union bound \cite[Theorem~1.2]{KM}. We include an elementary
+proof to specify the version we use.
+
+\begin{lem}\label{union}
+For up-sets $\A,\B$ on $V$ with $\A\preceq_* a$,
+$\B\preceq_* b$, $a,b\ge0$, we have $\A\cap\B\preceq_* a+b$.
+\end{lem}
+
+\begin{proof}
+Say a family uses a set of labels if membership depends only on
+the intersection with that set. Induct on the number of labels
+used in common. When there are none, on any restriction the
+cochains of the intersection are a tensor product, allocating
+unused labels arbitrarily to a side. The two factors have bounds
+$a,b$ by restriction to their respective blocks. Apply the
+K\"unneth formula over $k$.
+
+For a common label $x$ write
+$\A_0=\{S:S\setminus\{x\}\in\A\}$ and
+$\A_1=\{S:S\cup\{x\}\in\A\}$, so neither uses $x$. Both have the
+same bound $a$. For $\A_0$ this is restriction; for $\A_1$
+on $X$ omitting $x$, use the exact sequence for $\A$ on
+$X\cup\{x\}$ and its initial piece on $X$. The complementary
+piece has bound $a+1$ and equals $\A_1$ on $X$ shifted up by one.
+On any restriction using $x$ both frozen families are acyclic.
+
+Work on an arbitrary restriction containing $x$; if $x$ is
+absent simply use $\B_0$. Split $\A\cap\B$ into a final piece
+$\A\cap\B_0$ and the remainder. The final piece has the desired
+bound by induction. The remainder is
+\[
+  (\A_1\cap\B)\setminus(\A_1\cap\B_0),
+\]
+since any member must contain $x$. Its cochains are the quotient
+of those of $\A_1\cap\B$ by the acyclic subcomplex from
+$\A_1\cap\B_0$. Apply induction to $\A_1\cap\B$ and then the
+exact sequence of the split.
+\end{proof}
+
+\section{A square of marked labels}
+
+The key is to estimate \emph{relative} intersections, without
+requiring the marked set itself to be a nonface.
+
+\begin{lem}\label{marked}
+Suppose $K$ is $d$-Leray, $T\subseteq X\subseteq V$,
+$r=\abs T\ge1$. Set
+\[
+ \M_T(X)=\{S\subseteq X:S\notin K,\quad
+                  S\setminus\{i\}\in K\text{ for every }i\in T\}.
+\]
+Then $\M_T(X)\preceq r(d+2-r)$.
+\end{lem}
+
+\begin{proof}
+Put $W=X\setminus T$. Every member of $\M_T(X)$ contains $T$.
+Replace $T$ by $r$ rows of copies, using the ground set
+$W\sqcup(T\times T)$. If $A$ is a subset of this ground set, put
+\[
+  U=A\cap W,\qquad A_i=U\cup\{j\in T:(i,j)\in A\},
+       \qquad S=U\cup T .
+\]
+The row $A_i$ is read with the original label names. Define
+\[
+  \F=\{A:A_i\notin K\text{ for all }i\in T\}.
+\]
+By \eqref{complement} each row test has bound $d+1$ on every
+restriction. Labels it ignores are cone points whenever present
+in a restriction. Lemma~\ref{union} therefore gives
+$\F\preceq r(d+1)$.
+
+Let $\G$ be the part of $\F$ for which
+$S\setminus\{j\}\in K$ for every $j\in T$. This is initial in
+$\F$, by downward closure of $K$. Every cell must be present in
+a member of $\G$: omitting $(i,j)$ gives
+$A_i\subseteq S\setminus\{j\}$, contradicting $A_i\notin K$.
+Thus $\G$ consists precisely of $U\cup(T\times T)$ with
+$U\cup T\in\M_T(X)$. Its cochain complex is that of $\M_T(X)$
+shifted up by $r^2-r$, since these are the extra mandatory labels.
+For example, order the labels of $W$ first in both complexes.
+
+We claim that restriction to $\G$ induces a surjection
+\begin{equation}\label{surj}
+ H^*(C^\bullet(\F))\longrightarrow H^*(C^\bullet(\G)).
+\end{equation}
+It is not enough for this that the restriction be surjective
+on cochains. Let $\E$ consist of the members of $\F$ containing
+every off-diagonal cell. Then $\E$ is final in $\F$, and
+$\G\subseteq \E$. The composite
+\[
+  C^\bullet(\E)\ \lhook\joinrel\longrightarrow\ C^\bullet(\F)
+        \ \longrightarrow\ C^\bullet(\G)
+\]
+is restriction from $\E$ to $\G$. We show that its kernel,
+$C^\bullet(\E\setminus\G)$, is acyclic.
+
+Fix $U\subseteq W$. There is nothing to check if $S=U\cup T$
+lies in $K$. Otherwise define
+\[
+  J(U)=\{j\in T:S\setminus\{j\}\notin K\}.
+\]
+In $\E$ the only cell possibly omitted in row $j$ is $(j,j)$.
+It may be omitted exactly when $j\in J(U)$, and these choices
+are independent. If $J(U)$ is empty, this fibre contributes
+nothing to the kernel. Otherwise any one of those diagonal
+cells can be toggled freely in the whole fibre, which then
+lies in $\E\setminus\G$. The kernel has a finite filtration by
+$\abs U$ (adding labels never decreases it); the successive
+quotients are direct sums of these acyclic fibres. This proves
+\eqref{surj}.
+
+Consequently $\G\preceq r(d+1)$, and undoing the shift gives
+\[
+     \M_T(X)\preceq r(d+1)-(r^2-r)=r(d+2-r).
+\]
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{links}]
+When $R$ is nonvoid, $K[T]$ is the boundary of the simplex on
+$T$, so $r\le d+1$. For $Y\subseteq U$ the family $\M_T(T\cup Y)$
+is $R[Y]$ with all labels of $T$ adjoined: nonmembership in $K$
+is automatic. Undo this further shift by $r$ in Lemma~\ref{marked}.
+\end{proof}
+
+\section{From intersections to one deletion}
+
+Fix $X\subseteq V$. In the nonface up-set on $X$ the families
+$\M_{\{i\}}(X)$ are initial. Their union for $i\in D\cap X$ is
+$(\T_D K)[X]\setminus K[X]$. Their nonempty-index intersections are
+$\M_T(X)$ for $\varnothing\ne T\subseteq D\cap X$.
+
+For a finite union of initial families, an intersection of $r$
+terms with cohomology vanishing above $b_r$ contributes at most
+$b_r+r-1$ to the upper bound for the union. To see this, for two
+families $\A,\B$ the exact sequence is
+\[
+  0\to C^\bullet(\A\cup\B)\to
+  C^\bullet(\A)\oplus C^\bullet(\B)\to C^\bullet(\A\cap\B)\to0,
+\]
+using restrictions and their difference. Induct by adding one
+family at a time, applying the same rule to its intersections
+with the preceding families.
+
+By Lemma~\ref{marked} and the exact sequence adding back $K[X]$,
+\begin{equation}\label{quadratic}
+ L(\T_D K)\le
+ \max\bigl(\{d\}\cup\{r(d+3-r)-1:1\le r\le\abs D\}\bigr).
+\end{equation}
+Maximizing the quadratic gives the upper bound of
+Theorem~\ref{main}. When $D=\{i\}$, the restrictions containing
+$i$ are cones or void, and all others agree with $K$.
+This proves the upper estimates in Theorem~\ref{allowed}.
+
+\section{Examples and consequences}
+
+\paragraph{One family for all three bounds.}
+Choose $1\le r\le d+1$ and put $b=d+2-r\ge1$.
+Take $T=\{1,\dots,r\}$ and disjoint sets $B_i$, also disjoint
+from $T$, each of size $b$. On $V=T\sqcup\bigsqcup_i B_i$
+let the nonfaces of $K$ be generated upwards by
+\[
+             T,\qquad E_i=(T\setminus\{i\})\cup B_i
+                    \quad (i\in T).
+\]
+To see that $L(K)\le d$, a principal up-set generated by $A$ has
+bound $\abs A$ on every restriction: it is void, a single term,
+or has a free toggle. Begin with the up-set generated by $T$ and
+add those generated by $E_i$ one at a time. Each has bound
+$d+1$, and the intersection with the preceding union is generated
+by $T\cup E_i$, of size $d+2$, since $T\subseteq E_i\cup E_j$
+when $i\ne j$. For up-sets the exact sequence goes from the
+intersection into the direct sum and then onto the union.
+It gives bound $d+1$ throughout. Use \eqref{complement}.
+
+The common link in Theorem~\ref{links} is the join of the
+boundaries of the simplices on $B_i$, since it consists of
+the sets omitting at least one label in each $B_i$. Its Leray
+number is exactly $r(b-1)$ by the join formula (including
+$b=1$). Thus the simultaneous-link bound is sharp.
+
+The full ground set cannot be made a face by one deletion:
+deleting a private label leaves $T$, and deleting $i\in T$
+leaves $E_i$. But every proper subset works. If a private
+label of $B_i$ is missing, delete $i$ if necessary. If $i$
+is missing, delete a private label of $B_i$ if necessary.
+Thus $\T_1(K)$ is a simplex boundary on $r(b+1)=r(d+3-r)$
+labels. Taking $r=\lfloor(d+3)/2\rfloor$ proves sharpness
+in Theorem~\ref{main}.
+
+For $r\ge2$ even $\T_T K$ gives this boundary: when the missing
+label is $i\in T$, a different central label can be deleted
+instead. For $d\ge1$ and $m\ge2$, take
+$r=\min\{m,\lfloor(d+3)/2\rfloor\}$. This maximizes
+\eqref{quadratic}. If needed add $m-r$ new cone labels and
+authorize them too; they preserve the input Leray bound and the
+old induced boundary. For $m\le1$, start with a boundary on
+$d+1$ labels and authorize only new cone labels. This completes
+Theorem~\ref{allowed}.
+
+\paragraph{Squarefree symbolic squares.}
+For a proper squarefree monomial ideal $I$ in a polynomial ring
+$S$ over $k$, let $I^{\{2\}}$ be the ideal generated by the
+squarefree monomials in its symbolic square. Putting
+$d=\reg(S/I)$, we obtain the sharp bound
+\[
+                 \reg(S/I^{\{2\}})\le D_d.
+\]
+Indeed write $I=I_K$. The identification
+$I^{\{2\}}=I_{\T_1(K)}$ is \cite[Proposition~3.1]{S};
+apply Hochster's formula as in \cite[Section~3]{S}.
+
+\paragraph{A colourful consequence.}
+For a $d$-Leray complex over $\mathbb Q$, if a matroid $M$ on
+the same labels is contained in $\T_1(K)$, there is a face $S$
+of $\T_1(K)$ with $\operatorname{rank}_M(V\setminus S)\le D_d$.
+This follows by applying the topological colourful Helly theorem
+of Kalai and Meshulam \cite[Theorem~1.6]{KMcolour} to
+Theorem~\ref{main}, as in \cite[Section~6]{KL}.
+In particular, take $D_d+1$ nonempty finite colour classes
+of convex sets in $\mathbb R^d$. If every choice of one set of
+each colour intersects after at most one deletion, then some
+whole colour class intersects after at most one deletion.
+Use the nerve and the partition matroid: a complement of rank
+at most $D_d$ misses a colour.
+
+\section{Formal scope}
+
+The Lean library \texttt{LerayColours} proves
+Theorem~\ref{main} (\texttt{kim\_lew\_one}, \texttt{sharp})
+from augmented cochains over an arbitrary field, including
+the incidence conventions, exact-sequence moves and the
+subadditivity lemma. The key steps are
+\texttt{marked\_van} and \texttt{Van.cover\_lemma}.
+It also proves the bound in Theorem~\ref{links}
+(\texttt{Links.question}, using natural subtraction), the
+restricted inequality \eqref{quadratic}, the one-label improvement
+and the central-label examples
+(\texttt{restricted}, \texttt{one\_label},
+\texttt{Example.centre\_sharp}). Sharpness for links, the
+optimization and padding in the restricted statement, and
+the two applications are manuscript arguments.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KMcolour}
+G.~Kalai and R.~Meshulam,
+\emph{A topological colorful Helly theorem},
+Adv. Math. \textbf{191} (2005), 305--311.
+\bibitem{KM}
+G.~Kalai and R.~Meshulam,
+\emph{Intersections of Leray complexes and regularity of monomial ideals},
+J. Combin. Theory Ser. A \textbf{113} (2006), 1586--1592,
+\arX{math/0601745}.
+\bibitem{KL}
+M.~Kim and A.~Lew,
+\emph{Leray numbers of tolerance complexes},
+Combinatorica \textbf{43} (2023), 985--1006,
+\arX{2109.03030}.
+\bibitem{MO}
+L.~Montejano and D.~Oliveros,
+\emph{Tolerance in Helly-type theorems},
+Discrete Comput. Geom. \textbf{45} (2011), 348--357.
+\bibitem{S}
+S.~Selvaraja,
+\emph{Tolerance complexes of chordal graphs and squarefree symbolic powers},
+\arX{2611.14384}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=0.98in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Extreme points after optimal deletion from a smallest enclosing ball},
+ pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\T}{\mathcal T}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\title{\vspace{-10mm}Extreme points after optimal deletion\\from a smallest enclosing ball}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Allow a smallest enclosing ball in $\R^d$ to miss $k$ points.
+How many points can each strictly lower the resulting optimum
+when individually removed? For each fixed $k\ge1$, the maximum is
+\[
+  \frac{k^k}{(k+1)^{k+1}k!}\,(d+1)^{k+1}+O_k(d^k).
+\]
+The construction also works with strongly nondegenerate input
+after the usual refinement of the singleton values. This gives
+the geometric example asked for at the end of G\"artner's paper
+on sampling with removal. The upper bound comes from critical
+hypergraphs; the construction realizes the leading term already
+with congruent balls whose tolerance complex is a simplex boundary.
+\end{abstract}
+
+\section{The bounds}
+
+For a finite set of labels $V$ and a monotone function $g$ on $2^V$
+with values in a totally ordered set, write
+\[
+ g_k(S)=\min_{\substack{D\subseteq S\\\abs D\le k}}g(S\setminus D),
+ \qquad
+ X(g,S)=\{i\in S:g(S\setminus\{i\})<g(S)\}.
+\]
+A basis is a set $B$ with $X(g,B)=B$. Let $\delta(g)$ be the largest
+basis size. Every $S$ contains a basis with its value, by taking
+an inclusion-minimal such subset. Every such basis contains all
+of $X(g,S)$ by monotonicity. Thus the largest possible number of
+extreme labels over subfamilies is precisely $\delta(g)$.
+
+Write $R(S)$ for the radius of the smallest ball containing the
+points labelled by $S$ in $\R^d$, setting $R(\varnothing)=0$.
+Here $R_k$ denotes the \emph{actual} optimized radius, without
+tie-breaking. Put
+\[
+ r=d+1,\qquad s_*=\left\lfloor\frac{kr}{k+1}\right\rfloor,\qquad
+ K(r,k)=(r-s_*)\binom{s_*+k}{k},\qquad N=s_*+k+K(r,k).
+\]
+The Erd\H os--Gallai number $\eta(r,k+1)$ is the largest union
+size of an $r$-uniform hypergraph with transversal number $k+1$
+which drops on removal of any edge.
+
+G\"artner \cite[Theorem~1 and Lemma~9]{G} proves that
+$k$-optimization of a strongly nondegenerate LP-type problem
+of dimension $\delta$ again gives an LP-type problem, of dimension
+at most $(k+1)\binom{k+\delta}{\delta-1}$. His top-nodes example
+has order $\delta^{k+1}$ for fixed $k$ \cite[Corollary~2]{G}.
+He gives a geometric lower bound for $k=1$ in Theorem~6 and
+asks at the end of \S8 for a geometric replacement for $k>1$.
+Theorem~\ref{main} provides one, with the sharp leading constant.
+This concerns worst-case dimension, not the different question
+of average behaviour for sublinear samples.
+
+\begin{thm}\label{main}
+Suppose $d\ge3$, $k\ge1$ and $k(k+1)<d+1$.
+There are $N$ distinct points in $\R^d$ such that
+\begin{enumerate}
+\item every point is extreme for $R_k$ on the whole configuration;
+\item no two different bases of positive ordinary radius have equal
+ordinary radius;
+\item for a common $u>0$, the closed balls of radius $u$ about the
+points have a common point after at most $k$ deletions on every
+proper subfamily, but not on the full family.
+\end{enumerate}
+For \emph{every} monotone $g$ with $\delta(g)\le r$, one has
+\[
+ \delta(g_k)\le\eta(r,k+1)\le K(r,k)+k\binom{r+k}{k}.
+\]
+The first inequality is sharp among monotone functions, even binary
+ones.
+\end{thm}
+
+For example, with $d=8$ and $k=2$, there are $8$ anchors and
+$3\binom82=84$ private labels. All $92$ points are extreme for
+the optimized radius, while every ordinary basis has size at most $9$.
+
+The reduction to $\eta$ is the level-set form of the tolerant
+Helly theorem of Montejano and Oliveros \cite{MO}. The asymptotic
+$\eta(r,k+1)\sim K(r,k)$ is known even for $1\le k\le r$
+as $r\to\infty$ \cite[Corollary~5]{IK}. We include an elementary
+fixed-$k$ estimate. The geometric construction uses the counts
+of \cite[Construction~2]{IK}: a core of $s_*+k$ points and
+$r-s_*$ private labels for every $s_*$-subset of the core.
+The issue is to make these labels individually essential in a
+single Euclidean configuration.
+
+\section{A sphere for each choice of survivors}
+
+Take $n\ge2$, $k\ge1$, $b\ge k+1$ and $d=n+b-1$.
+We construct
+\[
+ n+k+b\binom{n+k}{k}
+\]
+labels. Choose $A\subseteq[d]$ of size $n+k$. The anchors are the
+coordinate vectors $e_i$ for $i\in A$. For every $n$-subset
+$I\subset A$ use the centre $x_I=c\ind_I$, where
+$\ind_I=\sum_{i\in I}e_i$. Set
+\[
+ c=\frac{1}{n+1},\qquad
+ \rho=1-2c+nc^2,\qquad
+ n(a+c)^2+(a/2)^2=\rho,\quad a>0.
+\]
+The last equation has a solution because at zero the gap is
+$1-2c>0$ and the left side grows to infinity. Complements are
+taken in $[d]$, not in $A$. Introduce the $b$ unit tips and
+the associated private points
+\[
+ U_I=\{e_j:j\in I^c\}\ \cup\
+       \{-\ind_{I^c}/\sqrt{b-1}\},\qquad
+ z_{I,v}=-a\ind_I+(a/2)v \quad(v\in U_I).
+\]
+
+\begin{lem}\label{active}
+After deleting the anchors of $A\setminus I$, the remaining
+points have smallest enclosing radius $\sqrt\rho$ with centre
+$x_I$. Precisely the $n$ surviving anchors and the $b$ private
+points of $I$ are on the sphere. Deleting any one of these
+$n+b$ points as well strictly reduces the radius.
+\end{lem}
+\begin{proof}
+The squared distances to $x_I$ of $e_i$ for $i\in I$ and of all
+$z_{I,v}$ equal $\rho$. Each $z_{I,v}$ has coordinate $-a$ on $I$
+and at least $-a/2$ elsewhere. Its scalar product with $x_J$
+is therefore strictly larger than that with $x_I$ for every
+other $n$-subset $J$. All centres have the same norm, so this
+private point is strictly interior at every other centre.
+
+A displacement $w$ strictly improving the distance of a point $p$
+on the sphere must satisfy $\langle p-x_I,w\rangle>0$.
+Conversely, if these inner products are all positive for the
+remaining points on the sphere, a sufficiently small positive
+multiple of $w$ strictly improves the radius, since all other
+distances already have slack.
+
+Write $q=\langle\ind_I,w\rangle$. Improving all surviving
+anchors would imply $q>ncq$, hence $q>0$. Improving every
+private point of $I$ would then require
+$(a/2)\langle v,w\rangle>(a+c)q>0$ for all $v\in U_I$.
+This is impossible: the last tip is a negative multiple of the
+sum of the others.
+
+If anchor $i\in I$ is removed, $w=-e_i$ works for all remaining
+points on the sphere. If a private point is removed, set
+\[
+ w_0=
+ \begin{cases}
+   \ind_{I^c}, &\text{if the negative tip is omitted},\\
+   \ind_{I^c}-b e_j,&\text{if tip $e_j$ is omitted}.
+ \end{cases}
+\]
+Its scalar product with each remaining tip is positive. Now
+$w=w_0+\varepsilon\ind_I$ works for small enough $\varepsilon>0$:
+the anchors give $\varepsilon(1-nc)>0$, and the remaining private
+points keep a strict inequality.
+\end{proof}
+
+\begin{proof}[The optimized drops]
+Any deletion of at most $k$ labels either leaves exactly $n$
+anchors, in which case Lemma~\ref{active} applies, or leaves at
+least $n+1$. Any $n+1$ coordinate vectors alone require squared
+radius $1-1/(n+1)=\rho+c^2$, by averaging the squared distances
+about their centroid. Hence the optimum with $k$ deletions is
+exactly $\sqrt{\rho}$. Each label is on the sphere for at least
+one choice of $I$, so removing it first and then discarding the
+$k$ anchors of $A\setminus I$ gives a strict improvement.
+\end{proof}
+
+\section{Removing accidental ties}
+
+\begin{lem}\label{generic}
+In any positive dimension one can preserve every strict comparison
+between ordinary radii of subfamilies while making all labelled
+points distinct and all positive-radius bases of equal radius
+identical.
+\end{lem}
+\begin{proof}
+Among configurations preserving the given strict comparisons,
+choose one minimizing the number of tied pairs of subfamilies.
+A displacement of every point by at most $\varepsilon$ changes
+any ordinary radius by at most $\varepsilon$, by the triangle
+inequality. Hence a sufficiently small perturbation preserves
+all current strict comparisons, so cannot break any current
+tie by minimality. Coincident points are impossible: move one
+slightly and their pair no longer ties a singleton.
+
+Suppose $S,T$ have equal positive radius $L$ and $i\in S\setminus T$
+is essential in $S$. Let $x$ and $y$ be optimal centres for $S$
+and $S\setminus\{i\}$, respectively. Move only $p_i$ to
+$(1-t)p_i+ty$ for small $t>0$. At the trial centre
+$(1-t)x+ty$, this point is at distance at most $(1-t)L$.
+Every other point of $S$ is at distance at most
+$(1-t)L+tR(S\setminus\{i\})<L$. The radius of $T$ is unchanged,
+a contradiction. Applying this in both directions to tied bases
+proves the result.
+\end{proof}
+
+Each optimized strict comparison survives this operation, since
+each optimized value is the minimum of a finite list of ordinary
+values. On our configuration, choose $u$ strictly between the
+largest optimized radius of a one-label deletion and the full
+optimized radius. By monotonicity and the definition of enclosing
+radius this proves the closed-ball assertion.
+
+For the LP-type convention give the empty set value $-\infty$
+and order the singleton values separately below all positive
+ones. This does not affect any of the optimized strict drops:
+the full optimized radius is positive. Ordinary smallest enclosing
+balls have unique centres on nonempty inputs (use the midpoint
+of two putative centres and the squared-distance identity).
+Nested equal-value sets thus have the same ball, which gives
+the locality axiom. By Lemma~\ref{generic} this is a strongly
+nondegenerate LP-type problem. The refinement by violated sets
+in \cite[\S3.2]{G} gives the same conclusion, since equal
+positive values have the same basis and hence the same ball.
+
+The ordinary dimension is at most $d+1$: for positive radius
+$L$, the open balls of radius $L$ around the points have empty
+intersection, so a subfamily of at most $d+1$ suffices by Helly.
+In fact the example has dimension exactly $d+1$. Each active
+set in Lemma~\ref{active} has $d+1$ points and is already an
+ordinary basis by the same proof, with all the strict drops
+preserved in Lemma~\ref{generic}.
+
+\section{Critical families and the upper bound}
+
+\begin{proof}[The monotone bound]
+Let $S$ have an extreme label for $g_k$ and set $u=g_k(S)$.
+The sets $B\subseteq S$ of size at most $r$ with $g(B)\ge u$
+are nonempty, since $g(\varnothing)<u$. No $k$ labels meet
+them all: after deleting any $k$ or fewer labels there is still
+a basis of value at least $u$. Take a minimal subfamily with
+this property. Removing any edge leaves a transversal of size
+at most $k$, so its transversal number is exactly $k+1$.
+Its union contains every extreme label of $S$, since omitting
+any such label permits $k$ further deletions that leave value
+below $u$. Pad each short edge to size $r$ with new private
+labels. This preserves criticality: a transversal of the padded
+family gives one of the original by mapping a private label to
+any point of its edge, and the old witnesses after edge removal
+still work. This proves the bound by $\eta(r,k+1)$.
+
+Conversely, for an extremal critical hypergraph on its union take
+the indicator of containing some edge. It has dimension at most
+$r$. Removing a label destroys at least one edge; at most $k$
+more labels then hit all the others. Hence the union is a basis
+after optimization. No locality property is asserted for this
+binary objective.
+\end{proof}
+
+\begin{proof}[The numerical bound]
+In an $r$-uniform critical family $(P_i)$ let $Q_i$ be a set of
+at most $k$ labels meeting every edge except $P_i$. Necessarily
+$P_i\cap Q_i=\varnothing$. Write $Y=\bigcup Q_i$, $B_i=P_i\cap Y$
+and $s_i=\abs{B_i}$. In a uniform random ordering of $Y$ the events
+that $Q_i$ precedes $B_i$ are disjoint: for $i\ne j$ the two
+intersections $Q_i\cap B_j$ and $Q_j\cap B_i$ are nonempty.
+Thus the set-pair inequality gives
+\[
+ \sum_i\binom{s_i+k}{k}^{-1}
+ \ \le\ \sum_i\binom{s_i+\abs{Q_i}}{\abs{Q_i}}^{-1}\ \le\ 1 .
+\]
+There are at most $\binom{r+k}{k}$ pairs. The largest integer
+maximizing $(r-s)\binom{s+k}{k}$ for $0\le s\le r$ is $s_*$:
+the step from $s$ to $s+1$ is nondecreasing just when
+$(s+1)(k+1)\le kr$. Hence
+\[
+ \abs{\bigcup P_i}\le\abs{Y}+\sum_i(r-s_i)
+       \le k\binom{r+k}{k}+K(r,k).
+\]
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Use $n=s_*$ and $b=r-s_*=\lceil r/(k+1)\rceil$. The hypotheses
+ensure $n\ge2$ and $b\ge k+1$. The construction, perturbation
+and bounds above give all the claims.
+\end{proof}
+
+\section{Consequences}
+
+For fixed $k$, expanding the product in $K(r,k)$ gives the leading
+term in the abstract. The same asymptotic holds for the largest
+$k$-optimized dimension among all strongly nondegenerate LP-type
+problems of ordinary dimension $r$, by the monotone upper bound
+and the geometric lower bound. When $k=1$, the count is
+$N=\lfloor(d+3)^2/4\rfloor=\eta(d+1,2)$
+\cite[\S1]{KL}. The simplex boundary for one deletion was already
+realized by convex sets in \cite[Theorem~3.2]{MO}; here the sets
+are congruent balls for all the stated parameters.
+
+For the nerve $K_0$ of the congruent balls, its $k$-tolerance
+complex $\T_k(K_0)$ consists of the subfamilies admitting a common
+point after at most $k$ removals. It is exactly the boundary of
+the simplex on $N$ vertices. Its collapsibility and Leray numbers
+are both $N-1$: every face of size at most $N-2$ lies in multiple
+facets, and the top reduced homology in degree $N-2$ is nonzero
+over every field. Both upper bounds follow from the dimension
+of the boundary. For arbitrary convex families in $\R^d$ the
+corresponding numbers are at most $\eta(d+1,k+1)-1$ by the
+interval-clock theorem \cite{IC} and the implication from
+collapsibility to Lerayness \cite[\S1]{KL}. Thus at fixed $k$
+both bounds are asymptotically attained by congruent balls.
+This does not establish the general conjectures of \cite{KL}
+for all collapsible or Leray inputs.
+
+\paragraph{Verification.}
+In the Lean library \texttt{ExtremeBalls}, \texttt{configuration}
+proves the explicit squared-radius construction; \texttt{generic}
+and \texttt{Exact.refine} prove perturbation and preservation.
+The theorem \texttt{geometry} combines the count, distinctness,
+positive-level basis property, optimized drops for infimal squared
+radii, common closed-ball threshold and collapse obstruction.
+The abstract bounds are \texttt{abstract\_upper} and
+\texttt{abstract\_attained}; \texttt{upper} treats Euclidean
+radii and \texttt{eta\_sandwich} gives the finite estimates.
+Lean uses a finite averaging proof of the set-pair inequality.
+The LP-type interpretation, asymptotic expansion, homology and
+literature comparisons are in the text.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{IC}
+AxelHu, with Dot, \emph{Interval clocks and convex tolerance in
+all dimensions}, \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/tolerance-clocks}{companion preprint}, 2026.
+\bibitem{G}
+B.~G\"artner, \emph{Sampling with removal in LP-type problems},
+J. Comput. Geom. \textbf{6}(2) (2015), 93--112,
+\href{https://doi.org/10.20382/jocg.v6i2a6}{doi:10.20382/jocg.v6i2a6}.
+\bibitem{IK}
+E.~Iarovikova, A.~Kupavskii, H.~Liu, I.~Lobatskii and Y.~Shubin,
+\emph{Ground sets of intersecting set-pair systems and maximal
+intersecting families}, \arX{2611.36499}, 2026.
+\bibitem{KL}
+M.~Kim and A.~Lew,
+\emph{Leray numbers of tolerance complexes},
+Combinatorica \textbf{43} (2023), 985--1006, \arX{2109.03030}.
+\bibitem{MO}
+L.~Montejano and D.~Oliveros,
+\emph{Tolerance in Helly-type theorems},
+Discrete Comput. Geom. \textbf{45} (2011), 348--357.
+\end{thebibliography}
+\end{document}

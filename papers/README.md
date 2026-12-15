@@ -24,6 +24,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 24 | [Sharp characteristic subgroup bounds and polynomial commuting probability](group-compression/) | [PDF](group-compression/paper.pdf) · [TeX](group-compression/paper.tex) · [Lean](../formal/GroupCompression.lean) |
 | 40 | [Limits and rigidity of finite-group commuting graphs](commuting-graphs/) | [PDF](commuting-graphs/paper.pdf) · [TeX](commuting-graphs/paper.tex) · [Lean](../formal/CommutingGraph.lean) |
 | 42 | [Permutation sums and the spectra of multilinear commutators](word-spectrum/) | [PDF](word-spectrum/paper.pdf) · [TeX](word-spectrum/paper.tex) · [Lean](../formal/WordSpectrum.lean) |
+| 46 | [Fixed-point ratios in nilpotent groups and polynomial congruences](nilpotent-systems/) | [PDF](nilpotent-systems/paper.pdf) · [TeX](nilpotent-systems/paper.tex) · [Lean](../formal/NilpotentSystems.lean) |
 
 ## Triple products and character bounds
 
@@ -64,11 +65,28 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 32 | [Sharp height shifts and sliding pencils for trilinear maps](sliding-pencil/) | [PDF](sliding-pencil/paper.pdf) · [TeX](sliding-pencil/paper.tex) · [Lean](../formal/SlidingPencil.lean) |
 | 33 | [Mixed substitution for trilinear maps on finite abelian groups](mixed-substitution/) | [PDF](mixed-substitution/paper.pdf) · [TeX](mixed-substitution/paper.tex) · [Lean](../formal/MixedSubstitution.lean) |
 | 34 | [Quasilinear refinement of zero boxes for multilinear maps](twin-filtration/) | [PDF](twin-filtration/paper.pdf) · [TeX](twin-filtration/paper.tex) · [Lean](../formal/TwinFiltration.lean) |
-| 35 | [The bias spectrum of multilinear maps of finite abelian groups](bias-spectrum/) | [PDF](bias-spectrum/paper.pdf) · [TeX](bias-spectrum/paper.tex) · [Lean](../formal/BiasSpectrum.lean) |
-| 36 | [Primitive coordinates and the partition-rank inverse theorem](primitive-inverse/) | [PDF](primitive-inverse/paper.pdf) · [TeX](primitive-inverse/paper.tex) · [Lean](../formal/PrimitiveInverse.lean) |
 | 37 | [The sharp cost of reusable quotients for multilinear maps](local-decoder/) | [PDF](local-decoder/paper.pdf) · [TeX](local-decoder/paper.tex) · [Lean](../formal/LocalDecoder.lean) |
-| 38 | [Rigidity at a fixed multilinear bias](bias-rigidity/) | [PDF](bias-rigidity/paper.pdf) · [TeX](bias-rigidity/paper.tex) · [Lean](../formal/BiasRigidity.lean) |
 | 39 | [A quadratic arity obstruction for a single scalar map](arity-cost/) | [PDF](arity-cost/paper.pdf) · [TeX](arity-cost/paper.tex) · [Lean](../formal/ArityCost.lean) |
 | 41 | [Triangular cost for multilinear descent through finite observations](layer-tree/) | [PDF](layer-tree/paper.pdf) · [TeX](layer-tree/paper.tex) · [Lean](../formal/LayerTree.lean) |
 | 43 | [Block cuts over finite abelian groups and bilinear descent](block-descent/) | [PDF](block-descent/paper.pdf) · [TeX](block-descent/paper.tex) · [Lean](../formal/BlockDescent.lean) |
+
+## Bias and polynomial laws
+
+| No. | Paper and verification notes | Files |
+| ---: | --- | --- |
+| 35 | [The bias spectrum of multilinear maps of finite abelian groups](bias-spectrum/) | [PDF](bias-spectrum/paper.pdf) · [TeX](bias-spectrum/paper.tex) · [Lean](../formal/BiasSpectrum.lean) |
+| 36 | [Primitive coordinates and the partition-rank inverse theorem](primitive-inverse/) | [PDF](primitive-inverse/paper.pdf) · [TeX](primitive-inverse/paper.tex) · [Lean](../formal/PrimitiveInverse.lean) |
+| 38 | [Rigidity at a fixed multilinear bias](bias-rigidity/) | [PDF](bias-rigidity/paper.pdf) · [TeX](bias-rigidity/paper.tex) · [Lean](../formal/BiasRigidity.lean) |
 | 44 | [Exact finite models for polynomial laws and systems of equations](polynomial-spectrum/) | [PDF](polynomial-spectrum/paper.pdf) · [TeX](polynomial-spectrum/paper.tex) · [Lean](../formal/PolynomialSpectrum.lean) |
+
+## Convexity, tolerance and set systems
+
+| No. | Paper and verification notes | Files |
+| ---: | --- | --- |
+| 48 | [Four problems on non-Archimedean convexity](valued-hulls/) | [PDF](valued-hulls/paper.pdf) · [TeX](valued-hulls/paper.tex) · [Lean](../formal/ValuedHulls.lean) |
+| 50 | [All tolerances for one-collapsible complexes](tolerance-trees/) | [PDF](tolerance-trees/paper.pdf) · [TeX](tolerance-trees/paper.tex) · [Lean](../formal/ToleranceTrees.lean) |
+| 52 | [One deletion in a Leray complex](leray-colours/) | [PDF](leray-colours/paper.pdf) · [TeX](leray-colours/paper.tex) · [Lean](../formal/LerayColours.lean) |
+| 54 | [Five labels suffice for one deletion in a two-collapsible complex](tolerance-pairs/) | [PDF](tolerance-pairs/paper.pdf) · [TeX](tolerance-pairs/paper.tex) · [Lean](../formal/TolerancePairs.lean) |
+| 56 | [Interval clocks and convex tolerance in all dimensions](tolerance-clocks/) | [PDF](tolerance-clocks/paper.pdf) · [TeX](tolerance-clocks/paper.tex) · [Lean](../formal/ToleranceClocks.lean) |
+| 58 | [Extreme points after optimal deletion from a smallest enclosing ball](extreme-balls/) | [PDF](extreme-balls/paper.pdf) · [TeX](extreme-balls/paper.tex) · [Lean](../formal/ExtremeBalls.lean) |
+| 60 | [Exact ground sets for intersecting set-pair systems with a short side](exact-tuza/) | [PDF](exact-tuza/paper.pdf) · [TeX](exact-tuza/paper.tex) · [Lean](../formal/ExactTuza.lean) |

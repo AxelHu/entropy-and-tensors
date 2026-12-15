@@ -1,0 +1,917 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Fixed-point ratios in nilpotent groups and polynomial congruences},
+ pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Zer}{\mathcal Z}
+\newcommand{\Joint}{\mathcal J}
+\newcommand{\Fil}{\mathcal E}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\fpr}{\operatorname{fpr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\title{\vspace{-10mm}Fixed-point ratios in nilpotent groups\\and polynomial congruences}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+In transitive actions of finite nilpotent groups of class at most $n+c$,
+the fixed-point ratios of elements of the $n$th lower central subgroup
+are exactly the solution densities of systems of polynomial congruences
+of degree at most $c$. Even one nested commutator in a metabelian group
+suffices. The same densities describe subgroup tests on words in
+homomorphisms. We prove a degree-preserving reduction that allows
+nonnormal subgroups and torsion of arbitrary order. The spectra are
+closed and decidable, with sharp Cantor--Bendixson ranks. For $c\ge2$
+we classify all positive proportions moved below twice the minimum:
+one dyadic sequence and four ternary exceptions across all classes.
+We also determine the possible orders of the normal closure in this
+range and the sharp minimum, with rigidity, at each prime.
+\end{abstract}
+
+\section{Statements}
+
+All groups and sets being sampled are finite, and samples are uniform.
+Use $[x,y]=xyx^{-1}y^{-1}$, $\gamma_1(G)=G$ and
+$\gamma_{i+1}(G)=[\gamma_i(G),G]$. Class at most $b$ means
+$\gamma_{b+1}=1$. On a nonempty transitive $G$-set $Y$ put
+\[
+ \fpr_Y(a)=\Pr_{y\in Y}[ay=y],\qquad
+ \alpha_Y(a)=1-\fpr_Y(a).
+\]
+For example, in class at most three, the only possible positive
+proportions moved strictly below $1/2$ are
+\[
+ \frac12(1-2^{-j})\quad(j=1,2,\ldots),\qquad
+ \frac13,\quad \frac49.
+\]
+Each is attained. This example concerns arbitrary elements, not just
+elements in the center or the derived group.
+
+For abelian groups $X,A$, a map $P:X\to A$ has degree at most $c$
+if every $(c+1)$-fold difference vanishes, with
+$\Delta_hP(x)=P(x+h)-P(x)$. This is functional degree
+\cite{AM}. Let $\Zer_c$ be the set of $\Pr[P=0]$ for such maps, with
+both groups varying. A product target allows arbitrarily many equations.
+
+\begin{thm}[Exact transfer]\label{transfer}
+Fix $n\ge1$ and $c\ge0$. Each of the following sets is $\Zer_c$:
+\begin{enumerate}
+\item The fixed-point ratios $\fpr_Y(a)$ for $\cl(G)\le n+c$ and
+$a\in\gamma_n(G)$.
+\item The same ratios requiring the action to be faithful, $G$ to be
+metabelian and $a$ to be a single commutator
+$[x_1,[x_2,\ldots,[x_{n-1},x_n]\ldots]]$ (just $x_1$ if $n=1$).
+\item The densities of systems of ordinary polynomial congruences
+of total degree at most $c$, on $(\Z/M)^r$ with values modulo $M$,
+where $r,M$ and the number of equations may vary.
+\end{enumerate}
+For $c\ge1$ two more descriptions hold:
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item The probabilities $\Pr_{x\in X}[f(x)\in K]$ where $X$ is
+any group, $\cl(G)\le c$, $K\le G$ and $f:X\to G$ is built by
+products and inverses from constants and homomorphisms $X\to G$.
+\item The probabilities $\Pr[K\phi(x)=K g\psi(x)]$ for $X$ abelian,
+$G$ metabelian of class at most $c$, two injective homomorphisms
+$\phi,\psi:X\to G$, $g\in G$ and $K\le G$.
+\end{enumerate}
+All equalities hold jointly, keeping any fixed number of test bits
+on a common sample. In the second description even the tested
+elements can be required to commute. The equalities also hold
+throughout at any one prime $p$, using $p$-groups and $p$-power moduli.
+\end{thm}
+
+In a joint law the first two descriptions use one action. In (4)
+and (5) the targets and tests may vary with the bit. In (5) one can
+even fix both embeddings and $g$ across the tests and vary only $K$.
+Nonnormality matters: if $K$ is normal in (5), a nonempty agreement
+set is a coset of the equalizer in the quotient, so its probability
+is the reciprocal of an integer.
+
+Ordinary systems of word equations with constants are included in (4)
+by taking coordinate projections and product targets. We do not
+assert the reverse inclusion for ordinary words. In particular, words
+without constants always take the identity value somewhere. The
+question here is about the collection of exact probabilities as groups
+vary, not algorithms on a given presentation. For the different
+setting of primitive permutation actions see Burness and Guralnick
+\cite{BG}; for polynomial maps into groups see Leibman \cite{Leibman}.
+
+\begin{cor}[Limits and decisions]\label{cor}
+All the joint spectra of Theorem~\ref{transfer} are compact, with
+rational entries. It is decidable whether a list of weak polynomial
+inequalities with rational coefficients in these entries can hold,
+including exact membership of rational data. For $c\ge1$ the last
+nonempty Cantor--Bendixson derivative of the one-bit probabilities
+is $\{0\}$ at stage $\omega^{c-1}$. For $m$ bits the last derivative
+of the joint laws is the point mass on the all-zero vector at stage
+$\omega^{c-1}\cdot m$. For the probability of a Boolean function $b$
+of these bits the last derivative is $\{b(0)\}$ at stage
+$\omega^{c-1}\cdot h(b)$, where
+\[
+ h(b)=0\ \text{for a constant},\qquad
+ h(b)=1+\max_{i\ \mathrm{essential}}h(b|_{i=0})\ \text{otherwise}.
+\]
+A variable is essential if changing it alone can change the output.
+\end{cor}
+
+Here one takes nonisolated points at each successor stage, starting
+with the spectrum, and intersections at limits. In particular every
+limit is itself realized in a finite example of the stated kind.
+
+\begin{thm}[Small supports]\label{band}
+In Theorem~\ref{transfer}(1) the minimum positive $\alpha_Y(a)$
+is $2^{-c}$. For $c\ge2$ the complete list in
+$0<\alpha_Y(a)<2^{1-c}$ consists of
+\begin{equation}\label{sequence}
+ 2^{1-c}(1-2^{-j}),\qquad j=1,2,\ldots,
+\end{equation}
+together with the following extra values:
+\[
+ \begin{array}{c|ccc}
+ c&2&3&4\\ \hline
+ \text{extra values}& 1/3,\ 4/9&2/9&1/9.
+ \end{array}
+\]
+In faithful actions the normal closure $H=\langle a^G\rangle$
+is elementary abelian in this range. For \eqref{sequence} its
+possible ranks over $\F_2$ are exactly
+\[
+ 2^{c-1}(j+1),\qquad
+ 2^{c+1}(1-2^{-j})\ \text{if }j\le c+1.
+\]
+For the four extra entries its ranks over $\F_3$ are respectively
+$3,4,6,9$. All examples may satisfy the restrictions of (2).
+\end{thm}
+
+For $c=1$ the nonzero fixed-point ratios are precisely the reciprocals
+of positive integers, by the description via affine maps. For $c=0$
+only $0$ and $1$ occur. At one prime, the exact minimum and the
+structure at equality are given in Theorem~\ref{prime} below.
+
+\section{A weighted subgroup test}\label{descent}
+
+We prove a stronger upper bound. Write
+$G=G_0=G_1\ge G_2\ge\cdots$, with $[G_i,G_j]\le G_{i+j}$,
+and set $D_h f(x)=f(xh)f(x)^{-1}$. The direction acts on the right.
+The lower central filtration satisfies these inclusions by the
+three-subgroups lemma.
+
+\begin{prop}[Filtered tests]\label{filtered}
+Let $s,c\ge0$, $G_{s+c+1}=1$, and let $f:X\to G$ be a map on a
+group such that every $j$-fold difference, $j\ge1$, takes values
+in $G_{s+j}$. For every $K\le G$ the probability of $f(x)\in K$
+belongs to $\Zer_c$, jointly for any list of such tests of the same
+residual degree $c$.
+More precisely, substitute
+\[
+ x=b_1^{z_1}\cdots b_m^{z_m},\qquad
+ b_i\in\gamma_{w_i}(X),\qquad w_i\ge1,\qquad z_i\in\N.
+\]
+The test becomes a system of ordinary integer polynomial congruences
+of weighted degree at most $c$, with $z_i$ of weight $w_i$.
+If $G$ is a $p$-group all moduli can be taken to be powers of $p$.
+\end{prop}
+
+If a test is empty there is nothing to prove. Otherwise replace $f(x)$
+by $f(x)f(x_0)^{-1}$ with $f(x_0)\in K$. This leaves all positive
+order differences unchanged and puts all values in $G_{s+1}$.
+We explain the difference calculus, then the passage from a subgroup
+test to equations. The latter step needs care: even in a central
+quotient of prime order, dividing an exponent by that prime need
+not be defined off the locus already cut out.
+
+\subsection{Directions and ordered differences}
+
+Start with letters (group-valued functions) of assigned nonnegative
+orders, taking values in the corresponding $G_i$. Allow multiplication
+at equal order, inversion, lowering the order and taking a commutator
+at the sum of the two orders. The constant identity has every order.
+Suppose that under a shift of cost $k$, each letter of order $i$
+changes by a left multiplier of order at least $i+k$. Then this holds
+for every expression. Indeed conjugation by an expression of order
+zero preserves any given order since $\,{}^u v=[u,v]v$. This proves
+the rules for products and inverses. For the commutator, write the
+shifted inputs as $au,bv$; the identities
+\[
+\begin{aligned}
+ [au,v][u,v]^{-1}
+  &=[a,[u,v]]\,{}^{[u,v]}[a,v],\\
+ [au,bv][u,v]^{-1}
+  &=[au,b]\,{}^b\big([au,v][u,v]^{-1}\big)[b,[u,v]]
+\end{aligned}
+\]
+give the claim by adding orders. The calculation also works if
+after the shift the letters and error terms are available only
+for a smaller set of further shifts.
+
+For the normalized $f$, take as letters $f$ of order $s$ and all its
+$j$-fold differences of order $s+j$. Denote the resulting expression
+groups by $\Fil_i$. Every $D_h$ increases order by one by the calculation
+above, so each translation $\tau_h u(x)=u(xh)$ preserves every $\Fil_i$.
+The $\Fil_i$ are normal in $\Fil_0$.
+Let $T_k$ consist of directions $h$ for which
+$D_h\Fil_i\subseteq\Fil_{i+k}$ for every $i$. These are subgroups:
+their elements act trivially on each $\Fil_i/\Fil_{i+k}$.
+We have $T_1=X$ and $[T_j,T_k]\le T_{j+k}$. Indeed for
+$h\in T_j$, $l\in T_k$, $u\in\Fil_i$,
+\[
+ \tau_h\tau_l u=(D_hD_lu)(D_lu)(D_hu)u
+              \equiv (D_lu)(D_hu)u \pmod{\Fil_{i+j+k}}.
+\]
+The two middle factors commute modulo that subgroup, giving
+$\tau_h\tau_l u\equiv\tau_l\tau_h u$. Thus
+$\gamma_k(X)\le T_k$. In particular $f$ factors through
+$X/\gamma_{c+1}(X)$.
+
+In the power coordinates of Proposition~\ref{filtered}, take unit
+differences in the order of \emph{nonincreasing} coordinate indices,
+with repetitions allowed. Incrementing $z_i$ multiplies $x$ on the
+right by a conjugate of $b_i$ depending only on $z_{i+1},\ldots,z_m$.
+This direction stays constant in all subsequent differences and has
+cost $w_i$. Thus every ordered difference of the pullback of $f$
+takes values at order at least $s$ plus the total cost of its steps,
+including the empty difference. We use this ordered property also
+for maps of more formal variables.
+
+Suppose $F$ has this property at order $s$ and takes all its values
+in $H\le G_u$, where $u>s$. If $\phi:H\to\F_p$ is a homomorphism
+killing $H\cap G_{u+1}$, then $\phi F$ has all mixed unit differences
+of cost $>u-s$ equal to zero. Indeed one may now commute the
+additive differences to put them in the required order. Newton
+expansion in the nonnegative integer variables therefore gives
+\begin{equation}\label{newton}
+ \phi F(z)=q(z)\bmod p,\qquad
+ q(z)=\sum_{\sum_i w_i e_i\le u-s} c_e\prod_i\binom{z_i}{e_i},
+ \qquad c_e\in\{0,\ldots,p-1\}.
+\end{equation}
+This uses no factorial division in $\F_p$: expand each unit shift
+as identity plus difference and evaluate at zero.
+
+For $b\in G_u$, the power $b^{q(z)}$ has the ordered property at
+order $s$, since each scalar difference drops weighted degree by
+its cost and all exponents are integral. Products and inverses
+preserve the ordered property: take maps with the property as letters
+and after a step in direction $i$ allow only directions $\le i$.
+The unchanged letters still qualify and their left multipliers
+qualify at the increased order. The calculation at the start of the
+section now applies at every step. An old map ignoring a new variable
+retains the property.
+
+\subsection{Removing one prime factor}
+
+Keep a subgroup $H\le G_{s+1}$ containing the values of the current
+map $F$ \emph{for all formal inputs}. Initially $H=G_{s+1}$. The
+formal variables have positive integer weights. Each is evaluated on
+the current locus in the original variables by a nonnegative
+integer-valued expression there, given by a rational polynomial of
+weighted degree at most its weight. Initially these evaluations are
+the coordinates themselves.
+
+If $H=1$ we are done. Otherwise take the largest $u$ with
+$H\le G_u$. Then $s<u\le s+c$ and
+$H/(H\cap G_{u+1})$ is nontrivial abelian. Choose a prime quotient
+$\phi:H\to\F_p$ of this section, and take $q$ as in \eqref{newton}
+in the current formal variables. Choose $b\in H$ with $\phi(b)=1$.
+The map $R=b^{-q}F$ has order $s$ in the ordered sense and takes
+all values in $\ker\phi$.
+
+If $\phi(H\cap K)\ne0$, choose $b$ in $H\cap K$. Then $F\in K$
+is equivalent to $R\in K$, so continue with $R$ inside $\ker\phi$.
+Otherwise first impose the necessary congruence $p\mid q$. After
+substitution this is a congruence of weighted degree at most $u-s$
+on the old locus: multiply $q$ by a positive common denominator $D$
+and test $Dq=0\bmod pD$. If only $p$-power moduli are wanted, drop
+the prime-to-$p$ part of the modulus, automatic since $q$ is integral
+on this locus. Now adjoin an independent formal variable $t$ of weight
+$u-s$, evaluated as $q/p$ on the new locus. Replace $F$ by
+\[
+                         (b^p)^t R.
+\]
+This has the correct order and lies in $\ker\phi$ for \emph{all}
+formal inputs; on the new locus it agrees with $F$. In both cases
+the subgroup size drops strictly. Substitution never increases the
+claimed degree, and we evaluate the divided coordinate only where
+divisibility has already been enforced. This proves the congruence
+assertion.
+
+\subsection{Uniform inputs and standard words}
+
+For a list of tests we may work on the common quotient
+$X/\gamma_{c+1}(X)$, using lifts of power coordinates to $X$.
+A finite nilpotent group has a subnormal series with cyclic prime
+factors. Choose one lift of a generator at each step. Ordered
+products of their powers, from the outermost factor inwards,
+are uniform if the exponents are independent uniform residues
+modulo any common multiple of the group order. Indeed the first
+exponent selects a uniform coset, and conditional on it the tail is
+uniform in the next group by induction. Thus we can use weight one
+throughout and choose a common modulus $M$ divisible also by all the
+moduli in the cuts. Replace each congruence $P=0\bmod m$ by
+$(M/m)P=0\bmod M$. Ordinary degree bounds functional degree, by
+differencing monomials. This proves Proposition~\ref{filtered}.
+
+At one prime we can discard the other Sylow factors of the
+source quotient: for a direction of order prime to $p$, the sequence
+$f(xh^t)$ is periodic with period prime to $p$. Its high differences
+are trivial. A constant first difference of such a periodic sequence
+in a $p$-group is trivial, by running once around the period. Applying
+this successively to its differences proves constancy.
+
+Finally, products of homomorphisms and constants, with inverses
+allowed, have the required difference bounds at $s=0$ for the lower
+central filtration. Use the expression calculation with all the
+homomorphisms as letters of order zero and constants in $G_i$ at
+order $i$: the difference of a homomorphism $\pi$ is a conjugate of
+the constant $\pi(h)$ of order one. In particular $x\mapsto xax^{-1}$
+has order $n$ when $a\in\gamma_n$. For $y_0\in Y$ and
+$K=\Stab_G(y_0)$,
+\[
+             \fpr_Y(a)=\Pr_{x\in G}[xax^{-1}\in K]
+\]
+by sampling $x^{-1}y_0$. This proves the upper bounds for (1) and (4)
+of Theorem~\ref{transfer}, jointly on a single input.
+The upper bound for (5) follows from (4) using
+$\phi(x)(g\psi(x))^{-1}\in K$.
+
+\section{Polynomial translations and sharpness}\label{models}
+
+For finite abelian $X,A$ let $U_d$ consist of all maps $X\to A$
+of degree at most $d$. Form the group
+\[
+ L_d(X,A)=\{(b,u):b\in X,\ u\in U_d\},\qquad
+ (b,u)(b',u')=(b+b',u+\tau_bu'),
+ \qquad \tau_bu'(t)=u'(t+b).
+\]
+It is metabelian. The commutator has translation coordinate zero and
+function coordinate $\Delta_b u'-\Delta_{b'}u$. Every subsequent
+commutator takes another first difference. Thus the class is at most
+$d+1$, including $d=0$. The action
+\[
+             (b,u)(x,z)=(x-b,z+u(x-b))\quad\text{on }X\times A
+\]
+is faithful and transitive: constants and translations suffice for
+transitivity, and the two coordinates detect the whole group.
+
+\paragraph{Fixed points.}
+Take $d=c$. The shear $(0,P)$ fixes exactly $P^{-1}(0)\times A$.
+For several tests take a product target and regard each $P_i$ as
+supported in its own component. To put these shears at the required
+depth, replace the source by $X\times\End(A)$ and each function by
+\[
+               \widetilde P(x,T)=T(P(x)).
+\]
+The degree increases by at most one. Indeed the difference at $(h,S)$
+is $T(\Delta_h P(x))+S(P(x+h))$, giving the assertion by induction
+starting with a constant. Moreover the difference at $(0,\mathrm{id})$
+recovers $P$. Repeat $n-1$ times and take $d=c+n-1$. Start with the
+shear of the final function and commute on the left with the new
+translations, most recent first, embedding earlier directions with
+zero later coordinates. This gives a single nested commutator equal
+to the original shear with unused extra variables. The tested shears
+still commute. All groups used are $p$-groups if $X,A$ are. This
+proves the reverse inclusion for (2). Since the upper bound for
+(1) passed through ordinary congruences, (3) follows too.
+
+\paragraph{Coset agreement.}
+For $c\ge1$ put $d=c-1$ and use
+\[
+ \phi(x)=(x,\Delta_xP),\qquad \psi(x)=(x,0),\qquad
+ g=(0,-P(0)),\qquad K=\{(0,u):u(0)=0\},
+\]
+where the second coordinate of $g$ denotes a constant function.
+The identity $\Delta_{x+y}P=\Delta_xP+\tau_x\Delta_yP$ gives
+the homomorphism property. Both maps are injective by their first
+coordinate. Now $\phi(x)(g\psi(x))^{-1}$ has second coordinate
+$\Delta_xP+P(0)$, with value $P(x)$ at zero. For several outputs
+use their product $P$ and let $K_i$ test only coordinate $i$.
+This completes Theorem~\ref{transfer}. For a single positive
+probability we can even take $g=1$, by translating a zero of $P$
+to the origin.
+
+\paragraph{Consequences for spectra.}
+The same joint laws occur for fixed points of any fixed number of
+subgroups contained in $\gamma_n$, by testing generators and taking
+products of the polynomial targets, with cyclic subgroups for the
+reverse direction. Corollary~\ref{cor} for unrestricted groups now
+follows from the finite-model, decision and rank theorems of \cite{PS}.
+At a single prime the upper rank bounds follow by containment; the
+matching lower bounds already use ordinary polynomials over $\F_p$
+in \cite{PS}. For clarity, the compactness and decision arguments
+there restrict to $p$-groups as follows. At a positive lower bound
+on a zero probability the output exponent bound of \cite{PS} can be
+replaced by its $p$-part, and the phase input can be divided by the periods
+given by the $(c+1)$st power of this $p$-part. In the finite list of joint tests use this
+on each positive marginal. For a marginal tending to zero replace
+that bit by the identically false test on a $p$-group. The marked
+restriction theorem there uses free modules over the resulting
+common residue ring, hence $p$-groups, and the variable targets are
+recovered inside products of that same cyclic group. Thus the same
+finite models and effective bounds apply: the identically false bit
+can be supplied by a nonzero constant in $\F_p$. In the effective argument of
+\cite{PS}, an omitted event too large for the current tolerance is
+retained with the resulting positive lower bound; otherwise all
+omitted events can be set to false within that tolerance. There are
+at most $m$ additions, and the finite search restricts to $p$-groups
+with the target size cutoff enlarged to include $p$. This proves the corollary. No
+efficiency assertion is intended.
+
+In particular the closure of the probabilities for \emph{ordinary}
+word identities on groups of class at most $c$ is rational. For
+$c\ge2$ its last derivative is already $\{0\}$ at $\omega^{c-1}$:
+the upper bound follows here, the lower from the one nested
+commutator with $c$ independent inputs in \cite{WS}. This conclusion
+does not give closedness for ordinary identities; zero itself cannot
+be an identity probability in a finite group.
+
+\section{The low-motion reduction}\label{low}
+
+Put $\wt(P)=\Pr[P\ne0]$. A nonzero map of degree at most $c$ has
+weight at least $2^{-c}$: take a nonzero first difference if the
+map is not constant, and use
+$\wt(\Delta_hP)\le2\wt(P)$. This proves the lower bound in
+Theorem~\ref{band}. The product of $c$ independent binary coordinates
+attains it, with the empty product interpreted as one.
+
+The next lemma works even when both abelian groups have arbitrarily
+large exponent. Its threshold is strict.
+
+\begin{lem}[Four translates]\label{six}
+Suppose $P:X\to A$ has degree at most $c\ge2$ and
+$\wt(P)<2^{1-c}$. Then
+\[
+                  6P=0,\qquad P(x+6h)=P(x)\quad(x,h\in X).
+\]
+\end{lem}
+\begin{proof}
+Take any $c-2$ differences to get a quadratic $Q$ of weight $<1/2$.
+Its second difference $B(h,k)=\Delta_h\Delta_k Q$ is constant as a
+function of the base point and biadditive in the directions. Fix $h$.
+Averaging over $x$, fewer than two of the four entries
+$Q(x+ih)$, $0\le i\le3$, are nonzero on average. At some $x$ at
+least three vanish. The two consecutive second differences are equal
+to $B(h,h)$, so $3B(h,h)=0$: for three consecutive zeros this is
+immediate; otherwise the one potentially nonzero entry $u$ gives
+$u=-2u$. Polarization gives $6B(h,k)=0$.
+Thus $6P$ has degree at most $c-1$ and weight $<2^{1-c}$, forcing
+it to be zero. In
+$\Delta_{6h}=(1+\Delta_h)^6-1$ the linear term now vanishes on
+$P$. Hence $\Delta_{6h}P$ has degree at most $c-2$ and weight
+$<2^{2-c}$, so it too vanishes.
+\end{proof}
+
+\subsection{The actual permutation module}
+
+An equality of spectra by itself says nothing about the structure
+of a particular permutation group. We therefore give a second
+polynomial description in the small-support range. We assume the
+action faithful, passing to its image if only the ratios matter.
+Let $G'=\gamma_2(G)$ and put $\alpha=\alpha_Y(a)<2^{1-c}$,
+$a\in\gamma_n(G)$, $\cl(G)\le n+c$, $c\ge2$.
+For $g\in G'$ the element $[g,a]$ belongs to $\gamma_{n+2}(G)$
+and moves at most $2\alpha$ of the points. The preceding lower
+bound with $c-2$ in place of $c$ forces $[g,a]=1$.
+As $gag^{-1}\in G'a$ for every $g\in G$, every conjugate commutes
+with $a$. Therefore $H=\langle a^G\rangle$ is abelian.
+
+Fix $y_0$ with stabilizer $K$ and put $B=H/(H\cap K)$, written
+additively. Define
+\begin{equation}\label{orbit}
+ P:G/G'\longrightarrow B,\qquad
+ P(\bar g)=gag^{-1}\bmod (H\cap K).
+\end{equation}
+The map is well defined, its image generates $B$, and its weight
+is $\alpha$. A difference with step $\bar h$ replaces $a$ by $[h,a]$,
+which still lies in $H$ and commutes with $G'$. Iteration gives
+degree at most $c$. Lemma~\ref{six} now applies to this actual map.
+
+More generally the homomorphism
+\begin{equation}\label{translate}
+ H\longrightarrow B^{G/G'},\qquad
+ b\longmapsto \big(\bar g\mapsto gbg^{-1}\bmod(H\cap K)\big)
+\end{equation}
+is injective: the kernel fixes every point. Its image is the additive
+span of all translates of $P$. In particular $6H=0$ in additive
+notation, and $G/C_G(H)$ is the translation group on $P$ modulo its
+periods. Every $H$-orbit has size $|B|$, by transitivity and normality.
+
+Conversely every map $P$ in an example below is realized by the
+shear construction of Section~\ref{models}. The normal closure
+consists exactly of the vertical translations by the span of its
+translates; the extra variables introduced for the commutator
+depth are unused in the final shear. Thus ranks computed from
+\eqref{translate} are attainable.
+
+\subsection{Prime separation}
+
+By Lemma~\ref{six} the only primes remaining are $2$ and $3$.
+The domain may be replaced by its quotient by six times the
+domain, and both it and $B$ split into elementary abelian components.
+The $p$-component of the output ignores directions of the other
+prime: sufficiently high differences vanish, and a periodic sequence
+of period prime to $p$ with this property is constant, as in
+Section~\ref{descent}. Thus the components are independent.
+
+Over $\F_p$ the functions of degree at most $c$ are precisely the
+reduced polynomials of total degree at most $c$ (individual degrees
+$<p$). This follows from \eqref{newton} on representatives
+$0,\ldots,p-1$, and conversely by taking differences. Write
+\begin{equation}\label{min}
+ c=q(p-1)+r,\qquad 0\le r<p-1,\qquad
+ \delta_p(c)=p^{-q}(1-r/p).
+\end{equation}
+A nonzero reduced polynomial of degree at most $c$ has weight at
+least $\delta_p(c)$. Indeed, slicing in a variable of degree $e$
+costs a factor at most $1/(1-e/p)$ in passing to its leading
+coefficient. Iteration gives a lower bound $\prod_i(1-e_i/p)$
+for some $e_i<p$ with sum at most $c$; concentrating the sum in
+as few exponents as possible minimizes this product. The same
+bound for a vector map follows by projecting. We will use the
+classical equality classification \cite{DGM,Leducq}: after an affine
+change of variables and a nonzero scalar, a scalar minimizer is
+\begin{equation}\label{extreme}
+ \prod_{i=1}^q(1-x_i^{p-1})
+       \prod_{j=1}^r(x_{q+1}-b_j)
+ \qquad(b_j\text{ distinct}).
+\end{equation}
+Unused variables may always be added before applying this result.
+
+For $p=3$ the first three relevant minima, for $c=2,3,4$, are
+$1/3,2/9,1/9$; for $c\ge5$ the minimum is already above
+$2^{1-c}$ (check $5,6$ and increase by two). For $c=2,3,4$,
+\[
+   1-(1-\delta_2(c))(1-\delta_3(c))\ \ge\ 2^{1-c}.
+\]
+Thus just one prime is active when $0<\alpha<2^{1-c}$. In particular
+$H$ is elementary abelian by \eqref{translate}.
+
+\paragraph{A rank identity.}
+For $P:V\to B$ between vector spaces over a prime field write
+$\mathcal U=\{\lambda P:\lambda\in B^*\}$ and
+$\ell=\dim B=\dim\mathcal U$, the last equality using generation
+of $B$ by the values. The rank of $H$ equals the dimension of the
+span of \emph{all translates of all members of $\mathcal U$}.
+Indeed the matrix with rows $t\in V$, columns $(z,i)$ and entries
+$P_i(t+z)$ has row rank the dimension of the span of vector translates
+and column rank the claimed dimension. Periods and unused variables
+do not affect this identity. For a product in disjoint variables,
+the translation spans tensor together. In particular a product of $k$
+binary coordinates has translation rank $2^k$.
+
+\section{Binary normal forms}\label{binary}
+
+Suppose $B$ is binary; put $\delta=2^{-c}$.
+Every nonzero $u\in\mathcal U$ has weight in $[\delta,2\delta)$.
+We use the Kasami--Tokura classification \cite{KT}; see also
+\cite[Section IV.A]{NH}. Writing $M_s$ for a product of $s$ distinct
+variables, with disjoint variables for different factors and primed
+copies, the two scalar forms up to affine changes are
+\[
+\begin{array}{ll}
+ M_{c-j}(M_j+M'_j), & 3\le j\le c,\\[2pt]
+ M_{c-2}(x_1y_1+\cdots+x_jy_j), & j\ge1.
+\end{array}
+\]
+Both have weight $2\delta(1-2^{-j})$. For the first, use the
+symmetric difference of the two events. For the second, the
+expectation of the sign of the quadratic factor is $2^{-j}$ by
+conditioning on the $x_i$.
+
+For the first form the translation rank is
+$2^{c-j}(2^{j+1}-2)$: apart from the displayed sum of two degree-$j$
+monomials, all proper submonomials of either monomial occur, with
+the constant counted once. Indeed successive differences in a
+nonempty subset of either block produce exactly the corresponding
+proper submonomials. For the second form the rank is
+$2^{c-2}(2j+2)$ since the quadratic factor generates itself,
+all $2j$ linear variables and the constant. This solves $\ell=1$.
+
+\subsection{From scalar to vector support}
+
+At each point with $P\ne0$ exactly half of all the functionals on
+$B$ give one. Thus
+\begin{equation}\label{average}
+ \sum_{0\ne u\in\mathcal U}\wt(u)=2^{\ell-1}\alpha<2^\ell\delta.
+\end{equation}
+Every nonminimum term costs at least $\delta/2$ above the minimum.
+There is at most one such term, called an exception below.
+For a minimum term $u$ its support $S_u$ is an affine flat of
+codimension $c$ by \eqref{extreme}. Let $N_u\le V^*$ be its
+$c$-dimensional normal space, the forms constant on the flat.
+
+For distinct minimum terms $u,v$, the two flats meet since
+$\wt(u+v)<2\delta$. Put $t=c-\dim(N_u\cap N_v)$. Their intersection
+has relative size $\delta 2^{-t}$ and $\wt(u+v)=2\delta(1-2^{-t})$.
+In particular $t=1$ if $u+v$ is minimum, and $t\ge2$ otherwise.
+
+\begin{lem}\label{exception}
+If $\ell\ge3$ there is no exception.
+\end{lem}
+\begin{proof}
+Write a putative exception as $w=u+v$ with $u,v$ minimum. Choose
+$z$ independent of $u,v$. The terms $z,z+u,z+v,z+w$ are all
+minimum. Hence $N_z$ meets each of $N_u,N_v$ in dimension $c-1$.
+Their two intersections in $N_z$ meet in dimension at least $c-2$,
+forcing $t=2$. They span $N_z$, so $N_z\subset N_u+N_v$.
+It follows that $z$ is constant on $S_u\cap S_v$. But since
+$z+w$ has the same weight as $z$, the flat $S_z$ contains half
+of $S_w$. It also contains half of $S_u$ and half of $S_v$.
+Using $\one_{S_w}=\one_{S_u}+\one_{S_v}-2\one_{S_u\cap S_v}$
+as a real identity, it must bisect $S_u\cap S_v$, a contradiction.
+\end{proof}
+
+If $\ell=2$ and an exception occurs, use the two minimum terms as
+coordinates. Translate a point of their intersection to the origin
+and take bases for the common normal space and its two complements.
+Up to an affine change and an output basis the map is
+\[
+                    M_{c-t}\,(M_t,M'_t),\qquad 2\le t\le c.
+\]
+The weight of the union is $\delta(2-2^{-t})$, giving $j=t+1$
+in \eqref{sequence}. The translation rank is
+$2^{c-t}(2^{t+1}-1)$, since this time both full monomials occur
+separately. It is $2^{c+1}(1-2^{-j})$.
+
+\subsection{When all projections are minimum}
+
+Suppose $\ell\ge2$ and there is no exception. The distinct normal
+spaces meet pairwise in dimension $c-1$. We claim they share a
+common $(c-1)$-space. Choose two normals $U,W$, set $R=U\cap W$
+and $T=U+W$. Each other normal either contains $R$ or lies in
+$T$: if it fails to contain $R$, its intersections with $U,W$
+span it. If one fails to contain $R$, all must lie in $T$, since
+a normal containing $R$ but not contained in $T$ would intersect
+that one in dimension at most $c-2$.
+
+In this latter case all supports descend to two-point sets on the
+$(c+1)$-dimensional quotient dual to $T$. A binary linear space
+of functions whose nonzero members all have support of size two has
+dimension at most two: two independent supports and their sum are
+the three edges of a triangle, and no fourth edge meets all three.
+But in dimension two the three normals share $R$ as well: the
+support of the sum is invariant under translations annihilating
+$T$, and lies in the same affine flat defined by $R$ as the original
+two supports. This proves the claim.
+
+The shared forms have the same values on all flats by pairwise
+intersection. On their common affine locus each support is a
+hyperplane. Its indicator is affine linear there, and no nonzero
+combination of the coordinate functions can be constant there.
+After affine changes the map therefore has form
+\[
+                          M_{c-1}\,(x_1,\ldots,x_\ell).
+\]
+Its weight gives $j=\ell$, and its translation rank is
+$2^{c-1}(\ell+1)$. This completes the list of binary ranks.
+The second scalar form attains the first rank of
+Theorem~\ref{band} for every $j$. The other rank coincides with it
+for $j=1,2$ and is attained for every $3\le j\le c+1$ by the
+two-output example.
+
+\section{The four ternary cases}
+
+First let $c=2$. A nonzero scalar quadratic over $\F_3$ of weight
+$<1/2$ is, up to a nonzero scalar and affine change, one of
+\[
+                 1-x^2\quad(\text{weight }1/3),\qquad
+                 xy\quad(\text{weight }4/9).
+\]
+Indeed diagonalize and complete squares. A free linear term
+would give the uniform law. One nonzero square has value
+multiplicities $1,2,0$ up to reordering; two have multiplicities
+$1,4,4$ or $5,2,2$, the latter from a split form. For three, the
+maximum is at most $12$ out of $27$ by one more convolution, and
+further convolution cannot increase that proportion. This proves
+the assertion including the possible constant terms.
+
+For $\ell$ output dimensions choose one representative of each
+projective direction of $\mathcal U$. The sum of their weights is
+$3^{\ell-1}\alpha$ since a nonzero value is detected by exactly
+$3^{\ell-1}$ projective directions. With $(3^\ell-1)/2$ terms,
+the excess over the baseline $1/3$ per term is less than $1/6$,
+so at most one direction has weight $4/9$. If $\ell\ge2$, choose
+two independent minimum directions. Their homogeneous quadratic
+parts cannot be proportional, since cancellation would give a
+nonzero affine function of weight at least $2/3$. But then both
+their sum and their difference have quadratic rank two, giving two
+distinct nonminimum directions. Thus $\ell=1$.
+
+For $c=3,4$ consider a nonzero scalar component $f$ of weight
+$<2^{1-c}$. It is not affine. Some direction gives a nonzero
+quadratic coefficient along parallel lines: otherwise every
+diagonal second difference vanishes, hence every second difference
+vanishes since $2$ is invertible. For the latter implication one
+can use
+\[
+  \Delta_{u+v}^2=\tau_v^2\Delta_u^2+
+                   2\tau_v\Delta_u\Delta_v+\Delta_v^2 .
+\]
+Using that direction as a coordinate write
+$f(t,z)=t^2 L(z)+t R(z)+S(z)$. Then
+$\deg L\le c-2$ and $\wt(L)\le3\wt(f)$ since each line with
+$L\ne0$ contributes at least one nonzero entry.
+
+For $c=3$ the affine $L$ has weight $<3/4$, so is nonconstant.
+For $c=4$ it is quadratic of weight $<3/8$, hence supported on
+one affine hyperplane by the case $c=2$. In either case the
+support of $L$ is a union of parallel hyperplanes, two for $c=3$
+and one for $c=4$. There can be no nonzero restriction of $f$
+on any omitted slice: the active lines already contribute at
+least $\delta_3(c)$, and such a restriction would add at least
+$\delta_3(c)/3$, exceeding the allowed total.
+
+For $c=3$ factor out the linear equation of the omitted slice.
+The two remaining slices are nonzero quadratics of weight at
+least $1/3$ each. If either is larger, the weight is at least
+$(1/3+4/9)/3=7/27>1/4$. For $c=4$ factor out both omitted
+linear equations. The remaining quadratic has weight $<3/8$,
+so has weight $1/3$. These factorizations follow by polynomial
+division in the slicing variable, since a reduced polynomial
+vanishing on an entire slice is zero there as a polynomial.
+Thus only scalar minimum weights occur in either degree.
+If $\ell\ge2$, the projective average gives
+$\alpha\ge(4/3)\delta_3(c)$, too large. Therefore $\ell=1$ again.
+
+Finally \eqref{extreme} gives examples $(1-x^2)y$ for $c=3$ and
+$(1-x^2)(1-y^2)$ for $c=4$. The translation ranks of $1-x^2$
+and $x$ are $3$ and $2$; tensoring gives $4$ for $xy$, and $6,9$
+for the higher degrees. This proves Theorem~\ref{band}.
+
+\section{The minimum at each prime}
+
+A prime-specific minimum can lie far above the open band just
+classified. We give a separate rigidity argument that works there.
+
+\begin{thm}\label{prime}
+Fix $p$, $n\ge1$ and $c\ge1$. In a faithful transitive action of
+a $p$-group of class at most $n+c$, every $1\ne a\in\gamma_n(G)$
+has $\alpha_Y(a)\ge\delta_p(c)$, with equality attainable. In
+the notation of \eqref{min}, equality implies
+\[
+ H=\langle a^G\rangle\cong C_p^{\,p^q(r+1)},\qquad
+ G/C_G(H)\cong C_p^{\,q+\one_{r>0}} .
+\]
+Each $H$-orbit has size $p$. The conjugacy map \eqref{orbit},
+after discarding periods, has form \eqref{extreme} up to affine
+coordinates and a nonzero scalar.
+\end{thm}
+
+\begin{proof}
+Let $\Phi(J)=J'J^p$ for a $p$-group $J$. Since $H$ is nontrivial
+normal and the action faithful, $H\cap K$ is proper in $H$. A
+maximal subgroup of $H$ containing it gives a nonzero homomorphism
+$\chi:H\to\F_p$ killing $H\cap K$. Put
+\[
+                         f(g)=\chi(gag^{-1}).
+\]
+This function is nonzero because the conjugates generate $H$.
+Its support is contained in the pullback of the moved set under
+$g\mapsto g^{-1}y_0$.
+
+On $H/\Phi(H)$ let $\rho$ be the conjugation action. A product of
+$j$ operators $\rho(b)-1$ sends the class of $a$ to a class
+represented in $\gamma_{n+j}$. In particular all products of
+length $>c$ kill that class. For $b\in\Phi(G)$, the operator
+$\rho(b)-1$ is a sum of products of length at least two:
+modulo these products the map $g\mapsto\rho(g)-1$ is additive
+into a vector space of characteristic $p$.
+
+Write a uniform element of $G$ as an ordered product of powers,
+as in Section~\ref{descent}, with exponents uniform modulo $p^e$
+for $p^e$ divisible by $|G|$. An extra independent power of any
+$b\in\Phi(G)$ may be placed on the right without changing
+uniformity. In the base-$p$ digits $z_j$ of an exponent,
+\[
+ \rho(g)^{\sum_j p^j z_j}
+    =\prod_j\big(1+(\rho(g)-1)^{p^j}\big)^{z_j}.
+\]
+Expansion by $\binom{z_j}{i}$, $0\le i<p$, shows that $f$ is
+represented in these independent digits by a reduced polynomial
+of weighted degree at most $c$, with weight $p^j$ on digit $j$
+and at least $2p^j$ on the extra power. Indeed apply the expansion
+to the class of $a$ and then apply $\chi$. Thus
+$\alpha_Y(a)\ge\wt(f)\ge\delta_p(c)$.
+
+At equality the two supports coincide. No digit of weight at least
+two can occur in the reduced polynomial. For if its degree in that
+digit were $i>0$, the leading coefficient would have ordinary degree
+at most $c-i-1$, giving weight at least
+\[
+ (1-i/p)\delta_p(c-i-1)\ \ge\ \delta_p(c-1)>\delta_p(c)
+\]
+by the same product estimate as in \eqref{min}. In particular the
+extra right power is immaterial, and $f(gb)=f(g)$ for all $g$ and
+$b\in\Phi(G)$. Consequently each $b\in\Phi(G)$ preserves the moved
+set of $a$. The commutator $[b,a]$ moves points only inside that
+set and lies in $\gamma_{n+1}$. The bound just proved with residual
+degree $c-1$ forces $[b,a]=1$ (degree zero gives minimum one).
+In particular $a$ commutes with $G'$, so $H$ is abelian and
+\eqref{orbit}--\eqref{translate} apply. The actual map $P$ factors
+through $G/\Phi(G)$.
+
+On this elementary abelian input, $(1+\Delta_h)^p=1$. Apply
+$c-1$ additional differences to the identity on $P$. Only the
+linear term survives, so $pP$ has degree at most $c-1$. If $pP$
+were nonzero, projection of the subgroup generated by its values
+onto $\F_p$ would give a nonzero polynomial of weight at least
+$\delta_p(c-1)$ supported on the same small set. Hence $pB=0$.
+Every nonzero functional of $B$ must give a minimum word with the
+entire support of $P$. At any one nonzero value of $P$, this is
+impossible in dimension greater than one. Thus $B\cong C_p$.
+
+The form \eqref{extreme} now applies. The point indicator in the
+first $q$ variables has translation rank $p^q$, and a univariate
+polynomial of degree $r<p$ has translation rank $r+1$ by ordinary
+differences. The essential translation dimension is $q$ when
+$r=0$ and $q+1$ otherwise: in the last variable a nonconstant
+function on $\F_p$ has no nonzero period. The asserted groups
+follow from \eqref{translate}, and the shear of \eqref{extreme}
+attains the bound at any depth.
+\end{proof}
+
+\section{Scope of the formal proofs}
+
+The Lean library \texttt{NilpotentSystems} proves the weighted
+subgroup descent for expressions in variable powers, products,
+inverses and commutators, with the lower central filtration. It
+uses denominator-cleared functions on all sufficiently divisible
+grids, rather than rational polynomials on a locus. It proves
+the uniform sampling lemma, the reduction for words in homomorphisms
+and constants, both reverse constructions, and the exact equalities
+with $\Zer_c$ in Theorem~\ref{transfer}(1), (2), (4), (5) for
+one test without prime restrictions. In particular
+\texttt{fixed\_spectrum} includes the depth, faithfulness and
+metabelian requirements; \texttt{fixed\_last} and
+\texttt{incidence\_spectrum} use the formal proofs of \cite{PS}.
+
+The library also proves the global minimum bound, attainment of
+the whole dyadic sequence, Lemma~\ref{six}, the conjugacy polynomial
+and the low-motion conclusions $[G',a]=1$, $H$ abelian,
+$a^6=[g^6,a]=1$ for all $g$. The more general filtered-map and
+ordered-difference argument, the ordinary-congruence reading, joint
+and prime-specific refinements, effective and Boolean conclusions,
+the complete classification in the low band and the prime rigidity
+theorem are manuscript arguments. The classification uses the
+classical scalar coding theorems explicitly cited above.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{AM}
+E. Aichinger and J. Moosbauer,
+\emph{Chevalley--Warning type results on abelian groups},
+\href{https://arxiv.org/abs/1912.08448}{arXiv:1912.08448}.
+\bibitem{BG}
+T. C. Burness and R. M. Guralnick,
+\emph{Fixed point ratios for finite primitive groups and applications},
+\href{https://arxiv.org/abs/2112.03967}{arXiv:2112.03967}.
+\bibitem{DGM}
+P. Delsarte, J.-M. Goethals and F. J. MacWilliams,
+\emph{On generalized Reed--Muller codes and their relatives},
+Inform. Control \textbf{16} (1970), 403--442.
+\bibitem{KT}
+T. Kasami and N. Tokura, \emph{On the weight structure of
+Reed--Muller codes}, IEEE Trans. Inform. Theory \textbf{16}
+(1970), 752--759.
+\bibitem{Leducq}
+E. Leducq, \emph{A new proof of Delsarte, Goethals and Mac Williams
+theorem on minimal weight codewords of generalized Reed--Muller code},
+\href{https://arxiv.org/abs/1001.2554}{arXiv:1001.2554}.
+\bibitem{Leibman}
+A. Leibman, \emph{Polynomial mappings of groups},
+\href{https://people.math.osu.edu/leibman.1/papers/pon.pdf}{author's version}.
+\bibitem{NH}
+S. Nezami and J. Haah, \emph{Classification of small triorthogonal codes},
+\href{https://arxiv.org/abs/2107.09684}{arXiv:2107.09684}.
+\bibitem{PS}
+AxelHu, with Dot, \emph{Exact finite models for polynomial laws and
+systems of equations},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/polynomial-spectrum}{paper 44, this collection}.
+\bibitem{WS}
+AxelHu, with Dot, \emph{Permutation sums and the spectra of multilinear
+commutators},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/word-spectrum}{paper 42, this collection}.
+\end{thebibliography}
+\end{document}

@@ -1,4 +1,4 @@
-<!-- 38 descent -->
+<!-- 38 laws -->
 # Rigidity at a fixed multilinear bias
 
 [All papers](../README.md) · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean entry](../../formal/BiasRigidity.lean) · [Modules](../../formal/BiasRigidity/)

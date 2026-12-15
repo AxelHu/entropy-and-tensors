@@ -1,0 +1,544 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=0.98in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Exact ground sets for intersecting set-pair systems with a short side},
+ pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\F}{\mathcal F}
+\title{\vspace{-10mm}Exact ground sets for intersecting\\set-pair systems with a short side}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For intersecting set-pair systems of sizes $a,b$, we determine
+the exact maximum ground set, with uniqueness, when $b\ge2$
+and $a\ge (b+1)^{Cb}$ for an absolute constant $C$.
+The same formula holds for critical $a$-uniform hypergraphs
+of transversal number $b+1$. We also optimize every nonnegative
+linear combination of ground set size and number of pairs,
+and allow penalties for pairs up to an explicit threshold.
+At every sufficiently large binomial number of pairs we give
+the exact maximum without any further scale restriction.
+The proof detects missing single exchanges on the short side
+by the slack in Bollob\'as's inequality. Removing a controlled
+number of rows then forces the others onto one common set.
+\end{abstract}
+
+\section{Results}
+
+An intersecting set-pair system, or ISP, is a finite family
+$(P_i,Q_i)_{i\in I}$ with $P_i\cap Q_j=\varnothing$ if and
+only if $i=j$. Write $n(a,b)$ for the maximum size of
+$\bigcup_i(P_i\cup Q_i)$ when $\abs{P_i}=a$ and $\abs{Q_i}=b$.
+Let $\eta(a,b+1)$ denote the Erd\H os--Gallai number: the largest
+union size of an $a$-uniform family with transversal number $b+1$
+which decreases on removing any member.
+
+For each $1\le s\le a$, Tuza's construction \cite{T,IK} uses a
+set $X$ of $s+b$ vertices. Take all $Q\in\binom Xb$, and put
+\[
+ P_Q=(X\setminus Q)\cup U_Q,
+ \qquad \abs{U_Q}=a-s,
+\]
+with $U_Q$ pairwise disjoint and outside $X$. Write
+\[
+ C_s=\binom{s+b}b,\qquad
+ F_\lambda(s)=s+b+(a-s+\lambda) C_s,\qquad
+ M_\lambda=\max_{1\le s\le a} F_\lambda(s).
+\]
+
+\begin{thm}\label{main}
+For $b\ge2$ and $a\ge(b+1)^{Cb}$, with an absolute constant
+$C$, the following assertions hold simultaneously for all
+real $\lambda\ge0$.
+\begin{enumerate}
+\item Among ISPs of sizes $a,b$ the maximum of
+$\abs{\bigcup_i(P_i\cup Q_i)}+\lambda\abs I$ is $M_\lambda$.
+Equality holds precisely for Tuza's construction at a maximizing
+$s$, up to relabelling.
+\item Among critical $a$-uniform families of transversal number
+$b+1$ the maximum of union size plus $\lambda$ times the number
+of edges is also $M_\lambda$. The extremizers are exactly
+the families of large sides in part~1.
+\end{enumerate}
+In particular, for $s_*=\lfloor ab/(b+1)\rfloor$,
+\[
+ \boxed{\displaystyle n(a,b)=\eta(a,b+1)=s_*+b+(a-s_*)\binom{s_*+b}b.}
+\]
+Here the maximizing $s_*$ is unique.
+\end{thm}
+
+Tuza \cite{T} asked for the maximum ground set. The symmetric
+regime is different: Nagy and Patk\'os \cite{NP} improve on the
+construction there. Iarovikova, Kupavskii, Liu, Lobatskii and
+Shubin \cite[Theorem~2, Corollaries~3 and~5]{IK} obtained sharp
+asymptotics for the ground set, the sum with the number of pairs,
+and the critical-family problem, including the balanced regime.
+Theorem~\ref{main} is an exact result in the highly asymmetric
+range, in particular for each fixed $b\ge2$ and all sufficiently
+large $a$. We give an explicit sufficient threshold in \S\ref{end}.
+Taking $\lambda=1$ includes the unweighted sum of the two statistics.
+The case of maximizing the number of pairs alone is Bollob\'as's
+theorem \cite{B}. In \S\ref{sign} we also treat signed prices
+and show that prescribing $\binom{s+b}b$ pairs, with $s$
+sufficiently large in terms of $b$, gives the exact maximum
+$F_0(s)$ for \emph{every} $a\ge s$.
+
+There is a stability conclusion. For a constant $c_b>0$ depending
+only on $b$, every system within $c_ba$ of the optimum has
+the entire short-side family $\binom Xb$ and
+$P_Q\cap X=X\setminus Q$. The outside parts can now overlap.
+If $\abs X=s+b$ and the deficit is $\Delta$, their total overlap,
+counting repetitions after first occurrences, is exactly
+$\Delta-(M_\lambda-F_\lambda(s))$.
+
+\subsection*{Two steps in the proof}
+
+First, restrict the large sides to the union of the small sides.
+If the resulting system is nearly tight for the set-pair inequality,
+then few single exchanges can be missing from the small sides.
+To see this, split a random order into an early and a late part.
+A missing exchange forces an early part whose conditional
+set-pair sum is bounded away from one.
+
+Second, among long restricted rows we control the union size
+by the \emph{weighted average} of the individual row sizes,
+with an error paid by that same slack. This avoids distinguishing
+between nearly tied maximizing values of $s$, even for arbitrary
+real $\lambda$. The only large configurations with very small
+slack have a common core.
+
+\section{A quantitative exchange bound}\label{split}
+
+In the next two sections consider an ISP $(B_i,Q_i)_{i\in I}$
+with $\abs{B_i}=s_i\le a$ and $\abs{Q_i}=b$. Assume $a\ge b\ge2$.
+Write
+\[
+ A_i=B_i\cup Q_i,\quad \Q=\{Q_i:i\in I\},\quad
+ w_i=1/C_{s_i},\quad W=\sum_i w_i\le1 .
+\]
+The last inequality is Bollob\'as's \cite{B}: in a uniform random
+order the events that $Q_i$ precedes $B_i$ are pairwise disjoint,
+by the two cross-intersections. Each event has probability $w_i$.
+The $Q_i$ are distinct.
+Call $x\in B_i$ \emph{defective} if for at least one $y\in Q_i$
+the set $(Q_i\setminus\{y\})\cup\{x\}$ is not in $\Q$.
+Let $d_i$ count such $x$ and put $D=\sum_i d_i$.
+
+\begin{lem}\label{defect}
+With $p=1/(8(a+b)(b+1)^3)$ one has
+\[
+ D\le 2b(b+1)p^{-(b+1)}(1-W).
+\]
+\end{lem}
+\begin{proof}
+Select vertices independently with probability $p$, forming
+$R$, and order first the selected vertices and then the rest,
+uniformly within each part. This produces a uniform order by
+symmetry. Given $R$, the probability that $Q_i$ precedes $B_i$ is
+\[
+ f_i(R)=
+ \begin{cases}
+ \binom{\abs{B_i\cap R}+b}b^{-1}, & Q_i\subseteq R,\\
+ \binom{s_i+\abs{Q_i\setminus R}}{s_i}^{-1},
+     & Q_i\not\subseteq R,\ B_i\cap R=\varnothing,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Thus $Z(R)=\sum_i f_i(R)\le1$ and $\E Z=W$.
+
+Fix a defective $(i,x)$ and put $T=Q_i\cup\{x\}$. Say the
+defect is exposed if
+\[
+ T\subseteq R,\qquad B_i\cap R=\{x\},\qquad
+ Q_j\subseteq R\ \Longrightarrow\ Q_j\subseteq T \quad(j\in I).
+\]
+We claim this happens with probability at least $p^{b+1}/2$.
+Condition on $T\subseteq R$. A further vertex of $B_i$ is
+selected with probability at most $ap$. For the last condition,
+group the competing rows by $H=Q_j\cap T$, where
+$\abs H=b-\ell$ and $1\le\ell\le b$.
+For fixed $H$ there are at most $\binom{a+\ell}\ell$ such rows:
+delete $H$ from their short sides and apply the set-pair inequality,
+since their large sides all avoid $H$. Each competes with
+conditional probability $p^\ell$. The total failure probability
+is at most
+\[
+ ap+\sum_{\ell=1}^b \binom{b+1}{\ell+1}
+       \binom{a+\ell}{\ell}p^\ell
+ \ \le\ ap+\sum_{\ell=1}^b\big((b+1)^2(a+b)p\big)^\ell
+ \ <\ \tfrac12 .
+\]
+Here we used $\ell+1\le2\ell$.
+
+If a defect is exposed, at most $b$ short sides lie in $R$:
+of the $b+1$ possible $b$-subsets of $T$, at least one is missing.
+Every $B_j$ meets $R$, by the cross-intersection with $Q_i$
+for $j\ne i$ and by $x$ for $j=i$. So $Z(R)\le b/(b+1)$.
+At most $b$ defects can be exposed at once, since each corresponding
+$Q_i$ lies in $R$ and $x$ is determined by $B_i\cap R$.
+The number exposed is therefore at most $b(b+1)(1-Z(R))$.
+Taking expectations proves the lemma.
+\end{proof}
+
+\section{A common core and an average-size bound}\label{core}
+
+Let $m\ge b$ be an integer and $L\ge1$ satisfy
+\[
+ a+b\le Lm,\qquad s_i\ge16m \quad (i\in I).
+\]
+A row is bad if $d_i>0$. Call a $(b-1)$-set heavy if it lies
+in the short sides of at least $m$ bad rows.
+A row is clean if it is not bad and its short side contains no
+heavy set.
+
+\begin{lem}\label{clean}
+At most $J D$ rows are not clean, where $J=1+bL$.
+If $b^2D<m^2$, all clean rows have the same $A_i$.
+\end{lem}
+\begin{proof}
+There are at most $D$ bad rows and at most $bD/m$ heavy sets.
+Each $(b-1)$-set $H$ has at most $a+1$ extensions in $\Q$:
+if $Q_i=H\cup\{y\}$, then every other extension must use a
+vertex of $B_i$. This proves the count. Moreover, if $i$ is
+not bad, the extension vertices of $H$ are precisely
+$A_i\setminus H$. Consequently two nonbad rows that agree in
+$b-1$ short-side vertices have the same $A_i$.
+
+Suppose $b^2D<m^2$. The union of all heavy sets has size less
+than $m$. For a clean row $i$ and a specified $y\in Q_i$,
+all but fewer than $2m$ choices of $x\in B_i$ give a clean
+row after replacing $y$ by $x$. Indeed, $Q_i\setminus\{y\}$
+is not heavy, so fewer than $m$ choices give bad rows. Any new
+heavy set would have to contain $x$. These clean exchanges
+preserve $A_i$.
+
+Take two clean rows with blocks $A,A'$. If $\abs{A\setminus A'}>3m$,
+we may successively replace each short-side vertex lying in $A'$
+in the first row by one outside $A'$, remaining clean: at most
+$b\le m$ vertices of $A\setminus A'$ are already in the current
+short side. We would obtain a short side disjoint from $A'$,
+contrary to cross-intersection. Hence $\abs{A\setminus A'}\le3m$.
+
+Now, while the two short sides differ, choose one vertex of each
+outside their intersection and replace both by the same new
+vertex, keeping both rows clean. This is possible since the
+current large sides intersect in at least
+$\abs{A\cap A'}-2b\ge16m+b-3m-2b>4m$ vertices and fewer than
+$4m$ choices are excluded. Each step increases the intersection
+of the short sides. The final short side determines its row
+uniquely, so $A=A'$.
+\end{proof}
+
+\begin{lem}\label{degree}
+Let $Y=\bigcup_i Q_i$. At most $bD/m$ vertices of $Y$ occur
+in the short sides of rows with at least $m$ defects. Every other vertex
+of $Y$ lies in at least $m$ short sides, and also in at least
+$(m/b)^{b-1}$ short sides.
+\end{lem}
+\begin{proof}
+The first statement follows by summing the defect counts.
+For a remaining vertex $y$, let $U$ be any subset of some
+short side containing $y$, with $y\in U$ and $\abs U=j<b$.
+Replacing a vertex outside $U$ in that side gives at least
+$16m-m\ge m$ different vertices $x$ for which $U\cup\{x\}$
+is contained in a short side. This gives the first degree bound
+for $U=\{y\}$ since $b\ge2$. For the second, downward induction
+from $j=b$ gives at least $(m/b)^{b-j}$ short sides containing
+$U$: sum the bounds for $U\cup\{x\}$, counting each short side
+at most $b$ times.
+\end{proof}
+
+\begin{lem}\label{average}
+With
+\[
+ S=b+bJ+L b^b J+b^{b+2} L^b
+\]
+one has
+\[
+ \abs Y\ \le\ \sum_i (s_i+b)w_i + S D/m+ Lm(1-W).
+\]
+\end{lem}
+\begin{proof}
+If $m^2\le b^2D$, we have $\abs I\le\binom{a+b}b\le(Lm)^b$.
+Counting incidences by Lemma~\ref{degree} gives
+\[
+ \abs Y\le bD/m+b\abs I(b/m)^{b-1}
+ \le bD/m+b^b L^b m\le S D/m.
+\]
+Otherwise let $A$ be the common block of the clean rows, taking
+$A=\varnothing$ if there are none. Vertices outside $A$ occur
+only on nonclean rows. By the first degree bound and
+Lemma~\ref{clean},
+\[
+ \abs{Y\setminus A}\le (b+bJ)D/m.
+\]
+Each $w_i\le (b/m)^b\le b^b/m^2$. The clean rows contribute
+at least $\abs A(W-JD b^b/m^2)$ to the weighted sum. Using
+$\abs A\le Lm$ proves the claim.
+\end{proof}
+
+\begin{lem}\label{rigid}
+If $I\ne\varnothing$, $m\ge b^2$, $D<m$ and
+$B_i\subseteq Y$ for every $i$, then $\Q=\binom Yb$ and
+$B_i=Y\setminus Q_i$ for all $i$.
+\end{lem}
+\begin{proof}
+There are no heavy sets. Every $(b-1)$-subset of a short side
+has at least $16m-D$ extensions, of which at most $D$ are bad.
+It therefore has a clean extension. Let $A$ be the common clean
+block given by Lemma~\ref{clean}. Since $b\ge2$, every short-side
+vertex lies in one of these $(b-1)$-subsets, so $Y\subseteq A$.
+The reverse inclusion follows from the hypothesis on the large
+sides. Any such $(b-1)$-subset has all its extensions in $A$,
+by the clean extension. Thus $\Q$ is closed under every one-point
+exchange in $Y$, so contains every $b$-subset of $Y$.
+For any $x\in Y\setminus Q_i$ the short side obtained by inserting
+$x$ in place of a vertex of $Q_i$ must meet $B_i$, forcing
+$x\in B_i$.
+\end{proof}
+
+\section{Optimization and equality}\label{end}
+
+For definiteness let $L=1024b$, take $J,S$ as in
+Lemmas~\ref{clean} and~\ref{average}, and put
+\[
+ H=2b(b+1)\big(8L(b+1)^3\big)^{b+1},\qquad
+ T_b=256b\max\{b^2,4(SH+L)+1\}.
+\]
+Assume $a\ge T_b$, which holds for $a\ge (b+1)^{Cb}$ with an
+absolute constant $C$. Then $m=\lfloor a/(256b)\rfloor$
+satisfies $m\ge b^2$, $m>4(SH+L)$ and $a+b\le Lm$.
+
+\begin{proof}[Proof of the ISP assertion]
+We prove the result even for $\lambda\ge-a/4$.
+Write $Y_0=\bigcup_i Q_i$ and $B_i=P_i\cap Y_0$, and let
+$s_i=\abs{B_i}$, $w_i=1/C_{s_i}$. The restricted pairs still
+form an ISP. Let $I_+$ be the indices with $s_i\ge16m$.
+Use $Y,W,D$ for the short-side union, weight and defect count
+of the subsystem on $I_+$ only. We retain the original $B_i$,
+even if some of their vertices are not in $Y$. Lemma~\ref{defect}
+applied to this subsystem gives
+\[
+ D\le Hm^{b+1}(1-W).
+\]
+By Lemma~\ref{average},
+\begin{equation}\label{long}
+ \abs Y\le \sum_{i\in I_+}(s_i+b)w_i+(SH+L)m^b(1-W).
+\end{equation}
+
+Write $M=M_\lambda$. Testing $s=128bm$ gives
+\[
+ M\ge (a/2+\lambda)(128m)^b
+   \ge m^{b+1},\qquad
+ M\ge 2(a+b+\lambda)(17m)^b .
+\]
+Indeed $128bm\le a/2$, $b\ge2$,
+$\binom{s+b}b\ge(s/b)^b$ here, and
+$2(a+b+\lambda)\le8(a/2+\lambda)$. For $i\notin I_+$ we have
+$C_{s_i}\le(17m)^b$, so
+\[
+ b+a-s_i+\lambda\le M w_i/2.
+\]
+The weight of these short rows is at most $1-W$, by the
+set-pair inequality for the full restricted system.
+
+Let $N$ be the ground set size and
+$E=\sum_i\abs{P_i\setminus Y_0}-\abs{\bigcup_i(P_i\setminus Y_0)}$.
+Using $\abs{Y_0}\le\abs Y+b\abs{I\setminus I_+}$ and
+\eqref{long}, we obtain
+\[
+ \begin{aligned}
+ N+\lambda\abs I+E
+ &=\abs{Y_0}+\sum_i(a-s_i+\lambda)\\
+ &\le\sum_{i\in I_+}w_i F_\lambda(s_i)
+            +\tfrac14 M(1-W)+\tfrac12 M(1-W)\\
+ &\le M-\tfrac14 M(1-W).
+ \end{aligned}
+\]
+This proves the upper bound. Note that this estimate of
+$\abs{Y_0}+\sum_i(a-s_i+\lambda)$ uses only the ISP conditions
+on $(B_i,Q_i)$ and $s_i\le a$, not the original $P_i$ or
+$B_i\subseteq Y_0$. Tuza's construction gives equality
+at every maximizing $s$.
+
+Suppose $\Delta=M-N-\lambda\abs I\le m/(8H)$. Then
+\[
+  1-W\le4\Delta/M\le 1/(2Hm^b),\qquad D\le m/2 .
+\]
+There is no short row since it alone would contribute at least
+$(17m)^{-b}>1/(2Hm^b)$ to $1-W$. Also $W>0$.
+Now $Y=Y_0$ and Lemma~\ref{rigid} applies. With $X=Y$ and
+$s=\abs X-b$ this gives the stated description, and
+$N+\lambda\abs I=F_\lambda(s)-E$. In particular equality requires
+$E=0$ and $s$ maximizing. We may take
+$c_b=1/(4096bH)$ since $m\ge a/(512b)$.
+\end{proof}
+
+\begin{proof}[Critical families]
+For every edge $P_i$ of a critical family there is a transversal
+$Q_i$ of size $b$ for the other edges. It must miss $P_i$, and
+it lies in the union of the family by minimality. This gives
+an ISP with the same two statistics. Conversely the large sides
+of Tuza's construction are critical. A transversal can be projected
+to $X$ without increasing its size by replacing each private
+vertex by any element of $X\setminus Q$ in its own edge.
+Every set of at most $b$ vertices in $X$ is contained in a
+$Q$ and so misses $P_Q$, whereas every $(b+1)$-subset of $X$
+is a transversal. Omitting $P_Q$ makes $Q$ a transversal.
+Thus the optimum and its equality description transfer exactly.
+\end{proof}
+
+\begin{proof}[The unweighted maximizer]
+For $G(s)=(a-s)C_s$, one has
+\[
+ G(s+1)-G(s)=\frac{C_s}{s+1}\big(ab-(b+1)(s+1)\big).
+\]
+Thus $F_0(s)=s+b+G(s)$ increases strictly up to $s_*$.
+Thereafter it decreases strictly, since $s\ge s_*\ge2$ implies
+$C_s/(s+1)\ge\binom{s+2}2/(s+1)>1$.
+\end{proof}
+
+\section{Penalties and prescribed row counts}\label{sign}
+
+\begin{cor}\label{negative}
+All weighted conclusions of Theorem~\ref{main} hold as soon as
+$b\ge2$, $a\ge T_b$ and $a+\lambda\ge 3T_b/4$. Stability holds
+with the same constant $c_b$ and window $c_bu$, where
+\[
+ u=\min\{a,\lfloor4(a+\lambda)/3\rfloor\}.
+\]
+\end{cor}
+\begin{proof}
+Take the restricted pairs $(B_i,Q_i)$ as before. Write
+$A=a+\lambda$ and, for $J\subseteq I$, put
+\[
+ \Phi(J)=\abs{\bigcup_{j\in J}Q_j}+\sum_{j\in J}(A-s_j).
+\]
+In particular $\Phi(I)=N+\lambda\abs I+E$.
+Retain only $J=\{j:s_j\le u\}$. When $u<a$, each discarded
+row saves at least $u+1-A>(u+1)/4$ in the sum and loses
+at most $b$ vertices, so
+\[
+ \Phi(I)+\tfrac18 u\,\abs{I\setminus J}\le\Phi(J).
+\]
+This holds trivially when $u=a$. The retained system has
+cap $u\ge T_b$ and price $A-u\ge-u/4$. Thus the capacity estimate
+in the preceding proof gives $\Phi(J)\le M_\lambda$:
+the candidate values are unchanged, now tested only up to $u$.
+Retaining the $B_j$ unchanged is important here.
+In the stability window, $c_b<1/8$ implies $J=I$, so the
+rigidity argument applies verbatim at scale $u$ with
+$M_\lambda$ as upper envelope. The same construction attains the
+bound, and the critical-family transfer is unchanged.
+\end{proof}
+
+\begin{cor}\label{fixed}
+For $b\ge2$, $s\ge T_b$, $a\ge s$, the exact maximum ground set
+among ISPs with $C_s$ pairs of sizes $a,b$ is $s+b+(a-s)C_s$.
+The same is true for critical $a$-uniform families of transversal
+number $b+1$ with exactly $C_s$ edges. In each case only the
+corresponding construction attains the bound.
+\end{cor}
+\begin{proof}
+Put $r=s+\lceil s/b\rceil$ and $\lambda=r-a$.
+The prices $F_\lambda(j)$ for $j\le r$ are the unweighted
+candidates with large side $r$, with unique peak
+$\lfloor rb/(b+1)\rfloor=s$. Those with $j>r$ are nonpositive
+since $C_j\ge j+b$. Apply Corollary~\ref{negative} and cancel
+$\lambda C_s$.
+\end{proof}
+
+There is also a form not imposing \emph{any} bound on the
+large sides. Let $(B_i,Q_i)$ be an ISP with $\abs{Q_i}=b\ge2$.
+For $r\ge T_b$ and $j=\lfloor rb/(b+1)\rfloor$ we have
+\[
+ \abs{\bigcup_i Q_i}+r\abs I
+ \le j+b+(r-j)C_j+\sum_i\abs{B_i}.
+\]
+Indeed take $a\ge r$ at least as large as all $\abs{B_i}$
+and apply the estimate of $\Phi(I)$ above directly with
+$\lambda=r-a$. At $\abs I=C_s$ as in Corollary~\ref{fixed},
+taking $r=s+\lceil s/b\rceil$ gives the sharp correction
+\[
+ \sum_i(\abs{B_i}-s)\ \ge\ \abs{\bigcup_iQ_i}-(s+b).
+\]
+The complete complementary system on $s+b$ vertices has equality.
+
+\section{Geometric consequences}
+
+For $a=d+1$, $b=k$, put $n=s_*$ and $h=a-n$. The Euclidean
+construction of \cite{EB} gives $n+k+h\binom{n+k}k$ points in
+$\mathbb R^d$ all extreme after $k$ optimal removals, provided
+$n\ge2$ and $h\ge k+1$. These hold throughout our range. Thus
+the count is exactly $\eta(d+1,k+1)$, attaining the monotone
+upper bound of \cite{EB}. This is the exact largest basis size
+for $k$-optimized smallest enclosing balls, and even among
+$k$-optimized strongly nondegenerate LP-type problems of
+ordinary dimension $d+1$.
+
+At one common radius the closed balls about these points have
+a $k$-tolerance complex equal to the boundary of the simplex
+on $\eta(d+1,k+1)$ vertices \cite{EB}. The tolerant Helly bound
+of Montejano and Oliveros \cite{MO} is therefore exact for
+congruent balls. The largest collapsibility and Leray numbers
+after $k$ deletions for nerves of convex sets in $\mathbb R^d$
+are both exactly $\eta(d+1,k+1)-1$ by \cite{IC,KL}; the same
+congruent balls attain them. These consequences concern the
+stated range of $d,k$ and the geometric input class, not general
+collapsible or Leray inputs.
+
+\paragraph{Formal verification.}
+The companion Lean 4 library \texttt{ExactTuza} proves the
+finite combinatorial statements at the explicit threshold $T_b$,
+including the signed-price bound, realizations, equality and
+stability, and combines them with the Euclidean construction,
+monotone bound and collapse theorems of \cite{EB,IC}.
+Growth notation, LP-type interpretation, the homology
+consequences and comparisons with previous work are expository.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{IC}
+AxelHu, with Dot, \emph{Interval clocks and convex tolerance in
+all dimensions}, \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/tolerance-clocks}{companion preprint}, 2026.
+\bibitem{EB}
+AxelHu, with Dot, \emph{Extreme points after optimal deletion
+from a smallest enclosing ball},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/extreme-balls}{companion preprint}, 2026.
+\bibitem{B}
+B.~Bollob\'as, \emph{On generalized graphs}, Acta Math. Acad.
+Sci. Hungar. \textbf{16} (1965), 447--452.
+\bibitem{IK}
+E.~Iarovikova, A.~Kupavskii, H.~Liu, I.~Lobatskii and Y.~Shubin,
+\emph{Ground sets of intersecting set-pair systems and maximal
+intersecting families}, \arX{2611.36499}, 2026.
+\bibitem{KL}
+M.~Kim and A.~Lew, \emph{Leray numbers of tolerance complexes},
+Combinatorica \textbf{43} (2023), 985--1006, \arX{2109.03030}.
+\bibitem{MO}
+L.~Montejano and D.~Oliveros,
+\emph{Tolerance in Helly-type theorems},
+Discrete Comput. Geom. \textbf{45} (2011), 348--357.
+\bibitem{NP}
+Z.~L. Nagy and B.~Patk\'os,
+\emph{On the number of maximal intersecting $k$-uniform families
+and further applications of Tuza's set pair method},
+Electron. J. Combin. \textbf{22} (2015), P1.83.
+\bibitem{T}
+Z.~Tuza, \emph{Critical hypergraphs and intersecting set-pair
+systems}, J. Combin. Theory Ser. B \textbf{39} (1985), 134--145.
+\end{thebibliography}
+\end{document}

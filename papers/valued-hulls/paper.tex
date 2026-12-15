@@ -1,0 +1,583 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Four problems on non-Archimedean convexity},
+ pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\spanO}{\operatorname{span}_{\OO}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\size}[1]{\bigl\lvert#1\bigr\rvert}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-10mm}Four problems on non-Archimedean convexity}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer four questions of Chernikov and Mennen for arbitrary valued
+fields. On $(r-1)(d+1)+1$ points in dimension $d\ge1$ there are at
+least $r((r-1)!)^d$ unordered Tverberg partitions. For the colourful
+problem, $(r-2)(d+1)+2$ points per colour suffice. The optimal
+fractional Helly function is the classical one, even on arbitrary
+traces; a tensor argument also gives bounds for every colour
+profile under a breadth hypothesis. In the second selection lemma we
+obtain the exponent two in every dimension and show it is optimal.
+The point can be taken from the input set.
+\end{abstract}
+
+\section{The setting}
+
+Let $K$ be a field with a non-Archimedean valuation, written
+multiplicatively as $|\cdot|$ with values in a totally ordered abelian
+group with zero. Write $\OO=\{a\in K:|a|\le1\}$. A convex set is one
+closed under affine combinations with coefficients in $\OO$. Thus
+\[
+  \conv\{x_1,\ldots,x_s\}
+  =\left\{\sum_i a_i x_i:a_i\in\OO,\ \sum_i a_i=1\right\}.
+\]
+We use labelled points, so equal values are allowed. Put $m=d+1$ and
+$\widehat x=(1,x)\in K^m$. Then $y$ belongs to the hull precisely when
+$\widehat y$ belongs to the $\OO$-span of the corresponding columns.
+There is no restriction on characteristic, rank of the valuation,
+residue field or completeness.
+
+Chernikov and Mennen \cite{CM} proved Tverberg and first selection
+theorems in this setting, and obtained fractional Helly on all traces
+by dual VC-density. We address their Problem~5.2 and
+Conjectures~5.3, 5.5 and 5.6. The Tverberg counts come from
+maximizing a product of determinants; the colourful case instead uses
+a shortest directed cycle in a change of basis. For selection, a
+single pivot gives a recurrence for the entire distribution of hull
+sizes. The fractional Helly assertion uses only the fact that an
+intersecting subfamily has its intersection determined by a few
+members. We start with the partition results.
+
+These are statements about valuation-ring coefficients, not about
+nonnegative real coefficients. In particular the count below does
+not solve the real Dutch cheese conjecture.
+
+\section{Counting partitions}
+
+\begin{thm}[Dutch cheese, strengthened]\label{thm:partition}
+Let $r\ge2$, $d\ge1$, $k=r-1$. For $km+1$ labelled points of $K^d$
+there are at least $r$ distinct choices of a label $q$ each with the
+following property: the other points admit at least $(k!)^d$ unordered
+partitions into $k$ blocks of size $m$ whose convex hulls all contain
+$x_q$. Counting $\{q\}$ as one more part gives at least
+$r((r-1)!)^d$ unordered partitions into $r$ parts with
+intersecting hulls.
+\end{thm}
+
+The common singleton conclusion by itself implies \cite[Conjecture~5.3]{CM}.
+We do not require any nesting of the other hulls; requiring nesting
+can give too few partitions \cite[Remark~5.4]{CM}.
+
+\paragraph{A convention for degeneracies.}
+We can work with columns $v_j$ infinitesimally close to
+$\widehat x_j$ such that every $m$ distinct labels give a basis.
+Indeed, in $K(T)$ value a nonzero rational function of initial term
+$cT^u$ by $(-u,|c|)$, in lexicographic order with componentwise
+group law. This is a non-Archimedean valuation: orders add and initial
+coefficients multiply, and cancellation at the
+initial degree can only lower the value. An element of value at most
+one is regular at $T=0$ and specializes to an element of $\OO$.
+Add $T^{2^a}$ to each entry, giving all entries distinct nonnegative
+indices $a$. In a square minor the product of perturbations along its
+diagonal has an exponent unique to that choice of entries, so the
+minor does not vanish. The first coordinates need not stay equal to
+one before specialization. Any relation
+\[
+                  v_j=\sum_{i\in S} t_i v_i,\qquad |t_i|\le1
+\]
+specializes to a convex combination, including the condition on the
+sum of the coefficients. We continue to write $|\cdot|$ for the
+extended valuation.
+
+\paragraph{Exchanging many columns.}
+For a block $A$ of $m$ labels write $\Delta(A)$ for the determinant
+of its columns, in any order. Given two disjoint blocks $A,B$ and
+$J\subseteq A$, the determinant identity
+\begin{equation}\label{eq:exchange}
+ \Delta(A)\Delta(B)
+ =\sum_{\substack{L\subseteq B\\ |L|=|J|}}
+   \pm \Delta((A\setminus J)\cup L)
+          \Delta((B\setminus L)\cup J)
+\end{equation}
+follows by writing the columns of $A$ in the basis $B$, expanding
+along the columns $J$, and multiplying by $\Delta(B)^2$.
+In the expansion each minor is a replacement determinant divided
+by $\Delta(B)$, up to sign. Thus at least one exchange of $J$ with
+such an $L$ does not decrease the product of the two absolute values.
+
+\begin{proof}[Proof of Theorem~\ref{thm:partition}]
+Among omissions $q$ and partitions of the remaining labels into $k$
+labelled blocks of size $m$, maximize
+\[
+                          \prod_{c=1}^k |\Delta(A_c)|.
+\]
+Call the maximizers optimal. For every block of an optimal partition,
+the coordinates of $v_q$ in that block are bounded by one: by Cramer's
+rule each coordinate is a determinant ratio and the numerator
+corresponds to a swap with $q$. After specialization those coordinates
+sum to one, so at least one specializes to a unit of $\OO$.
+This coordinate had value exactly one before specialization. The
+swap therefore gives another optimum. Performing one such swap
+separately in each block gives $k$ new possible omissions, all
+different from each other and from the original $q$.
+
+Fix any possible optimal omission. Even if some whole blocks
+are frozen in an optimal configuration, \eqref{eq:exchange} permits
+an exchange of any prescribed subset of one remaining block with a
+subset of any other, staying optimal and not touching the frozen
+blocks. Suppose $b$ blocks remain. Build the next one by choosing
+an ordered list of its labels, keeping at least one optimal
+completion after each choice. If $s<m$ labels are already prescribed,
+take any such completion. The $m-s$ unprescribed labels of the block
+are available for the next choice. By exchanging all $m-s$ of them
+into any one of the other $b-1$ blocks we see that at least $m-s$
+labels of each of those blocks are also available. These sets of
+choices are disjoint. This gives at least
+\[
+                 \prod_{s=0}^{m-1} b(m-s)=b^m m!
+\]
+lists, hence at least $b^m$ different next blocks. Freezing each
+choice in turn gives at least $(k!)^m$ labelled optima. At most $k!$
+give the same unordered partition. This proves the fixed-omission
+bound, and $m\ge2$ makes the singleton unique in each full partition,
+so the counts add across omissions.
+\end{proof}
+
+\paragraph{The fixed-label count.}
+One can attain exactly $(k!)^d$ such partitions at a prescribed
+label.
+For instance take $k$ copies of each vertex of an affine simplex and
+one designated point with all barycentric coordinates nonzero in
+$\OO$, over a field where this is possible. Every block must use
+every vertex. The same works with distinct points over a field with
+infinite residue field, by reducing an integral simplex and its
+designated point first: take the standard simplex, choose all
+barycentric residues nonzero with sum one, and take distinct lifts of
+the vertices over a Laurent series field. A transversal gives an
+invertible matrix over $\OO$, and a nontransversal fails after
+reduction. This does not assert optimality of the total count.
+
+\section{Rainbow simplices}
+
+\begin{lem}[Absorbing a colour]\label{lem:rainbow}
+From each of $m$ nonempty finite colour classes of points in $K^d$
+one can choose a point so that the hull of the chosen points
+contains an entire colour class.
+\end{lem}
+
+\begin{proof}
+Use the perturbation above. Choose one column $v_i$ of each colour
+$i$ maximizing the absolute determinant of $M=(v_1,\ldots,v_m)$.
+If the conclusion fails, for each colour $j$ there is a column $w_j$
+of that colour such that at least one entry of $M^{-1}w_j$ has
+absolute value strictly greater than one. Otherwise the entire
+colour would be absorbed after specialization.
+
+Let $A=M^{-1}(w_1,\ldots,w_m)$. For every set $J$ of colours
+we have
+\[
+                         |\det A[J,J]|\le1,
+\]
+since this determinant is the ratio obtained by replacing precisely
+the columns in $J$. Draw an arrow $j\to i$ if $|A_{ij}|>1$.
+Every vertex has an outgoing arrow. Choose a shortest directed
+cycle with vertex set $J$. The only arrows inside $J$ are its cycle
+arrows: any other would close a shorter cycle. Thus in the
+determinant of $A[J,J]$ the cycle permutation uses the unique
+largest entry of each column. Its term has absolute value greater
+than one and all other terms have strictly smaller absolute value.
+The ultrametric inequality gives a contradiction.
+\end{proof}
+
+\begin{thm}[Colourful Tverberg]\label{thm:rainbow}
+Let $r\ge2$. If $m$ colour classes in $K^d$ each have at least
+\[
+                             (r-2)m+2
+\]
+points, then there are $r$ pairwise disjoint rainbow transversals
+whose hulls contain a common input point. This point belongs to one
+of the transversals.
+\end{thm}
+
+\begin{proof}
+Take and remove a transversal as in Lemma~\ref{lem:rainbow},
+recording one colour it absorbs at that stage. Repeat for a total of
+$(r-2)m+1$ rounds. Take one further transversal $Q$ from the remaining
+points. Some colour was recorded at least $r-1$ times, so its point
+in $Q$ belongs to all the corresponding hulls. Use $Q$ and $r-1$
+of those transversals.
+\end{proof}
+
+This proves \cite[Conjecture~5.5]{CM}. The argument gives the
+minimum possible class size for $r=2$; we make no optimality claim
+for larger $r$.
+
+\section{The second selection lemma}
+
+Colourful Tverberg would already give a form of second selection.
+We instead prove the sharp exponent directly.
+
+\begin{thm}\label{thm:selection}
+Let $X$ index $n$ labelled points of $K^d$, $n\ge d+1$ and $d\ge1$.
+Write $N=\binom{n}{d+1}$. For every family $\FF$ of $(d+1)$-element
+subsets of $X$ there is a label $z\in X$ such that
+\[
+  \size{\{S\in\FF:x_z\in\conv\{x_i:i\in S\}\}}
+                  \ \ge\ \frac{|\FF|^2}{2dN}.
+\]
+In particular $|\FF|\ge\alpha N$ gives $\alpha^2 N/(2d)$ hits.
+No smaller exponent of $\alpha$ works even for the single field
+$\Q_2$, allowing the point to be chosen anywhere
+in $K^d$.
+\end{thm}
+
+To handle repeated point values, all loads below count labels, not
+distinct values. We first give a linear version in which the
+dimension also equals the subset size.
+
+\begin{lem}[Load of a span]\label{lem:load}
+Let $n$ vectors of $K^b$ be given. For $0\le q\le n$, at least
+$\binom{n-q}{b}$ of their $b$-element subsets have $\OO$-span
+containing at least $b+q$ of the vectors.
+\end{lem}
+
+\begin{proof}
+Induct on $n$, allowing all $b$. The result holds for $b=0$
+and is vacuous if $n<b+q$. Otherwise fix any coordinate and take
+a pivot $v_j$ maximizing the absolute value in this coordinate.
+Write $u_i$ for that coordinate of $v_i$ and put
+\[
+ a_i=\begin{cases}u_i/u_j&u_j\ne0,\\0&u_j=0.\end{cases}
+ \qquad w_i=v_i-a_i v_j .
+\]
+Every $a_i$ lies in $\OO$ and the chosen coordinate of every
+$w_i$ vanishes, even in the zero-pivot case. Delete that coordinate.
+Whenever $w_i$ belongs to the $\OO$-span of the $w_s$ for $s\in S$,
+the vector $v_i$ belongs to the $\OO$-span of the original $v_s$
+together with $v_j$: the extra coefficient is
+$a_i-\sum_{s\in S} t_s a_s\in\OO$ for the given coefficients $t_s$.
+
+On the $n-1$ nonpivot labels apply induction to the original vectors
+with parameter $b$, and to the projected vectors with parameter $b-1$.
+In the latter case adjoin the pivot to every counted subset; the
+pivot itself is one extra hit. Thus the two disjoint contributions
+give at least
+\[
+                 \binom{n-1-q}{b}+\binom{n-1-q}{b-1}
+                        =\binom{n-q}{b}.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:selection}]
+Write $h(S)$ for the number of labels in the hull of an $m$-subset
+$S$. In the homogeneous lift $\widehat x_i$ every label is a valid
+pivot in the first coordinate. Using the second branch of the
+preceding proof at each of the $n$ choices, and counting a given
+subset at most $m$ times, gives
+\[
+  m\size{\{S:h(S)\ge m+q\}}\ \ge\ n\binom{n-1-q}{d}
+                  \qquad(0\le q\le n-1).
+\]
+The ratio $\binom{n-1-q}{d}/\binom{n-1}{d}$ is the probability
+that a uniform $d$-subset avoids $q$ specified labels.
+By the union bound, at most $qdN/(n-1)$ subsets have load below
+$m+q$. Substituting $q=h(S)-d$ gives
+\[
+  \size{\{T:h(T)\le h(S)\}}
+       \le \frac{(h(S)-d)dN}{n-1}
+       \le \frac{h(S)dN}{n}.
+\]
+Of two members of $\FF$, one has load at most the other's.
+If the maximum number of hits at an input label is $M$, double
+counting gives
+\[
+ |\FF|^2\le2\sum_{S\in\FF}\size{\{T\in\FF:h(T)\le h(S)\}}
+       \le\frac{2dN}{n}\sum_{S\in\FF}h(S)
+       \le2dNM .
+\]
+
+For optimality fix $K=\Q_2$ and let $Q=2^s$ grow. Over each
+element of $(\mathbb Z/Q)^d$ take $Q$ distinct integral lifts, giving
+$n=Q^{d+1}$. Let $\FF$ consist of the $m$-subsets satisfying a
+common affine equation modulo $Q$ with primitive normal (at least
+one odd coefficient). Each such equation holds on exactly $1/Q$ of
+the labels. The density of $\FF$ is at least
+$(Q^d-d)/(Q^{d+1}-d)$: after $d$ draws without replacement, take a
+nonzero normal over $\Q_2$ annihilating the $d-1$ differences.
+Normalize its largest coordinate to one, then reduce the resulting
+integral equation modulo $Q$. At least $Q^d-d$ choices remain on it.
+
+Any point in a hull is integral and satisfies every such equation
+for that subset. The number of primitive normals modulo units is
+\[
+             \frac{Q^d-(Q/2)^d}{Q/2}\le 2Q^{d-1},
+\]
+since the unit action is free. A fixed point determines the constant
+term. The probability that all $m$ draws obey a given equation is at
+most $Q^{-m}$. Thus even the best point hits at most $2N/Q^2$
+subsets, proving the exponent claim.
+\end{proof}
+
+This answers \cite[Conjecture~5.6]{CM}; for $n<m$ its requested
+lower bound is zero. The leading constant $1/(2d)$ has not been
+optimized.
+
+\section{Fractional Helly from breadth alone}
+
+Let $(U_i)_{i\in I}$ be a family of sets on a ground set $Y$, with
+$n=|I|<\infty$. Labels may repeat the same set. Write
+$Y_S=\bigcap_{i\in S}U_i$, with $Y_\varnothing=Y$. Call a set of
+labels \emph{live} if $Y_S\ne\varnothing$. Say the family has
+\emph{breadth at most $d$ on nonempty intersections} if every live
+$(d+1)$-set $S$ has a redundant label $i$, meaning
+$Y_{S\setminus\{i\}}=Y_S$. Equivalently, every live set has a
+subfamily of at most $d$ labels with the same intersection: repeatedly
+delete a redundant label from any $(d+1)$ remaining labels.
+No condition is put on empty intersections.
+
+\begin{thm}\label{thm:breadth}
+Under this breadth hypothesis suppose no point belongs to more than
+$r$ sets, where $d\le r\le n$. Then at least
+\[
+                 \binom{n-r+d}{d+1}
+\]
+of the $(d+1)$-sets of labels are not live.
+\end{thm}
+
+\begin{proof}
+Assume $r<n$, the other case being trivial. Identify the labels
+with distinct rational numbers, and take $W\subseteq I$ of size
+$n-r+d$. For each $(d+1)$-subset $A$ of $W$, define the function
+\[
+               P_A(S)=\prod_{x\in S}\prod_{y\in W\setminus A}(x-y)
+               \qquad \left(S\in\binom{I}{d+1}\right).
+\]
+On $(d+1)$-subsets of $W$ the matrix is diagonal with nonzero
+diagonal. We claim the functions are still linearly independent on
+the sets that are not live.
+
+Suppose a nonzero linear combination $P$ vanishes there. Choose
+$S$ with $P(S)\ne0$ such that $Y_S$ is minimal by inclusion among
+these choices. It is nonempty, so we may drop a redundant $i\in S$.
+In the defining products of $P$ replace that one argument by a
+variable $z$. This gives a polynomial of degree at most $n-r-1$,
+nonzero at $i$. But at least $n-r$ labels $j$ have
+$Y_S\not\subseteq U_j$, since any point in $Y_S$ belongs to at
+most $r$ sets. These labels are outside $S$, and replacing $i$ by
+any of them strictly decreases the intersection. Thus they are all
+roots, a contradiction.
+\end{proof}
+
+\begin{cor}[Problem 5.2 of \cite{CM}]\label{cor:fhelly}
+Take any $Y\subseteq K^d$ and $n\ge d+1$ traces on $Y$ of convex
+sets in $K^d$. If at least an $\alpha$ fraction of their
+$(d+1)$-subfamilies intersect, $0<\alpha\le1$, some point of $Y$
+belongs to at least $\beta n$ traces, where
+\[
+                    \beta=1-(1-\alpha)^{1/(d+1)}.
+\]
+This is the largest uniform choice of $\beta$. The finite bound of
+Theorem~\ref{thm:breadth} is sharp as well.
+\end{cor}
+
+\begin{proof}
+For clarity, here is the relevant breadth property directly on the
+trace; compare \cite[Theorem~4.3]{CM}. If a live $(d+1)$-set has no
+redundant label, choose $y\in Y_S$ and a witness $x_i$ in every
+trace of $S$ except the $i$th, for each $i\in S$. Take a nontrivial
+linear dependence of the $d+1$ vectors $x_i-y$. Solving for the vector
+at a largest coefficient gives $x_i-y$ as an $\OO$-linear combination
+of the others. Hence $x_i$ lies in the ambient convex set of label
+$i$, being an affine combination of $y$ and the other $x_j$ with
+coefficients in $\OO$. This contradicts the witness condition.
+
+Take $r$ to be the maximum depth. Since some $(d+1)$-tuple meets,
+$r\ge d+1$. The theorem yields
+\[
+     1-\alpha\ \ge\ \binom{n-r+d}{d+1}\bigg/\binom{n}{d+1}
+                       \ \ge\ (1-r/n)^{d+1}.
+\]
+For sharpness take $Y=K^d$ over an infinite field, $r-d$ copies of
+the whole space, and $n-r+d$ hyperplanes in general position.
+For example, writing points as polynomials $f$ of degree less than
+$d$, use $f(t)=t^d$ for distinct $t\in K$. Any $d$ such requirements
+can be met and no $d+1$ can. This gives equality in the finite bound.
+As $n$ tends to infinity the good fraction tends to
+$1-(1-r/n)^{d+1}$ up to $o(1)$; taking $r/n$ just above the stated
+$\beta$ rules out every larger constant for $\alpha<1$.
+\end{proof}
+
+The condition $n\ge d+1$ is the usual nonvacuous convention in
+defining a proportion of $(d+1)$-subsets. If the count inequality
+with right side $\alpha\binom n{d+1}=0$ were imposed for smaller $n$,
+even all-empty traces would satisfy the premise.
+
+\section{All colour profiles}
+
+Here is a tensor form of the argument. The bound has the same
+numerical form as McGinnis's flag bound for $d$-Leray complexes
+\cite[Corollary~1.10]{McG}, now under the breadth hypothesis of
+Theorem~\ref{thm:breadth} instead of a homological assumption.
+For colourful fractional Helly by exterior algebra and by weak
+saturation, respectively, see \cite{BGT,CCKK}.
+
+These hypotheses differ. For instance, index eight sets by the
+vertices of a cube, each set consisting of the three square faces
+at that vertex. Three or more vertices in a face include a diagonal
+pair, so nonempty intersections have breadth at most two.
+The nerve, however, is six tetrahedra on the six squares, glued
+along the edges of the cube. Each tetrahedron collapses onto a
+triangulated square relative to its boundary cycle (remove a
+tetrahedron with a free triangle, then a triangle with a free
+diagonal). The nerve thus has the homotopy type of a two-sphere,
+and is not $2$-Leray. In the opposite direction, on the full power
+set of $n$ labels take $U_i$ to be the subsets containing $i$.
+The nerve is a simplex, but all $n$ labels are needed to determine
+their common intersection.
+
+\begin{thm}\label{thm:flags}
+Under the same breadth hypothesis, partition the labels into $c$ colours,
+$n_i$ labels of colour $i$. Assume each point belongs to at most
+$r_i$ sets of colour $i$, with $0\le r_i\le n_i$; no total bound
+is needed. Fix $0\le k_i\le r_i$. For
+$J_i=\{j_1<\cdots<j_{k_i}\}\subseteq[n_i]$, put
+\[
+  q_i(J_i)=\max\bigl(\{0\}\cup
+    \{t:1\le t\le k_i,\ j_t\le n_i-r_i+t-1\}\bigr).
+\]
+The number of live subfamilies with $k_i$ labels of each colour is
+at most
+\[
+    \size{\left\{(J_i)_i: J_i\in\binom{[n_i]}{k_i},\
+                       \sum_i q_i(J_i)\le d\right\}} .
+\]
+In particular with $c=d+1$ colours the number of live rainbow
+transversals is at most $\prod_i n_i-\prod_i(n_i-r_i)$.
+\end{thm}
+
+If any $k_i>r_i$ there are no live subfamilies of that profile.
+To compare the formula with \cite{McG}, one may truncate $q_i$ at
+$d+1$ without changing the test. A positive contribution $t$ from
+one colour is possible by passing to a subfamily exactly when at
+least $t$ indices lie in its initial segment of length
+$n_i-r_i+t-1$ ($t\le d+1$). Taking the largest such contributions
+independently is the forbidden-subfamily test there.
+
+\begin{proof}
+Write $V_i=\Q^{n_i}$, with standard coordinates indexed by the
+labels of colour $i$. Choose a basis $b_{i,1},\ldots,b_{i,n_i}$
+such that every nonzero vector in the first $\ell$-dimensional
+span has at least $n_i-\ell+1$ nonzero coordinates. For instance
+evaluate $1,x,\ldots,x^{n_i-1}$ at $n_i$ distinct rationals.
+In the tensor space
+\[
+                   \bigotimes_{i=1}^c\bigwedge^{k_i}V_i
+\]
+use the product basis of these wedges. The standard coordinates
+of this space are exactly the subfamilies of the chosen profile.
+We claim the basis elements indexed by $\sum_i q_i(J_i)>d$
+remain independent after restricting the standard coordinates to
+the nonlive subfamilies.
+
+Suppose not. Choose a nonzero tensor $T$ in their span vanishing
+on nonlive subfamilies. Among nonzero coordinates $S$ choose one
+with intersection $Y_S$ minimal by inclusion. Choose
+$A\subseteq S$ of size at most $d$ with $Y_A=Y_S$. Denote its
+colour parts by $A_i$ and put $a_i=|A_i|$. Contract $T$ by the
+coordinate covectors of $A$, in any fixed order. The result $T'$
+is nonzero, since the coordinate $S\setminus A$ is the original
+coordinate at $S$ up to sign. Every nonzero coordinate of $T'$
+uses only labels outside $A$ containing $Y_A$, by minimality.
+In colour $i$ this restricts it to a coordinate subspace
+$M_i\subseteq V_i$ supported on at most $r_i-a_i$ labels.
+
+In $V_i$ put
+\[
+ U_i=\operatorname{span}\{b_{i,j}:1\le j\le n_i-r_i+a_i\}
+                \ \cap\ \{v:v|_{A_i}=0\}.
+\]
+Every nonzero vector of $U_i$ has support at least $r_i-a_i+1$.
+Hence the quotient map $V_i\to V_i/U_i$ is injective on $M_i$.
+Taking exterior powers and tensor products preserves these
+injections over $\Q$, so $T'$ has nonzero image under the product
+of the induced maps.
+
+On the other hand, in every contributing basis tensor there is a
+colour $i$ with $q_i(J_i)>a_i$. Then $j_{a_i+1}\le n_i-r_i+a_i$,
+as follows by counting back from position $q_i(J_i)$. The first
+$a_i+1$ factors in that wedge have a nonzero linear combination
+vanishing on $A_i$. By changing basis inside the wedge we may use
+that vector of $U_i$ as a factor. Contraction at $A_i$ either kills
+the wedge or retains this factor, as those covectors all annihilate
+it. Projection to $V_i/U_i$ therefore kills the contracted tensor.
+This holds term by term, a contradiction. The independent
+restrictions give the bound by counting coordinates.
+\end{proof}
+
+\section{Verification scope}
+
+The accompanying Lean development \texttt{ValuedHulls} uses Mathlib's
+multiplicative valuations. Its main theorems are:
+\begin{itemize}
+ \item \texttt{dutch\_cheese} for the fixed singleton count and
+ \texttt{amplified} for the factor $r$ in Theorem~\ref{thm:partition};
+ \item \texttt{absorbs\_colour} and \texttt{colourful} for
+ Lemma~\ref{lem:rainbow} and Theorem~\ref{thm:rainbow};
+ \item \texttt{Pivot.large}, \texttt{Pivot.affine} and
+ \texttt{second\_selection} for the span and affine load bounds
+ and the finite counting inequality of Theorem~\ref{thm:selection};
+ \item \texttt{Trace.fractional} and \texttt{Trace.valued\_fractional}
+ for Theorem~\ref{thm:breadth} and the same finite bound on arbitrary
+ traces of valued convex sets.
+\end{itemize}
+The determinant formalization works directly with polynomial
+coefficients, minimizing the first nonzero degree and then maximizing
+the absolute value there. It uses a block determinant and a shear
+for the exchange step. In particular the formal results do not
+require an assumption of general position. The sharpness examples,
+the conversion to the real-valued fractional Helly function and
+the colour-profile extension in Theorem~\ref{thm:flags} are
+manuscript arguments.
+
+\begin{thebibliography}{9}
+\bibitem{BGT}
+D.~Bulavka, A.~Goodarzi and M.~Tancer,
+\emph{Optimal bounds for the colorful fractional Helly theorem},
+\arX{2010.15765}.
+\bibitem{CCKK}
+D.~Chakraborti, M.~Cho, J.~Kim and M.~Kim,
+\emph{Colorful fractional Helly theorem via weak saturation},
+Electron. J. Combin. \textbf{33} (2026), no.~2, Paper~29,
+\arX{2408.15093}.
+\bibitem{CM}
+A.~Chernikov and A.~Mennen,
+\emph{Combinatorial properties of non-archimedean convex sets},
+Pacific J. Math. \textbf{323} (2023), 1--30,
+\arX{2109.04591}. Numbering as in version~2.
+\bibitem{McG}
+D.~McGinnis,
+\emph{Multi-graded generic initial ideals, regularity, and the
+optimal colorful fractional Helly theorem for $d$-Leray complexes},
+\arX{2608.25891}.
+\end{thebibliography}
+\end{document}

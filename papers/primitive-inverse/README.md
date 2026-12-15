@@ -1,4 +1,4 @@
-<!-- 36 descent -->
+<!-- 36 laws -->
 # Primitive coordinates and the partition-rank inverse theorem
 
 [All papers](../README.md) · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean entry](../../formal/PrimitiveInverse.lean) · [Modules](../../formal/PrimitiveInverse/)

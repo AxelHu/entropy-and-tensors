@@ -38,7 +38,15 @@ Code tensors, replicas, stabilization and quadratic maps.
 
 **[Covers and rank descent](papers/README.md#covers-and-rank-descent)**
 
-Symmetry, fractional covers and extension of scalars.
+Symmetry, scalar extension and the cost of multilinear decompositions.
+
+**[Bias and polynomial laws](papers/README.md#bias-and-polynomial-laws)**
+
+Inverse theorems, probability spectra, rigidity and finite models.
+
+**[Convexity, tolerance and set systems](papers/README.md#convexity-tolerance-and-set-systems)**
+
+Valued fields, deletion budgets, Leray numbers and critical hypergraphs.
 
 ## Reproduction
 
