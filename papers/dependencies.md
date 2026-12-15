@@ -315,6 +315,15 @@ formalization.
   classification. The manuscript uses the minimum-weight theorem
   of Delsarte, Goethals and MacWilliams for prime rigidity, and
   Kasami–Tokura for the scalar binary step of the small-motion list.
+- [67](marked-complexity/) gives three independent-of-regularity
+  counterexamples to [Manners](https://arxiv.org/abs/2109.05731v1),
+  Conjectures 1.1.7, 7.2.1 and 7.4.1, not to the symmetric theorem.
+  The counterexample in §2 also precludes the marked test in the
+  [Hatami–Hatami–Lovett preprint](https://arxiv.org/abs/1403.7703v2),
+  Theorem 3.14. The [published paper](https://doi.org/10.1016/j.aim.2016.01.019),
+  Theorem 3.17, assumes joint independence. Our qualitative ring
+  criterion uses its Corollary 3.5, Remark 2.18, Lemma 3.14 and the
+  first dichotomy of Theorem 3.8, not Theorem 3.17.
 
 ## Convexity, tolerance and set systems
 

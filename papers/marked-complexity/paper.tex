@@ -1,0 +1,811 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The marked true complexity of linear forms},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\p}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\R}{\mathrm{reg}}
+\newcommand{\non}{\mathrm{other}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\vbar}{\,\big|\,}
+\renewcommand{\emptyset}{\varnothing}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rel}{\operatorname{Rel}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\im}{\operatorname{im}}
+\title{\vspace{-10mm}The marked true complexity of linear forms}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026\qquad Preprint}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HHh}{\mathsf H}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\soft}{\operatorname{soft}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\U}{\mathrm U}
+\newcommand{\mc}{\mathsf c}
+\newcommand{\bF}{\mathbf F}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ph}{\varphi}
+\begin{document}
+\maketitle
+\begin{abstract}
+A binary system of 28 linear forms in six variables disproves
+Manners' Conjecture 1.1.7. The marked tensor square is outside the
+span of the other squares, but the average can equal one while
+the marked $\U^2$ norm tends to zero. Both this counterexample
+and the matching $\U^3$ bound are verified in Lean.
+We give a replacement for the qualitative asymmetric
+true-complexity criterion over every prime field: multiply the
+readouts \emph{after} Teichm\"uller lifting and test coordinate
+isolation in a finite ring. With marked tensor threshold one and
+$d$ binary variables the largest true threshold is exactly
+$\lfloor(d+2)/4\rfloor$. Our binary example is minimal both in
+dimension and in number of forms at this threshold.
+We give counterexamples in every characteristic, with a linear
+gap in $d$ at each fixed prime. The same binary rows also refute
+Conjectures 7.2.1 and 7.4.1 on Cauchy--Schwarz derivations.
+For the first we refute even a variant testing every block length.
+\end{abstract}
+
+\section{Introduction}
+Let $\Phi=(L_j)_{j\in J}$ be nonzero, pairwise nonproportional
+linear forms on $\F_p^d$. Give one index the label $0$.
+For $X\in(\F_p^n)^d$ let $L_j X\in\F_p^n$ use the same form
+in each coordinate. Put
+\[
+ \Lambda_\Phi(f)=\E_X\prod_{j\in J} f_j(L_j X),
+ \qquad f_j:\F_p^n\longrightarrow\{z\in\C:|z|\le1\}.
+\]
+Use normalized averages. Write $\U^m$ for the Gowers seminorm
+whose $2^m$-th power is the mean of the $m$-fold multiplicative
+difference $f(x)\overline{f(x+h)}$ iterated in independent directions
+and averaged also over $x$. In particular $\|f\|_{\U^1}=|\E f|$.
+Define the two marked thresholds
+\begin{align*}
+ s_0&=\max\bigl(\{0\}\cup\{m\ge1:
+ L_0^{\otimes m}\in\spn_{\F_p}\{L_j^{\otimes m}:j\ne0\}\}\bigr),\\
+ \mc_0&=\min\{s\ge0:\ \|f_0\|_{\U^{s+1}}\to0
+                   \ \Longrightarrow\ \Lambda_\Phi(f)\to0\},
+\end{align*}
+with the implication for arbitrary sequences of inputs and dimensions.
+These are $s(\Phi,0)$ and $s_{\rm GW}(\Phi,0)$ in \cite{M}.
+The marked question is different from maximizing both quantities
+over the marked index.
+
+\begin{thm}\label{t:first}
+Take all subset sums on six binary variables with subset sizes
+$1,4,5,6$, marking the unique sum of size six. Then $s_0=1$
+and $\mc_0=2$. For every $n\ge1$ there are phase inputs with
+\[
+       \Lambda_\Phi(f)=1,\qquad \|f_0\|_{\U^2}^4=2^{-n}.
+\]
+Yet for all inputs $|\Lambda_\Phi(f)|\le\|f_0\|_{\U^3}$.
+\end{thm}
+
+This contradicts even the qualitative assertion behind
+Conjecture 1.1.7 in Manners \cite{M}, which asks for control
+by a fixed positive power of $\|f_0\|_{\U^{s_0+1}}$.
+It also pinpoints a failure of the marked $100\%$ tensor test
+in the discussion of (1.8) there. A sum of phases on the forms
+can vanish exactly even when the highest degree on the marked
+form is not detected by its tensor power: other forms can carry
+higher degrees. There is no conflict with the symmetric result
+or the one-step improvement in \cite[Theorems 1.1.5 and 1.1.8]{M}.
+In fact the unmarked \emph{cubes} in our example sum to zero.
+On $\F_2^6$ the indicator of the unmarked rows including zero is
+$1+\sum_{a<b}v_av_b$. Multiplying it by any cubic monomial gives
+a polynomial of degree below six, of sum zero in $\F_2$.
+
+For clarity about versions, the marked criterion appears as Theorem
+3.14 in the \emph{preprint} \cite{HHLpre}. The corresponding
+Theorem 3.17 in the \emph{published} paper \cite{HHL} assumes
+joint tensor independence and is not contradicted. The earlier
+theorem \cite[Theorem 3.9]{HL} assumes a bound by $p$ on the
+Cauchy--Schwarz complexity of the \emph{whole} system. The cube
+dependence above precludes such a bound here: three annihilating
+directions separating any one unmarked row from all the rest would
+isolate its cube.
+
+\paragraph{The replacement test.}
+Let $R=\Z/p^d\Z$ and let $\tau:\F_p\to R$ be the multiplicative
+lift with $\tau(a)^p=\tau(a)$, reducing to $a$. This exists and
+is unique by lifting a simple root digit by digit.
+For $z\in\F_p^d$ put
+\[
+ r(z)=(\tau(L_j z))_{j\in J},\qquad
+ W_m=\spn_R\{r(z_1)\cdots r(z_m):z_i\in\F_p^d\}
+       \subseteq R^J
+\]
+with coordinatewise products. Write $e_0$ for the unit vector at
+the marked index.
+\begin{thm}\label{t:ring}
+For every $m\ge1$ one has
+\[
+ \mc_0<m\qquad\Longleftrightarrow\qquad e_0\in W_m .
+\]
+When membership fails, one may witness failure of $\U^m$
+control by exact phase identities in which the marked phase is
+classical of degree $m$. In particular the test terminates by
+$m=1+(d-1)(p-1)$.
+\end{thm}
+This is a qualitative characterization; we do not infer a power
+bound at the corrected threshold. Reducing the test modulo $p$
+gives precisely the ordinary tensor-power test.
+
+\begin{thm}\label{t:binary}
+For $d\ge2$ the largest possible $\mc_0$ at $p=2$ and $s_0=1$
+is $\lfloor(d+2)/4\rfloor$. Every binary example with
+$s_0=1<\mc_0$ has at least 28 forms.
+\end{thm}
+We also obtain $s_0=1<\mc_0$ over each odd prime field in five
+variables and examples with $\mc_0$ growing linearly in the number
+of variables for each fixed prime.
+
+\section{A counterexample by inspection}\label{s:first}
+Write $[z]\in\{0,1\}$ for a bit and $|y|$ for Hamming weight.
+Identify forms with their coefficient vectors $v$, or equivalently
+their supports $S$. The marked row is the sum of the singletons,
+but $\sum_{a<b}v_av_b$ vanishes on every unmarked row and is
+one on the marked row. Thus the square is separated, as is every
+higher power by contraction in the remaining slots.
+
+For $x\in\F_2^6$ put $b_S=[\sum_{i\in S}x_i]$. Then
+\begin{equation}\label{e:parity}
+       2b_{[6]}\equiv 3\sum_{|S|=1} b_S+
+               \sum_{|S|\in\{4,5\}} b_S\pmod8 .
+\end{equation}
+Indeed expand parity as the sum of the squarefree monomials of
+positive degrees $j$ with coefficients $(-2)^{j-1}$. On the right
+the multiplicities at degrees one, two and three are respectively
+$3+10+5=18$, $6+4=10$ and $3+3=6$, as required.
+With $e(t)=\exp(2\pi it)$, choose
+\[
+ f_0(y)=i^{|y|},\qquad
+ f_S(y)=e(-c_S|y|/8),\quad c_S=
+ \begin{cases}3&|S|=1,\\1&|S|=4,5.\end{cases}
+\]
+The product is identically one. The second multiplicative
+difference of $f_0$ is $(-1)^{a\cdot b}$, of mean $2^{-n}$.
+
+Finally the three directions supported on
+$\{1,2,3\},\{1,4,5\},\{2,4,6\}$ have marked value one and
+kill between them every unmarked form. The columns of this
+three-row matrix are the six distinct nonzero vectors other than
+$(1,1,1)$, with sum $(1,1,1)$. No singleton or complement of
+one or two columns can sum to that vector.
+Assign each unmarked test to a direction that kills its form.
+Apply Cauchy--Schwarz successively on cosets of the three
+directions, each with $\F_2^n$ as parameter. At each step the
+corresponding group of bounded tests or their differences drops
+out and the other tests are differenced in a new independent
+direction. After three steps the marked average to the eighth
+power in modulus is bounded by the third cube average.
+This proves Theorem~\ref{t:first} without a structure theorem.
+
+\section{The finite-ring test}\label{s:ring}
+Use additive phases $g:\F_p^n\to\T=\mathbb R/\Z$.
+Having degree below $m$ means that every $m$-fold additive
+difference vanishes. A constant shift does not matter. We call
+\begin{equation}\label{e:id}
+             \sum_{j\in J} g_j(L_j X)=0
+          \qquad\text{for all }X
+\end{equation}
+a phase identity. First we give an elementary calculation of
+all possible marked degrees in identities. Only afterwards do we use
+higher-order Fourier analysis to pass from identities to averages.
+
+\begin{lem}\label{l:identity}
+All phase identities in all finite dimensions have marked
+degree below $m$ if and only if $e_0\in W_m$.
+\end{lem}
+\begin{proof}
+Suppose $e_0\notin W_m$. In $R^J/W_m$ the class of $e_0$ has
+nontrivial $p$-power order. Give it the character value $1/p$
+additively and extend to the whole group. This uses just divisibility
+of $\T$: adjoining one element whose first positive multiple in the
+old subgroup is its $a$-th multiple requires taking an $a$-th root.
+Pull back the character, writing it as
+$\sum_j c_j u_j/p^d$ on $u\in R^J$. Thus
+\[
+      g_j(y)=\frac{c_j}{p^d}\prod_{\ell=1}^m \tau(y_\ell)
+             \quad(y\in\F_p^m)
+\]
+gives an identity, with $g_0(y)=\prod_\ell y_\ell/p$.
+The $m$-fold difference of this last phase along the successive
+coordinate vectors is $1/p$, so its exponential has $\U^m$
+strictly below one: the cube integrand is not identically one
+and it is one at zero increments. Taking sums of phases on
+independent blocks gives average one while this norm tends to
+zero by multiplicativity.
+
+Conversely normalize $g_j(0)=0$ in \eqref{e:id}. Each phase takes
+values killed by $p^{d-1}$. Indeed substitute $X=z y$ for
+$z\in\F_p^d$ and fixed $y\in\F_p^n$. Sum over the fibre $L_j z=1$
+and subtract the sum over $L_j z=0$. Other forms have the same
+distribution on both fibres. Hence we can work in $R$ via
+$u\mapsto u/p^d$.
+
+There is some finite degree bound: choose $v$ with $L_0v=1$ and a
+basis $u_1,\ldots,u_{d-1}$ of $\ker L_0$. The list
+\[
+            v,\qquad v+a u_i\quad(a\in\F_p^\times,\ 1\le i<d)
+\]
+has marked values one and kills every other form somewhere.
+Differencing \eqref{e:id} in each listed direction with arbitrary
+vector increments therefore kills the marked term as well.
+The corresponding product of lifted readouts is $e_0$.
+
+Let the actual marked degree be $D\ge m$. Then there are
+$h_1,\dots,h_D\in\F_p^n$ such that
+\[
+  H_0(1,\ldots,1)\ne0,\qquad
+  H_j(t)=\Delta_{t_1h_1}\cdots\Delta_{t_Dh_D}g_j(0),
+  \quad \Delta_hg(x)=g(x+h)-g(x).
+\]
+Indeed top differences of $g_0$ are constant in the base point.
+They are additive in every increment, by
+$\Delta_{a+b}=\Delta_a+\Delta_b+\Delta_a\Delta_b$.
+Consequently $H_0$ takes values killed by $p$ and
+$H_0(t)=H_0(\mathbf1)\prod_\ell\tau(t_\ell)$.
+
+For arbitrary $z_1,\ldots,z_D\in\F_p^d$, difference \eqref{e:id}
+at zero along $a_\ell z_\ell h_\ell$ for $\ell=1,\ldots,D$.
+Multiply by $\prod_\ell\tau(a_\ell)^{-1}$ and average over
+$a\in(\F_p^\times)^D$, dividing by a unit of $R$. This gives
+\[
+  \sum_j b_j\prod_\ell \tau(L_j z_\ell)=0,\qquad
+  b_j=\frac{1}{(p-1)^D}\sum_{a\in(\F_p^\times)^D}
+               H_j(a)\prod_\ell \tau(a_\ell)^{-1}.
+\]
+This change of variables also works at a zero readout since $H_j$
+vanishes on the coordinate hyperplanes. As
+$b_0=H_0(\mathbf1)\ne0$, we get $e_0\notin W_D$.
+But membership persists at all larger indices by multiplication
+by any readout with marked value one. Thus $e_0\notin W_m$.
+\end{proof}
+
+\paragraph{From identities to averages.}
+We supply the precise use of the published \cite{HHL}; no
+true-complexity conclusion from that paper is used here.
+Suppose $e_0\in W_m$ and $|\Lambda_\Phi(f)|\ge\delta>0$.
+Write $b=|J|$. If $b=1$ the assertion follows from
+$|\E f_0|\le\|f_0\|_{\U^m}$. Otherwise set $D=\max(b,m)$. Use Corollary 3.5 and Remark 2.18
+there with a common homogeneous polynomial factor $\B$ of degree
+at most $D$, replacing every input by its conditional expectation
+with $\U^{D+1}$ error at most $\delta/(4b)$. We may prescribe
+uniformity
+\[
+    \eta(C)=\delta/(100p^{(D+1)C(b+2)}),
+\]
+where the complexity $C$ is bounded in terms of the fixed data
+and $\delta$ only. Choose the rank growth function to dominate
+the maximum of the requirements of Theorem 3.8 there at
+$(q,\eta(C))$ for each $1\le q\le D$, so the actual degree
+of the factor need not be fixed in advance. The total error in the average is at most
+$\delta/4$ by generalized von Neumann: telescope, divide each
+error by two to make it bounded and use the singleton
+Cauchy--Schwarz partition \cite[Lemma 3.14]{HHL}.
+
+Expand these conditional expectations on the group of factor
+values of order $M\le p^{(D+1)C}$, extending by zero on empty
+atoms. Each coefficient has modulus at most one. It differs by
+at most $M\eta(C)$ from the actual correlation of the input
+with the corresponding factor character $e(P)$: every atom
+probability differs from $1/M$ by at most $\eta(C)$ by Fourier
+inversion, since nontrivial characters have bias at most their
+uniformity bound. For each of the at most $M^b$ terms in the
+expansion the sum of the character phases on our forms is
+identically zero, or the exponential average has magnitude below
+$\eta(C)$ by the first dichotomy of \cite[Theorem 3.8]{HHL}.
+The latter terms cost at most $M^b\eta(C)$ in total.
+
+In every identity term the marked character has degree below $m$
+by Lemma~\ref{l:identity}. Correlation with it is bounded by
+$\|f_0\|_{\U^m}$, by taking $m$ differences, or equivalently
+by invariance of the seminorm under this twist. Thus
+\[
+  3\delta/4\le
+        M^b\bigl(\eta(C)+\|f_0\|_{\U^m}+M\eta(C)\bigr),
+\]
+bounding $\|f_0\|_{\U^m}$ away from zero independently of $n$.
+Together with the block examples in the lemma this proves
+Theorem~\ref{t:ring}. In practice one may iterate
+$W_{m+1}=\sum_z r(z)W_m$ using module generators.
+
+\paragraph{Why the symmetric test looks simpler.}
+Modulo $p$, the matrix of the generators of $W_m$ has columns
+the tensors $L_j^{\otimes m}$ if one first uses just basis vectors
+for $z_\ell$. General $z_\ell$ give no further rank modulo $p$.
+If \emph{all} columns are independent, an invertible minor
+remains invertible over $R$. But the presence of just one
+coordinate vector in the reduced row module need not lift.
+
+
+\section{Sharp dimension dependence in characteristic two}
+Write $v\in\F_2^d$ for a coefficient vector, so the readouts on
+this label are the linear functions of $v$. Suppose the marked
+square is separated. There is a quadratic $Q(v)$ with no constant
+term that is one on the marked label and zero on the others.
+By splitting off symplectic pairs from the polarization,
+\[
+        Q=\sum_{i=1}^r x_i y_i+\ell,\qquad 2r\le d,
+\]
+for linear functions $x_i,y_i,\ell$. The rank of the polarization
+is $2r$.
+
+\begin{lem}\label{l:upper}
+In this case $\mc_0\le\lceil r/2\rceil$.
+\end{lem}
+\begin{proof}
+Split the pairs as equally as possible, obtaining $Q=Q_1+Q_2$
+with the linear term assigned to either piece. The integer-valued
+function
+\[
+          \frac{(-1)^{Q_1}-(-1)^{Q_2}}{2}
+\]
+evaluates to $\pm e_0$. Expand a sign of a product as
+$1-2[x_i][y_i]$, and the linear sign similarly. The constants
+cancel. A term using $a$ pairs and $b$ linear bits has length
+$2a+b$ and coefficient divisible by $2^{a+b-1}$.
+The identity $2[x][y]=[x]+[y]-[x+y]$ lets us spend each
+factor two to shorten a product by one until length one.
+Thus length $a+1$ always suffices. Shorter nonempty products
+can be padded by repeating factors, proving
+$e_0\in W_{1+\lceil r/2\rceil}$. Apply Theorem~\ref{t:ring}.
+\end{proof}
+
+\paragraph{Attainment.}
+Take $d=2r$, $r\ge1$ (pad by unused variables if needed), and
+\[
+       Q=x_1y_1+\sum_{i=2}^r(x_i+y_i+x_iy_i).
+\]
+Use all nonzero labels of $Q=0$ together with the marked label
+$w=(1,1,0,\ldots,0)$. Its two constituent unit labels are
+unmarked, so $s_0=1$. Write $m=\lceil r/2\rceil$. Suppose
+$e_0\in W_m$ and let $F$ be an integer combination of products of
+$m$ linear bits that realizes this modulo $2^{2r}$. Thus $F(w)$
+is odd, $F(0)=0$ and $F$ vanishes modulo $2^{2r}$ on $Q=0$.
+Change it on this last set by multiples of $2^{2r}$ to vanish
+there exactly.
+
+For $z\in\F_2^r$ average this changed function to $G(z)$ with
+a product of signed measures of mass one. On the first pair
+use
+\[
+ \mu_1(1)=\delta_{11},\qquad
+ \mu_1(0)=\delta_{10}+\delta_{01}-\delta_{00}.
+\]
+On every later pair use
+\[
+ \mu_i(1)=\delta_{10}+\delta_{01}-\delta_{11},\qquad
+ \mu_i(0)=\delta_{00}.
+\]
+The $i$-th summand of $Q$ is exactly $z_i$ on that support.
+Thus $G$ vanishes at even weight and $G(1,0,\ldots,0)=F(w)$.
+
+Take normalized Walsh coefficients $\widehat G(A)$,
+$A\subseteq[r]$. We claim
+\[
+                  \widehat G(A)\in 2^{|A|-m}\Z.
+\]
+Changing $F$ cost only multiples of $2^{2r-r}$. Before that
+change the products are integer sums of linear signs divided
+by $2^m$, by $[x]=(1-(-1)^x)/2$. Each linear sign splits over
+the pairs. Against any pair sign, $(\mu_i(0)+\mu_i(1))/2$
+gives an integer, while $(\mu_i(0)-\mu_i(1))/2$ gives an even
+integer: the difference is up to sign the tensor product of
+two first differences. This proves the claim.
+
+Odd support gives $\widehat G(A)=-\widehat G(A^c)$. The larger
+of $A,A^c$ has size at least $m$, so both coefficients are
+integers. Their contributions to Walsh inversion sum to an even
+integer at every point, contradicting $G(1,0,\ldots,0)$ odd.
+Hence $\mc_0\ge m$. This proves the asserted dimension formula.
+
+\section{Why fewer than 28 binary forms cannot work}\label{s:min}
+Assume $s_0=1<\mc_0$. Take a separating quadratic $Q$ as before.
+By Theorem~\ref{t:ring} and finite character extension there is
+a vector $c$ modulo $2^k$, with at least one odd entry, such that
+\[
+ c_0=2^{k-1},\qquad
+ \sum_{j} c_j [x(v_j)][y(v_j)]=0\pmod {2^k}
+ \quad\text{for all linear }x,y.
+\]
+Here $v_j$ are the coefficient vectors of the forms; divide out
+common powers of two. We must have $k\ge2$ by separation.
+Let $C$ consist of labels with odd coefficient, adjoining the
+zero vector if necessary to make $|C|$ even. It does not contain
+the marked label.
+
+Every polynomial of degree at most $k+1$ sums to zero on $C$
+over $\F_2$. Indeed multiply a product of $t$ linear bits,
+$2\le t\le k+1$, by $2^{t-2}$ and shorten it to products of
+two bits as in Lemma~\ref{l:upper}; the resulting congruence
+gives the parity assertion. Linear bits can be repeated.
+A nonempty set on which degrees through $a$ have sum zero has
+at least $2^{a+1}$ elements: split by an affine bit taking
+both values, and on either half use the assertion for $a-1$
+by multiplication by the half indicator. Degree zero starts
+the induction. Thus $k\ge3$ already gives $|C|\ge32$.
+
+Suppose $k=2$. Let $L$ be the space of affine bits restricted to
+$C$, set $U=L/\langle1\rangle$, and put $l=\dim U$. The fourth
+moment
+\[
+       T(x,y,z,w)=\sum_{v\in C} x(v)y(v)z(v)w(v)
+\]
+is a well-defined alternating four-form on $U$, by triple
+vanishing. Regard it also as a bilinear form on $\bigwedge^2U$,
+of rank $b$. We have
+\begin{equation}\label{e:rank}
+                       |C|\ge 2(l+1)+b .
+\end{equation}
+Indeed $L$ is self-orthogonal and all pair products lie in
+$L^\perp$ for the dot product on $\F_2^C$. Modulo $L$ they give
+a map $\bigwedge^2 U\to L^\perp/L$ pulling that pairing back
+to $T$.
+
+Write $Q=\sum_i x_i y_i$ in linear functions on label space,
+absorbing any linear terms as squares. Form
+$P=\sum_i x_i\wedge y_i\in\bigwedge^2 U$ by restriction and
+passage to $U$. Then
+\begin{equation}\label{e:carry}
+      T(P,-)=0,\qquad
+      T(P^{[2]})=1,\qquad
+      P^{[2]}=\sum_{i<j} x_i\wedge y_i\wedge x_j\wedge y_j .
+\end{equation}
+Here $T$ acts on four-vectors in the second equality.
+The displayed divided square is intrinsic: in an integral lift
+of a basis take half the exterior square of a lifted bivector
+and reduce modulo two. Changing the lift by an even vector
+does not change the result, and expanding gives the formula.
+The first equality follows from $Q=0$ on $C$. For the second
+write $q(v)=\sum_i[x_i(v)][y_i(v)]$ as an ordinary integer.
+Summing the initial congruences with these pairs gives
+$\sum_j c_j q(v_j)=0\bmod4$. The marked term is two and
+$q(v_j)$ is even on every other row. Hence
+\[
+         \sum_{v\in C} \binom{q(v)}2
+       \equiv\sum_{v\in C}q(v)/2\equiv1\pmod2,
+\]
+exactly the second equality.
+
+We finish with the required small rank estimates, including
+their proofs. In a basis write
+$P=\sum_{i=1}^h a_i\wedge b_i$ in disjoint pairs.
+If $h\le2$, contraction in \eqref{e:carry} precludes the
+second equality. Thus $l\ge6$.
+If $l=6$ or $7$, then $h=3$. Restrict $T$ to the first six
+basis vectors. Each coefficient using a full pair and one
+vector from each other pair vanishes by $T(P,-)=0$ on those
+two singletons. The three coefficients using two full pairs
+are equal by contraction and hence all one by the divided
+square. The rank on the three pair vectors is two, and the
+twelve cross-pair basis elements pair perfectly with their
+complements in the corresponding two pairs. Thus $b\ge14$.
+
+For $l\ge8$ it suffices to know $b\ge10$. A nonzero decomposable
+four-form is a volume form on a four-dimensional quotient.
+The induced pairing there on two-vectors is nonsingular, so
+$T(P,-)=0$ would give zero projected $P$ and zero divided-square
+evaluation. Thus $T$ is not decomposable. Choose a four-space
+$A$ of nonzero volume and the complement $B$ on which all
+contractions against triples from $A$ vanish. The six pairs
+in $A$ already give rank six.
+If a coefficient on two vectors from each side is nonzero,
+the four mixed pairs between these two chosen two-spaces
+give another nonsingular block, orthogonal to the first.
+If all such coefficients vanish but a coefficient on one
+vector from $A$ and three from $B$ is nonzero, use the six
+pairs in this latter four-space: they are orthogonal to the
+first block and pair nonsingularly. The same works with a
+nonzero coefficient entirely in $B$ when all mixed ones
+vanish. One of these possibilities must occur since otherwise
+the form would be decomposable.
+
+Combining with \eqref{e:rank} gives $|C|\ge28$ in all cases.
+At most one point of $C$ is the added zero, and the marked
+row lies outside $C$. This proves Theorem~\ref{t:binary}.
+
+\section{Other primes}
+
+\begin{thm}\label{t:p}
+For every odd prime $p$ there is an example in five variables
+with $s_0=1<\mc_0$. Also, in $d=p^a$ variables, $a\ge1$, one
+can have $s_0=1$ and $\mc_0\ge p^{a-1}$.
+\end{thm}
+In both cases we use one representative of each nonzero
+projective label on $Q=0$ and a marked vector off the quadric.
+The square is separated by $Q$. It suffices to show $e_0\notin W_m$
+at the claimed lower bound $m$: if the first powers already
+separated, a single linear readout would give $e_0$ after lifting.
+An element of $W_m$ that vanishes on the representatives vanishes
+on the entire quadric by multiplicativity of $\tau$.
+
+\subsection{Five variables}
+Let $Q=xy+zw+t^2$ and mark the last unit vector. Suppose a
+combination $F$ of products of two lifted linear readouts
+vanishes on the quadric and is one at the marked point.
+Work modulo $p^2$. Modulo $p$, $F$ must be $Q$. Indeed in the
+slice $t=0$ the first four axes and pairs of nonpartners leave
+only $xy$ and $zw$, whose coefficients are equal by testing
+$(1,1,1,-1,0)$. Subtract the tests at $t=\pm1$ with $xy=-1$
+and one of $z,w$ zero; varying the other variable and then
+interchanging the pairs kills every term linear in $t$. The
+last two coefficients agree by testing $(1,-1,0,0,1)$.
+
+Modulo $p^2$ one has
+\[
+ F=\tau(x)\tau(y)+\tau(z)\tau(w)+\tau(t)^2+pP(x,y,z,w,t)
+\]
+for a polynomial $P$ over $\F_p$ of total degree at most $p+1$.
+Indeed the Teichm\"uller lift of a linear form is the $p$-th
+power of the sum of lifted terms modulo $p^2$. Pure powers
+give that sum back and mixed terms have a factor $p$.
+
+Average the pair $x,y$ at fixed $u=xy$ uniformly over nonzero $x$
+if $u\ne0$. At zero use the signed measure
+\[
+ \E_{a\ne0}\delta_{(a,0)}+\E_{b\ne0}\delta_{(0,b)}-\delta_{(0,0)}.
+\]
+Its denominators are units. Do the same for $z,w$ at fixed
+$v=zw$. The resulting polynomial from $P$ has weighted degree
+at most $p+1$ with weights $2,2,1$ on $u,v,t$. Indeed reduce
+individual exponents to $0,\ldots,p-1$. Positive equal exponents
+on one pair give the corresponding power of its product; unequal
+positive exponents average to zero, and one-variable terms
+average to constants, including at zero.
+
+Set $v=-u-t^2$. The identity $F=0$ would imply that
+\[
+ \frac{\tau(u)+\tau(t^2)-\tau(u+t^2)}p
+       =-\sum_{i=1}^{p-1}\frac{\binom pi}p u^i t^{2(p-i)}
+                    \quad\bmod p
+\]
+is a polynomial function of weighted degree at most $p+1$.
+Here we again raised the sum of lifts to the $p$-th power.
+In the unique reduced polynomial the term $u^{p-1}t^2$ has
+coefficient $-1$ and weight $2p$. This contradiction proves
+the first assertion.
+
+\subsection{Linear growth}
+Take $N=p^a-1$, $m=p^{a-1}$, $d=N+1$,
+$Q=x_0^2+\cdots+x_N^2$, marking the zeroth axis.
+Suppose an integer lift $F$ of a combination of $m$-fold
+products as above is one modulo $p$ on that axis and zero
+modulo $p^d$ on $Q=0$. Modify by multiples of $p^d$ to vanish
+there exactly.
+
+\paragraph{A difference estimate.}
+For a periodic integral lift of $z\mapsto\tau(z)$ on $\F_p$,
+a difference of order $b\ge1$ is divisible by
+$p^{\lceil(b-1)/(p-1)\rceil}$. Each difference is a multiple of
+$D=T-1$, $T$ the translation by one. Since $T^p=1$,
+$D^p$ is a multiple of $pD$ in the group ring, and already
+$D^2\tau=0$ modulo $p$. These give the estimate by induction.
+The difference product rule therefore makes every order-$b$
+difference of a product of $m$ lifted readouts divisible by
+$p^{\max(0,\lceil(b-m)/(p-1)\rceil)}$: translations of factors
+do not change their bounds. For $b\le2N$ this remains true
+after the modifications, since $p\ge3$.
+
+\paragraph{An interpolation on integers.}
+At $x_0=1$ choose $t$ of the $N$ remaining sites uniformly,
+filling each chosen site independently by a fair sign, all
+others by zero. Write $G(t)$ for the average of $F$.
+Let $D_i$ denote the averaging over signs at site $i$ minus
+the original value, acting by translation. This is a second
+difference up to sign and a factor $1/2$. Expanding the product
+of $1+D_i$ on chosen sites gives
+\[
+ G(t)=\sum_{j=0}^N b_j\binom tj,\quad
+ b_j=\binom Nj^{-1}
+       \sum_{\substack{I\subseteq[N]\\ |I|=j}}
+       \Big(\prod_{i\in I}D_i\Big)F(1,0,\ldots,0).
+\]
+The denominators $\binom Nj$ are $p$-units by comparing
+$(1+X)^N$ to $(1+X^{p^a})/(1+X)$ modulo $p$. For every $j\ge m$
+we get
+\[
+ v_p(b_j/j!)\ \ge\ (2j-m)/(p-1)-v_p(j!)>0
+\]
+since $v_p(j!)=\sum_{i\ge1}\lfloor j/p^i\rfloor<j/(p-1)$.
+Consequently all ordinary coefficients in degrees at least $m$
+belong to $p\Z_{(p)}$. But $G$ vanishes at
+$p-1,2p-1,\ldots,mp-1$. Divide by the monic product of the
+$m$ corresponding linear factors. The quotient has coefficients
+in $p\Z_{(p)}$ by descending division, and the remainder is zero.
+Thus $G(0)=0$ modulo $p$, contradicting the marked value.
+This proves Theorem~\ref{t:p}. Padding to the next dimensions
+by unused variables gives a linear lower bound at every fixed
+prime; Theorem~\ref{t:ring} supplies a linear upper bound.
+
+\section{Two further conjectures on Cauchy--Schwarz proofs}
+
+The same 27 unmarked forms disprove two proposals from
+\cite[\S7]{M}. Write $\mathcal S$ for their coefficient vectors
+and $u=(1,0,0,0,0,0)$. Here we use \emph{only} $\mathcal S$,
+not the earlier marked form.
+
+\paragraph{A nine-term certificate.}
+Write $x(a)\in\F_2^6$ for the bits of $a$ in increasing order of
+significance. On the 27 rows $v\in\mathcal S$ one has the
+\emph{integer} identity
+\[
+ \sum_{a\in\{27,39,45,47\}}[v\cdot x(a)]
+ -\sum_{a\in\{10,14,36,42,52\}}[v\cdot x(a)]
+       = 4\mathbf1_{v=u}.
+\]
+This takes just 27 substitutions to check. Consequently any
+constant sum $\sum_v F_v(v\cdot x)$ on the single copy $\F_2^6$,
+with values in \emph{any} abelian group, satisfies
+\begin{equation}\label{e:four}
+                    4(F_u(1)-F_u(0))=0 .
+\end{equation}
+Indeed subtract the value at zero and combine the nine evaluations.
+
+\paragraph{The invariant.}
+For clarity, in the notation of \cite[Definition 2.1.17]{M},
+$\Phi\vdash_\gamma^k\Psi$ tracks selected output functions back to
+input functions with a specified sign. Such a derivation must
+preserve exact constant-sum identities for \emph{every} block
+length and every abelian coefficient group, with the tracked
+functions copied up to sign, without translation. In a morphism
+step pull back the identity along the given map, collect terms by
+their output label and discard constant terms going to the null
+label. A respected label has only its own term and the identity
+readout map. In a Cauchy--Schwarz step subtract the identity from
+itself on two copies matched at the deleted labels. Those terms
+cancel. Composition and forgetting information preserve the rule.
+This proof uses only the defining diagrams, not linearity.
+
+\begin{thm}
+Conjecture 7.2.1 of \cite{M} is false even for systems of ordinary
+binary linear forms and a total tracking map with all signs positive.
+\end{thm}
+\begin{proof}
+Take $\Phi=\mathcal S$. For $\Psi$ use the eight forms
+$z+\omega_1h_1+\omega_2h_2+\omega_3h_3$ on four binary variables,
+$\omega\in\F_2^3$. Track every corner to $u$ without negation.
+The single-copy hypothesis in the conjecture holds: the eight
+readouts contain zero, four or eight ones. Thus using $F_u$ at
+every corner gives a constant sum by \eqref{e:four}.
+
+In block length three, instead put $F_v(y)=y_1y_2y_3$ for
+every $v$, with values in $\F_2$. This gives an identity since the
+cubes of the 27 rows sum to zero. On the output side take base
+zero and directions the three standard basis vectors. Only the
+far corner contributes, in contrast to the all-zero configuration.
+This contradicts the invariant. Even if independent translates
+at the corners are allowed, the mixed difference changing each
+$h_i$ by its respective standard basis vector is one: only the
+far corner survives. One can embed $\F_2$ into the circle by
+$1\mapsto1/2$.
+\end{proof}
+This concerns the conjecture as stated, not the variant mentioned
+afterwards that imposes the hypothesis for every block length.
+That stronger hypothesis fails here, but a different example
+below answers the variant too.
+
+\begin{thm}
+Conjecture 7.4.1 of \cite{M} is false at $s=3$ over $\F_2$.
+\end{thm}
+\begin{proof}
+Take two disjoint copies of $\mathcal S$ on separate sets of six
+variables, the first with positive, the second with negative signs.
+This balances the constant term even over the integers.
+On each copy the tensor sums of orders one through three are
+zero over $\F_2$, by the same indicator calculation as before.
+
+The proposed source is the generalized convolution datum
+$\mathrm{GC}_3$ of \cite[Definition 3.1.4]{M}. It has a distinguished
+sum of four bits and four auxiliary readouts each omitting one
+bit. Use $F(y)=[y]$ in $\Z/8\Z$ at the sum. In the parity expansion
+the degree-four coefficient is $-8$, so every surviving monomial
+misses a bit. Assign its negative to an auxiliary readout omitting
+such a bit, obtaining an exact identity. In the proposed conclusion
+every output is tracked to this distinguished input with the given
+sign. The two copies would have to give constant sums separately.
+This violates \eqref{e:four}, since $4\ne0$ in $\Z/8\Z$.
+Here too even translating each term separately would not help:
+the difference between its two values would still be $\pm1$.
+\end{proof}
+
+\begin{thm}\label{t:all}
+Even testing exact circle-valued identities for \emph{every}
+block length is insufficient in Conjecture 7.2.1, with one
+output tracked. Both systems can be ordinary binary forms.
+\end{thm}
+\begin{proof}
+Use the eight cube forms as the input system. The output is now
+the full 28-form system of Theorem~\ref{t:first}. Track just the
+marked row to the far corner, with positive sign.
+
+In an input identity let $f$ be that corner function. Taking the
+mixed difference in the three increments gives $\Delta^3 f=0$.
+In fact the transfer works into any abelian group in which every
+element has a half. The polarization
+$B(x,y)=f(x+y)-f(x)-f(y)+f(0)$ is biadditive, so is killed by
+two. Since $B(x,x)=-2(f(x)-f(0))$, all differences from $f(0)$
+are killed by four. Expanding a vector into its coordinates,
+$f$ is thus a constant plus single bits with coefficients
+killed by four and products of two bits with coefficients killed
+by two. For such a product with coefficient $a$, choose $2b=a$.
+Then
+\[
+            [x][y]a=([x]+[y]-[x+y])b,\qquad 4b=0.
+\]
+Hence we need only transfer linear bits with coefficients $c$
+killed by four. Choose $2h=c$, so $8h=0$. Apply
+\eqref{e:parity} to the linear bit on the six blocks and multiply
+by $h$. This expresses the marked term as a sum of single-row
+functions, giving the required completion for every block length.
+
+But for the coefficient group $\F_2$ take $n=2$ and
+$g(y)=y_1y_2$ at all eight corners. The sum is identically
+zero by the third difference. A completion on the 28 forms
+with marked function $g$ is impossible: take the mixed difference
+in the two coordinates at the origin. At any row $v$ this gives a
+scalar times $(v\cdot x)(v\cdot y)$, with scalar one on the marked
+row. This contradicts separation of its tensor square. Thus the
+invariant again rules out the proposed derivation.
+\end{proof}
+The order of the quantifiers and the range of the coefficients
+matter. The new example does not refute the Eliminate-step
+Conjecture 7.3.2, since that extra step also preserves identities
+over all abelian groups: subtract and cancel the matched terms.
+
+\paragraph{Formal scope.}
+The Lean library \texttt{MarkedComplexity} verifies the explicit
+28-form result independently of the rest of the paper. It defines
+the tensors by their coordinate products, checks the rows,
+separation and congruence, proves the normalized average and norm
+formula in every dimension, and proves the three-direction bound
+for arbitrary bounded tests. In particular neither the disproof
+nor the upper bound for this example depends on a regularity
+theorem. It also verifies the disproofs in this section, including
+the all-block variant and the invariant for a relaxation of the stated
+syntactic rules allowing arbitrary maps. The ring characterization, extremal assertions and
+extensions in other characteristics are manuscript proofs.
+
+\begin{thebibliography}{9}
+\bibitem{M} F. Manners, \emph{True complexity and iterated
+Cauchy--Schwarz}, \href{https://arxiv.org/abs/2109.05731v1}{arXiv:2109.05731v1}.
+\bibitem{HL} H. Hatami and S. Lovett,
+\emph{Higher-order Fourier analysis of $\F_p^n$ and the complexity
+of systems of linear forms},
+\href{https://arxiv.org/abs/1011.4600v3}{arXiv:1011.4600v3}.
+\bibitem{HHLpre} H. Hatami, P. Hatami and S. Lovett,
+\emph{General systems of linear forms: equidistribution and true
+complexity}, \href{https://arxiv.org/abs/1403.7703v2}{arXiv:1403.7703v2}.
+\bibitem{HHL} H. Hatami, P. Hatami and S. Lovett,
+\emph{General systems of linear forms: Equidistribution and true
+complexity}, \href{https://doi.org/10.1016/j.aim.2016.01.019}{Adv.\ Math.\ \textbf{292} (2016), 446--477}.
+\end{thebibliography}
+\end{document}
