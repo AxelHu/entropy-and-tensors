@@ -1,0 +1,699 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=.9in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Graph menus for asymptotic circuit complexity},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rk}{\widetilde{\mathrm R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\lean}[1]{\href{\base/blob/main/formal/GraphMenus/#1.lean}{\texttt{#1}}}
+\newcommand{\view}[1]{\href{\base/blob/main/papers/graph-menus/#1.lean}{\texttt{#1.lean}}}
+\title{\vspace{-10mm}Graph menus for asymptotic circuit complexity}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every field, the worst circuit exponent in an order-$k$ tensor
+format is at most $\sqrt{2-2/k}$ times the worst graph-tensor
+exponent. This improves the factor $2-2/k$ in Zhou's comparison.
+The constant is best possible for domination of spectral prices
+by a menu of graphs. Even at this exact constant the minimum menu
+size is $\exp(\Theta(k))$, and for even $k$ one may use just perfect
+matchings. A separate argument, using small cuts as circuit interfaces,
+shows that direct sums of perfect matchings of growing edge dimension
+realize the worst graph exponent in every even order. In odd orders
+near-perfect matchings lose at most a $1/k$ fraction. The proof
+distinguishes the costs of individual graphs from the cost of their
+mixtures; these can differ by an unbounded factor.
+\end{abstract}
+
+\section{Results and conventions}
+
+Fix a field and an order $k\ge2$. Write $\mathrm C(T)$ for the
+arithmetic circuit size of the multilinear form with coefficient
+tensor $T$, and
+\[
+ \widetilde{\mathrm C}(T)=
+ \limsup_{N\to\infty}\mathrm C(T^{\boxtimes N})^{1/N}.
+\]
+The product $\boxtimes$ pairs corresponding legs. All polynomials
+are formal and the circuit model is that of \cite[Section 2]{Z}.
+Write $\gamma_k$ for the supremum of
+$\log_n\widetilde{\mathrm C}(T)$ over nonzero tensors with local
+dimensions at most $n$, for all integers $n\ge2$. Write
+$\gamma_k^{\rm GT}$ for the same quantity on graph tensors. A graph
+tensor is a product of identity matrices on pairs of legs, with
+trivial other legs; a rank-$q$ matrix on a pair is called a wire of
+dimension $q$. Empty products have all local dimensions one.
+
+Use base-two logarithms unless indicated. Write $\Gamma(W)$ for the
+graph circuit exponent at nonnegative real edge weights $W$: for
+integer weights take logarithmic cost $\log\widetilde{\mathrm C}$
+with wire dimensions $2^{W_{ij}}$, then extend by homogeneity and
+continuity. We use the following facts from \cite[Lemma 2.31,
+Definition 3.26 and Proposition 3.27]{Z}:
+\[
+ \log\widetilde{\mathrm C}(G)=\Gamma((\log q_{ij})_{i<j}),\quad
+ \gamma_k^{\rm GT}=\max_{W\in\mathcal D_k}\Gamma(W),
+\]
+\[
+ \mathcal D_k=\{W: W_{ij}=W_{ji}\ge0,\ W_{ii}=0,\ \sum_j W_{ij}\le1\}.
+\]
+Here $q_{ij}$ are the integer wire dimensions of $G$.
+
+\begin{thm}\label{main}
+Over every field,
+\[
+         1\le \frac{\gamma_k}{\gamma_k^{\rm GT}}\le
+         c_k,\qquad c_k:=\sqrt{2-2/k}.
+\]
+\end{thm}
+The previous upper bound was $2-2/k$ \cite[Theorem 6.12]{Z}.
+This is partial progress on \cite[Problem 8.4]{Z}; we do not know
+whether the ratio tends to one. The distinction matters: our
+upper bound is exact for an intermediate comparison, not known
+to be exact for the conclusion.
+
+For a metric tuple $x_1,\ldots,x_k$ let
+\[
+ d_{ij}=d(x_i,x_j),\qquad p_d(W)=\sum_{i<j}W_{ij}d_{ij},\qquad
+ F(a)=\inf_z\sum_i a_i d(x_i,z),\qquad F=F(\mathbf1).
+\]
+A \emph{menu} is a finite nonempty list of matrices in $\mathcal D_k$.
+
+\begin{thm}\label{small}
+There is a menu $\mathcal J_k$ of size $\exp(O(k))$ such that
+for every tuple in a $\mathrm{CAT}(0)$ space,
+\[
+                         F\le c_k\max_{W\in\mathcal J_k}p_d(W).
+\]
+Its entries may be taken half-integral, and integral perfect
+matchings for even $k$. Even on Euclidean tuples, no smaller
+factor is possible. For every fixed factor less than two,
+any such menu has size $\exp(\Omega(k))$.
+\end{thm}
+
+Let $\mathcal M_k$ consist of all matchings with $\lfloor k/2\rfloor$
+edges, represented by their symmetric incidence matrices. For
+$M\in\mathcal M_k$, let $G_M(q)$ use dimension $q$ on every
+matched pair. Individually these tensors have asymptotic circuit
+size $q$: their polynomials are products of bilinear dot products
+on disjoint blocks, and reading the input gives the lower bound.
+
+\begin{thm}\label{activation}
+We have
+\[
+ \lambda_k:=\lim_{q\to\infty}
+ \log_q\widetilde{\mathrm C}\left(\bigoplus_{M\in\mathcal M_k}G_M(q)\right)
+ =\max_{W\in\operatorname{conv}\mathcal M_k}\Gamma(W)
+ \le\gamma_k^{\rm GT}.
+\]
+For even $k$, $\lambda_k=\gamma_k^{\rm GT}$; for odd $k$,
+$\lambda_k\ge(1-1/k)\gamma_k^{\rm GT}$.
+\end{thm}
+The limits here fix $k$ first. In particular, the additive error
+tends to zero, by the $O(k/\sqrt{\log k})$ bound of
+\cite[Theorem 6.32]{Z}. The direct sum is not asserted to be a
+graph tensor. Section~\ref{two} gives a different construction
+with just two path tensors.
+
+\section{Why mixed products enter the comparison}
+
+Let $G_1,\ldots,G_J$ be nonzero concise tensors of the same order.
+Concise means full rank on every one-leg flattening. Write
+$G(v)=\boxtimes_j G_j^{\boxtimes v_j}$ for $v\in\mathbb N^J$
+and $|v|=\sum v_j$. We use power homogeneity of
+$\widetilde{\mathrm C}$ and its monotonicity on concise tensors
+under asymptotic restriction \cite[Lemma 2.19 and Proposition 2.21]{Z}.
+No submultiplicativity or direct-sum bound for that invariant is
+assumed; see \cite[Proposition 2.22]{Z}.
+
+\begin{lem}\label{menu}
+Set $R=\sup_{|v|>0}|v|^{-1}\log\widetilde{\mathrm C}(G(v))$.
+For every positive integer $b$,
+\[
+ bR\le\log\widetilde{\mathrm C}\left(\bigoplus_jG_j^{\boxtimes b}\right)
+ \le bR+\log J .
+\]
+If $T$ is nonzero concise, $c>0$ and every point $\phi$ of the
+asymptotic spectrum satisfies
+\[
+                 \log\phi(T)\le c\max_j\log\phi(G_j),
+\]
+then $\log\widetilde{\mathrm C}(T)\le cR$.
+\end{lem}
+\begin{proof}
+Normalize each $G_j$ to have an entry equal to one. Scalar changes
+do not affect the claims, including on direct sums, by invertible
+local changes on concise tensors. Then
+$C(v)=\log(1+\mathrm C(G(v)))$ is monotone under coordinatewise
+increase of $v$, by selecting the indicated entry in each extra
+factor, a coordinate restriction. Term enumeration shows that
+$R$ is finite. The ray bounds
+$\limsup_m C(mw)/m\le R|w|$ imply
+\begin{equation}\label{uniform}
+             C(v)\le (R+o(1))|v|\qquad (|v|\to\infty)
+\end{equation}
+uniformly. Indeed, fix a positive integer $D$ and let
+$m=\lfloor |v|/D\rfloor+1$, $w_j=\lfloor v_j/m\rfloor+1$.
+Then $v\le mw$, $m|w|\le |v|+mJ$, and $w_j\le D$. Along these
+finitely many rays $C(mw)\le m(R|w|+1)$ eventually. Divide by
+$|v|$, then send $D$ to infinity.
+
+The $N$th power of the direct sum is a direct sum of $J^N$
+terms $G(v)$ with $|v|=bN$, up to coordinate permutations.
+Adding the outputs costs at most $J^N-1$ more gates. This proves
+the upper bound by \eqref{uniform}. Conversely its $|v|$th power
+contains $G(bv)$ as a coordinate restriction, proving the lower
+bound by power homogeneity.
+
+Take $b=\lceil mc\rceil$. The spectral hypothesis gives
+$\phi(T)^m\le\sum_j\phi(G_j)^b$ for every $\phi$. By Strassen
+duality \cite[Theorem 2.15]{Z}, $T^{\boxtimes m}$ is asymptotically
+a restriction of that direct sum. Hence
+$m\log\widetilde{\mathrm C}(T)\le bR+\log J$. Let $m\to\infty$.
+\end{proof}
+
+\section{The sharp price comparison}
+
+Only the following convexity property of a $\mathrm{CAT}(0)$
+space is needed: for any $x,y$ and $0<t<1$ there is a $z$
+with
+\[
+ d(z,u)^2\le(1-t)d(x,u)^2+t d(y,u)^2-t(1-t)d(x,y)^2
+ \quad\text{for every }u .
+\]
+In particular the argument allows pseudometric tuples. For
+$\lambda_i\ge0$, $S=\sum_i\lambda_i>0$, write
+$V(x)=\sum_i\lambda_i d(x,x_i)^2$. Then
+\begin{equation}\label{var}
+ S\inf V\le\sum_{i<j}\lambda_i\lambda_j d_{ij}^2.
+\end{equation}
+Indeed apply convexity from $x$ towards each $x_j$, sum with
+weights $\lambda_j$, and bound each new value below by $\inf V$.
+This gives $S\inf V\le(1-t)^2 S V(x)+
+2t\sum_{i<j}\lambda_i\lambda_jd_{ij}^2$. Take the infimum in $x$,
+divide by $t$ after rearranging, and let $t\downarrow0$.
+
+\begin{lem}\label{radius}
+For nonnegative $a_i$ not all zero, put $A=\sum_i a_i$ and
+$c(a)^2=\max(1,2-2\sum_i a_i^2/A^2)$. Then
+\[
+ F(a)\le c(a)\min\left\{\sum_i a_i r_i:
+             r_i\ge0,\ r_i+r_j\ge d_{ij}\right\}.
+\]
+\end{lem}
+\begin{proof}
+A zero radius gives the bound with constant one by taking the
+corresponding center. Otherwise set $\lambda_i=a_i/r_i$,
+$B=\sum_i a_i r_i$. Cauchy--Schwarz and \eqref{var} give
+\[
+ F(a)^2\le B\inf V
+ \le\frac B S\sum_{i<j}\lambda_i\lambda_j(r_i+r_j)^2
+ = B^2+\frac B S\Big(A^2-2\sum_i a_i^2\Big).
+\]
+Now $SB\ge A^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By the tensor geometry of \cite{O} and \cite[Theorems 3.15 and
+3.23]{Z}, for every spectral point there is a $\mathrm{CAT}(0)$
+tuple as above with two properties. The price $\log\phi(G)$ of
+a graph tensor is $p_d((\log q_{ij})_{ij})$. For every tensor
+of format bounded by $n$,
+$\log\phi(T)/\log n\le F$ (for a non-dyadic $n$, apply the
+format bound at $\lceil m\log n\rceil$ to $m$ copies).
+In fact $F$ is the full unit-format capacity at this spectral point.
+By fractional matching duality,
+\[
+              \min_{r\ge0,\ r_i+r_j\ge d_{ij}}\sum_i r_i
+              =\max_{W\in\mathcal D_k}p_d(W).
+\]
+Use all the extreme points $W$ of this polytope as a menu.
+They are half-integral \cite[Lemma 5.24]{Z}. Take the corresponding
+$G_W$ with wire dimensions $n^{2W_{ij}}$. Lemma~\ref{radius}
+gives
+$\log\phi(T^{\boxtimes2})\le c_k\max_W\log\phi(G_W)$.
+Any product of $N$ of these graphs is a graph tensor with local
+dimensions at most $n^{2N}$; thus $R\le 2\gamma_k^{\rm GT}\log n$.
+Lemma~\ref{menu} proves the comparison for concise $T$.
+
+For general $T$, restrict to its minimal local supports. The cost
+of returning by the original local maps gives at most the maximum
+of $n$ and the concise asymptotic circuit cost
+\cite[Lemma 2.18]{Z}. A single wire shows $\gamma_k^{\rm GT}\ge1$.
+The other direction is inclusion.
+\end{proof}
+
+For sharpness take the $k$ coordinate unit vectors. Pairwise distances
+are $\sqrt2$, so any $p_d(W)\le k/\sqrt2$. The centroid minimizes
+the distance sum by permutation averaging and projection to the
+affine span, giving $F=k\sqrt{1-1/k}$. The ratio is precisely $c_k$
+for the uniform matrix. This is also an obstruction inside the
+spectrum: the Euclidean realization in \cite[Theorem 3.15]{Z}
+realizes this tuple up to a common scale, with its Euclidean convex
+hull. Projection onto the hull does not raise distances. Thus even
+allowing every graph at each individual spectral point does not
+reduce this comparison factor.
+
+\section{Perfect matchings at even orders}\label{perfect}
+
+We record a strengthening in which no odd cycles are needed. We use
+the perfect matching theorem of Edmonds \cite{E}: a symmetric,
+nonnegative, zero-diagonal matrix on an even vertex set with unit
+row sums is a convex combination of perfect matchings if and only if
+every odd cut has weight at least one. Cut weights count each
+crossing edge once.
+
+\begin{prop}\label{even}
+For every even $k$, $F\le c_k\max_{M\in\mathcal M_k}p_d(M)$.
+\end{prop}
+\begin{proof}
+For $k=2$ take an endpoint. Suppose $k\ge4$. By linear programming
+duality the maximum matching length is $R-Z$, where
+\[
+ R=\sum_i r_i,\qquad Z=\sum_S z_S,\qquad
+ \delta_{ij}=\sum_{S\ \mathrm{separates}\ i,j}z_S,\qquad
+ d_{ij}\le r_i+r_j-\delta_{ij}.
+\]
+Here $r_i$ are unrestricted, and $z_S\ge0$ price unordered odd
+splits $S|S^c$ with both parts of size at least three. Singleton
+splits may be absorbed by reducing the corresponding $r_i$.
+
+Choose an optimum minimizing $\sum_S |S|(k-|S|)z_S$. Its positive
+splits are pairwise compatible. Indeed, for crossing $S,T$, all
+four regions are nonempty. If $|S\cap T|$ is odd replace the two
+splits, up to their smaller weight, by intersection and union;
+otherwise use the two differences. The sum of separation indicators
+can only decrease, strictly for some pairs, so feasibility remains
+and the secondary objective drops. Absorb singleton splits as above.
+
+Fix a maximum matching. Every matched pair is tight, and each
+positive split has just one crossing matched edge. Each part therefore
+contains an internal tight pair. For $i,j$ with $\delta_{ij}>0$,
+orient all their separating splits to contain $j$ and omit $i$.
+These parts are nested. Choose an internal tight pair $u,v$ in the
+smallest. The triangle inequality implies
+\[
+      2r_i\ge\delta_{iu}+\delta_{iv}-\delta_{uv}\ge2\delta_{ij},
+\]
+since every separating split contributes twice its weight and
+every other split makes a nonnegative contribution. In all cases
+$r_i\ge0$ follows by the same triangle argument with any matched
+pair disjoint from $i$. Hence $r_i,r_j\ge\delta_{ij}$.
+
+If some $r_i=0$ then $Z=0$ and taking $x_i$ suffices. Otherwise use
+$\lambda_i=1/r_i$ in the proof of Lemma~\ref{radius}, writing $S_0$
+for their sum. The loss from the squared upper bound $(r_i+r_j)^2$
+is at least $\tfrac32(r_i+r_j)\delta_{ij}$. For every positive split,
+$\sum_{i\in S,j\notin S}(\lambda_i+\lambda_j)\ge3S_0$.
+Consequently
+\[
+ F^2\le c_k^2 R^2-\tfrac92 RZ\le c_k^2(R-Z)^2.
+\]
+\end{proof}
+
+This compares a median with a maximum matching in the sense of
+Fekete and Meijer \cite{FM}. The constant here is sharp as a function
+of cardinality with unrestricted ambient dimension; a fixed-dimension
+optimization is a different question.
+
+\section{How many graphs are necessary?}
+
+The extreme fractional matching menu is superexponential. We first
+prove that at the sharp dilation we may instead ask for a matrix
+in a fixed interior band. Then we give a finite family whose convex
+hull contains this band. Constants in this section are absolute and
+not optimized.
+
+\begin{lem}\label{interior}
+For all sufficiently large $k$, there is a symmetric doubly stochastic
+matrix $B$ with zero diagonal and
+\[
+    \frac{\alpha}{k-1}\le B_{ij}\le\frac{\beta}{k-1}
+        \quad(i\ne j),\qquad F\le c_k p_d(B)
+\]
+where $\alpha>0$ and $\beta$ are independent of the tuple and $k$.
+\end{lem}
+\begin{proof}
+Cap each off-diagonal entry in $\mathcal D_k$ at $C/k$,
+$C=200000$. By duality the largest price is
+\[
+ M_C=\min_{r_i\ge0}\left(\sum_i r_i+\frac C k E\right),\quad
+ s_{ij}=(d_{ij}-r_i-r_j)_+,\qquad E=\sum_{i<j}s_{ij}.
+\]
+At an optimum each row has at most $k/C$ positive excesses, by
+increasing $r_i$ slightly. If $\sum r_i=0$, each pair has a common
+zero-excess neighbor and all distances vanish. Otherwise rescale
+the metric and the optimum to $\sum r_i=k$. For any $i,j$ a common
+zero-excess neighbor of radius at most two exists, so $s_{ij}\le4$.
+Let $q_{ij}=(r_i+r_j-d_{ij})_+$ for distinct indices,
+$Q=\sum_{i<j}q_{ij}$. The uniform matrix $U$ of off-diagonal entries
+$1/(k-1)$ has price $k+(E-Q)/(k-1)$.
+
+We show
+\begin{equation}\label{mix}
+ F\le c_k\big(\nu p_d(U)+(1-\nu)M_C\big),\qquad \nu=10^{-5}.
+\end{equation}
+Write $t_i=\max(r_i,1/100)$, $w_i=1/t_i$, $A=\sum t_i$,
+$W=\sum w_i$, $u=A/k$, $v=A/W$, and
+\[
+ z_i=t_i/u+u/t_i-2,\qquad Z=\sum_i z_i=uW-k.
+\]
+Then $1\le u\le1.01$, $1/100\le v\le u^2\le2$ by
+Cauchy--Schwarz, and $Z\ge9000(A-k)$: each clamped term
+has $z_i\ge98$ and contributes at most $1/100$ to $A-k$.
+Also $z_i\ge t_i/2$ when $t_i>4$ (substitute $u\le1.01$ and
+$u\ge1$). Thus
+\[
+ q_{ij}\le4(w_i+w_j)q_{ij}+2(z_i+z_j):
+\]
+if either $t$ is at most four the first term suffices, and
+otherwise the second does. After summing and using nonnegativity,
+$\sum_{i<j}(w_i+w_j)q_{ij}\ge Q/16-k Z/8$.
+
+For $i\ne j$,
+\[
+ d_{ij}^2\le(t_i+t_j)^2-(t_i+t_j)q_{ij}
+                   +[2(t_i+t_j)+s_{ij}]s_{ij}.
+\]
+After multiplication by $w_iw_j$ the coefficient of $s_{ij}$
+is at most $80000$, since $w_i,w_j\le100$. By \eqref{var}
+and Cauchy--Schwarz,
+\[
+ F^2\le v\sum_{i<j}w_iw_jd_{ij}^2
+ \le A^2+v\big(k(k-2)+80000E+k Z/8-Q/16\big).
+\]
+Now $A^2+vk(k-2)=c_k^2 A^2-v(k-2)Z$, and
+$v(7k/8-2)\ge k/500$ for $k\ge3$. This reserve times $Z$
+covers $c_k^2(A^2-k^2)\le6k(A-k)$. We obtain
+\[
+               F^2\le c_k^2 k^2-Q/2000+160000E.
+\]
+Use $2c_k k F\le F^2+c_k^2k^2$ and compare coefficients to
+get \eqref{mix}.
+
+It remains to complete an optimal capped graph to unit row sums
+without lowering its price, keeping entries at most $(C+9)/k$.
+Let $b_i$ be its row deficits, $b=\sum_i b_i$. If $b>k/3$,
+partition a circle of length $b$ into intervals of lengths $b_i$.
+Add to entry $ij$ the mean overlap of interval $i$ with interval
+$j$ shifted uniformly by a distance between $b/3$ and $2b/3$.
+These additions are symmetric, have row sums $b_i$, have zero
+diagonal for large $k$, and are at most $3b_i b_j/b\le9/k$.
+
+If $b\le k/3$, use the original edges as a reservoir. For each
+$i$ take weight $b_i/2$ proportionally from the unused original
+edges $jl$ not incident to $i$, replacing it by the same weight
+on each of $ji,il$. This raises row $i$ alone and does not lower
+the price by the triangle inequality. The available weight is at
+least $k/3-k/6-1\ge k/7$ for large $k$, so the addition to any
+one entry from this step is at most $7/(2k)$ by the original
+row bound at its other endpoint. Only the two endpoints can add
+to an entry. Mixing the completed matrix with $U$ as in
+\eqref{mix} proves the lemma.
+\end{proof}
+
+\begin{lem}\label{hull}
+For fixed $0<\alpha<1<\beta$, the entire band of matrices in
+Lemma~\ref{interior} is contained in the convex hull of
+$\exp(O_{\alpha,\beta}(k))$ half-integral matrices in $\mathcal D_k$
+for all large $k$. For even $k$ these may be perfect matchings.
+\end{lem}
+\begin{proof}
+Fix a large even constant $l$. Partition the vertices uniformly
+into blocks of prescribed sizes $s\in[l,2l]$, even sizes if $k$
+is even. Such sizes exist for all large $k$ by distributing the
+remainder after division by $l$.
+
+First let $B^*$ be in the slightly wider band with parameters
+$\alpha/2,\beta+1$. On a block of size $s$, propose off-diagonal
+entries $Y_{ij}=(k-1)B^*_{ij}/(s-1)$. Let $b_i$ denote the
+signed deficit of row $i$ inside the block. When all $|b_i|\le\tau$,
+add to the off-diagonal entries
+\begin{equation}\label{proj}
+         \frac{b_i+b_j}{s-2}
+        -\frac{\sum_{h\text{ in block}} b_h}{(s-1)(s-2)}.
+\end{equation}
+These corrections have row sums $b_i$. Otherwise use the uniform
+off-diagonal matrix on the block. Set all between-block entries to
+zero. The result $Y'$ is symmetric doubly stochastic with zero
+diagonal. For small $\tau$, the off-diagonal entries within each
+block are in the band $(\alpha/4,\beta+2)$ with denominator $s-1$.
+
+For any $\xi>0$, by choosing $\tau$ small and then $l$ large,
+\begin{equation}\label{error}
+         \|\mathbb E Y'-B^*\|_\infty\le\xi/(k-1)
+\end{equation}
+in maximum entry norm. Indeed, conditional on the size $s$ of
+the block containing $i$, the chance that $j$ is also in it is
+$(s-1)/(k-1)$, so the proposal before correction is unbiased.
+Conditional also on this inclusion, for each vertex $h$ in the
+block (condition on $h$ being included as well) the row is an
+average of $s-1$ bounded numbers sampled without replacement,
+with at most two prescribed terms. Its expectation differs from
+one by $O_\beta(1/s)$. The probability of a deviation greater
+than $\tau/2$ from this expectation is at most
+$2\exp(-c_\beta\tau^2 s)$: expose the sample successively;
+changing a choice can be coupled by transposing two labels, so
+the conditional-mean increments are bounded by
+$O_\beta(1/s)$ and the bounded-differences inequality applies.
+Summing over $h$ with their inclusion probabilities costs a
+factor $s$. Thus the conditional mean absolute correction is at most
+$(O(\tau)+O_\beta(s e^{-c_\beta\tau^2s}))/(s-1)$, proving
+\eqref{error}.
+
+On an even block all odd cuts have weight at least one. Indeed if
+the smaller side has $t$ vertices and $t\le (s-1)/(2(\beta+2))$,
+the cut weighs at least $t/2$ (exactly one for a singleton);
+otherwise the lower entry bound gives at least $\alpha t/8\ge1$
+for $l$ large. Thus the result on this block lies in the perfect
+matching hull by Edmonds' theorem. On odd blocks use the doubly
+stochastic decomposition into permutations, which here are
+derangements, and symmetrize each with its transpose. This gives
+half-integral matrices. For completeness the decomposition follows
+by matching rows to positive columns using Hall's condition, which
+is forced by the row and column sums, and peeling off the smallest
+assigned weight before renormalizing.
+
+We need only polynomially many partitions independent of $B^*$.
+For each possible subset of size between $l$ and $2l$ record the
+indicator that it is a block. By Carath\'eodory's theorem the
+expectation of this vector can be reproduced by a mixture on
+$O_l(k^{2l})$ partitions. As the rule on each block is local,
+the same mixture reproduces $\mathbb E Y'$ for every $B^*$.
+Include every permitted blockwise permutation or matching on
+these partitions. There are at most $((2l)!)^{k/l}$ choices per
+partition. Hence the convex
+hull of this exponential list gives \eqref{error}.
+
+To remove the error, fix a symmetric linear objective $D$ on
+unordered pairs. Subtract a vector of the form $u_i+u_j$ to make
+its off-diagonal row sums zero, which does not change comparisons
+on matrices with unit row sums. This uses \eqref{proj} on the
+whole vertex set with the original row sums in place of $b_i$.
+Apply the same projection to the entrywise sign of the adjusted
+$D$, obtaining a zero-row-sum matrix $Q$. For large $k$,
+$\|Q\|_\infty\le7$, and $\langle D,Q\rangle=\sum_{i<j}|D_{ij}|$.
+For a matrix $B$ in the original band take
+\[
+                 B^*=B+\frac{\alpha}{16(k-1)}Q.
+\]
+It is in the wider band. With $\xi<\alpha/32$ the error in
+\eqref{error} is smaller in this objective than the gain from
+the tilt unless the adjusted objective is zero. Thus the list's
+convex hull dominates $B$ in every objective and must contain it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{small}]
+Apply the preceding two lemmas. The finitely many smaller orders
+are handled by all extreme points, or all perfect matchings
+by Proposition~\ref{even}. The simplex already gave sharpness.
+For the cardinality lower bound take independent uniform zero-one
+labels on the sites, viewed as a tuple on the line. With probability
+at least $1/(k+1)$ the number of ones is $\lfloor k/2\rfloor$,
+giving $F=\lfloor k/2\rfloor$. A fixed $p_d(W)$ has mean at most
+$k/4$ and changing a single label changes it by at most one.
+For any fixed $c<2$ with $c>0$, bounded differences therefore give
+probability $\exp(-\Omega_c(k))$ of a price at least
+$\lfloor k/2\rfloor/c$. Take the union bound.
+\end{proof}
+
+\section{Finding the worst graph exponent}
+
+Unlike the menu comparison, the next argument is about circuits
+directly. We first give the small-interface observation. If
+$A|A^c$ is a partition of a graph with at least two vertices on
+each side, let $W_A$ keep $A$ and contract the other side to
+one external vertex, deleting its internal edges and adding parallel
+weights. Define $W_{A^c}$ likewise. Then
+\begin{equation}\label{glue}
+                 \Gamma(W)\le\max(\Gamma(W_A),\Gamma(W_{A^c})).
+\end{equation}
+For rational weights, clear denominators and use powers of two
+for the dimensions. On every tensor power, the two coefficient
+polynomials are linear in their respective external blocks, each
+indexed by assignments to the crossing wires. The polynomial for
+$W$ is the dot product of the two coefficient vectors after
+matching their indices. Compute all coefficients on one side at
+a constant-factor circuit cost: set the external variables to zero
+and differentiate simultaneously in them by reverse accumulation.
+Explicitly, start the output adjoint at one, pass it unchanged to
+the two parents of a sum, and pass it multiplied by the opposite
+parent to each parent of a product. Add contributions at each node.
+This is the formal chain rule with constantly many gates per
+input edge of the circuit. Feed the resulting coefficients directly
+into the other circuit. Taking roots, using homogeneity, and finally
+continuity proves \eqref{glue}.
+
+\begin{proof}[Proof of Theorem~\ref{activation}]
+Let $L_k=\max_{\operatorname{conv}\mathcal M_k}\Gamma$.
+For $G_M(q)$ the supremum $R$ of Lemma~\ref{menu} is
+$L_k\log q$, by the graph formula and density of rational
+mixtures. The lemma with $b=1$ bounds the normalized direct-sum
+cost between $L_k$ and $L_k+\log_q|\mathcal M_k|$, proving the
+limit and the upper bound.
+
+Among the maximizers for $\gamma_k^{\rm GT}$ choose $W$ maximizing
+total edge weight. Every row sum is one. Indeed, between two
+deficient vertices we can add weight, and if only one vertex is
+deficient we can insert it into a small portion of an edge between
+two other vertices. Such an edge exists since the other rows are
+full. Neither operation lowers $\Gamma$: all spectral prices weakly
+increase by the triangle inequality, so this follows for rational
+changes on rational graphs by spectral duality and circuit
+monotonicity, and in general by continuity. Concretely, the latter
+operation routes a wire through an extra vertex, where its two labels
+can be identified and summed.
+
+Both $\gamma_k^{\rm GT}$ and $L_k$ are nondecreasing in $k$.
+For the first use trivial legs. For the second add a vertex and
+extend each component matching to a largest matching before
+averaging; the resulting graph dominates the original graph
+coordinatewise.
+
+Suppose first $k$ is even. The assertion is immediate at $k=2$.
+If an odd cut has weight below one, both sides have at least
+three vertices. Both contracted graphs have row sums at most one,
+and have order at most $k-2$. Hence \eqref{glue} bounds
+$\gamma_k^{\rm GT}$ by $\gamma_{k-2}^{\rm GT}=L_{k-2}\le L_k$
+using induction. Otherwise $W$ is a mixture of perfect matchings
+by Edmonds' theorem.
+
+For odd $k$, if an odd proper cut has weight below one, its odd side
+has at least three vertices and its even side at least two.
+Now \eqref{glue} bounds the exponent by
+$\gamma_{k-1}^{\rm GT}=L_{k-1}\le L_k$. Otherwise scale $W$
+by $1-1/k$ and add a dummy vertex joined to every old vertex
+with weight $1/k$. All row sums are one, and every odd cut meets
+the bound: take the side not containing the dummy, and use either
+the original cut bound or the full dummy degree. Delete the dummy
+from a perfect matching decomposition. This puts $(1-1/k)W$
+in $\operatorname{conv}\mathcal M_k$ and finishes the proof.
+\end{proof}
+
+\section{Two inexpensive summands}\label{two}
+
+\begin{prop}
+For all sufficiently large $k$ there are two Hamiltonian path
+graphs $P,Q$ on $k$ vertices such that, for each integer $q\ge2$,
+their graph tensors $S,T$ with dimension $q$ on each edge satisfy
+\[
+ \log_q\widetilde{\mathrm C}(S)=\log_q\widetilde{\mathrm C}(T)=2,
+ \qquad
+ \min\left(\log_q\widetilde{\mathrm C}(S\boxtimes T),
+           \log_q\widetilde{\mathrm C}(S\oplus T)\right)
+ \ \gtrsim\ \max\left(\sqrt k,\frac{\gamma_k}{\log k}\right).
+\]
+\end{prop}
+\begin{proof}
+For each path use successive matrix-vector products from an
+endpoint, and the middle-leg input lower bound. For the sum it
+suffices to consider the product, a coordinate restriction of the
+square of the sum. We construct the two paths so their union $W$,
+counting multiplicity, has at least $\delta t/2$ edges leaving
+every $t$-set, $1\le t\le k/2$, where $\delta=1/1000$.
+
+Take independent uniform orderings. A bad $t$-set must have
+$t\ge1000$ and at most $\delta t$ runs of ones in each membership
+string. The number of strings with $j$ runs is
+$\binom{t-1}{j-1}\binom{k-t+1}{j}$. Thus the expected number
+of bad $t$-sets is at most
+\[
+ \frac{(\sum_{j\le\delta t}\binom{k}{j})^4}{\binom kt}
+ \le\left(\frac{ek}{\delta t}\right)^{4\delta t}(t/k)^t
+ \le(0.53)^t .
+\]
+Summing gives the required existence. In the divergence certificate
+\cite[Corollary 6.23]{Z} use orthonormal edge vectors, one per
+distinct edge. The squared norm on any balanced cut is the sum of
+squared edge multiplicities across it, at least $\delta k/6$.
+Thus $\Gamma(W)\gtrsim\sqrt k$.
+
+For the second bound take the symmetric stochastic matrix $P_0$
+with off-diagonal entries $W_{ij}/8$. Its diagonal entries are at
+least $1/2$. Its spectral gap is bounded below absolutely: for
+$u\ge0$ supported on at most half the sites, integration over
+superlevel sets of $u^2$ gives
+\[
+ \sum_{i<j}(P_0)_{ij}|u_i^2-u_j^2|\ge(\delta/16)\sum_i u_i^2 .
+\]
+By Cauchy--Schwarz and
+$\sum_{i<j}(P_0)_{ij}(u_i+u_j)^2\le2\sum_i u_i^2$ this bounds the
+Dirichlet form below by a fixed multiple of $\sum u_i^2$. Split
+a mean-zero vector into positive and negative parts after
+subtracting a median; their energies sum to at most the original
+energy and their squared norms sum to at least the original
+squared norm. This proves the gap. Laziness ensures nonnegative
+eigenvalues. Hence for $m=O(\log k)$ all entries of $P_0^m$
+are at least $1/(2k)$, by the operator norm on constants' orthogonal
+complement.
+
+Start the walk uniformly and apply the triangle inequality. For
+every tuple,
+\[
+ F\le\frac1k\sum_{i,j}d_{ij}
+ \le2\sum_{i,j}(P_0^m)_{ij}d_{ij}
+ \le2m\sum_{i,j}(P_0)_{ij}d_{ij}=\frac m2 p_d(W).
+\]
+Use Lemma~\ref{menu} for the single graph $W$ with wire dimensions
+$n^{W_{ij}}$ against tensors of local dimension at most $n$,
+as in Theorem~\ref{main}. This gives $\gamma_k\le (m/2)\Gamma(W)$.
+Finally $\log_q\widetilde{\mathrm C}(S\boxtimes T)=\Gamma(W)$.
+\end{proof}
+
+\paragraph{Verification scope.}
+The Lean library \texttt{GraphMenus} proves the convexity-to-price
+bound and simplex obstruction (\lean{Variance} through \lean{Sharp}),
+the uniform ray and menu arguments for abstract costs
+(\lean{Uniform}, \lean{Transfer}, \lean{Systems}), and the
+clipped-radius estimate \eqref{mix} assuming normalized radii and
+$s_{ij}\le4$ (\lean{Trim} through \lean{Capped}).
+\view{Statement} spells out the convexity, growth, expansion and
+comparison hypotheses without tensor notation. \view{Audit} checks
+the resulting declaration closure. The spectral and circuit inputs
+are not formalized here. The perfect matching refinement, the
+combinatorial construction and count of menus, the interface
+argument and the two-path application are manuscript proofs.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{E} J. Edmonds, \emph{Maximum matching and a polyhedron
+with $0,1$-vertices}, \href{https://www.math.u-szeged.hu/~hajnal/courses/MSc_Optimalizalas/Edmonds.pdf}{J. Res. Nat. Bur. Standards B 69 (1965), 125--130}.
+\bibitem{FM} S. P. Fekete and H. Meijer,
+\emph{On minimum stars and maximum matchings},
+\href{https://doi.org/10.1007/s004540010007}{Discrete Comput. Geom. 23 (2000), 389--407}.
+\bibitem{O} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum
+of tensors}, \href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{November 24, 2026 edition}.
+\bibitem{Z} H. Zhou, \emph{Asymptotic spectral geometry and the complexity
+of tensors}, \href{https://arxiv.org/abs/2611.38525v3}{arXiv:2611.38525v3}.
+\end{thebibliography}
+\end{document}

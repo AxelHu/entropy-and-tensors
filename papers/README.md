@@ -63,6 +63,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 23 | [Dyadic lifting and ordered isometry](dyadic-lift/) | [PDF](dyadic-lift/paper.pdf) · [TeX](dyadic-lift/paper.tex) · [Lean](../formal/DyadicLift.lean) |
 | 65 | [Spectral reduction and hidden phases in doubled codes](spectral-residue/) | [PDF](spectral-residue/paper.pdf) · [TeX](spectral-residue/paper.tex) · [Lean](../formal/SpectralResidue.lean) |
 | 79 | [Odd formats and heights over a spectral segment](tangent-median/) | [PDF](tangent-median/paper.pdf) · [TeX](tangent-median/paper.tex) · [Lean](../formal/TangentMedian.lean) |
+| 81 | [Graph menus for asymptotic circuit complexity](graph-menus/) | [PDF](graph-menus/paper.pdf) · [TeX](graph-menus/paper.tex) · [Lean](../formal/GraphMenus.lean) |
 
 ## Covers and rank descent
 

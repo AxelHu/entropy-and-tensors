@@ -216,6 +216,14 @@ formalization.
   Sections 4–5. The real-variable Lean estimates start after the
   spectral inputs; the explicit assumptions are visible in the
   [odd bound](tangent-median/Statement.lean).
+* [81. Graph menus](graph-menus/): [Zhou](https://arxiv.org/abs/2611.38525v3),
+  Theorems 2.15, 3.15 and 3.23, Propositions 2.21 and 3.27,
+  Lemmas 2.18, 2.19, 2.31 and 5.24, and Corollary 6.23;
+  [Edmonds](https://www.math.u-szeged.hu/~hajnal/courses/MSc_Optimalizalas/Edmonds.pdf)
+  for the odd-cut description of perfect matchings. The five independent
+  [Lean statements](graph-menus/Statement.lean) cover the radius estimates,
+  simplex, uniformity and conditional comparison, not the cited tensor
+  inputs or the matching and construction refinements.
 
 ## Groups, covers and descent
 
