@@ -150,12 +150,12 @@ arguments for affine systems under that condition are in
 can cost a positive rate in the general case.
 
 \paragraph{Verification scope.}
-The proof of Theorem~\ref{main} and Corollary~\ref{sets} is in
-this paper, not a complete Lean formalization. The accompanying
-Lean code verifies the finite entropy accounting in
-Section~\ref{charging} under explicit testing and pair bounds,
+The accompanying Lean code verifies the finite entropy accounting
+in Section~\ref{charging} under explicit testing and pair bounds,
 and the finite scale-counting inequality in Section~\ref{grids}.
-The geometric and limiting arguments are not formalized there.
+A separate \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/similarity-dimension}{finite-word proof}
+formalizes Theorem~\ref{main} end to end.
+Neither library covers Corollary~\ref{sets}.
 
 \subsection{Where the rotation information goes}
 There are two observations of the initial word. One records its

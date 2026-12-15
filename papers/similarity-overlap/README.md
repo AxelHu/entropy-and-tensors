@@ -3,10 +3,11 @@
 
 [All papers](../README.md) · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean entry](../../formal/SimilarityOverlap.lean) · [Audit](Audit.lean)
 
-**Preprint.** The dimension formula and the set corollary are
-manuscript proofs. The Lean development verifies the finite
-test-to-entropy argument and a scale-counting bound. It does **not**
-verify the dimension theorem or the corollary end to end.
+**Preprint.** This library verifies the finite test-to-entropy
+argument and a scale-counting bound. A separate
+[finite-word proof](../similarity-dimension/) verifies the measure
+dimension theorem end to end in Lean. Neither library includes the
+set corollary.
 
 ## Formula
 
@@ -97,7 +98,9 @@ These hypotheses are **not** consequences of an arbitrary tree:
 the geometric proofs in §§2–6 supply them in the application.
 The remaining entropy estimates, passage to limits, invariant-space
 reduction, and cited results on exact dimensionality, dimension
-conservation and compact Lie groups are manuscript arguments only.
+conservation and compact Lie groups are manuscript arguments in
+this paper. The [separate proof](../similarity-dimension/) uses
+different methods for the measure theorem.
 
 To compare with §7, use natural logs in Lean, $\delta=\ln 2$,
 $a=2A$, $t=\kappa\ln 2/32$ and $u=\ln 2/(4a)$, with $A$ the

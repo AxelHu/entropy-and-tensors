@@ -131,6 +131,15 @@ formalization.
   not the geometric hypotheses or the dimension formula. The slice
   corollary uses [Hochman, Theorem 6.13](https://arxiv.org/pdf/1503.09043#page=82)
   on conservation of dimension for invariant projections.
+- [74](similarity-dimension/) proves Theorem 1.1 of
+  [72](similarity-overlap/) end to end in Lean by a finite-word
+  argument, including the rotation estimates, fixed-point law,
+  almost sure local dimension and Hausdorff dimension conclusions.
+  It uses finite results from earlier libraries, not an external
+  exact-dimensionality or Lie group structure theorem. See the
+  [statement](similarity-dimension/Statement.lean) and the
+  [audit](similarity-dimension/Audit.lean) of all 459 local modules
+  in its import closure. The attractor corollary is separate.
 
 ## Tensor and code arguments
 
