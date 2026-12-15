@@ -71,6 +71,13 @@ formalization.
   the axioms of all declarations in the local import closure. The
   analytic estimates, saturation criterion and dimension formulas
   are manuscript arguments.
+- [68](affine-overlap/) extends the zero-linear-entropy setting
+  to noncommuting affine maps. The proof uses Feng for the
+  dimension formula. Lean checks the actual-word matrix basis,
+  ball and pair budgets and the guard estimate; an
+  [audit](affine-overlap/Audit.lean) tracks the local import
+  closure. The information and dimension formulas, including
+  induction on a Markov graph, are manuscript arguments.
 
 ## Tensor and code arguments
 

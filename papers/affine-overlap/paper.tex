@@ -1,0 +1,1277 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=.95in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Exact overlaps for affine measures with zero linear entropy},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\law}{\mathcal L}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ra}{\rightarrow}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\err}{\mathrm{err}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\mass}{\mathsf m}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\title{\vspace{-11mm}Exact overlaps for affine measures\\ with zero linear entropy}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compute the dimension of a self-affine measure from the
+entropy rates of exact compositions on invariant quotients,
+provided that the random linear products have entropy $o(n)$.
+The maps need only be invertible and contracting on average.
+They need not commute or preserve a common decomposition into
+similarities. We also obtain a graph-directed version for finite
+irreducible Markov inputs.
+
+The proof uses grids transported by the actual matrix products.
+A stationary law of directions is invariant under each generator,
+so its saturated directions span a deterministic saturated space.
+For the remaining case we obtain a covariance bound in an
+auxiliary norm built from the matrix algebra. A short random word
+turns this bound into a perturbation of the original coding.
+This step deals with the opposite orders of multiplication
+in forward coding and backward sampling.
+\end{abstract}
+
+\section{Results and examples}
+
+Consider finitely many affine maps on $E=\R^d$,
+\[
+                f_a(x)=A_a x+b_a,\qquad A_a\in GL(E).
+\]
+Let $W_0,W_1,\ldots$ be independent letters with common law
+$(p_a)_a$, all $p_a>0$. Write
+\[
+ f_v(x)=(f_{v_1}\circ\cdots\circ f_{v_n})(x)=L(v)x+B(v),
+ \qquad L_n=L(W_{[0,n)}),\qquad B_n=B(W_{[0,n)}),
+\]
+with the leftmost letter outermost. All logarithms and entropies
+are to base two. Assume
+\begin{equation}\label{basic}
+     \lim_{n\to\infty}\frac{\E\log\|L_n\|}{n}<0,\qquad
+     \lim_{n\to\infty}\frac{H(L_n)}{n}=0 .
+\end{equation}
+Let $Y=\lim_n B_n$, which exists almost surely, and write
+$\mu$ for its law. The second condition in \eqref{basic}
+is on the \emph{exact linear parts}, not on the full maps.
+It holds, for example, for any commuting family by recording
+the letter counts.
+
+Call $V\le E$ invariant if $A_a V=V$ for each letter.
+For such $V$ put
+\begin{equation}\label{prices}
+        c(V)=-\sum_a p_a\log|\det(A_a|_V)|,\qquad
+        R_V=\lim_{n\to\infty}\frac{1}{n}
+                 H(f_{W_{[0,n)}}\text{ on }E/V).
+\end{equation}
+Use $c(0)=R_E=0$. The rate exists by subadditivity.
+Equivalently one can record $L_n$ and the projection of $B_n$
+onto $V^\perp$, since the extra linear information has zero
+rate. Write $\pi_V$ for orthogonal projection onto $V^\perp$.
+
+\begin{thm}\label{simple}
+Under \eqref{basic}, for every invariant $U$,
+\begin{equation}\label{min}
+ \boxed{\displaystyle
+    I(W_0;\pi_U Y)
+       =\min_{V\supseteq U\ {\rm invariant}}
+                      \{c(V)-c(U)+R_V\}.}
+\end{equation}
+The Lyapunov filtration is deterministic. Write
+$-\chi_1>\cdots>-\chi_m$ for the distinct exponents, all
+negative, and $E=U^0\supsetneq\cdots\supsetneq U^m=0$
+for the filtration, with exponent $-\chi_j$ on
+$U^{j-1}/U^j$. Put $s_j=I(W_0;\pi_{U^j}Y)$, so $s_0=0$.
+Then $\mu$ is exact dimensional with
+\begin{equation}\label{dim}
+              \dim\mu=\sum_{j=1}^m\frac{s_j-s_{j-1}}{\chi_j}.
+\end{equation}
+\end{thm}
+
+Here dimension is almost sure local dimension and hence
+Hausdorff dimension. The filtration convention is specified
+in \S\ref{graph}. Formula \eqref{dim} uses Feng's
+Ledrappier--Young theorem \cite[Theorem 1.3]{F}; the main
+issue is to replace its conditional entropies involving
+the infinite coding by exact rates on finite words.
+
+\begin{cor}\label{free}
+If, in addition, for every invariant $V\ne E$ the quotient
+system on $E/V$ has no exact overlaps, the dimension is the
+Lyapunov dimension capped at $d$.
+\end{cor}
+\begin{proof}
+It suffices that the words of each common length give
+distinct quotient maps. Then $R_V=h:=H(W_0)$ for $V\ne E$,
+and $c(V)-c(U)\ge0$ for invariant $U\subset V$, by average
+contraction on $V/U$. Thus
+$s_j=\min(h,c(E)-c(U^j))$. Here
+$c(E)-c(U^j)=\sum_{i\le j}\chi_i\dim(U^{i-1}/U^i)$
+by the determinant formula for exponents. Substitution gives
+the assertion.
+\end{proof}
+
+\paragraph{A noncommuting example.}
+Let $e_i$ be the standard basis and $E_{ij}$ the matrix
+units on $\R^3$. Take the two maps
+\[
+        f_0(x)=r(I+E_{12})x,\qquad
+        f_1(x)=r(I+E_{23})x+e_3,\qquad r=3/4.
+\]
+Their linear products, up to $r^n$, have entries given by
+the two letter counts and the number of ordered $01$ pairs,
+in addition to the diagonal. They have polynomial norm
+and polynomial inverse norm after this normalization,
+and there are only polynomially many of them. Both
+generators are nondiagonalizable. Every proper common
+invariant space is contained in $\{x_3=0\}$, since from a
+vector with nonzero third coordinate the two matrix units
+produce $e_2,e_1$ up to nonzero multiples. The last coordinate
+has no exact overlaps: clear denominators and reduce modulo
+three at the first different digit. Thus for fair letters
+\[
+                           \dim\mu=1/\log(4/3).
+\]
+The maps are not strict contractions in the displayed
+Euclidean norm.
+
+\paragraph{Relation to previous results.}
+The entropy-rate formula for real self-similar Bernoulli
+measures was proved by OpenAI \cite{O} and Kittle and Kogler
+\cite{KK}. We use a threshold estimate from the latter work.
+Rapaport \cite{R} considered diagonal systems.
+Our earlier papers treat scalar systems and their moment
+dimensions \cite{RA}, and products of similarities with
+zero linear entropy \cite{DA}. In the product case the
+distinct contraction clocks can be read in either order.
+A matrix product need not have this property, even when
+there are only polynomially many possible products.
+The present argument uses no simultaneous normal form.
+The zero entropy hypothesis is important for this formulation:
+if all the maps fix zero but the linear products have
+positive entropy rate, the coding is constant although
+the full affine maps have positive entropy rate. In a
+strictly contracting irreducible example of that kind the
+right side of \eqref{min} at $U=0$ would be positive.
+
+\paragraph{Outline.}
+We first work with independent letters, possibly countably
+many, and a uniform upper bound below one on the operator
+norms. The countable version will allow us to induce on
+contracting return words. Sections~\ref{info}--\ref{gauss}
+establish the invariant-quotient reduction and a uniform
+entropy gain from small independent perturbations.
+Section~\ref{energy} estimates the variance left unresolved
+by a sequence of grids that need not be nested.
+Sections~\ref{guard}--\ref{endproof} construct the
+perturbation in the actual history and prove \eqref{min}.
+Section~\ref{graph} treats average contraction, the
+Markov case and dimension.
+
+\section{Information in transported grids}\label{info}
+
+In Sections~\ref{info}--\ref{endproof} allow a countable
+alphabet, still with independent letters of the same law.
+In place of \eqref{basic} suppose
+\begin{equation}\label{strong}
+\begin{gathered}
+ \|A_a\|\le\theta<1,\quad H(W_0)<\infty,\quad H(L_n)=o(n),\\
+ \E\log(1+\|b_{W_0}\|)<\infty,\qquad
+ \E(\log\|A_{W_0}^{-1}\|)^2<\infty,\qquad
+ \E\log(1+\|Y\|)<\infty .
+\end{gathered}
+\end{equation}
+The coding series converges almost surely since the
+translations have subexponential growth almost surely.
+We include the last moment condition separately; it holds,
+for example, if the log translation has an exponential tail.
+Indeed then the series has a finite moment of some order
+in $(0,1]$. All of \eqref{strong} passes to invariant
+quotients. We prove \eqref{min} under \eqref{strong}.
+
+Use the disjoint union $\Gr(E)$ of all the Grassmannians,
+each with its usual compact topology. For $J\in\Gr(E)$ put
+\[
+     J_t=L_t^{-1}J,\qquad
+     Q_t(J)=\lfloor\pi_{J_t}L_t^{-1}Y\rfloor,\qquad
+     F_t(J)=H(Q_t(J)\mid L_t).
+\]
+Floors are coordinatewise in one fixed orthonormal basis
+of $E$. Thus projected vectors are quantized in the ambient
+space. Write
+\[
+       \phi(J)=I(W_0;\pi_JY),\qquad s=\phi(0).
+\]
+Any known translation of a vector costs at most $d$ bits
+in comparing two grid entropies. A bounded error in grid
+units costs $O_d(1)$ bits for each fixed bound. Also
+\begin{equation}\label{logmom}
+     H(\lfloor X\rfloor)\le C_d+C_d\E\log(1+\|X\|),
+\end{equation}
+by comparison with integer weights proportional to
+$(1+\|z\|)^{-d-1}$. In particular all the grid entropies
+used below are finite. When $L_t$ and $Y$ are dependent,
+use $\|L_t^{-1}Y\|\le\|L_t^{-1}\|\|Y\|$ inside the
+logarithm.
+
+\begin{lem}\label{predict}
+There are bounded continuous functions
+$0\le\phi_i\uparrow\phi$ such that for every fixed $i$,
+uniformly in $J$,
+\begin{equation}\label{predictineq}
+ \sum_{j<t}\E\phi_i(J_j)-o_i(t)
+       \le F_t(J)\le\sum_{j<t}\E\phi(J_j)+O(1).
+\end{equation}
+In particular $F_t(0)=ts+o(t)$.
+\end{lem}
+
+\begin{proof}
+Use finite coarsenings of the letter partition increasing
+to the whole partition. On each coarsening take bounded
+uniformly continuous log scores of probability predictors
+on $E$, with probabilities bounded away from zero.
+A test is the entropy of the coarsened letter plus its
+expected log score at $\pi_JY$. Take running maxima over
+a countable list of such tests including the null test zero.
+
+For clarity, the list can be chosen independently of $J$.
+Include predictors obtained by applying softmax to tuples
+in a countable uniformly dense subset of the continuous
+functions vanishing at infinity, together with constants.
+For a fixed finite coarsening and $J$, mix the conditional
+probability vector with a small uniform component. This
+loses at most minus the log of the retained weight. The
+resulting bounded log probabilities can be approximated in
+$L^1$ of the projected law by continuous compactly supported
+functions, by regularity. The log of softmax is Lipschitz
+in maximum norm. Thus the supremum gives the mutual
+information on that coarsening, by the log-score inequality.
+Pass to all letters using $H(W_0)<\infty$.
+Each test is continuous in $J$ by dominated convergence.
+
+The information of the first $t$ letters in $\pi_JY$ is
+exactly $\sum_{j<t}\E\phi(J_j)$. Indeed, after the first
+$j$ letters, subtract their translation and undo the linear
+map on the quotient to get the fresh coding modulo $J_j$.
+Knowing $L_t$, the observation $\pi_JY$ specifies $Q_t(J)$;
+knowing the $t$ letters, the remaining entropy of $Q_t(J)$
+is bounded by \eqref{logmom} applied to the fresh coding.
+Consequently
+\[
+  F_t(J)\le I(W_{[0,t)};\pi_JY\mid L_t)+O(1)
+           \le I(W_{[0,t)};\pi_JY)+O(1).
+\]
+For the lower bound,
+\[
+        F_t(J)\ge I(W_{[0,t)};Q_t(J),L_t)-H(L_t).
+\]
+Given $L_t$, $Q_t(J)$ and the first $j$ letters one
+recovers the fresh projected coding at day $j$ to within
+$\sqrt d\,\theta^{t-j}$: multiply the rounded vector
+by $L_j^{-1}L_t$, subtract $L_j^{-1}B_j$ and project
+off $J_j$. The missing subspace is mapped into $J_j$.
+In the chain rule for this information, choose among the
+first $i$ tests using $J_j$, known from the prefix. The
+conditional information for the next letter given that
+prefix is at least the score of the chosen coarsening
+using the recovered vector. The scores evaluated on the
+true fresh coding average to $\E\phi_i(J_j)$, by independence
+of the fresh letters. Uniform continuity bounds the total
+error by $o_i(t)$. This proves \eqref{predictineq}.
+\end{proof}
+
+Write $D(A,J)=\log\Jac(A^{-1}|_J)$, with the Jacobian
+for Euclidean volume from $J$ to $A^{-1}J$ and convention
+$\Jac(A^{-1}|_{\{0\}})=1$, hence $D(A,\{0\})=0$. Set $c_*(J)=\E D(A_{W_0},J)$.
+This bounded continuous function agrees with $c$ on invariant
+spaces, by \eqref{strong}. The cocycle identity gives
+\begin{equation}\label{price}
+     \E D(L_t,J)=\sum_{j<t}\E c_*(J_j).
+\end{equation}
+
+\begin{lem}\label{stationary}
+Let $\nu$ be a stationary law for $J\mapsto A_{W_0}^{-1}J$
+with the new letter independent, on $\Gr(E)$ or on a
+finite product acted on simultaneously. Then $\nu$ is
+invariant under every $A_a^{-1}$.
+\end{lem}
+\begin{proof}
+Start with $J$ of law $\nu$ independent of the letters.
+The chain rule, reading letters from last to first, gives
+\[
+     H(L_t)\ \ge\ I(W_{[0,t)};J_t)
+             = t I(W_0; A_{W_0}^{-1}J).
+\]
+Given the later letters, undo their invertible action;
+before each letter the state has law $\nu$, independent
+of that letter and the later ones. Dividing by $t$ gives
+zero mutual information. Since every letter has positive
+probability, all the conditional laws are $\nu$.
+\end{proof}
+
+For stationary $\nu$ on $\Gr(E)$ write
+$\sigma(\nu)=\int\phi\,d\nu$, $c(\nu)=\int c_*\,d\nu$.
+Lemma~\ref{predict} implies
+\begin{equation}\label{stationinfo}
+             \lim_t t^{-1}\int F_t(J)\,d\nu(J)=\sigma(\nu).
+\end{equation}
+Moreover,
+\begin{equation}\label{bound}
+                 s\le c(\nu)+\sigma(\nu).
+\end{equation}
+Indeed, give the initial cell $\lfloor Y\rfloor$, at bounded
+mean cost. For fixed $J,L_t$, within that cell and one
+$Q_t(J)$ label the possible values of $L_t^{-1}Y$ differ
+by vectors $z+w$ with $z\in J_t$, $\|w\|\le\sqrt d$ and
+$\|L_t z\|\le2\sqrt d$. The last two bounds follow by
+projection and $\|L_t\|\le1$. Hence the number of full
+cells is at most $C_d\,2^{D(L_t,J)}$: cover the ellipsoid
+$L_t^{-1}(J\cap B(0,2\sqrt d))$ by balls of radius one,
+using that every singular value of $L_t^{-1}$ on $J$
+is at least one. Use \eqref{price} and
+\eqref{stationinfo}. Finally, for a deterministic invariant
+$V$,
+\begin{equation}\label{upper}
+               s\le c(V)+\phi(V)\le c(V)+R_V ,
+\end{equation}
+since the exact quotient map at time $t$ determines the
+conditional law of $\pi_V Y$ given the first $t$ letters.
+
+\section{Saturation and entropy gain}\label{gauss}
+
+Call a stationary law saturated if equality holds in
+\eqref{bound}. A deterministic invariant space is called
+saturated when its point mass is saturated.
+
+\begin{lem}\label{span}
+If there is a saturated stationary law of lines, there is
+a nonzero deterministic invariant saturated space.
+\end{lem}
+
+\begin{proof}
+We use $\sigma(J),c(J)$ also for the values on the law
+of a random space $J$, when the randomness is made explicit.
+For a jointly stationary pair $J,K$,
+\begin{align}
+  \sigma(J\cap K)+\sigma(J+K)&\le\sigma(J)+\sigma(K),             \label{sub}\\
+  c(J\cap K)+c(J+K)&=c(J)+c(K).                                \label{mod}
+\end{align}
+The pair is sampled independently of the letters.
+
+For \eqref{sub}, work conditionally on $J,K,L_t$.
+Each of the two grid labels recovers $Q_t(J+K)$ up to
+bounded ambiguity, so their mutual information is at
+least the entropy of this common label minus $O_d(1)$.
+Together they recover $Q_t(J\cap K)$ up to an entropy
+cost bounded by $a(J_t,K_t)$, finite for every pair but
+not necessarily integrable. In fact, the linear map from
+the intersection quotient to the pair of quotients has a
+bounded left inverse on its image. Use the logarithm of
+a constant times one plus its norm, multiplied by a
+dimensional constant, for $a$. These bounds are measurable,
+for instance by the singular values on each rank stratum.
+
+The latter error is $o(t)$ in the mean. On $\{a\le M\}$
+pay $M$. On the complement use the entropy of the
+intersection label itself, bounded using \eqref{logmom}
+by
+\[
+       C_d(1+\log\|L_t^{-1}\|
+                      +\E[\log(1+\|Y\|)\mid L_t]).
+\]
+By Lemma~\ref{stationary}, $(J_t,K_t)$ has the original
+pair law even conditionally on $L_t$. Thus the tail
+contributes at most $O(t+1)\pr(a(J,K)>M)$. First let
+$t$ grow and then let $M$ grow. This proves \eqref{sub}
+by \eqref{stationinfo}.
+
+For \eqref{mod}, let $b(J,K)$ be the log volume of the
+parallelepiped obtained from an orthonormal basis of
+$J\cap K$ followed by orthonormal bases of its complements
+within $J$ and $K$. This is finite, possibly negative.
+Applying $A^{-1}$ to these bases and taking volumes gives
+\[
+ D(A,J)+D(A,K)-D(A,J\cap K)-D(A,J+K)
+               =b(J,K)-b(A^{-1}J,A^{-1}K).
+\]
+Indeed the basis on the intersection occurs twice in the
+two separate volumes and once in the joint one.
+With $A=A_{W_0}$ the difference is integrable by
+\eqref{strong}, and its expectation is zero: truncate
+both copies of $b$ at the same level, use stationarity,
+and then dominated convergence since truncation is
+one-Lipschitz. This proves \eqref{mod}.
+
+By \eqref{bound} the sum and intersection of two jointly
+stationary saturated spaces have saturated laws.
+Take an independent sequence with the given saturated
+line law. Every finite tuple is jointly stationary by
+Lemma~\ref{stationary}, hence each partial span is
+saturated. The partial spans almost surely eventually
+equal the span of the support: finitely many lines in
+the support spanning it have neighbourhoods in which
+the same rank is attained, and these are all visited.
+The limiting space is invariant by the same lemma,
+and saturated by bounded convergence. It is nonzero.
+\end{proof}
+
+We prove \eqref{min} by induction on $d$, starting with
+the trivial zero-dimensional case. It suffices to do so
+for $U=0$, since a quotient by an invariant $U$ satisfies
+\eqref{strong}, the prices subtract and the exact rates
+agree on lifted quotients. If there is a nonzero invariant
+saturated $V$, apply induction to $E/V$ and use
+$s=c(V)+\phi(V)$ and \eqref{upper}. Henceforth suppose
+there is no such $V$.
+
+\begin{lem}\label{gain}
+There is $\delta>0$ such that for all sufficiently large
+$k$, for every unit vector $v$ and every centred normal
+$\xi$ independent of the letters with variance in $[1/d,2]$,
+\[
+    H\left(\left\lfloor L_k^{-1}(Y+v\xi)\right\rfloor
+                 \mid L_k\right)\ge k(s+2\delta).
+\]
+\end{lem}
+\begin{proof}
+Stationary laws on lines form a nonempty compact set:
+the transition operator preserves continuity by bounded
+convergence, and one can take limits of Ces\`aro averages.
+By Lemmas~\ref{predict} and \ref{span}, the lower semicontinuous
+function $\sigma+c$ is at least $s+5\delta$ there for some
+$\delta>0$. It follows that for all sufficiently large $k$
+and \emph{all} lines $J$,
+\begin{equation}\label{uniform}
+               F_k(J)+\E D(L_k,J)\ge k(s+4\delta).
+\end{equation}
+Indeed, along any alleged counterexample sequence, take a
+weak limit of $k^{-1}\sum_{j<k}\law(J_j)$ with the initial
+line allowed to vary. The limit is stationary. Use
+\eqref{predictineq} and \eqref{price} for each fixed
+continuous test $\phi_i+c_*$ and then let $i$ increase.
+
+Now $J=\R v$. The perturbed label recovers $Q_k(J)$ to
+bounded ambiguity given $L_k$. Even given $Y,L_k$, the
+perturbed label has entropy at least
+$D(L_k,J)-O_d(1)$ in the corresponding conditional law:
+a cell meets a line in length at most $\sqrt d$, and
+the normal density on the image line is at most
+$C_d/\|L_k^{-1}v\|$. Add these two lower bounds by the
+chain rule using that $Q_k(J)$ is known given $Y,L_k$.
+This proves the claim.
+\end{proof}
+
+\begin{cor}\label{tiny}
+For each sufficiently large $k$ there is $\tau_k>0$
+such that if $P$ is a sum of independent centred random
+vectors of norms at most $\tau_k$, independent of the
+letters, with $1\le\tr\Cov(P)\le2$, then
+\begin{equation}\label{small}
+ H(\lfloor L_k^{-1}(Y+P)\rfloor\mid L_k)\ge k(s+\delta).
+\end{equation}
+\end{cor}
+\begin{proof}
+For a Gaussian of trace in $[1,2]$, apply Lemma~\ref{gain}
+to a top eigendirection, conditioning on the independent
+remaining component at cost at most $d$ bits for a
+translation of the grid. At fixed $k$, a sequence with
+maximum summand norm tending to zero has a subsequence
+whose covariances converge. The sums converge weakly
+to the corresponding, possibly singular, Gaussian by
+the triangular array central limit theorem. The grid
+entropy averaged over a uniform translation of the unit
+grid is lower semicontinuous under this convergence.
+Indeed for each value of $L_k$ of positive probability
+the conditional laws of the normalized sums with $Y$
+converge weakly, and almost every translated grid has
+null boundaries for the limit. Apply Fatou's lemma to
+cell contributions, shifts and the countable values of
+$L_k$. The average differs from the original entropy
+by at most $d$ bits. This gives \eqref{small} by
+contradiction for large $k$.
+\end{proof}
+
+\section{Moving grids without nesting}\label{energy}
+
+We now give the variance estimate used to find the perturbation
+in Corollary~\ref{tiny}. The grids at two successive times
+can have unrelated axes. Their jumps can also have unbounded
+size. The latter feature will matter for stopping words.
+
+Let $X$ have a finite law $\lambda$ on $E$. For invertible $D$
+and $u\in[0,1)^d$ put
+\[
+  C(D,u)=\lfloor DX-u\rfloor,\quad
+  V(D,u)=\E\tr\Cov(DX\mid C(D,u)),\quad V(D)=\max_u V(D,u).
+\]
+The maximum exists since there are only finitely many
+partitions of a finite support. Let $d(D,u)$ be the
+mean distance of two independent samples of $DX$ drawn
+within the same cell, the cell itself drawn according
+to its mass. Both $V(D,u)$ and the trace at each individual
+cell are at most $d$.
+
+Suppose $D_0,D_1,\ldots$ is a path of invertible matrices with
+\begin{equation}\label{growth}
+ 4\|D_j x\|\le\|D_{j+1}x\|\le2^{K_j}\|D_j x\|,\qquad x\in E,
+\end{equation}
+where $K_j\ge2$ are integers. For random paths require $K_j$
+independent of $D_j$, all with the same distribution of finite
+mean. The path is independent of $X$; the starting matrix
+$D_0$ is fixed. The applications have countably many possible
+matrices at each time, which we may assume for convenience.
+
+\begin{lem}\label{dispersion}
+For every path, without any upper bound on its jumps,
+\begin{equation}\label{pathupper}
+             \sum_{j\ge0} V(D_j)\le C_d H(X).
+\end{equation}
+For each integer $m\ge1$ and $\eps>0$, for random paths as above,
+\begin{equation}\label{pathlower}
+\begin{split}
+    m\big(H(X)-H(C(D_0,0))\big)
+      &\le H(X_1+\cdots+X_m)+md\\
+      &\quad +\eps H(X)+C\sum_{j\ge0}\E V(D_j),
+\end{split}
+\end{equation}
+where $X_i$ are independent copies and $C$ depends on
+$d,m,\eps$ and the distribution of $K_j$, not on $D_0$
+or $\lambda$.
+\end{lem}
+
+\begin{proof}
+\emph{Ball budgets.} For a support point $x$, put
+$B_j(x,r)=\{y:\|D_j(x-y)\|\le r\}$, $R=4\sqrt d$, and
+\[
+   g_j(x,r)=\log\frac{\lambda B_j(x,R)}
+                          {\lambda B_j(x,r)}\qquad(0<r\le R).
+\]
+For each path and integer $h$ with $4^h r\ge R$,
+\begin{equation}\label{ballbudget}
+      \sum_j g_j(x,r)\le h\,(-\log\lambda\{x\}).
+\end{equation}
+Indeed $B_{j+h}(x,R)\subseteq B_j(x,r)$; telescope on each
+residue class modulo $h$.
+
+Fix any shifts $u_j$. Given the cell at level $j$, let $x,y$
+be independent in that cell and $Z_j=\|D_j(x-y)\|$.
+The cell is sampled by mass, so the two marginals are $\lambda$.
+When $Z_j>r$, the two balls of radius $r/2$ are disjoint
+and both are contained in \emph{each} of the two large balls
+of radius $R$, since $Z_j\le\sqrt d$. At least one of
+$g_j(x,r/2),g_j(y,r/2)$ is therefore at least one. Thus
+\begin{equation}\label{tailmass}
+ \sum_j\pr(Z_j>r)\le C_d(1+\log^+(1/r))H(X)
+                         \quad(0<r\le\sqrt d)
+\end{equation}
+by \eqref{ballbudget}. This reasoning uses no relation between
+the different pair samplings. Since
+$V(D_j,u_j)=\E Z_j^2/2$, integrate the tail bound with
+weight $r$ and take maximizing shifts, proving
+\eqref{pathupper}. Also for every $\alpha>0$ there is
+$C_{d,\alpha}$ with
+\begin{equation}\label{smalld}
+    \sum_j d(D_j,u_j)\le
+        \alpha H(X)+C_{d,\alpha}\sum_j V(D_j).
+\end{equation}
+Indeed integrate \eqref{tailmass} up to a sufficiently
+small positive radius $r_0$ and use $Z_j\le Z_j^2/r_0$
+on $Z_j\ge r_0$.
+
+\emph{Revealing cells.} For the $m$ copies take independent
+uniform grid shifts separately at each time and for each copy.
+Condition on the path and shifts, and write $P_j$ for the
+vector of the $m$ cell labels. Given the exact sum $S$,
+the whole tuple can be recovered by eventually reading
+these labels, by finite support and \eqref{growth}.
+Thus, averaging conditional entropies over the paths and shifts,
+\begin{equation}\label{nonest}
+ m H(X)-H(S)\le m(H(C(D_0,0))+d)+
+                   \sum_{j\ge0}\E_{\rm grids} H(P_{j+1}\mid P_j,S).
+\end{equation}
+Here and below the integrand is for fixed path and shifts.
+This is the chain rule with earlier labels dropped, not
+a nesting assertion. We will first choose a large $T$
+and split the sum according to $K_j\le T$ or $K_j>T$.
+
+\emph{Bounded jumps.} We use the scalar threshold estimate
+for independent finite real variables $U,V$,
+\begin{equation}\label{threshold}
+ \int_\R H(\mathbf1_{\{U\le t\}}\mid U+V)\,dt
+       \le C\sqrt{\E|U-U'|\,\E|V-V'|},
+\end{equation}
+where the primes are independent copies. This is the
+calculation of \cite[proof of Lemma 2.2]{KK} retaining
+the geometric mean; see \cite[\S3]{RA} and
+\cite[\S4]{DA}. The bound with $36$ for natural
+logarithms is formalized in
+\texttt{RealOverlap.TestArea} in \cite{RA}.
+
+Fix the parent labels at $j$, but do not condition the law
+of the copies on $S$ yet. The copies are independent under
+these labels. For a given next coordinate and input $i$ let
+$U$ be that coordinate of $D_{j+1}X_i$ and $V$ the corresponding
+sum over the other inputs. The coordinate label at $j+1$
+is determined by threshold tests on its integer grid.
+Use conditional subadditivity and keep just $U+V$ of the
+sum in each term. Averaging the new shift integrates the
+tests over $\R$, with equality at endpoints immaterial.
+Apply \eqref{threshold}. On $K_j\le T$, the independent-copy
+distance for $U$ is at most $2^T$ times the mean distance
+inside the given $i$th parent in $D_j$ coordinates. For
+$V$ sum this bound over the other parents. Use the arithmetic
+mean bound and average over parents. After summing over
+inputs and coordinates the estimate is
+\[
+        C_{T,m,d}\sum_{i=1}^m d(D_j,u_{j,i}),
+\]
+where $u_{j,i}$ are the shifts at the parent level.
+The new shifts are independent of all parent labels.
+Sum these costs using \eqref{smalld}.
+
+\emph{Large jumps.} Drop the sum $S$ and estimate each
+copy separately. Fix an atom $x$ and the path. Let $u$
+be the smallest positive integer such that in both the parent
+and next unit grids the normalized point has distance
+strictly greater than $2^{-u}$ from every coordinate
+boundary. Almost surely $u$ is finite, and the probability
+of any value $l$ of $u$ is at most $C_d 2^{-l}$ by
+uniform shifts. The intersection of the two cells contains
+$B_j(x,2^{-K_j-u})$. The parent is contained in
+$B_j(x,R)$. Hence the expected negative log of the conditional
+probability of the next cell for this point is bounded by
+\[
+             C_d\sum_{l\ge1}2^{-l}g_j(x,2^{-K_j-l}).
+\]
+For deterministic $k,l$, $g_j(x,2^{-k-l})$ is a function
+only of $D_j$. In the path expectation we can therefore
+factor off $\pr(K_j=k)$ before summing the indices $j$.
+By \eqref{ballbudget} the large jumps contribute to
+\eqref{nonest} at most
+\[
+ C_{d,m}H(X)\sum_{k>T}\pr(K_0=k)
+                          \sum_{l\ge1}2^{-l}(1+k+l).
+\]
+Choose $T$ so this is at most $\eps H(X)/2$ and then
+$\alpha$ in \eqref{smalld} so the bounded jumps use
+at most the other half besides their variance term.
+This proves \eqref{pathlower}.
+\end{proof}
+
+\section{The matrix algebra and a short intervening word}\label{guard}
+
+Suppose now, towards a contradiction, that $R_0>s$.
+The path in the last section is to describe the contribution
+of an old block to a normalized present. For letters
+$u_1,u_2,\ldots$ indexed \emph{backwards} from the present,
+the inverse product is extended on the right:
+\[
+              M_j=A_{u_1}^{-1}\cdots A_{u_{jB}}^{-1},
+                  \qquad M_0=I ,
+\]
+where $B$ is a fixed positive integer to be chosen.
+Multiplying on the right need not expand $\|M_j x\|$
+for each $x$. To remove this obstruction choose a real
+basis $g_1,\ldots,g_r$ of the unital matrix algebra
+generated by the $A_a^{-1}$, consisting of actual products,
+including $g_1=I$. Each has the form $L(w_i)^{-1}$ for
+a fixed word $w_i$, possibly empty. Put $b_*=\max_i|w_i|$.
+
+For $M\in GL(E)$ use the norm
+\[
+                \rho_M(y)^2=\sum_{i=1}^r\|M g_i y\|^2.
+\]
+For every invertible $P$ in the algebra,
+\begin{equation}\label{algebra}
+   \rho_{MP}(y)\le C\|P\|\rho_M(y),\qquad
+   \rho_M(y)\le C\|P^{-1}\|\rho_{MP}(y).
+\end{equation}
+Express each $P g_i$ in the basis, with coefficients bounded
+by $C'\|P\|$ since all norms in a finite-dimensional space
+are equivalent. For the other inequality use the first
+with $P^{-1}$, in the algebra by Cayley--Hamilton.
+Take $B$ large enough that $C\theta^B\le1/4$.
+For a word $v$ of length $n$ define positive definite
+matrices $D_j$ by
+\begin{equation}\label{rho}
+             \|D_j x\|=2^b\,\rho_{M_j}(L(v)^{-1}x),
+\end{equation}
+where $b$ is a nonnegative integer. Thus \eqref{growth}
+holds for \emph{any} path with the lower bound there.
+When the $u_i$ are iid, the upper jump bound holds with
+\[
+ K_j=\max\left(2,\left\lceil\log C+
+          \sum_{i=jB+1}^{(j+1)B}\log\|A_{u_i}^{-1}\|\right\rceil\right).
+\]
+These variables have finite mean and $K_j$ is independent of
+$D_j$ when $v$ is independent of the path.
+
+\subsection{An entropy deficit on the block}
+
+Let $v$ be a fresh $n$-word, with $X=B(v)$ and $\Lambda=L(v)$.
+Choose a fixed short length $a$ and take $n$ a multiple of
+$a$. Write $U$ for a report on each consecutive $a$-word:
+give its linear part and, if it is outside a fixed finite list,
+also give the entire short word. By \eqref{strong} take
+$a$ large and then the list large so that
+\begin{equation}\label{cheap}
+                   H(U)\le (R_0-s)n/4 .
+\end{equation}
+Indeed the entropy of a length-$a$ word is finite, and
+the report distinguishing the exceptional words from a
+single ordinary symbol can be made as cheap as desired.
+The report $U$ determines $\Lambda$. Conditional on
+each such report, $X$ has finite support: it is a sum of
+$n/a$ vectors with known matrix coefficients and at most
+$N_0$ options per term for fixed $N_0$. Consequently for
+$m$ independent copies from that conditional law,
+\begin{equation}\label{lists}
+       H(X_1+\cdots+X_m\mid U)\le (n/a)N_0\log(m+1),
+\end{equation}
+by recording the multiplicities at each position. The
+copies here share $U$ but are otherwise independent.
+
+Given $U$, the matrix $D_0$ of \eqref{rho} is known. We have
+\begin{equation}\label{gap}
+              H(X\mid U)-H(\lfloor D_0 X\rfloor\mid U)
+                         \ge\gamma n
+\end{equation}
+for a fixed $\gamma>0$ and sufficiently large $n$ depending
+on $b$. Indeed $H(X)\ge n R_0-H(\Lambda)=n R_0-o(n)$.
+By attaching an independent tail, the cell label given $U$
+is determined by $Y=X+\Lambda Y_n$ up to bounded entropy
+$O_b(1)$: $\|D_0\Lambda\|=O(2^b)$ and \eqref{logmom}
+applies to $Y_n$, a fresh copy of the coding. Also
+$I(v;Y\mid U)\le I(v;Y)=ns$ since $U$ is a function of $v$.
+This proves the label bound $ns+O_b(1)$, and then
+\eqref{cheap} gives \eqref{gap}.
+
+\subsection{Testing all possible ages}
+
+For fixed $U$ and $M_j$ let $V_j$ denote $V(D_j)$ for the
+law of $X$ given $U$, using a maximizing shift fixed from
+these data. With $U$ independent of the backward path,
+\begin{equation}\label{twobounds}
+      \sum_{j\ge0}\E_{u,U} V_j\ge c_1 n,\qquad
+      \sum_{j\ge0}\E_U V_j\le C_1 n
+                      \quad\text{for every fixed path }u .
+\end{equation}
+The upper estimate follows from \eqref{pathupper} and
+$H(X\mid U)\le nH(W_0)$. For the lower, choose $m$ large
+enough that \eqref{lists} is at most $m\gamma n/3$, then
+$\eps$ small enough in \eqref{pathlower} that
+$\eps n H(W_0)\le m\gamma n/3$. Apply that inequality
+conditionally on $U$ and use \eqref{gap}. The constants
+$c_1,C_1>0$ are independent of $b$. Only the upper
+estimate needs to be uniform in the path.
+
+Here is the role of the short intervening word.
+Between the $jB$ known following letters and the candidate
+$n$-word $v$, choose an independent uniform index $i\in[1,r]$
+and use the next $|w_i|$ letters as a guard, in chronological
+order. Declare it active only if its actual word is $w_i$.
+Reserve $n+b_*$ positions for the guard and the candidate,
+leaving unused positions on the older side. Thus the test
+has a fixed footprint and always uses genuine input letters.
+
+If the guard is inactive set $Z_j=0$. Otherwise give the
+candidate report $U$ and the cell
+$C_j=\lfloor D_j X-u_j^*\rfloor$ for the chosen maximizing
+shift. At the observed cell set
+\begin{equation}\label{true}
+         Z_j=4^b\,\tr\Cov(M_j g_i \Lambda^{-1}X
+                            \mid U,C_j),
+\end{equation}
+where the path and $i$ are held fixed in evaluating the
+covariance. It is zero on null reports by convention.
+This is the actual normalized translation, since the
+inverse product for the suffix and the block, applied to
+the translation, is in just this order. Each $Z_j\le d$,
+and after centring the normalized translation has norm at
+most $2^{-b}\sqrt d$, by \eqref{rho}.
+
+For fixed following letters write $z_j(u)$ for the expectation
+over a fresh guard choice, its letters and the candidate
+letters. By the trace identity in \eqref{rho},
+\begin{equation}\label{transfer}
+             p_*\E_U V_j\le z_j(u)\le\E_U V_j,\qquad
+    p_*=\min_{1\le i\le r}\pr(W_{[0,|w_i|)}=w_i)/r>0 .
+\end{equation}
+Indeed the same candidate law and the same grid are used
+for each guard index. The sum over $i$ of the traces
+in \eqref{true}, without the activation probabilities, is
+the trace for $D_jX$ in that cell. This step does not
+assume that a single matrix $M_j$ controls its whole
+algebra orbit from below.
+
+\section{Sampling on one history}\label{endproof}
+
+Put the independent choices at all candidate ages on one
+probability space, independent of the iid history.
+In \eqref{true} now use the \emph{actual} words of that
+history. In particular different ages do not test the same
+$n$-word. We detail the sampling since the first inequality
+of \eqref{twobounds} is only in expectation, and the support
+can be countable.
+
+\subsection{Disjoint tests}
+
+For each fixed $b$, take $n$ sufficiently large as above.
+In units of $B$ letters the footprint of a test is
+$h=\lceil(n+b_*)/B\rceil$. Its possible letters after the
+first $jB$ lie among the next $hB$. Write $\mathcal P_l$
+for the information in the first $lB$ backward letters and
+in the auxiliary choices for tests wholly contained in them.
+For constants $c,C>0$ independent of $b,n$,
+\begin{equation}\label{budget1}
+       cn\le \sum_{j\ge0}\E Z_j\le Cn,\qquad
+       \sum_{l\ge j+h}\E[Z_l\mid\mathcal P_{j+h}]\le Cn .
+\end{equation}
+For the first bounds, integrate $z_j$ against the law of
+the following path, the same law for all $j$, and use
+\eqref{twobounds} and \eqref{transfer}. For the conditional
+bound, the candidate at age $l$ is still independent of
+the following $lB$ letters. Integrate $z_l$ on paths with
+the first $(j+h)B$ letters prescribed, and use the uniform
+upper bound after discarding the omitted ages. This is
+valid for the whole sum by nonnegativity.
+
+Given a lower limit $j_0$ on the ages, increase $n$ through
+the permitted multiples until $dj_0\le cn/4$. A finite band
+of ages starting at $j_0$ has total expected score at least
+$cn/2$ by \eqref{budget1}. Pad it to a multiple of $2h$
+ages. As in \cite[\S5]{DA}, divide the ages into consecutive
+chunks of size $h$. Toss a fair coin for the parity of the
+chunks to retain, and in each retained chunk sample one
+uniform age independently. All choices are independent of
+the history and guard indices. The sampled windows are
+disjoint. An age is selected with probability $1/(2h)$,
+and two distinct ages cannot both be selected unless their
+difference is at least $h$; their joint probability is
+at most $1/h^2$. Thus the sum $Z_*$ over the selected
+ages satisfies
+\[
+    \E Z_*\ge cn/(4h),\qquad
+    \E Z_*^2\le dCn/(2h)+2C^2n^2/h^2 .
+\]
+Indeed the off-diagonal part uses $Z_j$ measurable at
+$\mathcal P_{j+h}$ and the second bound in \eqref{budget1}.
+Since $h$ is comparable to $n$ we obtain
+$\E Z_*\ge c_0>0$ and $\E Z_*^2\le C_0<\infty$, uniformly
+in $j_0$ and $b$.
+
+Take $N$ bands recursively with the next $j_0$ beyond all
+positions of the preceding tests, using new choices. Their
+lengths may differ. For the sum $Z$ of the $N$ selected
+scores of bands, Cauchy--Schwarz gives
+\[
+       \E Z\ge c_0N,\qquad \E Z^2\le C_0N^2,\qquad
+       \pr(Z\ge c_0N/2)\ge c_0^2/(4C_0)=:\eta>0 .
+\]
+For the probability bound, the first moment below the
+threshold is at most $c_0N/2$. No independence of band
+scores is required.
+
+\subsection{The actual conditional perturbation}
+
+Use this finite arrangement backwards in the prefix of $t$
+letters, for every $t$ large enough. Reveal the sampling
+choices, the guard indices for the sampled ages, the guard
+letters, and all letters outside the sampled \emph{active}
+candidate blocks. Give $U$ for each such block. These data
+give $L_t$ and all following products $M_j$ at the active
+ages, since the disjoint windows are either wholly inside
+or wholly outside each such suffix. In particular the
+grids are known. Give each active block its own cell.
+No cells at unselected ages are reported.
+
+Conditional on these data the active words are independent
+with their own laws conditioned on $U,C_j$. For fixed
+reports this follows by factoring the event: the linear
+reports first fix the grids, then each cell is a restriction
+on one block only. The scores of all the sampled ages are
+known. In the coordinates obtained by applying $L_t^{-1}$,
+the translation contributed by an active block is precisely
+$M_j g_i\Lambda^{-1}X$, since the factor for the older
+prefix cancels. The contributions of all letters outside
+these blocks are known.
+
+Choose $b$ so large that $4^{-b}d\le1$ and then $N$ so
+large that $4^{-b}c_0N/2\ge1$. On the event just estimated
+the total conditional trace is at least one. Whenever that
+trace is at least one, select in a fixed order up to the
+first crossing of one, with overshoot at most one. This is
+success. Reveal the remaining words exactly; on failure
+reveal all. The decision used only the reports, so the
+retained words remain conditionally independent with the
+same individual conditional laws. Denoting the resulting
+information by $\mathcal H_t$, we have a decomposition
+\begin{equation}\label{pert}
+          Y=y_t+L_t(Y_t+P_t)
+\end{equation}
+with $y_t$ known given $\mathcal H_t$. The coding $Y_t$
+uses the fresh letters. Given $\mathcal H_t$, $P_t$ is
+independent of those letters, zero on failure, and on
+success a sum of independent centred vectors of norm at
+most $2^{-b}\sqrt d$ with total covariance trace in $[1,2]$.
+All conditional means were absorbed into $y_t$. In
+particular the probability of success is at least $\eta$
+independently of $b$.
+
+\subsection{Entropy contradiction}
+
+Write $Q_t=Q_t(0)$ and $F(t)=F_t(0)=st+o(t)$.
+For fixed $k$,
+\begin{equation}\label{tel}
+ I_{t,k}:=H(Q_{t+k}\mid Q_t,L_t,L_{t+k})
+               \le F(t+k)-F(t)+H(L_k)+O(1).
+\end{equation}
+Indeed $Q_{t+k}$ and the two matrices recover $Q_t$
+up to bounded ambiguity since $\|L_t^{-1}L_{t+k}\|\le1$.
+Giving $L_{t+k}$ after $L_t$ costs at most $H(L_k)$.
+Apply the chain rule in the two orders.
+
+Now choose $k$ large and $b$ depending on $k$ so that
+$2^{-b}\sqrt d\le\tau_k$. For each $t$ admitting
+\eqref{pert}, give $\mathcal H_t$ additionally in
+$I_{t,k}$. The coarse label costs $O(1)$ after this
+information: in normalized units it is a known translation
+of $Y_t+P_t$ up to the grid, so use \eqref{logmom}
+and the uniform conditional second moment for $P_t$.
+For the next label, given $\mathcal H_t$ the matrix
+$L_{t+k}$ amounts to giving the fresh product of length
+$k$. Up to known translation, the new cell is that of
+$Y_t+P_t$ normalized by the inverse of this fresh product.
+The joint fresh law of the product and the coding is
+unchanged. Thus by Corollary~\ref{tiny},
+\[
+        I_{t,k}\ge sk+\eta\delta k-o(k)
+\]
+uniformly in these $t$: on failure use $F(k)=sk+o(k)$,
+and on success use \eqref{small}.
+For fixed $k$ the required initial time is finite.
+Sum with \eqref{tel} on consecutive $k$-intervals after
+that time, divide by elapsed time and let the number
+of intervals grow. This gives
+\[
+          s\ge s+\eta\delta-o(1)-H(L_k)/k-O(1/k).
+\]
+Letting $k$ grow is impossible. We have proved $s=R_0$
+when there is no nonzero invariant saturated space.
+This completes the induction and \eqref{min} under
+\eqref{strong}.
+
+\section{Return words, average contraction and dimension}\label{graph}
+
+We give the Markov version, which includes Theorem~\ref{simple}
+on a graph with one vertex. Take a finite strongly connected
+directed graph, allowing parallel edges. At vertex $i$ choose
+an outgoing edge $e$ with fixed positive probability $p_e$,
+and move to its terminal vertex. Write $S_t$ for the vertex
+before edge $W_t$, and $\pi$ for the stationary distribution
+of vertices. Unless conditioned otherwise, use the stationary
+law on two-sided paths. Associate $f_e(x)=A_e x+b_e$ to each
+edge $e:i\to j$, mapping the space at $j$ into that at
+$i$, all spaces copies of $E$, with $A_e$ invertible.
+Assume \eqref{basic} for this stationary law.
+
+An invariant family $V$ consists of subspaces $V_i$ with
+$A_e V_j=V_i$ for every $e:i\to j$. All have the same
+dimension. For such families set
+\begin{align*}
+  c(V)&=-\sum_i\pi_i\sum_{e:i\to j}p_e\log\Jac(A_e|_{V_j}),\\
+  R_V&=\lim_n \frac1n H(S_0,S_n,
+         f_{W_{[0,n)}}:E/V_{S_n}\to E/V_{S_0}).
+\end{align*}
+The inner sum is over all outgoing edges at $i$.
+The entropy is that of the exact affine label including its
+endpoints. The limit exists by subadditivity and stationarity.
+Write $I_U=I(W_0;\pi_{U_{S_0}}Y\mid S_0)$.
+
+\begin{thm}\label{markov}
+For the finite graph above and any invariant family $U$,
+\[
+          I_U=\min_{V\supseteq U\ {\rm invariant}}
+                           \{c(V)-c(U)+R_V\}.
+\]
+The past Lyapunov filtration is a deterministic function of
+the current vertex, given by invariant families
+$E=U^0\supsetneq\cdots\supsetneq U^m=0$. The stationary
+coding and each conditional coding given the initial vertex
+are exact dimensional of common dimension
+\[
+                 \sum_{j=1}^m (I_{U^j}-I_{U^{j-1}})/\chi_j .
+\]
+\end{thm}
+
+We prove the information formula for the full coding; the
+same result on each invariant quotient gives the displayed
+minimum, with prices subtracting by the determinant identity
+on nested spaces. The hypotheses pass to the quotient:
+its product norm is no larger and the endpoints cost
+bounded entropy. Fix a vertex $o$ and condition on $S_0=o$.
+
+\subsection{Return labels and stopping}
+
+The successive first-return words at $o$ are iid and
+their lengths have an exponential tail, by finiteness and
+irreducibility. A subspace at $o$ invariant under all first
+returns gives exactly one invariant family: for a path $w$
+from $o$ to $i$ use $V_i=L(w)^{-1}V_o$. The result is
+independent of $w$ by appending any fixed path from $i$
+to $o$ and using invariance under all concatenations of
+returns. This argument also verifies compatibility across
+each edge.
+
+Here are two elementary entropy comparisons. They apply
+both to linear products and to exact affine maps on any
+of these quotient families, with endpoints included.
+Write $\mathcal L_n$ for the label at edge length $n$ and
+$R$ for its stationary entropy rate.
+\begin{enumerate}
+\item Its entropy from a fixed vertex is $nR+o(n)$.
+Indeed, start at $i$ and couple to a path from $o$ by
+using the latter path after the first hit of $o$.
+Knowing the hit word, the two labels of length $n$ are
+interconvertible with at most the last $\min(n,T)$ edges
+of the path from $o$, where $T$ is the hitting time.
+When $T\ge n$ the hit word already gives the first label.
+The entropy cost is bounded by the entropy of the hit word
+plus $\E T$ times the log of the alphabet size, uniformly
+in $n$. This uses invertibility of the labels.
+Average over $i$ and include the bounded initial state cost.
+\item If $T_n$ is a sum of $n$ iid positive edge lengths
+of mean $\beta$ and finite variance, then under the fixed
+start law
+\begin{equation}\label{stop}
+             H(\mathcal L_{T_n})=\beta n R+o(n)
+\end{equation}
+whenever the path has the original law. The lengths need
+not be independent of it. Compare with $\lfloor n\beta\rfloor$
+by recording $T_n$ and the intervening edges. The expected
+length of that list is $O(\sqrt n+1)$, and $H(T_n)=O(\log(n+1))$
+by comparison with a geometric law of the given mean.
+\end{enumerate}
+In particular the first-return products have zero linear
+entropy rate.
+
+Choose a chunk consisting of either $l$ or $l+1$ successive
+returns, by an independent fair coin. For sufficiently large
+$l$ its expected log linear norm is strictly negative.
+To see this, compare each product to a deterministic length
+in edges as in \eqref{stop}. Each extra edge alters log norm
+by a bounded amount since the original alphabet is finite
+and the matrices invertible. For fixed deterministic lengths,
+expectations from different vertices also differ by $O(1)$
+by the same hitting coupling. Thus \eqref{basic} and the
+$O(\sqrt l+1)$ comparison give the claim.
+
+Take independent such chunks and stop the first time the
+product of their \emph{norms} is at most some fixed
+$\theta<1$ chosen so that at least one single chunk $p$
+meets the threshold. This defines an induced letter, in
+which we keep the chunk divisions and coins. Start afresh
+to get iid induced letters. Their edge lengths have an
+exponential tail: the chunk log norms have an exponential
+moment near zero and negative mean, so the probability
+that the stopping index exceeds $m$ is exponentially
+small by the exponential Markov inequality. For the total
+length also bound the probability that the first
+$\lfloor\epsilon n\rfloor$ chunks exceed $n$ edges,
+exponentially small for small fixed $\epsilon>0$ by the
+exponential moment of a chunk length.
+
+The induced alphabet is countable; denote the mean edge
+length by $\beta$. Its letter entropy is finite by recording
+the edge word and a bounded number of bits per edge for
+the divisions and coins. Log inverse norm and log of one
+plus translation norm are $O(1+\text{edge length})$.
+The induced law satisfies \eqref{strong}, including the
+coding moment by the exponential tail and the linear
+entropy condition by \eqref{stop}. The coding is unchanged
+almost surely. Indeed, the original coding converges by the
+subadditive ergodic theorem and \eqref{basic}, and this
+is a subsequence of its prefixes.
+
+The invariant spaces of the induced letters are exactly
+the return-invariant spaces. To check the nontrivial
+direction, an arbitrary chunk $g$ either already qualifies
+or can be followed by copies of $p$ up to first passage.
+Thus its matrix belongs to the group generated by the
+induced matrices. Every single first-return matrix can
+then be recovered by comparing chunks of $l$ and $l+1$
+returns with the same initial $l$ returns. This is the
+reason for the extra coin. Invertibility makes invariance
+under the generators equivalent to invariance under their
+group.
+
+\subsection{Prices and information per original edge}
+
+The exact rate on each induced quotient is $\beta R_V$ by
+\eqref{stop}. Its price is $\beta c(V)$: take logs of the
+volume cocycle and use the expected numbers of directed
+edges in an induced word. For precision, if $N_i$ is the
+number of departures from $i$ in that word, then the mean
+number of uses of $e:i\to j$ is $p_e\E N_i$. The decision
+to continue at each edge is made before drawing it, with
+the independent coins available. Since the path returns
+to $o$, arrivals equal departures. Thus the vector
+$(\E N_i)_i$ is stationary and sums to $\beta$, giving
+$\E N_i=\beta\pi_i$.
+
+The information of the initial induced letter in the coding
+from $o$ is
+\[
+       \sum_i \E N_i\, I(W_0;Y\mid S_0=i)=\beta I_0 .
+\]
+Indeed expose the letter by the successive coins and edges
+with a fixed dummy after stopping. A coin contributes zero
+since the underlying infinite path is independent of the
+coins. At an active edge, with the preceding data fixed,
+subtract the known prefix translation and invert its
+linear part. The remaining coding is fresh from the
+current vertex, giving precisely the information indicated.
+Use the chain rule first for the finite stopped record
+through a deterministic time and then pass to the limit
+by finite entropy of the record. Applying the independent
+letter result and dividing by $\beta$ proves the asserted
+minimum for $U=0$.
+
+\subsection{Deterministic filtration}
+
+For the stationary edge shift with shift map $T$, use the
+filtration of \cite[pp.~5--6]{F}. Its $j$th space
+$V^j(x)$ is determined by the negative coordinates of
+the path. For $j<m$ it consists of the vectors whose
+growth under $A_{x_{-n}}\cdots A_{x_{-1}}$ has exponent
+at most $-\chi_{j+1}$. It satisfies
+\begin{equation}\label{pastflag}
+             A_{x_{-1}}V^j(x)=V^j(T^{-1}x).
+\end{equation}
+We verify that the whole flag is determined by $S_0$.
+
+Condition on $S_0=o$. The successive past returns to $o$,
+listed from most recent to oldest but with letters within
+each word in chronological order, are independent with the
+same law as forward first returns. This follows by writing
+the stationary probability of any finite concatenation of
+return words and dividing by $\pi_o$. By \eqref{pastflag}
+the conditional flag law is stationary under inverse
+return products acting on all its spaces. These products
+have zero linear entropy rate by \eqref{stop}. Thus
+Lemma~\ref{stationary}, whose proof only needs that rate,
+gives invariance under each return product. Consequently
+conditioning the flag on any finite list of the most recent
+past returns does not change its law: the older flag has
+the original law and is acted on by a fixed product
+preserving that law. But all the past returns determine
+the flag. Its law is therefore a point mass. This holds
+at each vertex, and \eqref{pastflag} gives exactly the
+invariant families in the theorem.
+
+The finite stationary edge shift is ergodic even when
+the graph is periodic. Apply \cite[Theorems 1.2--1.3]{F}.
+The quantities $h_j$ there are entropies of the first
+letter conditioned on the past and the coding modulo the
+past flag. The past specifies the present vertex, the
+flag has just been identified, and the future law depends
+only on that vertex. Thus $h_j=H(W_0\mid S_0)-I_{U^j}$.
+This proves the dimension formula and exact dimensionality
+for the stationary coding. Each conditional coding at a
+vertex is absolutely continuous with respect to the finite
+mixture, hence has the same almost sure local dimension by
+differentiation of measures in Euclidean space. This proves
+Theorem~\ref{markov} and its one-vertex specialization.
+
+\section{Scope and checks}
+
+The formulas determine Shannon projection information and local
+dimension. They do not assert absolute continuity in full
+dimension or give a moment formula of arbitrary order.
+We use the zero entropy of the linear products both to
+identify invariant direction laws and to make it cheap to
+specify a moving grid. No condition on the arithmetic of the
+matrix entries or translations is imposed.
+
+The accompanying Lean development checks the algebraic guard
+construction and finite path estimates. It constructs a basis
+from actual words (not requiring the identity to be among
+them), proves the two bounds in \eqref{algebra} on right
+extensions by words, and shows that the energy detects every
+vector when $M$ is invertible. It also proves
+\eqref{ballbudget}, \eqref{tailmass}, \eqref{pathupper} and
+\eqref{smalld} in finite form, using independent pair
+distances, and checks the activation comparison
+\eqref{transfer} and finite sums for the large-jump budget.
+These estimates use natural logarithms in Lean, with distances
+normalized to cell diameter at most one.
+
+The construction of the random path, integration over grids,
+the full lower bound in \eqref{pathlower}, the limit arguments,
+and the projection and dimension theorems are manuscript proofs,
+not end-to-end Lean results. The earlier scalar threshold
+calculation and finite disjoint-window estimates are in
+\cite{RA,DA}, respectively.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}\raggedright
+\bibitem{RA} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/real-overlap}{Exact overlap formulas for ergodic projections and $L^q$ dimensions},
+preprint, 2026.
+\bibitem{DA} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/diagonal-overlap}{Exact overlaps for nonhomogeneous diagonal measures and products of similarities},
+preprint, 2026.
+\bibitem{F} D.-J. Feng,
+Dimension of invariant measures for affine iterated function systems,
+\arX{1901.01691}.
+\bibitem{KK} S. Kittle and C. Kogler,
+The exact overlaps conjecture for self-similar measures on the real
+line, \arX{2610.10511}.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{The entropy-rate dimension formula for self-similar measures on the line},
+2026.
+\bibitem{R} A. Rapaport,
+The exact overlaps conjecture for diagonal self-affine sets,
+\arX{2612.02048}.
+\end{thebibliography}
+\end{document}

@@ -67,3 +67,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [62](../papers/padic-overlap/) | [`PadicOverlap`](PadicOverlap.lean) | [19 modules](PadicOverlap/) | — | — |
 | [64](../papers/real-overlap/) | [`RealOverlap`](RealOverlap.lean) | [14 modules](RealOverlap/) | [PadicOverlap](PadicOverlap.lean) | [62](../papers/padic-overlap/) |
 | [66](../papers/diagonal-overlap/) | [`DiagonalOverlap`](DiagonalOverlap.lean) | [23 modules](DiagonalOverlap/) | [PadicOverlap](PadicOverlap.lean) | [62](../papers/padic-overlap/), [64](../papers/real-overlap/) |
+| [68](../papers/affine-overlap/) | [`AffineOverlap`](AffineOverlap.lean) | [14 modules](AffineOverlap/) | [PadicOverlap](PadicOverlap.lean) | [64](../papers/real-overlap/), [66](../papers/diagonal-overlap/) |

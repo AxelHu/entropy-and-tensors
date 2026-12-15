@@ -16,6 +16,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 62 | [Exact overlaps and dimensions of p-adic self-similar measures](padic-overlap/) | [PDF](padic-overlap/paper.pdf) · [TeX](padic-overlap/paper.tex) · [Lean](../formal/PadicOverlap.lean) |
 | 64 | [Exact overlap formulas for ergodic projections and L^q dimensions](real-overlap/) | [PDF](real-overlap/paper.pdf) · [TeX](real-overlap/paper.tex) · [Lean](../formal/RealOverlap.lean) |
 | 66 | [Exact overlaps for nonhomogeneous diagonal measures and products of similarities](diagonal-overlap/) | [PDF](diagonal-overlap/paper.pdf) · [TeX](diagonal-overlap/paper.tex) · [Lean](../formal/DiagonalOverlap.lean) |
+| 68 | [Exact overlaps for affine measures with zero linear entropy](affine-overlap/) | [PDF](affine-overlap/paper.pdf) · [TeX](affine-overlap/paper.tex) · [Lean](../formal/AffineOverlap.lean) |
 
 ## Ingleton and finite groups
 
