@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=.9in,vmargin=.78in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The star Steiner ratio in dimensions three and higher},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\lean}[1]{\href{\base/blob/main/formal/StarRatio/#1.lean}{\texttt{#1}}}
+\newcommand{\view}[1]{\href{\base/blob/main/papers/star-ratio/#1.lean}{\texttt{#1.lean}}}
+\title{\vspace{-10mm}The star Steiner ratio in dimensions three and higher}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\begin{abstract}
+Moving the center of a Euclidean star to one of its leaves
+increases the minimum length by a sharp factor equal to the
+mean chord of the unit sphere, in every dimension $d\ge3$.
+In particular this factor is $4/3$ in three dimensions.
+We prove a weighted inequality by choosing a leaf with probability
+proportional to mass divided by radius. A positive kernel makes
+the angular comparison independent of the distribution of the
+radii. The remaining scalar inequality reduces to dimension three.
+For $n$ points the deficit from the limiting factor has sharp order
+$n^{-1-1/(d-1)}$. We also obtain a planar upper bound of $1.28612$.
+\end{abstract}
+
+\section{Two choices of center}
+
+Let $x_1,\ldots,x_n$ be points in $\R^d$ with positive masses
+$w_1,\ldots,w_n$. Write
+\[
+ V(y)=\sum_j w_j|x_j-y|,\qquad
+ F=\min_{y\in\R^d}V(y),\qquad S=\min_i V(x_i).
+\]
+With all masses one, $S$ is the length of a minimum star and $F$
+that of a minimum Steiner star. For $n\ge2$ let $\rho_d(n)$ be the
+supremum of $S/F$ over sets of $n$ distinct points with unit masses.
+Let $\rho_d=\sup_{n\ge2}\rho_d(n)$. Our normalization of the
+mean chord, for $U$ uniform on $S^{d-1}$ and $u$ a fixed unit vector, is
+\[
+ c_d=\E|u-U|
+ =\frac{2^{d-1}\Gamma(d/2)^2}{\sqrt{\pi}\,\Gamma(d-1/2)}.
+\]
+The formula follows by integrating $2\sqrt x$ against the beta law
+of $x=(1-\langle u,U\rangle)/2$, with both parameters $(d-1)/2$.
+
+\begin{thm}\label{main}
+In every dimension $d\ge3$,
+\[
+ \boxed{\ \rho_d=c_d\ },\qquad
+ c_d-\rho_d(n)=\Theta_d\big(n^{-1-1/(d-1)}\big).
+\]
+The same conclusions hold allowing arbitrary positive masses
+and repeated points, provided $F>0$ in the ratio. In fact, for any
+positive integer $L$ with $L^{d-1}\ge 2n$,
+\begin{equation}\label{finite}
+ S\le \left(c_d-\frac{1}{6144\,dLn}\right)F.
+\end{equation}
+\end{thm}
+
+Thus $\rho_3=4/3$, as conjectured by Fekete and Meijer
+\cite[Conjecture~2]{FM}. This proves the $d\ge3$ part of
+Dumitrescu, T\'oth and Xu's Conjecture~2 \cite{DTX}. Their
+upper bounds include $1.3833$ in dimension three and $1.3631$
+in the plane. We obtain $4/\pi\le\rho_2\le1.28612$
+in Section~\ref{plane}; the conjectured equality in the plane
+does not follow from the scalar inequality used here.
+
+\section{A random center and a radial kernel}
+
+In this and the next section take any comparison point $y$ off
+the input. Translate $y$ to zero, set $x_i=r_i u_i$ with $r_i>0$
+and $|u_i|=1$, and write $Z=\sum_i w_i/r_i$.
+We will prove
+\begin{equation}\label{selector}
+ \sum_i \frac{w_i}{r_i}V(x_i)\le c_d Z V(0)
+ \qquad(d\ge3).
+\end{equation}
+The left side divided by $Z$ is the expected cost when selecting
+center $x_i$ with probability $w_i/(r_i Z)$. There is no optimality
+condition on the comparison point. A comparison point in the
+input already gives $S\le V(y)$.
+
+Write $t_{ij}=\langle u_i,u_j\rangle$, and put
+\[
+ q_{ij}=\frac{2r_i r_j}{r_i^2+r_j^2},\quad
+ g(q)=\sqrt{1+q},\quad
+ A_{ij}=\frac{(r_i^{-1}+r_j^{-1})\sqrt{r_i^2+r_j^2}}{2}
+       =\frac{g(q_{ij})}{q_{ij}}.
+\]
+Both sides of \eqref{selector} symmetrize:
+\begin{equation}\label{symm}
+ \sum_i\frac{w_i}{r_i}V(x_i)
+    =\sum_{i,j}w_iw_j A_{ij}\sqrt{1-q_{ij}t_{ij}},\qquad
+ ZV(0)=\sum_{i,j}\frac{w_iw_j}{q_{ij}}.
+\end{equation}
+
+\begin{lem}\label{kern}
+The matrices $(q_{ij})$ and $(g(q_{ij}))$ are positive semidefinite.
+Consequently so is $(A_{ij}q_{ij}^k)$ for every integer $k\ge1$.
+\end{lem}
+\begin{proof}
+The kernel $1/(a+b)$ on positive arguments is positive semidefinite:
+it is the integral of $e^{-ta}e^{-tb}$ over $t\ge0$. Equivalently,
+use the geometric series with ratio
+$(a-1)(b-1)/((a+1)(b+1))$ and prefactor $2/((a+1)(b+1))$.
+Applying this to $r_i^2,r_j^2$ gives the first assertion after
+diagonal scaling. For the second, observe that
+\[
+ g(q_{ij})=\left(1-\frac{2r_ir_j}{(r_i+r_j)^2}\right)^{-1/2}.
+\]
+The fraction in parentheses after the minus sign is an entry of
+a positive semidefinite matrix by the Schur product rule. It is
+at most $1/2$, so the power series with nonnegative coefficients
+proves the assertion. Apply the rule once more to $g(q)q^{k-1}$.
+\end{proof}
+
+Fix a unit vector $u$ and put $T=\langle u,U\rangle$,
+$m_k(d)=\E T^k$. For a continuous $f$ on $[-1,1]$ define
+\[
+ \mathcal D(f)=\sum_{i,j}w_iw_j A_{ij}
+ \big(f(q_{ij}t_{ij})-\E f(q_{ij}T)\big).
+\]
+
+\begin{lem}\label{pos}
+For every $k\ge1$, $\mathcal D(z^k)\ge0$.
+In particular $\mathcal D(H)\ge0$ for $H(z)=1-\sqrt{1-z}$.
+\end{lem}
+\begin{proof}
+The matrix $(t_{ij}^k-m_k(d))$ is the Gram matrix of the centered
+tensor powers $u_i^{\otimes k}-\E U^{\otimes k}$. Indeed the
+inner product of any uncentered power with $\E U^{\otimes k}$
+is $m_k(d)$ by rotation invariance, and so is the squared norm of
+that expectation. Take the Schur product with
+$(A_{ij}q_{ij}^k)$ from Lemma~\ref{kern} and test against $w$.
+
+For the second assertion it suffices that $H$ is a uniform limit
+of polynomials with nonnegative coefficients and no constant term.
+For example, take $P_0=0$, $P_{a+1}(z)=(z+P_a(z)^2)/2$.
+Since $H=(z+H^2)/2$ and $|P_a(z)|\le P_a(1)\le1$,
+induction gives $|H(z)-P_a(z)|\le 1-P_a(1)$.
+The latter decreases to zero.
+\end{proof}
+
+Define $B_d(q)=\E\sqrt{1-qT}$ on $0\le q\le 1$. The comparison
+now reads
+\begin{equation}\label{master}
+ \sum_i\frac{w_i}{r_i}V(x_i)+\mathcal D(H)
+    =\sum_{i,j}\frac{w_iw_j}{q_{ij}}g(q_{ij})B_d(q_{ij}).
+\end{equation}
+The inverse-radius rule is useful because the potentially large
+factor $A_{ij}$ disappears as soon as one angular power is taken.
+
+\section{Only a one-dimensional integral remains}
+
+\begin{lem}\label{rad}
+For $d\ge3$ and $0\le q\le1$, $g(q)B_d(q)\le c_d$.
+\end{lem}
+\begin{proof}
+The odd moments of $T$ vanish and
+\begin{equation}\label{mom}
+ m_0(d)=1,\qquad (k+d)m_{k+2}(d)=(k+1)m_k(d).
+\end{equation}
+For a direct derivation let $X,Z'$ be two orthogonal coordinates
+of $U$. The expectation of $(X+tZ')^{k+1}(Z'-tX)$ vanishes by
+reflection. Comparing the linear coefficient and summing over
+the $d-1$ choices for $Z'$ gives \eqref{mom}.
+In particular the even moments decrease in dimension.
+Now
+\[
+ c_d-g(q)B_d(q)
+ =\sqrt2-g(q)-\big(\sqrt2\,\E H(T)-g(q)\E H(qT)\big).
+\]
+In the parentheses each monomial $z^k$ in place of $H$ contributes
+$(\sqrt2-g(q)q^k)m_k(d)$, nonincreasing in $d$. Approximate $H$
+as in Lemma~\ref{pos}. Thus the displayed difference is smallest
+at $d=3$ among the dimensions at issue. At $d=3$ the coordinate
+$T$ is uniform on $[-1,1]$ and for $q>0$,
+\[
+ g(q)B_3(q)=\frac{(1+q)^2-(1-q)\sqrt{1-q^2}}{3q}
+ \le \frac43=c_3.
+\]
+Indeed $(1+q)^2-4q=(1-q)^2\le(1-q)\sqrt{1-q^2}$.
+Continuity covers $q=0$.
+\end{proof}
+
+Combining \eqref{symm}, \eqref{master} and Lemmas~\ref{pos}--\ref{rad}
+proves \eqref{selector}. For sharpness take $n$ unit vectors
+maximizing the sum of pairwise distances; a maximizer exists by
+compactness. Replacing just the $i$th vector by an independent
+uniform point gives expected row sum $(n-1)c_d$. Maximality
+therefore gives this lower bound on \emph{every} row. Since
+$V(0)=n$ and we can make the points distinct by arbitrarily
+small radial perturbations, $\rho_d(n)\ge(1-1/n)c_d$. This proves
+the first assertion of Theorem~\ref{main} without any result on
+spherical designs.
+
+\section{The gain for finite support}
+
+We keep the notation of \eqref{master} and fix $L$ as in
+Theorem~\ref{main}. Set $W=\sum w_i$ and $Q=\sum w_i^2$.
+First we estimate the contribution of the diagonal at high degrees.
+
+\begin{lem}\label{gain}
+For even $k\ge dL^2$, $\mathcal D(z^k)\ge Q/2$.
+\end{lem}
+\begin{proof}
+For even $k\ge0$, the recurrence \eqref{mom} gives
+\[
+ (1+k/d)^{d-1}m_k(d)^2\le1.
+\]
+Indeed write $a=k+d$ and $D=d-1$. In passing from $k$ to $k+2$,
+use $1-D/a\le (a/(a+1))^D$ by Bernoulli's inequality, followed
+by $a(a+2)\le(a+1)^2$. Thus $m_k(d)\le L^{-(d-1)}\le1/(2n)$
+in the range of the lemma. Since $g(q)q^{k-1}\le\sqrt2$, with
+equality at $q=1$, keeping just the diagonal in the nonnegative
+uncentered sum yields
+\[
+ \mathcal D(z^k)\ge\sqrt2\big(Q-m_k(d)W^2\big)\ge Q/2.
+\]
+\end{proof}
+
+To isolate high degrees without a coefficient estimate set
+$e=1/(16dL)$, $p=1-e^2$, and write
+\[
+ \Delta_p(f)=f(1)+f(-1)-f(p)-f(-p),\qquad
+ \mathcal T(f)=\tfrac74\Delta_p(f)-\Delta_{p^2}(f).
+\]
+This test vanishes on odd monomials. For even $k$ it gives
+\[
+ \mathcal T(z^k)=2(1-p^k)(3/4-p^k)\le4,
+\]
+and the value is nonpositive when $k\le dL^2$, since
+$p^k\ge1-ke^2\ge3/4$. By Lemmas~\ref{pos} and \ref{gain} we have
+$\mathcal D(z^k)\ge (Q/8)\mathcal T(z^k)$ for every $k\ge1$.
+The same follows for $H$. Finally
+\[
+ \Delta_p(H)=e+\sqrt{2-e^2}-\sqrt2\ge e-e^2,\qquad
+ \Delta_{p^2}(H)\le\sqrt{1-p^2}\le3e/2,
+\]
+so $\mathcal T(H)\ge e/8$ as $e\le1/16$. This proves
+\begin{equation}\label{def}
+ \mathcal D(H)\ge eQ/64.
+\end{equation}
+
+Now take the origin at a minimizing center. If some $r_i\le F/(6W)$,
+the triangle inequality gives $S\le7F/6$, sufficient since $c_d\ge4/3$
+by Lemma~\ref{rad} and its proof (take $q=0$ in the comparison of
+dimensions). Otherwise $ZF\le6W^2\le6nQ$, so \eqref{master} and
+\eqref{def} give $S\le(c_d-e/(384n))F$. This is \eqref{finite}.
+Choosing $L=\lceil(2n)^{1/(d-1)}\rceil$ gives the claimed lower bound
+on the deficit.
+
+\section{A configuration of the matching order}
+
+The usual energy of a spherical configuration is an average over
+its rows. Here we need a lower bound on the \emph{least} row.
+We give the argument for every sufficiently large cardinality.
+
+Fix an integer $\ell>d/2$. For $m\ge2$ let
+\[
+ K_m(x)=\left(\frac{\sin(m\theta)}{m\sin\theta}\right)^{2\ell},
+ \qquad x=\sin^2\theta,\quad 0\le\theta\le\pi/2.
+\]
+This is a polynomial in $x$ of degree $(m-1)\ell$: before taking
+the power $2\ell$ we have a multiple of the Chebyshev polynomial
+of the second kind in $\cos\theta$, of parity $m-1$. It satisfies
+\[
+ K_m(-s)\ge1\quad(s\ge0),\qquad
+ 0\le K_m(x)\le\min\{1,(m^2 x)^{-\ell}\}\quad(0<x\le1).
+\]
+For the first assertion substitute $\theta=it$ and use
+$\sinh(mt)\ge m\sinh t$ for $t\ge0$.
+A polynomial minorant of the square root is
+\[
+ P_m(x)=\frac1\pi\int_0^\infty
+      \frac{x}{x+s}\left(1-\frac{K_m(x)}{K_m(-s)}\right)
+                \frac{ds}{\sqrt{s}}.
+\]
+Indeed the apparent pole at $x=-s$ cancels, leaving a polynomial
+of degree at most $(m-1)\ell$ for each $s>0$. Its coefficients
+are integrable against $ds/\sqrt s$ by interpolation at
+$(m-1)\ell+1$ distinct points in $(0,1]$ and the bound
+$x/(x+s)$ there. Using
+$\int_0^\infty x/(x+s)\,ds/\sqrt{s}=\pi\sqrt{x}$, we have
+\[
+ 0\le\sqrt{x}-P_m(x)\le\sqrt{x}\,K_m(x)\qquad(0\le x\le1).
+\]
+With $x=(1-\langle u,U\rangle)/2$ as in Section~1, the mean error
+is at most a constant depending only on $d,\ell$ times
+\[
+ \int_0^1 x^{(d-2)/2}\min\{1,(m^2x)^{-\ell}\}\,dx=O_d(m^{-d}),
+\]
+by splitting at $m^{-2}$ and fixing $\ell$ in terms of $d$.
+
+By Bondarenko, Radchenko and Viazovska \cite[Theorem~1]{BRV},
+for all large $n$ we can take an $n$-point spherical design of
+strength at least $(m-1)\ell$ with $m\asymp_d n^{1/(d-1)}$.
+The average of $2P_m((1-\langle u,\cdot\rangle)/2)$ on the design
+equals its spherical mean for every $u\in S^{d-1}$. Hence every
+row has average at least $c_d-O_d(n^{-d/(d-1)})$, including its
+diagonal entry. Since $F\le n$, this proves the other bound on the
+deficit in Theorem~\ref{main}.
+
+\newpage
+\section{The planar comparison}\label{plane}
+
+Lemma~\ref{pos} and \eqref{master} also apply in dimension two,
+so
+\[
+ \frac4\pi=c_2\le \rho_2\le\max_{0\le q\le 1} g(q)B_2(q).
+\]
+The lower bound follows by the same one-point replacement
+argument. Unlike the three-dimensional case, the right side
+is strictly larger than $c_2$. Indeed $B_2'(q)\to-\infty$ as
+$q\uparrow1$ by integrating
+$-\cos\theta/(2\sqrt{1-q\cos\theta})$ over the circle.
+
+Here is a rational check of an upper bound. By the binomial
+expansion and \eqref{mom},
+\[
+ B_2(q)\le P(q)=1-\sum_{j=1}^{64}
+  \frac{\binom{4j}{2j}\binom{2j}{j}}{(4j-1)4^{3j}}q^{2j}.
+\]
+The function $gP$ is concave: both factors are nonnegative and
+concave, and their derivatives have opposite signs. Its tangent
+at $a=91857/100000$ has slope $b/\sqrt{1+a}$, where
+$b=P(a)/2+(1+a)P'(a)$. Direct rational arithmetic gives
+\[
+ 0<b<1/40000,\qquad
+ \big((1+a)P(a)+(1-a)b\big)^2
+   <(1+a)(128612/100000)^2 .
+\]
+Thus even the value of the tangent at $1$ is less than $1.28612$.
+This computation bounds the selector; it does not identify the
+optimal planar center rule.
+
+\paragraph{Formal scope.}
+The \href{\base/tree/main/formal/StarRatio}{Lean library} proves
+the sharp constant $c_d$ for $d\ge3$ as a spherical integral,
+$c_3=4/3$, the inverse-radius inequality, and \eqref{finite}.
+See \lean{Radial} and \lean{Angular} for the positivity argument,
+\lean{Compare} for the dimension reduction, \lean{Sharp} for
+distinct-point sharpness and \lean{Finite} for the finite bound.
+The independent interfaces are in \view{Statement}; \view{Audit}
+checks the axioms. The gamma evaluation, the matching-order
+construction using designs, and the planar numerical estimate
+are manuscript arguments, not required by the formal statements.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BRV} A. Bondarenko, D. Radchenko and M. Viazovska,
+\emph{Optimal asymptotic bounds for spherical designs},
+\href{https://doi.org/10.4007/annals.2013.178.2.2}{Ann. of Math.
+178 (2013), 443--452}.
+\bibitem{DTX} A. Dumitrescu, C. D. T\'oth and G. Xu,
+\emph{On stars and Steiner stars. II},
+\href{https://arxiv.org/abs/0806.4858}{arXiv:0806.4858},
+especially Conjecture~2 on p.~9.
+\bibitem{FM} S. P. Fekete and H. Meijer,
+\emph{On minimum stars and maximum matchings},
+\href{https://doi.org/10.1007/s004540010007}{Discrete Comput. Geom.
+23 (2000), 389--407}.
+\end{thebibliography}
+\end{document}

@@ -419,3 +419,9 @@ formalization.
   the matching-polytope theorem, and checks the rational intervals
   by kernel reduction. Its [audit](steiner-matching/Audit.lean)
   covers 56 local modules, independent of [81](graph-menus/).
+- [85](star-ratio/) proves the sharp star Steiner ratio in dimensions
+  at least three as a spherical mean, its value in three dimensions,
+  and the explicit finite weighted bound. Its
+  [audit](star-ratio/Audit.lean) covers 21 local modules independent
+  of [83](steiner-matching/). Spherical designs for sharp deficit
+  order, the gamma formula and the planar estimate are paper proofs.
