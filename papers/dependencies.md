@@ -140,6 +140,13 @@ formalization.
   [statement](similarity-dimension/Statement.lean) and the
   [audit](similarity-dimension/Audit.lean) of all 459 local modules
   in its import closure.
+- [75](fixed-slices/) uses [74](similarity-dimension/) and
+  auxiliary results of [76](similarity-slices/), not a supposition
+  that the similarity-weighted measure has full dimension. The
+  stronger form suggested after Hochman's Conjecture 1.3, the
+  compact all-fibres witness and the sharp parameter dimension
+  are proved in Lean. Its [audit](fixed-slices/Audit.lean) includes
+  53 new modules and the full 484-module local closure from 76.
 - [76](similarity-slices/) builds on [74](similarity-dimension/)
   to prove the attractor trichotomy of [72](similarity-overlap/)
   end to end in Lean. Heavy exact quotient labels and simultaneous

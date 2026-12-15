@@ -1,0 +1,584 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=.95in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={One invariant direction and a compact core of full slices},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\dim_{\mathrm H}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\lean}[1]{\href{\base/blob/main/formal/FixedSlices/#1.lean}{\texttt{#1}}}
+\newcommand{\view}[1]{\href{\base/blob/main/papers/fixed-slices/#1.lean}{\texttt{#1.lean}}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-10mm}One invariant direction and a compact core of full slices}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose a finite affinely irreducible system of Euclidean similarities
+has a dimension drop but no exact overlaps. We find a single nonzero
+proper invariant subspace $V$ and a compact part of the attractor of
+full Hausdorff dimension whose every nonempty slice parallel to $V$
+has dimension $\dim V$. The set of all full slices, parametrized
+in $V^\perp$, has exactly the complementary dimension. This proves
+the strengthening suggested just after Hochman's Conjecture~1.3.
+The proof combines the Bernoulli dimension formula with a rank
+selection argument and a simultaneous extraction of separated words
+and exact quotient multiplicities. The main theorem, including the
+dimension formula it uses, is formalized in Lean.
+\end{abstract}
+
+\section{The question}
+
+Write $E$ for a real Euclidean space of dimension $d$, and let
+\[
+    f_a(x)=b_a+r_a U_a x,\qquad a\in\A,\qquad
+    0<r_a<1,\quad U_a\in O(E),
+\]
+where $\A$ is finite and nonempty. Assume that the only nonempty
+affine subspace mapped into itself by all $f_a$ is $E$.
+Let $X=\bigcup_a f_a X$ be the nonempty compact attractor, and put
+\[
+    D=\dd X,\qquad \sum_{a\in\A} r_a^{s}=1,\quad s\ge0.
+\]
+Words are composed in written order: $f_{uv}=f_u\circ f_v$.
+An exact overlap is an equality $f_u=f_v$ for different words.
+In positive dimension it suffices to test pairs of equal length. Indeed, an unequal-length
+collision gives $f_{uv}=f_{vu}$ with $uv\ne vu$: if the words
+commuted they would be powers of a common word, impossible by their
+contraction ratios.
+
+For a subspace $V$ with $U_a V=V$ for all $a$, let $\pi_V$ be
+orthogonal projection to $V^\perp$. Define
+\[
+ G_V=\{x\in X:\dd(X\cap(x+V))=\dim V\}.
+\]
+A full slice means full \emph{dimension}, not positive volume.
+Hochman's Conjecture~1.3 \cite[p.~6]{H} asks, under the next
+theorem's hypotheses, for $G_V\ne\varnothing$ for some nontrivial
+$V$. The sentence after that conjecture suggests asking for full
+dimension in $X$.
+
+\begin{thm}\label{main}
+Suppose $D<\min(d,s)$ and there are no exact overlaps. There exist
+a fixed invariant $V$ of dimension $0<k<d$ and a compact $F\subseteq G_V$
+such that
+\begin{align}
+  \dd F=\dd G_V &= D, \label{full}\\
+  \dd\pi_V F=\dd\pi_V G_V &= D-k,\label{par}\\
+  \dd(F\cap(x+V)) &= k \quad\text{for every }x\in F.\label{all}
+\end{align}
+\end{thm}
+
+An almost sure assertion for one prescribed self-similar measure
+does not suffice: the dimension of that measure may be smaller
+than $D$. Even finding measures of dimensions tending to $D$ and
+invariant directions $V_j$ with full slices leaves a difficulty.
+Exact coincidences for $V_j$ at word lengths tending to infinity
+need not give useful coincidences for the limit direction.
+
+We work first with \emph{projected grid rates}, not exact collisions.
+By mixing long blocks, two nearly optimal laws can be made to admit
+a common approximate minimizing direction. A rank argument then
+fixes one direction for arbitrarily good laws. Only at this point
+do we return to \emph{exact} quotient entropy. The final construction
+uses a single sequence of finite families to supply both the total
+dimension and every slice. The underlying measure formula is from
+\cite{SD}; the ordinary trichotomy and a probability version are
+proved in \cite{SS}. For the one-dimensional background see \cite{KK,O}.
+
+\section{Two rates on a quotient}\label{rates}
+
+We recall the inputs from \cite{SD}. Throughout, logarithms are natural.
+A system $P$ will consist of finitely many similarities with positive
+probabilities, possibly repeated as maps. Write
+$\chi_P=\E\ell_w$ for the expected length of one symbol, where
+$\ell_w=-\log r_w$. For an invariant $V$ there is a quotient map
+$f_{w,V}$ satisfying $\pi_V f_w=f_{w,V}\pi_V$. The label is the
+\emph{whole} map: labels of $u,v$ agree exactly when
+$f_u(z)-f_v(z)\in V$ for every $z\in E$.
+With $w$ a concatenation of $n$ independent symbols, put
+\[
+  h_P(V)=\lim_n n^{-1} H(f_{w,V}),\qquad
+  p_P(V)=\dim V + h_P(V)/\chi_P.
+\]
+Here $H$ is Shannon entropy. The limit follows from subadditivity.
+In contrast, write $[z]$ for the coordinatewise floor in a fixed
+orthonormal basis of $E$, and put
+\[
+ C_w=r_w^{-1} f_w(0),\qquad
+ R_n(P,V)=H([\pi_V C_w]\mid r_w),\qquad
+ q_P(V)=\dim V+\lim_n\frac{R_n(P,V)}{n\chi_P}.
+\]
+Set $d_P=q_P(0)$, also for reducible systems. We use the following facts. The proofs of all of them are included
+in the formal dependency closure.
+\begin{enumerate}
+\item For affinely irreducible $P$, its Bernoulli measure is exact
+dimensional with dimension $d_P=q_P(0)=\min_V p_P(V)$. Every set of
+positive measure has dimension at least $d_P$. These are the
+finite-word formula and its measure interpretation in \cite{SD}.
+The limits defining $q$ exist; the same grid can be used for all
+$V$, since changing between orthonormal coordinate grids on a subspace
+and the ambient grid costs only $O_d(1)$ in entropy.
+\item For invariant $V$, affine irreducibility passes to the quotient
+by inverse image. Invariant directions there correspond to invariant
+$W\supseteq V$, and the quotient map for $W$ is the same under either
+description, up to the natural isometry. Thus
+\begin{equation}\label{exact}
+        q_P(V)=\min_{W\supseteq V}p_P(W).
+\end{equation}
+In particular $q_P(V)\ge d_P$, and if $q_P(V)<q_P(W)$ for every
+strictly larger invariant $W$, then $q_P(V)=p_P(V)$. If $p_P(0)>d_P$
+some nonzero invariant $V$ satisfies $q_P(V)=d_P$.
+\item The prices satisfy
+\begin{equation}\label{sum}
+   q_P(V+W)+d_P\ \le\ q_P(V)+q_P(W).
+\end{equation}
+Indeed the two projected readings jointly determine the reading
+modulo $V\cap W$ up to bounded ambiguity, and either reading
+determines the one modulo $V+W$ up to bounded ambiguity. For the
+joint assertion invert the pair of projections on $(V\cap W)^\perp$
+on its image. The error may depend on $V,W$ but not $n$. Entropy
+submodularity conditional on $r_w$ gives the claim on taking limits,
+using the dimension identity for $V+W,V\cap W$ and $q_P(V\cap W)\ge d_P$.
+\end{enumerate}
+The formal proof uses the grid versions of the last two facts
+(\lean{Tariff}, \lean{Exact}); it only needs the stated consequences of
+\eqref{exact}, not a choice of minimizer varying continuously in $V$.
+
+\section{Changing alphabets without changing the directions}\label{plans}
+
+Fix an integer $R\ge 1$ so large that $\|b_a\|\le (1-r_a)R$
+for every letter. Then $\|f_w(0)\|\le (1-r_w)R$ for every word.
+All systems below use words in the original alphabet $\A$; their
+infinite compositions land in $X$.
+
+A \emph{block} $P$ is a random nonempty word $w=w(i)$ specified
+by a symbol $i$ of a finite probability space, with an auxiliary
+message $m(i)$. The message determines the number of letters of
+$w$, and the pair $(m(i),w(i))$ determines $i$. The law is positive
+on its alphabet. Write
+\[
+    c_P=H(i\mid m(i)),\qquad \chi_P=\E\ell_{w(i)}.
+\]
+Independent concatenation $PQ$, with both messages retained, adds
+these quantities. The absence of exact overlaps implies
+\begin{equation}\label{credit}
+                   h_P(0)\ \ge\ c_P.
+\end{equation}
+In fact the concatenated map determines the original word. Given all
+$n$ messages, one can parse it and recover all $n$ symbols. This
+argument works even when different symbols encode the same word.
+
+Call a block a \emph{plan} if
+\[
+   c_P>D\chi_P,\qquad
+   \text{its word list contains some $u$ and every $ua$, $a\in\A$.}
+\]
+The second requirement recovers precisely the original invariant
+directions and preserves affine irreducibility. Indeed, inclusion
+under $f_u$ of an affine subspace in itself is equality by dimension;
+one may cancel $f_u$ on the left in $f_{ua}$. The same cancellation
+works for invariant linear directions. This requirement is achieved
+by appending a single independent optional letter (empty or any
+$a$, all with positive probabilities), specified by its message.
+Its entropy credit is zero and its expected length is bounded.
+
+Every plan satisfies $d_P\le D$, by support on $X$. Now
+\eqref{credit} gives $p_P(0)>D$, so some invariant $V$ of dimension
+at least one has $q_P(V)=d_P$. We will need this for every plan,
+not just for the initial similarity weights.
+
+\subsection*{Concatenating projected readings}
+For any finite random word $u$ write
+$R(u,V)=H([\pi_V C_u]\mid r_u)$. If $u,v$ are independent, then
+for a constant $C$ depending only on $d,R$ we have
+\begin{equation}\label{plus}
+          R(uv,V)\ge R(u,V)+R(v,V)-C
+\end{equation}
+for \emph{all} invariant $V$ and all alphabet sizes and word lengths.
+To see this, condition on both ratios rather than just their product.
+The identity
+\[
+   \pi_V C_{uv}=r_v^{-1}\pi_V C_u+U_u\pi_V C_v
+\]
+shows that the joint word's reading determines $[\pi_V C_u]$
+up to $O_{d,R}(1)$ possibilities: multiply by $r_v$ and use
+$\|f_v(0)\|\le R$. Given $u$ itself it determines $[\pi_V C_v]$
+up to $O_d(1)$ possibilities by turning back. Apply the chain rule,
+first recovering the reading of $u$, then further conditioning on
+$u$ for the second term. This proves \eqref{plus}, including the
+case of an optional last letter.
+
+For positive $a,b$ form $M_j$ from
+\[
+  j!\lfloor aj\rfloor\text{ independent copies of }P,\qquad
+  j!\lfloor bj\rfloor\text{ of }Q,
+\]
+in this order, followed by the optional letter. Divide lengths
+and credits by $N_j=j!\,j$. They tend to $a\chi_P+b\chi_Q$ and
+$a c_P+b c_Q$. Hence $M_j$ is a plan eventually if
+\begin{equation}\label{gain}
+       a(c_P-D\chi_P)+b(c_Q-D\chi_Q)>0.
+\end{equation}
+
+\begin{lem}[Moving directions]\label{moving}
+Suppose \eqref{gain} holds and $V_j$ are invariant with
+$\pi_{V_j}\to\pi_V$. Then $V$ is invariant and
+\[
+   \liminf_j q_{M_j}(V_j)\ \ge\
+   \frac{a\chi_P q_P(V)+b\chi_Q q_Q(V)}{a\chi_P+b\chi_Q}.
+\]
+The same assertion holds along subsequences. At $V=V_j=0$ this
+uses only the reading rates of $P,Q$; the blocks themselves need
+not be affinely irreducible.
+\end{lem}
+\begin{proof}
+Invariance is closed, and dimensions agree eventually since
+orthogonal projections at operator distance less than one have
+the same rank. Fix $m\ge1$. For the finitely many words in $P^m$
+the projected normalized centers move by less than one eventually.
+Thus $R_m(P,V_j)\ge R_m(P,V)-C'$ with $C'$ depending only on $d$,
+and likewise for $Q$. For $j\ge m$ both run lengths are divisible
+by $m$. Split each run into $m$-blocks and apply \eqref{plus}.
+Concatenating further independent copies gives
+\[
+ \chi_{M_j}(q_{M_j}(V_j)-\dim V_j)\ \ge\
+ \sum_{(B,t)=(P,a),(Q,b)}
+     \frac{j!\lfloor tj\rfloor}{m}\big(R_m(B,V)-C-C'\big)-3C .
+\]
+Indeed the single-block reading of $M_j$ minus $C$ is a lower bound
+on its asymptotic reading per copy. Divide by $N_j$, take the lower
+limit in $j$, then let $m\to\infty$. No uniform convergence of rates
+over a Grassmannian is used.
+\end{proof}
+
+\subsection*{Approximating the top dimension}
+A \emph{pack} of length $L>0$ is a finite family of original words
+of common ratio $r=e^{-L}$ whose normalized centers have mutual
+distances greater than $g=2R+d+2$. The number of original letters
+need not be constant. A nonempty pack with $M$ words, sampled
+uniformly, has reading dimension $(\log M)/L$: after $n$ choices
+the normalized center cell distinguishes the whole string. Indeed
+different first choices applied to points of norm at most $R$
+give images more than $(d+1)r$ apart. Apply this at the first
+difference and scale back. The same separation and the uniform
+product law give a set of dimension $(\log M)/L$ inside $X$ by
+the elementary mass bound on cylinders. Consequently
+\begin{equation}\label{caps}
+              M\le e^{DL},\qquad M_V\le e^{kL}
+\end{equation}
+where $M_V$ counts any one exact quotient label for an invariant
+$V$ of dimension $k$. For the second inequality use that subpack:
+all its infinite tails project to the unique fixed point of its
+one quotient map. These arguments do not require irreducibility
+of a pack.
+
+For every $\eps>0$ there is a pack of words of the same letter count
+with $(\log M)/L>D-\eps$. At word length $n$ group by letter
+counts and by the residues of the $d$ coordinates of $[C_w]$
+modulo $g+1$. There are only polynomially many classes; the
+ratio is constant within a class. Choose one representative per
+distinct cell in each class. These form packs. Every cylinder is
+covered by a ball about the representative translation with radius
+$(R+d)r_w$. If all the pack sizes were at most $e^{(D-\eps)L}$,
+the sum of diameters to the power $D-\eps/2$ would tend to zero:
+the polynomial factor is beaten by $\max_w r_w^{\eps/2}$
+over words of length $n$. This is impossible. It suffices here to
+consider $0<\eps<D$; if $D=0$ a singleton suffices.
+
+Use such a pack $P$ with a constant message, so
+$c_P/\chi_P=d_P>D-\eps$. Let $Q$ be the original letters with
+probabilities $r_a^s$, also with a constant message. Then
+$c_Q=s\chi_Q$. Fix a small $\theta>0$, and set $a\chi_P=1$,
+$b\chi_Q=\theta$. Taking $\eps<\theta(s-D)$ ensures
+\eqref{gain}. Lemma~\ref{moving} at zero gives limiting lower bound
+$(D-\eps)/(1+\theta)$ for the dimensions of these plans. Thus
+\begin{equation}\label{near}
+                   \sup_{P\text{ a plan}} d_P=D.
+\end{equation}
+
+\section{Selecting one subspace}\label{rank}
+
+All prices in this section are for plans. Say that $k$ is
+\emph{uniform} if
+\[
+ \forall t>0\quad \exists\eta>0\quad \forall P\text{ with }d_P>D-\eta\quad
+ \exists V:\quad \dim V\ge k,\qquad q_P(V)\le d_P+t .
+\]
+Here and below subspaces in a price comparison are invariant. One
+is uniform by the strict entropy credit and \eqref{exact}. Take the
+\emph{largest} uniform $k$. As $q_P(V)\ge\dim V$, we have
+$1\le k\le D<d$. Since $k+1$ is not uniform, there is a $c>0$
+and there are plans $P$ with $d_P$ arbitrarily close to $D$ satisfying
+\begin{equation}\label{scarce}
+              q_P(V)\le d_P+c\quad\Longrightarrow\quad
+              \dim V\le k.
+\end{equation}
+For any such $P$ at most one subspace of dimension at least $k$
+has price at most $d_P+c/2$. Two such subspaces would, by
+\eqref{sum}, have sum of dimension at most $k$.
+
+\begin{lem}[Common direction]\label{pair}
+There is a $\rho>0$ such that whenever $d_P,d_Q>D-\rho$ there
+exists $W$ with
+\[
+   \dim W\ge k,\qquad
+   q_P(W)\le d_P+c/2,\qquad q_Q(W)\le d_Q+c/2.
+\]
+\end{lem}
+\begin{proof}
+Choose $\eta$ by uniformity for $t=c/8$ and take
+$\rho=\min(\eta,c/8)$. Mix $P,Q$ using $a\chi_P=b\chi_Q=1$.
+By Lemma~\ref{moving} at zero, the mixtures eventually have
+dimension greater than $D-\eta$. Choose witnesses $V_j$ to
+uniformity for them. Pass to a subsequence on which the
+projections converge; their limit is a projection with invariant
+kernel $W$ of dimension at least $k$. Lemma~\ref{moving} now gives
+\[
+       q_P(W)+q_Q(W)\le 2(D+c/8).
+\]
+The sum of the two nonnegative excesses over $d_P,d_Q$ is
+at most $c/2$, proving the result.
+\end{proof}
+
+\begin{prop}[Fixed subspace with small exact entropy]\label{locked}
+There exists one invariant $V$ of dimension $k$ such that for
+every $\eps>0$ some plan $P$ satisfies
+\begin{equation}\label{target}
+  d_P>D-\eps,\qquad k+h_P(V)/\chi_P\le D+\eps .
+\end{equation}
+\end{prop}
+\begin{proof}
+Fix a reference plan $P_*$ satisfying \eqref{scarce} with
+$d_{P_*}>D-\rho$. Apply Lemma~\ref{pair} to $P_*,P_*$ to obtain its
+unique witness $V$. For a given $\eps$, choose another plan $P$
+satisfying \eqref{scarce} with $d_P$ close enough to $D$ to apply
+both Lemma~\ref{pair} and uniformity at $\min(\eps,c/2)$, and
+with $d_P>D-\eps$. The witness shared with $P_*$ must be $V$.
+Uniqueness now at $P$ shows its uniformity witness must also
+be $V$. Hence $q_P(V)\le d_P+\eps$. Any strictly larger subspace
+would violate \eqref{scarce} if its price were no larger than
+$q_P(V)$. Thus $q_P(V)=p_P(V)$ by \eqref{exact}.
+\end{proof}
+
+The distinction between largest uniform rank and largest rank for
+a particular law matters. The argument uses just a join inequality,
+common approximate minimizers for pairs and a finite bound on rank.
+The abstract selection step is isolated in \lean{Selection}
+and \lean{Kernel}.
+
+\section{Many words with many exact companions}
+
+For a pack and a word $w$ in it call the words of the pack with
+the same quotient map as $w$ its \emph{class}. The following
+simultaneous conclusion does not follow just by taking the most
+probable quotient label.
+
+\begin{prop}\label{rich}
+For the fixed $V$ of Proposition~\ref{locked}, and every $\eps>0$,
+there is a pack of length $L\ge 1$ with at least $e^{(D-\eps)L}$
+words in total and at least $e^{(k-\eps)L}$ words in each nonempty
+class.
+\end{prop}
+\begin{proof}
+Take a plan $P$ from \eqref{target} with error $\eps/8$. Consider a
+random string of $n$ of its symbols and flatten it to an original
+word $w$. Record
+\begin{itemize}
+\item $Q=[C_w]$, the full cell;
+\item $K$, the vector of counts of the \emph{plan} symbols
+and the color of $Q$ modulo $g+1$;
+\item $B=f_{w,V}$, the exact quotient map.
+\end{itemize}
+Within a fixed key $K$ the length $L=\ell_w$ is fixed. Any
+selection of one representative per distinct $Q$ there is a pack.
+We have $\E L=n\chi_P$, $H(K)=O_P(\log(n+1))$,
+$H(B)=n h_P(V)+o(n)$ and $H(Q\mid L)=n\chi_P d_P+o(n)$.
+By \eqref{target}, for all sufficiently large $n$,
+\begin{equation}\label{enough}
+       2H(Q\mid L)>(D+k-\eps)\E L+2H(K)+2\log 2+H(B).
+\end{equation}
+We may also ensure $L\ge1$ for every string.
+
+For each $K$ choose a largest family of representatives with
+distinct $Q$ in which every represented $B$ occurs at least
+$e^{(k-\eps)L}$ times. Allow the empty family. Flag a string
+by $J=1$ if its cell $Q$ is used in this family, even if the
+string itself was not chosen and has a different label.
+For any fixed $B$ fewer than $e^{(k-\eps)L}$ unflagged cells
+are possible: otherwise add that many distinct-cell representatives
+of this one label, contradicting maximality.
+
+Suppose no chosen family reaches $e^{(D-\eps)L}$. The following
+bounds on logarithmic support sizes now hold in each conditional
+cell:
+\[
+\begin{array}{c|cc}
+ & Q\text{ given }K,J & Q\text{ given }K,J,B\\ \hline
+ J=1 &(D-\eps)L & kL\\
+ J=0 &DL & (k-\eps)L .
+\end{array}
+\]
+For the off-diagonal estimates use \eqref{caps}, applied to
+arbitrary distinct-cell representatives, not necessarily the
+chosen ones. Averaging shows
+\[
+ H(Q\mid K,J)+H(Q\mid K,J,B)\le (D+k-\eps)\E L.
+\]
+The left side is at least $2H(Q\mid L)-2H(K)-2\log 2-H(B)$.
+This contradicts \eqref{enough}. The successful family, read as
+original words, gives the required pack.
+\end{proof}
+
+\section{A compact set and all its fibres}
+
+Choose a pack for each error $1/(i+1)$, $i\ge0$, and denote the
+corresponding length by $L(i)$. At stage $n\ge0$ take the largest
+$i\le n$ with $(i+1)L(i)\le n$, using $i=0$ if none exists.
+Write $L_n,\eps_n$ for the selected length and error, and put
+\[
+ T_n=\sum_{j<n} L_j,\qquad E_n=\sum_{j<n}\eps_j L_j,\qquad
+ \rho_n=\exp(-T_n).
+\]
+Every fixed $i$ is eventually eligible. Hence $\eps_n\to0$,
+$T_n\ge n$, $E_n=o(T_n)$ and $L_n=o(T_n)$, the last because
+$L_n\le n\eps_n$ eventually.
+
+Take $F$ to be the image of the product of these finite packs under
+infinite composition. The coding is continuous, with a tail of
+norm at most $R$ at every stage, so $F$ is compact. It is contained
+in $X$ by starting the finite compositions at any point of $X$.
+Two coded points at distance at most $\rho_n$ must agree on their
+first $n$ symbols by separation at the first difference.
+
+Give the stages independent uniform laws. Any set of diameter
+at most $\rho_n$ has mass at most $\exp(-DT_n+E_n)$.
+For $0<b<D$, eventually this is at most $\rho_{n+1}^b$,
+because $L_n=o(T_n)$. Interpolating between $\rho_n$ and
+$\rho_{n+1}$ gives the small-set mass bound $r^b$ at all
+sufficiently small diameters $r$. Thus $\dd F=D$.
+
+Now fix any $x\in F$. At each stage independently restrict the
+choices to the exact class of the symbol coding $x$. The
+resulting compact subset lies in $F\cap(x+V)$: the quotient maps
+agree at every stage and their compositions agree on every
+projected tail input. The same mass argument applies with $k$
+instead of $D$, proving \eqref{all}. Thus $F\subseteq G_V$
+and \eqref{full} follows.
+
+For the footprint $\pi_V F$, a projected ball of radius $r$
+lifts inside the bounded coding region to a set covered by
+$O_{R,d}(r^{-k})$ sets of diameter at most $(k+2)r$, by gridding
+the $V$ coordinate. The preceding mass bound applied with
+$k<b<D$ yields $\dd\pi_V F\ge D-k$; if $D=k$ this is automatic.
+On the other hand, the number of exact classes at stage $j$ is at
+most $\exp((D-k+\eps_j)L_j)$ by \eqref{caps} and
+Proposition~\ref{rich}. Consequently the projected prefixes give
+a cover of $\pi_V F$ by at most
+$\exp((D-k)T_n+E_n)$ sets of diameter at most $2R\rho_n$.
+This also gives the matching upper bound. To pass to the possibly
+larger footprint of \emph{all} good points we include a general
+covering argument.
+
+\begin{lem}\label{slicing}
+Let $X$ be compact in a metric space, $f$ nonexpanding into
+another metric space, and $Y$ any set of parameters. For
+$a,b>0$, if $\dd X<a+b$ and
+$\dd(X\cap f^{-1}(y))>b$ for all $y\in Y$, then $\dd Y\le a$.
+\end{lem}
+\begin{proof}
+Say that a set is cheap at radius $\delta$ and exponent $b$ if
+it has a finite closed-ball cover with positive radii $r_i\le\delta$
+and $\sum r_i^b<1$. A set cheap at every positive radius has
+dimension at most $b$, by the bound $2^b$ on its Hausdorff
+$b$-measure. By a countable union over $\delta=1/m$, $m\ge1$,
+we may suppose no indicated fibre is cheap at one fixed $\delta$.
+
+Cover $X$ by finitely many closed balls of radii $r_i\le\delta$
+as small as desired with $\sum r_i^{a+b}<4^{-a}$, possible by
+compactness and the dimension hypothesis, first taking an open
+ball cover. Project centers by $f$, retain the radii and call
+the resulting closed balls $B_i$. At every $y\in Y$,
+$\sum_{i:y\in B_i}r_i^b\ge1$, since those source balls cover
+the fibre. Set $c_i=(4r_i)^a$ and $w_i=r_i^b$. Thus
+$\sum_i w_i c_i<1$.
+
+Here is the rounding argument. More generally assume the coverage
+is at least $T$ and the weighted cost less than $T$. From the
+positive-weight balls choose a disjoint subfamily whose fourfold
+enlargements cover their union, for instance by decreasing radii.
+If the sum of $c_i$ over this subfamily is less than one, we
+are done. Otherwise subtract the smallest selected weight from
+every selected weight and from $T$. Coverage drops by at most
+that amount by disjointness, and cost drops by at least that
+amount. At least one ball disappears, and the new $T$ is positive
+by the strict cost inequality. Finite induction gives the desired
+enlarged cover (the empty parameter set is immediate). Thus the
+parameter set is cheap at arbitrarily small radii for exponent $a$.
+\end{proof}
+
+Apply Lemma~\ref{slicing} with $f=\pi_V$, $Y=\pi_V G_V$,
+$a>D-k$ and $b<k$ sufficiently close to $k$. This proves
+\eqref{par} and finishes the proof of Theorem~\ref{main}.
+
+\newpage
+\section*{Formal verification}
+
+The statement in \view{Statement} uses only ordinary Lean and
+mathlib objects. It includes the alternatives of equality of the
+expected and actual dimensions and of two distinct equal-length
+words defining the same map. If both fail, the single subspace $V$
+is chosen \emph{before} $G_V$ and $F$. The conclusion about fibres
+in $F$ uses $F$ itself on both sides of the incidence condition.
+For the entropy-pressure formulation see \lean{Core}. The proof
+of the stronger trichotomy is \lean{Main}.
+\begin{itemize}
+\item \lean{Read}, \lean{Moving} and \lean{Contact} treat
+concatenation and limiting directions. \lean{Perturb} and
+\lean{Near} construct near-optimal plans. \lean{FiniteTarget}
+combines the rank and exact-rate arguments.
+\item \lean{Buckets}, \lean{Flag}, \lean{Enough} and
+\lean{Abundant} give the simultaneous extraction. The upper bounds
+on packs in \lean{PackBounds} use the measure formula at a proved
+minimum, without assuming irreducibility of the pack.
+\item \lean{Pace}, \lean{Coding}, \lean{FullSlices} and
+\lean{Footprint} give the compact witness. \lean{Weighted} and
+\lean{SliceBound} prove the general covering result;
+\lean{GoodSet} gives the full parameter set equality.
+\end{itemize}
+The library imports the formal proofs supplied with \cite{SD,SS}.
+The separate \view{Audit} checks the local declarations and their
+transitive axiom dependencies. A kernel check concerns the formal statement;
+it does not test priority or a natural-language interpretation.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{SD} AxelHu, with Dot,
+\href{\base/tree/main/papers/similarity-dimension}{A finite-word proof of the similarity dimension formula},
+preprint, 2026.
+\bibitem{SS} AxelHu, with Dot,
+\href{\base/tree/main/papers/similarity-slices}{Full slices from exact quotient entropy},
+preprint, 2026.
+\bibitem{H} M. Hochman,
+On self-similar sets with overlaps and inverse theorems for entropy
+in $\R^d$, \arX{1503.09043}, v2.
+\bibitem{KK} S. Kittle and C. Kogler,
+The exact overlaps conjecture for self-similar measures on the real
+line, \arX{2610.10511}.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{The entropy-rate dimension formula for self-similar measures on the line},
+2026.
+\end{thebibliography}
+\end{document}

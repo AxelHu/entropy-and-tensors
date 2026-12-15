@@ -29,6 +29,10 @@ the self-similar probability with weights $r_a^s$. This probability
 need not have dimension $\dim_H X$. No separation, algebraicity or
 control of rotation entropy is assumed.
 
+The [full-dimensional refinement](../fixed-slices/) instead finds
+one direction working at every point of a compact subset of dimension
+$\dim_H X$, even when slices are taken inside that subset.
+
 ## The measure statement
 
 Use arbitrary strictly positive Bernoulli weights $p_a$.
