@@ -1,0 +1,678 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Integer covers in scalar tensors over prime-power rings},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\bias}{\operatorname{bias}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Nat}{\mathbb Z_{\ge0}}
+\title{\vspace{-10mm}Integer covers in scalar tensors\\over prime-power rings}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026\qquad Preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a scalar multilinear map over $\Z/p^m$, compare the cost of
+a product of subgroups on which the map vanishes with the cost of
+writing it as a sum of terms each factoring through a quotient in one
+slot. For every prime, exponent $m$ and arity $k\ge3$ we determine the
+sharp ratio of the second cost to the first on finite free inputs.
+It is $2-1/k$ modulo $p^2$ and tends to $k$ as $m$ grows with
+$k$ fixed. A schedule of $m-1$ balanced quotas gives the upper
+bound; a truncated staircase attains the combinatorial optimum. We realize general integer covering
+problems in one tensor, allowing arbitrary mixed-coordinate subgroups.
+One extra input gives exact realization, including individual budgets;
+random replication removes that input. With $Q$ replicas the
+weighted optimum then differs from the target by $O(Q^{3-k})$, hence
+is eventually exact in arity at least four. We also compute the
+leading coefficient of the typical bias: it counts minimum additive
+integer covers. The results extend to decompositions indexed by
+families of allowed subsets of the slots.
+\end{abstract}
+
+\section{Two costs}
+
+Fix a prime $p$ and write $R=\Z/p^m\Z$, $m\ge1$. A label on
+a finite $R$-module $X_i$ is a quotient by a subgroup $K_i$;
+its cost is $b_i=\log_p[X_i:K_i]$. All subgroups are submodules.
+For a multilinear map $T:\prod_{i\in I}X_i\to R$ define:
+\begin{itemize}
+\item $\beta(T)$ is the minimum of $\sum_i b_i$ subject to
+$T=0$ on $\prod_i K_i$;
+\item $\sigma(T)$ is the minimum of $\sum_i b_i$ subject to
+$T=\sum_i T_i$, where $T_i$ is multilinear and depends on $x_i$
+only through $x_i+K_i$.
+\end{itemize}
+Thus each $T_i$ vanishes when $x_i\in K_i$, with no conditions
+on the other arguments. We always charge the whole label in a
+slot only once. Over a field these are equivalent descriptions
+of slice rank: split off complements and telescope.
+
+\begin{thm}\label{main}
+Fix $p,m$ and $k=|I|\ge3$. Put $n=\lceil m/k\rceil$. On finite
+free $R$-modules,
+\[
+ \sup_{X_i,T\ne0}\frac{\sigma(T)}{\beta(T)}
+ = C_{k,m}:=\frac{m(2kn+1-m)}{kn(n+1)}.
+\]
+For $k\ge4$ the supremum is attained. For all $k\ge3$ there is a
+sequence for which both the displayed ratio and
+$\sigma(T)/(-\log_p\bias(T))$ tend to $C_{k,m}$.
+In particular $\sup_m C_{k,m}=k$.
+\end{thm}
+
+Here $\bias(T)=\E_x\exp(2\pi\mathrm i T(x)/p^m)$ for uniform
+independent arguments. We claim no matching upper bound in terms
+of bias. Freeness matters: the quadratic obstruction in \cite{AC}
+uses inputs of mixed orders. In arity two a scalar bilinear pairing
+does not exhibit this gap. Its left radical gives a one-label
+solution, and if $T(K_1,K_2)=0$ the image of $K_1$ in the dual
+of $X_2$ has size at most $[X_2:K_2]$, proving optimality.
+
+A rough bound follows from Smith form. Choose bases in
+which $K_i$ has coordinate ideals $p^{h_{iv}}R$,
+$0\le h_{iv}\le m$. If a coefficient of $T$ has additive order
+$p^{c_e}$, with coordinate tuple $e$, then
+\begin{equation}\label{add}
+                    c_e\le\sum_i h_{i,e_i}.
+\end{equation}
+Read $\min(m,kh_{iv})$ digits of each coordinate and assign each
+monomial to a slot reading at least $c_e$ digits of its coordinate.
+This proves $\sigma\le k\beta$. We will both improve this at fixed
+$m$ and force matching costs even though the new labels need not use
+the chosen bases.
+
+\paragraph{Integer covers.}
+Use a common finite index set $V$ in each nonempty slot set $I$
+(pad by unused coordinates). Give each $e\in V^I$ a demand
+$c_e\in\{0,\dots,m\}$; missing edges have demand zero.
+An additive cover is a nonnegative integer array $h$ satisfying
+\eqref{add}. A power cover requires $\max_i h_{i,e_i}\ge c_e$.
+Write $\beta(c),\sigma(c)$ for the respective minimum sums of
+entries. The second is a multipartite version of power vertex
+cover \cite{PVC}. At $m=1$ these cover problems coincide.
+Over fields the matching of a tensor's slice rank to a covering
+number for oblique support is familiar \cite[Proposition 4]{TS}.
+We need an integer version that distinguishes addition from
+maximum, and a way of dispensing with an auxiliary slot.
+
+\paragraph{Teams.}
+Let $\F$ be a nonempty family of nonempty subsets of $I$ and put
+\[
+  g_\F(t)=\max_{S\in\F}\sum_{i\in S}t_i,\qquad
+  \cost_i(a)=\sum_{v\in V}a_{iv},\qquad
+  |a|=\sum_i\cost_i(a).
+\]
+An $\F$-cover satisfies $g_\F((a_{i,e_i})_i)\ge c_e$ for all $e$.
+Its cost vectors, enlarged upwards, form the region $\mathcal P_\F(c)$.
+All prices are nonnegative integers and may be capped at $m$.
+For a map $T$ let $\mathcal B_\F(T)$ be the analogous upward-closed
+region of label budgets permitting a decomposition
+\[
+       T=\sum_{S\in\F}T_S,\qquad
+       T_S(x)=0\quad\text{if }x_i\in K_i\text{ for all }i\in S .
+\]
+All terms are multilinear. Only simultaneous vanishing on the
+indicated coordinates is required of each term. These definitions give the two
+previous problems for $\F=\{I\}$ and for the singletons, respectively.
+We give both exact and asymptotic realizations of $\mathcal P_\F(c)$
+by scalar maps, simultaneously for all $\F$.
+
+\section{An auxiliary slot and exact realization}
+
+Let $X_i=R^V$ and $Z=R^{V^I}$. Call the last input a tag and put
+\begin{equation}\label{tag}
+ \T_c(x,z)=\sum_{e\in V^I}p^{m-c_e}z_e\prod_i x_i(e_i).
+\end{equation}
+A tagged team $S$ must vanish when $x_i\in K_i$ for all $i\in S$
+\emph{and} $z\in L$, where $L\le Z$. Thus the tag can cooperate
+with every team.
+
+\begin{thm}\label{exact}
+Tagged team budgets $(b_i)_{i\in I},B$ suffice for $\T_c$ if
+and only if there exist nonnegative integers $a_{iv},d_e$ with
+\begin{equation}\label{deficits}
+ \cost_i(a)\le b_i,\qquad \sum_e d_e\le B,\qquad
+                   c_e\le g_\F((a_{i,e_i})_i)+d_e .
+\end{equation}
+At minimum total cost the tag can be left unlabelled.
+In particular
+\[
+                   \beta(\T_c)=\beta(c),\qquad
+                   \sigma(\T_c)=\sigma(c),
+\]
+where both costs on the left count all $k+1$ slots as usual.
+\end{thm}
+\begin{proof}
+For sufficiency take $K_i=\prod_v p^{a_{iv}}R$ and
+$L=\prod_e p^{d_e}R$. Assign each term of \eqref{tag} to a team
+attaining its maximum. Conversely it is enough to assume the
+following test for the given labels:
+\begin{equation}\label{test}
+   (\forall i,\ p^{t_i}x_i\in K_i),\quad z\in L
+   \ \Longrightarrow\ p^{g_\F(t)}\T_c(x,z)=0 .
+\end{equation}
+Indeed in each term move $p^{t_i}$ to each slot $i$ of its team,
+using at most $g_\F(t)$ powers altogether.
+
+Order the coordinates in $V$. For $K\le R^V$ let $a_v$ be the
+least $t\in[0,m]$ such that some $x^v\in R^V$ satisfies
+\[
+ p^t x^v\in K,\qquad x^v(v)\ne0\bmod p,\qquad
+                            x^v(w)=0\bmod p\quad(w<v).
+\]
+These minima exist, since $t=m$ works. We have
+$\sum_v a_v\le\log_p[R^V:K]$. In fact the integer box
+$\prod_v[0,p^{a_v})$ injects into the quotient. For a nonzero
+difference mapping into $K$, divide its integer coordinates by the
+largest common power $p^t$ and take the first unit coordinate $v$.
+This gives a witness at $t<a_v$, a contradiction.
+
+Take these prices and witnesses in each slot. Write
+$\theta_e=g_\F((a_{i,e_i})_i)$ and $D=\{e:\theta_e<c_e\}$.
+On $D\times D$ the matrix
+\[
+                     M_{ef}=\prod_i x_i^{e_i}(f_i)
+\]
+is triangular modulo $p$ with unit diagonal, in lexicographic order,
+so it is invertible over $R$. Restrict to $z$ supported on $D$.
+The vector $u_f=p^{m-c_f}z_f$, $f\in D$, has $p^{\sum_D c_f}$
+possible values. Within a fixed coset of $L$ the variation of
+$(Mu)_e$ lies in $R[p^{\theta_e}]$ by \eqref{test}, giving at
+most $p^{\sum_D\theta_e}$ possibilities for $u$ there. Hence
+\[
+                \sum_{e\in D}(c_e-\theta_e)\le \log_p[Z:L].
+\]
+This gives \eqref{deficits}. The prices $a$ depend only on $K_i$
+and the coordinate orders, not on the team family or demands.
+
+For total cost move each $d_e$ to one of the data prices
+$a_{i,e_i}$ in a maximizing team for that edge. All constraints
+remain valid and the sum does not increase. For $\{I\}$ the tagged
+condition is ordinary box vanishing. For the singleton family an
+ordinary one-label decomposition (including terms reading only
+the tag through its label) is admissible for the tagged condition;
+conversely the optimum just constructed needs no tag label and
+therefore gives an ordinary one-label decomposition.
+\end{proof}
+
+The case $B=0$ also gives the simultaneous labeling region for
+\emph{all} scalar maps with the indicated coefficient order bounds.
+Indeed the coordinate labels work for all such maps. In the other
+direction, apply the necessary test to each coefficient separately
+and then sum with the tag as parameter. Equivalently one may use a
+single vector-valued map with one component for each edge.
+
+\section{Removing the tag}
+
+For $Q\ge1$ replace $V$ by $V\times[Q]$, keeping demands
+$c_{(e,r)}=c_e$ for all $r\in[Q]^I$. Freeze the tag in
+\eqref{tag} for this new array at a uniformly random value $z$.
+This gives a scalar $k$-input tensor $T_z$, with an independent
+coefficient uniform on $p^{m-c_e}R$ for each $(e,r)$.
+Throughout this section and the next all parameters other than
+$Q$ are fixed. Regions below use integer budgets, so $a\mathcal P$
+means the upward closure of the scaled vectors, not a convex hull.
+
+\begin{thm}\label{random}
+Let $k\ge3$. Except with probability at most $p^{-Q^2}$,
+simultaneously for every family $\F$,
+\begin{equation}\label{sandwich}
+ Q\mathcal P_\F(c)\subseteq\mathcal B_\F(T_z)
+             \subseteq (Q+1-s)\mathcal P_\F(c)
+\end{equation}
+for any $1\le s\le Q$ with $s^k>D$, where
+\[
+       D=Q^2+2^k+k(m|V|Q)^2 .
+\]
+For nonnegative weights $\lambda_i$ write $M=\max_i\lambda_i$
+and let $u$ and $u_z$ be the minimum weighted sums of the coordinates
+in $\mathcal P_\F(c)$ and $\mathcal B_\F(T_z)$, respectively.
+On the same event,
+\begin{equation}\label{weighted}
+             Qu-\frac{MD}{Q^{k-1}}\ \le\ u_z\ \le\ Qu.
+\end{equation}
+In particular for fixed integer weights the optimum is eventually
+exact for $k\ge4$, and has at most bounded additive loss for $k=3$.
+\end{thm}
+\begin{proof}
+Repeating prices gives the first inclusion and the upper bound for
+\emph{every} $z$. Fix $\F$ and labels $K_i$ on all replicated inputs.
+The set $L$ of tags satisfying \eqref{test} is a submodule.
+Whenever these labels realize $T_z$ we have $z\in L$. There are
+at most $2^{2^k}$ families and at most $p^{k(m|V|Q)^2}$ choices of
+the labels: each subgroup of a slot can be generated by at most
+$m|V|Q$ elements by successively enlarging a subgroup. A union
+bound excludes, with the stated probability, membership in any such
+$L$ of index greater than $p^D$.
+
+Thus for any successful labels we may apply the necessity argument
+of Theorem~\ref{exact} to obtain prices $a_{ivj}$ ($j\in[Q]$)
+within their costs, satisfying every replicated constraint up to
+additional tag payments $d_{e,r}$ of total at most $D$.
+Set
+\[
+              a'_{iv}=\left\lfloor
+                \frac{\sum_j a_{ivj}}{Q+1-s}\right\rfloor .
+\]
+At least $s$ replicas cost at most $a'_{iv}$ at every vertex.
+If $a'$ fails to cover $e$, at least $s^k$ replicated edges there
+must each use at least one unit of tag payment, impossible.
+This proves \eqref{sandwich}; one can take $s=O(Q^{2/k})$.
+
+For \eqref{weighted} choose a uniformly random $r\in[Q]^I$
+and keep just the prices $a_{iv,r_i}$, with the same replica
+for all vertices of a slot. As in Theorem~\ref{exact}, repair each
+edge by adding $d_{e,r}$ to a price in a maximizing team. Taking
+expectations,
+\[
+ u\le\frac1Q\sum_i\lambda_i\sum_{v,j}a_{ivj}
+             +\frac{M}{Q^k}\sum_{e,r}d_{e,r}
+   \le\frac{u_z}{Q}+\frac{MD}{Q^k}
+\]
+if we start with optimal labels. This averaging argument uses
+integer covers throughout, even though the objective is averaged.
+\end{proof}
+
+
+\section{Typical bias counts optimal covers}
+
+For $a\in[0,m]^{I\times V}$ integral, let $l(a)$ be the number
+of entries $<m$. Let $N$ count minimum additive covers of $c$ and
+write $\beta=\beta(c)$.
+
+\begin{thm}\label{concentration}
+For $k\ge2$,
+\begin{align*}
+ \E_z\bias(T_z)&=
+  \sum_{a\text{ additive cover},\ 0\le a\le m}
+                    p^{-Q|a|}(1-p^{-Q})^{l(a)}
+   = p^{-Q\beta}\big(N+O(p^{-Q})\big),\\
+ \operatorname{Var}_z\bias(T_z)&\le
+   (m+1)^{2k|V|}p^{mk|V|}\,p^{-Q(2\beta+k-2)} .
+\end{align*}
+For $k\ge3$, except with exponentially small probability,
+\[
+        -\log_p\bias(T_z)=Q\beta-\log_p N+o(1).
+\]
+\end{thm}
+\begin{proof}
+Let $X$ be the product of the replicated data slots. For each
+$x\in X$ let $F(x)$ be its vector of replicated monomials,
+including the factors $p^{m-c_e}$, but not the tag. Then
+$T_z(x)=z\cdot F(x)$. The bias is real and nonnegative by
+averaging over any one slot. Character orthogonality gives
+\[
+ \E_z\bias(T_z)=\Pr[F(x)=0],\qquad
+ \operatorname{Var}_z\bias(T_z)=\Pr[F(x)=F(y)\ne0],
+\]
+with independent uniform $x,y$. Indeed the absolute second moment
+counts all collisions; the square of the mean counts just those at zero.
+
+The type $a$ of $x$ consists of the minimum $p$-adic valuation in
+each column of $Q$ replicas, with valuation $m$ at zero.
+Its probability is $p^{-Q|a|}(1-p^{-Q})^{l(a)}$ by independence.
+We have $F(x)=0$ precisely for types that are additive covers, by
+choosing an entry attaining the minimum in every column of an edge.
+This gives the first formula.
+
+For a non-cover type $a$ put
+\[
+ b_{iv}=\max\left(\{a_{iv}\}\cup
+  \left\{c_e-\sum_{j\ne i}a_{j,e_j}:e_i=v\right\}\right).
+\]
+Raising prices from $a$ to $b$ in any \emph{one} slot repairs all
+violations, increasing the cost by at least
+$\max(1,\beta-|a|)$. Summing over slots gives
+\begin{equation}\label{margin}
+ |a|+|b|\ge 2|a|+k\max(1,\beta-|a|)\ge 2\beta+k-2 .
+\end{equation}
+
+Fix a fibre of $F$ on this type and a point $x$ in it. Choose
+one minimum-valuation index in each column of $x$. Group points
+in the fibre according to their values at these indices; there
+are at most $p^{mk|V|}$ groups. On any violated edge, the product
+at the chosen indices has valuation $\sum_i a_{i,e_i}<c_e$.
+It agrees modulo $p^{c_e}$ throughout the fibre, so every chosen
+entry of this edge has the same valuation as in $x$, since each
+individual valuation is at least its column minimum.
+For two points in the same group, keep all the chosen partner
+entries fixed and vary the replica index in slot $i$. Subtracting
+the two product identities shows that the differences in this
+column are divisible by $p^{c_e-\sum_{j\ne i}a_{j,e_j}}$.
+Thus the differences in each column are divisible by $p^{b_{iv}}$.
+The fibre on this type has size at most
+$p^{mk|V|}|X|p^{-Q|b|}$, while the whole type has size at most
+$|X|p^{-Q|a|}$. By \eqref{margin} the product is bounded uniformly
+by $p^{mk|V|}|X|^2p^{-Q(2\beta+k-2)}$.
+This bounds all within-type collisions at nonzero values for
+one type. Summing over types and applying Cauchy--Schwarz to
+combine different types in each fibre costs at most the square
+of the number of types. This is the claimed variance bound.
+For $k\ge3$ apply Chebyshev at scale $p^{-Q(\beta+1/4)}$.
+\end{proof}
+
+One also has $\bias(T_z)\ge p^{-Q\beta}$ for every tag. Indeed
+the unnormalized character sum over a product of subgroups
+can only increase upon enlarging any slot: average first in
+a different slot to leave a nonnegative summand. Start with
+an optimal replicated zero box.
+
+
+\section{Balanced quotas and the sharp ratio}
+
+\begin{lem}\label{time}
+Let $h$ be an additive cover, $A_i=\cost_i(h)$. For nonnegative
+integers $t_i$ summing to $m-1$ and nonnegative weights
+$\lambda_i$, there exists a power cover $a$ with
+\begin{equation}\label{tickets}
+    \sum_i\lambda_i\cost_i(a)
+           \le m\sum_i\frac{\lambda_i A_i}{t_i+1}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Order a multiset of $t_i$ tickets of type $i$ uniformly at random.
+Give each vertex of height $h_{iv}=j>0$ price equal to the position
+of the $j$th ticket of its slot, or $m$ if missing. Zero heights
+get zero price. If the largest price on an edge is $s<m$, the first
+$s$ tickets include at least the sum of its heights, so the edge is
+covered. The $t_i$ positions form a uniform subset of $[m-1]$.
+Their spacings, including the gaps to $0$ and $m$, are exchangeable
+with sum $m$, giving expected price at most $jm/(t_i+1)$.
+Take expectations.
+\end{proof}
+
+There is a deterministic countdown. While some $t_i>0$, charge
+every positive height one unit, then decrement all positive
+heights in one slot $i$ and consume one of its tickets. Write
+$P=\sum_j\lambda_j A_j/(t_j+1)$ and $u_j$ for the number of positive
+heights in slot $j$. If $P'$ is the new potential,
+\[
+      t_i(P-P')=\lambda_i\left(u_i-\frac{A_i}{t_i+1}\right).
+\]
+The right side would be nonpositive for an empty quota. Summing
+over available choices proves that one of them has
+$mP-(m-1)P'\ge\sum_j\lambda_j u_j$. Decrease $m$ by one as well.
+At the end charge one last round to any remaining positive heights.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $m=k(n-1)+r+1$ with $0\le r<k$. Start with an optimal zero
+box and its Smith heights as in \eqref{add}. Give $n$ tickets to
+each of the $r$ slots with highest $A_i$, and $n-1$ to the rest.
+The first group carries at least $r/k$ of the total height.
+By Lemma~\ref{time}, with unit weights the price is at most
+\[
+ \left(\frac{m}{n}-\frac{mr}{kn(n+1)}\right)\sum_i A_i
+                 =C_{k,m}\beta(T).
+\]
+As in Section~1, take these coordinate labels and assign each
+monomial to a covering slot.
+
+For sharpness give each slot one vertex of each height $1,\ldots,n$
+and many extra vertices of height zero. Take
+\[
+         c_e=\min\left(m,\sum_i h_{i,e_i}\right).
+\]
+Here and below use more extra vertices per slot than the cost
+of an available cover, for instance more than the number of
+positive vertices times the maximum demand. Thus each slot has
+a zero-price vertex at any optimum. For additive covers, using
+zero-price vertices in all other slots forces each price to be
+at least its height, so $\beta(c)=kn(n+1)/2$.
+
+For a power cover with such reserves and $0\le t<m$, let $N_i(t)$
+count positive vertices priced at most $t$ in slot $i$. Choose in
+each slot a vertex priced at most $t$ of largest height, at least
+$N_i(t)$. The resulting edge has demand at most $t$, so
+$\sum_i N_i(t)\le t$. Summing the number of jobs still unpaid after
+each $t$ gives
+\[
+ \sigma(c)\ \ge\ \sum_{t=0}^{m-1}(kn-t)
+          = \frac{m(2kn+1-m)}2 = C_{k,m}\beta(c).
+\]
+This matches the quota bound exactly. Theorem~\ref{random} applied
+with unit weights to the two families now gives the claimed
+supremum and attainment for $k\ge4$. Theorem~\ref{concentration}
+gives the bias assertion on the same sequence. Finally $C_{k,m}\to k$
+as $m\to\infty$, and the rough bound in Section~1 holds for all $m$.
+\end{proof}
+
+The staircase gives the exact conversion loss for integer covers
+also at $k=2$. For tensors the distinction in this arity is between
+one scalar pairing and simultaneous labels for arbitrary pairings;
+the latter do exhibit the gap, by Theorem~\ref{exact}.
+
+
+\section{Teams and unequal slot profiles}
+
+Assume now that every slot occurs in some team. Let $P$ be the
+convex hull of the team indicators. For $q\in P$ with $q_i>0$,
+interpret $q_i$ as the probability of being selected. Write
+$\tau_\F(c)$ for the minimum sum of prices in an $\F$-cover.
+The following bounds apply also to the corresponding decomposition
+cost of any scalar map on free inputs when $h$ gives the Smith
+heights of a zero box.
+
+\begin{thm}\label{conversion}
+Given an additive cover $h$, $A_i=\cost_i(h)$ and nonnegative
+weights $\lambda_i$, there is an $\F$-cover $a$ with
+\[
+      \sum_i\lambda_i\cost_i(a)
+         \le \sum_i\frac{\lambda_i A_i}{q_i}
+                        + \sum_{i,v:\ h_{iv}>0}\lambda_i .
+\]
+The final sum can be omitted if the teams are the bases, or all
+nonempty independent sets, of a matroid.
+\end{thm}
+\begin{proof}
+Use $a_{iv}=\lceil h_{iv}/q_i\rceil$. On each edge a random team
+covers the demand in expectation, so an appropriate team does so.
+For the second assertion, the following extension property suffices:
+for any $X\subseteq I$ and teams $S,T$, a team $U$ contains
+$S\cap X$ and has $|U\cap X|\ge|T\cap X|$. This follows by matroid
+augmentation in $X$ and extending to a basis.
+
+Take positive weights first. Let $u_i$ count positive heights
+in slot $i$. Choose a team $T$ with
+$\sum_{i\in T}\lambda_i u_i/q_i\ge\sum_i\lambda_i u_i$
+by averaging. Decrement every positive height in slots of $T$.
+Recursively cover the sums of the residual heights, keeping prices
+zero at residual height zero. Charge one additional unit to every
+vertex with positive original height. The potential
+$\sum_i\lambda_i A_i/q_i$ has paid for this round and strictly
+decreased unless all heights were zero. To verify feasibility on one
+edge, let $X$ be its slots of positive original height and $S$ a
+team maximizing the residual payment. Extend $S\cap X$ to $U$ as
+above. All residual payments lie in $X$, and the gain on $U$ is
+at least $|T\cap X|$, exactly the decrement to the required sum.
+This proves the induction. Vanishing weights follow by a limit,
+since prices can be capped.
+\end{proof}
+
+\paragraph{A dual certificate.}
+Fix positive integer widths $w_i$ and nonnegative lengths $n_i$.
+In slot $i$ use heights
+$w_i,2w_i,\ldots,n_iw_i$ and the usual zero reserves. Take full
+demands $c_e=\sum_i h_{i,e_i}$ with $m\ge\sum_i n_iw_i$.
+Then $A_i=w_i n_i(n_i+1)/2$, and as before $\beta(c)=\sum_i A_i$.
+Put $M=\max_{S\in\F}\sum_{i\in S}w_i$. Then
+\begin{equation}\label{deadline}
+      2M\tau_\F(c)\ \ge\
+          \left(\sum_i n_iw_i\right)^2+\sum_i n_iw_i^2 .
+\end{equation}
+Indeed, regard each positive vertex as a job of duration $w_i$ and
+deadline $a_{iv}/w_i$. At any time $s\ge0$, in each slot the highest
+vertex due by then has height at least the total duration due there
+(use a zero-price vertex if needed). Their tuple requires payment
+at least the total duration due, and no team can pay more than $Ms$.
+Apply this inequality at each deadline, multiply by the corresponding
+duration and sum. Each unordered pair of distinct jobs contributes
+at least the product of their durations, and each job contributes
+its own square.
+
+For singletons and unit widths this is exact. Writing $J=\sum_i n_i$,
+\[
+                   \sigma(c)=J(J+1)/2 .
+\]
+Use a schedule respecting increasing heights within each slot and
+charge each job its completion time. The last job on any edge has
+seen all the required prefixes.
+
+\paragraph{Unequal bilinear observations.}
+With two data slots of lengths $a,b$ and unit widths, the additive
+slot costs are $A=a(a+1)/2$ and $B=b(b+1)/2$. When the labels must
+work for every bilinear map on the $Q$th powers vanishing on the
+corresponding product of coordinate subgroups, the total cost is
+at least
+\[
+                     Q\,(A+B+ab).
+\]
+Indeed the coefficient tests on every pair of replicas are among
+these maps. Use Theorem~\ref{exact} with no tag budget and project
+to one replica per slot as in \eqref{weighted}, now with no
+deficits. The schedule on the two slots gives equality for scalar
+maps. It also works for arbitrary abelian targets: expand in basis
+pairs, each coefficient killed by $p^{h_{1v}+h_{2w}}$, and the
+scheduled labels refine the initial observations. As $a,b$ tend
+to infinity in any fixed positive ratio this proves sharpness to
+leading order of the amortized sum bound $(\sqrt A+\sqrt B)^2$
+in \cite{BD}, not just sharpness for the larger label.
+
+\paragraph{Prescribing the profile.}
+For fixed $\F$ define, on vectors $\alpha$ with positive entries,
+\[
+             \Phi_\F(\alpha)=
+               \min_{q\in P,\ q_i>0}\sum_i\alpha_i/q_i .
+\]
+As $H\to\infty$ consider additive covers with $A_i/H\to\alpha_i$.
+The sharp upper envelope of $\tau_\F(c)/H$ is $\Phi_\F(\alpha)$
+for matroid families. It is also the sharp envelope for arbitrary
+families when only $o(H)$ heights are positive. Here $m$ may vary.
+
+For the upper bound apply Theorem~\ref{conversion}. For sharpness
+choose a minimizer $q$ (all its entries are positive) and put
+$v_i=\alpha_i/q_i^2$. Differentiating along segments in $P$ gives
+\[
+           \max_{S\in\F}\sum_{i\in S}v_i
+             =\sum_i v_i q_i=\Phi_\F(\alpha).
+\]
+Use the preceding construction with $w_i/L\to v_i$ and
+$n_i/L\to q_i$ as an integer parameter $L\to\infty$. Then
+$H=L^3/2$ gives the prescribed profile, and \eqref{deadline}
+gives the matching lower bound. The same sharpness holds for
+tagged scalar maps by Theorem~\ref{exact} and untagged maps for
+$k\ge3$ by taking replicas sufficiently large at each stage
+(scaling $H$ by $Q$).
+
+In particular the worst asymptotic ratio to additive cost in
+these settings is the fractional covering number
+$\min_{q\in P}\max_i 1/q_i$. Indeed a single such distribution
+gives the upper bound. Conversely the finite minimax theorem gives
+nonnegative $v_i$, not all zero, with $\sum_i v_i$ divided by the
+largest team sum equal to this number. Use equal lengths and
+positive widths proportional to approximations of these $v_i$
+in \eqref{deadline}.
+
+
+\paragraph{Why the matroid condition cannot just be dropped.}
+Use three groups $A,B,C$ of $r\ge1$ slots each. Teams are unions
+of two whole groups. Each slot has just one positive vertex, of
+height one, and the usual zero reserves. Take full sums as demands,
+$m=3r$. Here the fractional covering number is $3/2$ but
+\[
+                    \beta(c)=3r,\qquad \tau_\F(c)=5r-1.
+\]
+For the upper bound use price one throughout $A$, price one
+in a single slot of $B$, and price two elsewhere on the positive
+vertices. For an edge using $u,v,w$ positive vertices in the
+respective groups, we may pay at least
+$u+\max(2v-1,2w)\ge u+v+w$.
+For the lower bound, a price-one vertex in every group is
+impossible by using one such vertex from each group. Suppose
+$A,B,C$ have $x,y,0$ price-one vertices, respectively,
+with $x\ge y$, after permuting groups. At $y=0$ we pay at least $5r$.
+Otherwise, using $y$ of them in each of $A,B$ together with any
+positive vertex from $C$ forces its price to be at least $y+1$.
+The cost is at least
+$(2r-x)+(2r-y)+r(y+1)\ge5r-1$.
+
+More generally replace each slot $i$ by a group of $\nu_i$
+slots, with $\nu_i/L\to\rho_i>0$, and each team by the union
+of its groups. Again give each new slot one positive vertex of
+height one, take full demands and use sufficient zero reserves.
+Writing $\downarrow P$ for the coordinatewise downward closure,
+we have
+\[
+  \lim_{L\to\infty}\frac{\tau_{\rm new}(c)}{L}
+    =\min\left\{\sum_i\rho_i u_i:\quad u_i\in\Z_{>0},
+                         \ (1/u_i)_i\in{\downarrow P}\right\}.
+\]
+Indeed constant prices $u_i$ on the positive vertices of each
+group suffice by taking expectations over teams. Conversely
+pass along a subsequence giving the lower limit on which the
+frequencies of all fixed prices within each group converge.
+Bounded average price gives tightness in each group, so choose
+$u_i$ to be the smallest price with positive limiting frequency.
+The limiting lower bound on cost is at least $\sum_i\rho_i u_i$.
+Any fixed counts $a_i\in\Nat$ of those vertices can eventually
+be used together on one edge, with zero-price vertices elsewhere.
+Consequently
+\[
+                 \max_{S\in\F}\sum_{i\in S}a_i u_i
+                       \ \ge\ \sum_i a_i.
+\]
+By homogeneity and continuity this holds for all nonnegative
+real $a_i$. Separation from the downward closed convex set
+$\downarrow P$ now gives $(1/u_i)_i\in{\downarrow P}$.
+
+\section{Scope and verification}
+These are one-label costs, not costs of arbitrary bipartition
+decompositions. A team only imposes simultaneous vanishing,
+not factorization through every member's label. The untagged
+construction chooses independent coefficients across all tuples
+of replicas; it is not a direct sum of $Q$ copies.
+
+The companion Lean library \texttt{PricedCover} proves the finite
+inequalities underlying Theorem~\ref{main}. It uses pivot bases
+rather than assuming Smith form. See \texttt{free\_gap}
+for the upper bound, \texttt{scalar\_gap} for the approximate
+lower bound and \texttt{attained\_gap} for equality when $k\ge4$.
+Slots use common finite coordinate sets: padding and restricting
+unused coordinates does not change either optimum. Indices
+and counts replace logarithms and probabilities; finite
+existence bounds need not use the same constants as the text.
+Limits and real-variable deductions, probability estimates
+beyond the finite statements, the bilinear application and the
+asymptotic profiles and group examples are manuscript arguments.
+See the directory guide for the exact coverage.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{PVC} E. Angel, E. Bampis, B. Escoffier and M. Lampis,
+\href{https://dmtcs.episciences.org/articles/4256/download}{Parameterized Power Vertex Cover},
+Discrete Math. Theor. Comput. Sci. \textbf{20}:2 (2018), no.~10.
+\bibitem{TS} T. Tao and W. Sawin,
+\href{https://terrytao.wordpress.com/2016/08/24/notes-on-the-slice-rank-of-tensors/}{Notes on the \lq\lq slice rank\rq\rq{} of tensors},
+2016.
+\bibitem{AC} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/arity-cost}{A quadratic arity obstruction for a single scalar map},
+preprint, 2026.
+\bibitem{BD} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/block-descent}{Block cuts over finite abelian groups and bilinear descent},
+preprint, 2026.
+\end{thebibliography}
+\end{document}

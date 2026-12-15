@@ -195,6 +195,11 @@ formalization.
   The effective estimates, finite-ring and ordinary-field versions,
   and separate linear blocks for joint and Boolean spectra are
   manuscript arguments; see §7 for the precise formal scope.
+- [45](priced-cover/) uses elementary arithmetic from
+  [37](local-decoder/). Its fixed-exponent bound is independent
+  of the mixed-input obstruction of [39](arity-cost/) and the
+  block theorem of [43](block-descent/); the latter is used for
+  comparison in the bilinear application.
 - [46](nilpotent-systems/) transfers the equation probabilities of
   [44](polynomial-spectrum/) to nilpotent group actions. The incidence
   and fixed-point equalities for single tests do not use a coding
