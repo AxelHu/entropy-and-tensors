@@ -31,6 +31,13 @@ formalization.
   The [Lean counterexample](../formal/GuardedDuality/Counterexample.lean)
   includes its own finite construction and MMRV proof. It does not assume
   the general cone equivalences of the paper.
+- [62](padic-overlap/) uses a finite prediction-error estimate for
+  p-adic digits. Its proof does not assume a real exact-overlap theorem.
+  For general stationary ergodic sources the manuscript requires a
+  common digit dictionary; the finite-order Markov result does not.
+  The below-one formula with variable algebraic multipliers uses the
+  common sign condition (S). The dimension and flag results are
+  manuscript arguments, not Lean statements.
 
 ## Tensor and code arguments
 
