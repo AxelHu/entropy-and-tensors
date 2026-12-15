@@ -1,0 +1,776 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Six gaps and infinitely many sign changes on the Reuleaux triangle},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\dd}{\,dt}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dS}{\,ds}
+\newcommand{\K}{\mathcal K}
+\title{\vspace{-10mm}Six gaps and infinitely many sign changes\\on the Reuleaux triangle}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant,
+in the research, writing and verification.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A probability measure maximizing mean distance on the boundary of a Reuleaux triangle
+leaves exactly six equal open gaps. Its potential is not constant, so allowing negative
+mass strictly increases the optimum. The signed maximum is attained. The signed
+density vanishes at each corner with a log-periodic oscillation: successive
+zeros approach the corner by a factor of about 4558. The key obstruction to positivity is the sharp one-dimensional
+Hardy constant: the chord equation near a corner would give a supersolution with a
+coefficient strictly above $1/4$. No precision estimate on the energy is required for the qualitative results.
+In a separate appendix we enclose both energies to 39 decimal places.
+\end{abstract}
+
+\section{The problem}
+Write $R$ for the boundary of the Reuleaux triangle of diameter one, consisting of
+three unit circular arcs, each of length $L=\pi/3$. Put $h=L/2$. For a finite signed
+Borel measure $\nu$ on $R$, set
+\[
+ U_\nu(x)=\int |x-y|\,d\nu(y),\qquad I(\nu)=\int U_\nu\,d\nu.
+\]
+Let $M$ be the supremum of $I$ over measures of mass one, and $M^+$ the maximum
+over probabilities. In Example 1 of \cite{LSW}, the numerical masses on a fine
+mesh were all positive. Finch \cite{F} found evidence for six gaps at finer
+resolution, for a potential drop of order $10^{-11}$ and for a difference of order
+$10^{-18}$ between the two energies. He asks in \S7, in particular, for a proof
+of strict inequality, for existence of a signed equilibrium and for its corner
+behaviour. A gap alone need not imply a nonconstant potential, as the interval shows.
+
+\begin{thm}\label{main}
+There are unique maximizing measures in both problems, and $M^+<M$.
+\begin{enumerate}
+\item The probability maximizer has a positive atom at each vertex. On each
+open arc its support is a single nondegenerate closed interval $[a,L-a]$,
+with $0<a<h$. It has a density on the arc, analytic and strictly positive
+on $(a,L-a)$, with strictly positive one-sided limits at both ends of the
+interval. The potential is strictly below $M^+$ throughout the six gaps.
+\item The signed maximizer has a positive atom at each vertex and an analytic
+density on each open arc. At distance $s$ along an arc from a vertex this
+density is $O(s^\epsilon)$ for some $\epsilon>0$ and takes both signs in every
+neighbourhood of the vertex.
+\end{enumerate}
+\end{thm}
+
+Thus the full-support prediction discussed in \cite[\S6]{F} fails. This
+does not address which planar body of constant width maximizes $M^+$.
+Of the assertions in Theorem~\ref{main}, only that of infinitely many sign changes
+uses a finite interval check; we supply its integer certificate.
+Theorem~\ref{zeros} gives the precise first-order oscillation law.
+
+We recall the short energy argument. For a nonzero signed measure of mass zero,
+$I<0$: average the absolute differences of the projections over directions and use
+$\iint |x-y|\,d\sigma(x)d\sigma(y)=-2\int\sigma((-\infty,t])^2\dd$
+on the line. If equality held, the projections would vanish almost everywhere in
+direction, hence everywhere by continuity, impossible by Fourier uniqueness.
+Thus the probability maximum exists by compactness and is unique by strict
+concavity. Its potential is at most $M^+$ everywhere by taking a first
+variation towards any point mass; it equals $M^+$ on the support.
+A signed measure of mass one with constant potential is the unique signed maximizer
+by expanding the energy around it. Uniqueness implies all symmetries of $R$.
+
+\section{The chord equation}
+Following the local analysis and distance formulas in \cite[\S4.3 and Appendix A]{F},
+use the same arc coordinate on each arc, measured from either endpoint. For
+neighbouring arcs use the shared endpoint as origin. Put
+\[
+ d(t)=2\sin(t/2),\quad r(t)=d(L-t),\qquad
+ D(s,t)^2=1+r(t)^2-2r(t)\cos(s+t/2).
+\]
+Here $D$ is the distance across the two arcs: use
+$(\cos(L-s),\sin(L-s))$ and $(1-\cos(L-t),\sin(L-t))$.
+In particular $D(0,t)=d(t)$ and $D(L,t)=1$. The single-arc chord gives
+$(\partial_s^2+1/4)d(|s-t|)=2\delta_t$ off the endpoints.
+For $0<s,t<L$ direct differentiation gives
+\begin{equation}\label{kern}
+ K(s,t)=(\partial_s^2+1/4)D(s,t)
+       =\frac{(1-r(t)^2)^2}{4D(s,t)^3}
+       =\frac{d(t)^2\sin^2(L-t/2)}{D(s,t)^3}.
+\end{equation}
+It is positive and decreasing in $s$. Define
+\[
+ \K(s,t)=\frac{K(s,t)+K(L-s,t)}2,\qquad
+ Tf(s)=\int_0^L\K(s,t) f(t)\dd .
+\]
+The output is symmetric. For a symmetric measure with mass $m$ at
+each vertex and restriction $\lambda$ to an open arc, its potential on the arc
+therefore satisfies, distributionally,
+\begin{equation}\label{ode}
+ U''+U/4=2\lambda+(m/4+2T\lambda)\dS.
+\end{equation}
+Indeed, the two endpoint contributions vanish under this operator; the opposite
+vertex contributes $m/4$. The reflected coordinates of the two other arcs use the
+same measure by symmetry. The formula is local in the open arc and $T\lambda$
+is real analytic there, by locally uniform analytic continuation of the kernel
+in its first argument.
+
+The useful norm is the column norm, even though row integrals diverge
+at the corners:
+\begin{align}
+ \int_0^L\K(s,t)\dS
+ &=D_s(L,t)-D_s(0,t)+\tfrac14\int_0^L D(s,t)\dS \notag\\
+ &\le\sin(L-t)-\sin((L-t)/2)+L/4
+ \le\sqrt3/2-1/2+\pi/12 < 2/3 .                 \label{norm}
+\end{align}
+Use $D_s=r\sin(s+t/2)/D$, $D\le1$, and monotonicity of
+$\sin u-\sin(u/2)$ for $0\le u\le L$. Thus $\|T\|_{L^1\to L^1}<2/3$,
+also after compression to any subinterval.
+
+Solve $F+TF=1$ in $L^1(0,L)$, obtaining a symmetric $F$ analytic in the
+interior with $\|F\|_1<3L=\pi$. Put
+\begin{equation}\label{atom}
+ m=8-\int_0^L[1+d(t)+d(L-t)]F(t)\dd ,\quad
+ Z=3\left(m+\int_0^L F(t)\dd\right).
+\end{equation}
+Both are positive since $d(t)+d(L-t)\le4\sin(L/4)<1.04$.
+Before normalization take the corner mass $m$ and the arc density $F$. Its
+vertex potential is $m+8$ by \eqref{atom}; by \eqref{ode}, $U-(m+8)$
+solves the homogeneous equation with zero endpoint values, hence vanishes.
+Dividing by $Z$ proves signed existence and $M=(m+8)/Z$.
+
+\section{The corner obstruction}
+For symmetric functions it is convenient to use the half-arc kernel
+$B(s,t)=\K(s,t)+\K(s,L-t)$ on $(0,h)^2$. Write
+$W(s,t)=B(0,t)-B(s,t)$.
+\begin{lemma}\label{local}
+There is a $b>0$ such that, for $0<s,t<b$,
+\[
+ W(s,t)\ \ge\ \frac{7}{25}\frac{\min(s,t)}{t^2}.
+\]
+\end{lemma}
+\begin{proof}
+In $K(0,t)-K(s,t)$ put $u=s/t$. From
+\[
+ D(s,t)^2=d(t)^2+4r(t)\sin(s/2)\sin((s+t)/2)
+\]
+we get a lower bound $(3/4-o(1))q(u)/t$, where
+$q(u)=1-(1+u+u^2)^{-3/2}$. The error is uniform as $b\downarrow0$:
+the increment relative to $d(t)^2$ is $(1+o(1))(u+u^2)$, and
+$x\mapsto1-(1+x)^{-3/2}$ is concave and zero at zero. Also $q$ is
+increasing and concave on $[0,\infty)$ by differentiation, so
+$q(u)\ge(1-3^{-3/2})\min(1,u)$. The other three terms in the difference
+are $O(s)$ by smoothness, negligible relative to $\min(s,t)/t^2$.
+Finally $(3/8)(1-3^{-3/2})>7/25$.
+\end{proof}
+
+\begin{lemma}\label{hardy}
+If $c>1/4$ no strictly positive continuous $f$ on $(0,b)$ satisfies
+\[f(s)\ge c\int_0^b \min(s,t)f(t)t^{-2}\dd.\]
+\end{lemma}
+\begin{proof}
+Take $0<r<R<b$ with $\lambda=1/4+(\pi/\log(R/r))^2<c$.
+The function $v(s)=\sqrt{s}\sin(\pi\log(s/r)/\log(R/r))$ vanishes at $r,R$,
+is positive between them and satisfies $-v''=\lambda v/s^2$.
+On $[r,R]$ one has
+$\lambda\int_r^R\min(s,t)v(t)t^{-2}\dd\ge v(s)$ since the difference
+is affine with nonnegative endpoint values. Now take the positive minimum
+of $f/v$ in the interior. The assumed inequality improves this minimum
+by a factor $c/\lambda>1$.
+\end{proof}
+
+This already excludes a nonnegative $F$. Indeed, if $F\ge0$,
+then $F\le1$ and Fatou at $s=0$ gives $\int B(0,t)F(t)\dd\le1$.
+For each fixed compact subinterval of $(0,h]$,
+$P(t)=\partial_s W(0,t)>0$ uniformly. To see this, put $D_1=-K_s$.
+One has
+\[
+ D_1(0,t)=\frac{3r(t)\sin^2(L-t/2)}{2d(t)^2}>1
+       \ (0<t\le h),\quad
+ D_1(L,t)\le\tfrac34 r(t)(1-r(t)^2)^2<1/4
+       \ (0<t<L).
+\]
+Together with Lemma~\ref{local}, this gives $W(s,t)>0$ for all $0<t\le h$
+when $s$ is sufficiently small. Thus
+$F(s)\ge \int_0^h W(s,t)F(t)\dd>0$ there. Shrinking the local interval
+once more, Lemma~\ref{hardy} gives a contradiction. Since the signed
+maximizer is unique, $M^+<M$.
+
+\section{Exactly six gaps}
+Let $U,m,\lambda$ now refer to the probability maximizer. There is
+no interior atom: the resulting upward derivative jump of $U$ is
+incompatible with a maximum there. The derivative is therefore continuous
+in the open arc. On any interior interval $[x,y]$ with both endpoints in
+the support, integrate \eqref{ode} using $U'(x)=U'(y)=0$ to get
+$2\lambda([x,y])\le (M^+-m)(y-x)/4$. This holds for arbitrary interior
+intervals by trimming them to their first and last support points.
+Consequently
+\[
+ \lambda=(M^+-m) f(s)\dS/8,\qquad 0\le f\le 1.
+\]
+Here $M^+\ge2/3$ by the three vertices and $m\le1/3$. In particular
+$m\ge1/3-L/8>0$ since $M^+\le1$. On putting
+$Q=4(M^+-U)/(M^+-m)$, $g=1-Tf$, we have
+\begin{equation}\label{contact}
+ Q''+Q/4=g-f,\quad Q\ge0,\quad Q(0)=Q(L)=0,\quad
+ \supp(f\dS)\subseteq\{Q=0\}.
+\end{equation}
+The derivatives used in integration up to the endpoints have limits since
+the right side is integrable. Test against $\sin(3s)$, which vanishes at both
+ends, and apply \eqref{norm} to obtain
+\[
+ 2/3\le \int_0^L (f+Tf)\sin(3s)\dS
+      \le(5/3)\int_0^L f(s)\dS,
+ \qquad \int_0^h f(s)\dS\ge1/5.
+\]
+
+\begin{lemma}\label{mono}
+For such a symmetric $f$, one has $g'(s)>0$ on $(0,0.09]$ and $g(s)>0$
+on $[0.09,h]$.
+\end{lemma}
+\begin{proof}
+Here and below terminating decimals in inequalities are rational numbers.
+For $0\le s\le0.09$,
+\[
+ D_1(L-s,t)\le
+ \frac{3r(t)(1-r(t)^2)^2}{4(1-0.09r(t))^5}<0.275 .
+\]
+Indeed $D_s\le r$ by the distance formula. For $r\le1/2$ use
+$r(1-r^2)^2\le16/(25\sqrt5)$; beyond $1/2$ the displayed quotient
+decreases by differentiation. For $0.05\le t\le h$,
+\[
+ D_1(s,t)
+ =\frac{3r(t)\sin(s+t/2)d(t)^2\sin^2(L-t/2)}{D(s,t)^5}
+ \ge \frac{3(1/2)(0.49)(0.98)^2(1/2)t^3}
+ {(t^2+0.09t+0.09^2)^{5/2}}>0.79 .
+\]
+We used $d(t)\ge0.98t$ and $r(t)>1/2$; the lower bound is smallest at
+one of the endpoints of $[0.05,0.524]$ by differentiation. Hence
+\[
+ 2g'(s)\ge0.79\left(\int_0^h f-0.05\right)-0.55\int_0^h f>0.
+\]
+
+For the second claim, $D_s\ge r/2$ on $0\le s\le L$: after squaring
+this follows from $4(1-c^2)\ge1+r^2-2rc$, $c=\cos(s+t/2)$, by checking
+$c=0,\cos(t/2)$. Write $x=d(t)$, so $r\ge1-x$ and
+$D(s,t)\ge x+(s/2)(1-x)$. Further, for $z=\sqrt{1-x^2/4}$,
+\[
+ \sin^2(L-t/2)\frac{dt}{dx}
+   =3z/4-\sqrt3\,x/4+x^2/(16z)\le3/4-0.43x.
+\]
+Thus for $0.09\le s\le h$,
+\[
+ 2Tf(s)\le J(1/25)+J(1/4),\quad
+ J(c)=\int_0^1 \frac{(3/4-0.43x)x^2}{(c+(1-c)x)^3}\,dx .
+\]
+Here $J(1/25)<1.20$ and $J(1/4)<0.45$ by the substitution
+$u=c+(1-c)x$ (even $\log25<3.22$ and $\log4<1.39$ suffice).
+\end{proof}
+
+On any open interval where $g<0$ we have $Q>0$: at an interior zero
+$Q$ would be strictly concave nearby by \eqref{contact}. A component
+of $\{Q>0\}$ on which $g\ge0$ is also impossible. On that component
+$f=0$ a.e., and testing against the positive first Dirichlet sine gives
+a strictly negative integral on the left of \eqref{contact}, but a
+nonnegative one on the right. By $M^+<M$, $Q$ is not identically zero.
+Hence $g$ must be negative near the endpoints, with exactly one zero
+in each half by Lemma~\ref{mono}. The two endpoint components of
+$\{Q>0\}$ cannot join or cover the whole open arc except for one
+point since $\int f>0$. There are no others. By symmetry they are
+$(0,a)$ and $(L-a,L)$. Moreover $g(a)>0$: the identity
+\[
+ 0=Q(0)=2\int_0^a\sin(t/2)g(t)\dd
+\]
+follows by solving backwards from $Q(a)=Q'(a)=0$.
+It rules out $g\le0$ throughout the gap. On the interval between the
+gaps, \eqref{contact} gives $f=g$ almost everywhere; this is analytic
+and strictly positive including at the two edges. This proves the
+first part of Theorem~\ref{main}.
+
+\section{A power bound at the signed corner}
+Return to the signed solution $F+TF=1$. On $0<s<b\ll1$, keep only
+$\tfrac12 K(s,t)$ for $0<t<b$ on the left; the other terms give a
+right side $G(s)=G(0)+O(s)$ by smoothness away from this corner.
+Set $s=b e^{-u},t=b e^{-v}$, $u,v>0$, $a(v)=tK(0,t)/2$ and
+$\phi(u)=F(s)$. The resulting equation is
+\[
+ (I+H+R)\phi=G(be^{-u}),\quad
+ H\phi(u)=\int_0^u a(v)\phi(v)\,dv,
+\]
+where the kernel of $R$ is $a(v)(K(s,t)/K(0,t)-\mathbf1_{v\le u})$.
+Write $a_\pm$ for the supremum and infimum respectively, both tending
+to $3/8$ as $b\downarrow0$.
+In the norm $\sup_{u>0}e^{\epsilon u}|\phi(u)|$, for $0<\epsilon<a_-$,
+the Volterra inverse
+\[
+ J\psi(u)=\psi(u)-\int_0^u a(v)e^{-\int_v^u a(w)\,dw}\psi(v)\,dv
+\]
+has norm at most $1+a_+/(a_--\epsilon)$. Although constant forcing need
+not have finite norm, $J1=e^{-\int_0^u a(w)\,dw}$ does. The identity
+$(I+H)J=J(I+H)=I$ holds on every finite interval by integration.
+
+As $(b,\epsilon)\to(0,0)$ through positive values the norm of $R$ has
+upper limit at most
+\[
+ \frac38\int_0^1 \left(\frac{1-p(x)}x+x^2p(x)\right)dx
+ <\frac12,\qquad p(x)=(1+x+x^2)^{-3/2}.
+\]
+Indeed for $x=s/t=e^{v-u}$ the kernel ratio tends uniformly on compact
+$x$-intervals to $p(x)$, and after subtracting the indicator it is
+$O(x)$ at zero and $O(x^{-3})$ at infinity, uniformly by the distance
+formula. The weighted row integral uses $x^{-\epsilon}dx/x$;
+substitute $x\mapsto1/x$ above one. For the strict inequality, put
+$Q=1+x+x^2$. A primitive of $x^2p(x)$ is
+\[
+ H(x)=\log(2\sqrt Q+2x+1)+\frac{2(1-x)}{3\sqrt Q}.
+\]
+In the first term put $y=1/x$, obtaining
+$\int_1^\infty(1/y-y^2p(y))\,dy$. The two integrals add to
+$2H(1)-H(0)+2/3-\log4=2\log(1+\sqrt3/2)<4/3$.
+
+Hence $\norm{JR}<1$ for suitable $b,\epsilon>0$, and
+$\phi=JG-JR\phi$ has a solution of finite weighted norm.
+It solves the original local equation, which has a unique $L^1(\dS)$
+solution by \eqref{norm}. This proves $F(s)=O(s^\epsilon)$,
+in particular ruling out a leading inverse logarithm.
+
+\section{Why both signs must recur}
+By the power bound, we can take the limit at zero in the equation
+and subtract:
+\begin{equation}\label{eqsign}
+ F(s)=\int_0^h W(s,t)F(t)\dd .
+\end{equation}
+Suppose $F$ eventually has one weak sign at zero. With $b$ sufficiently
+small and $f=|F|$, Lemma~\ref{local} gives
+\[
+ f(s)\ge\frac7{25}\int_0^b\frac{\min(s,t)}{t^2}f(t)\dd-Cs .
+\]
+If $\int_0^b f(t)t^{-2}\dd=\infty$, the integral on the right divided
+by $s$ tends to infinity. Reducing the coefficient slightly, we get
+strict positivity and the impossible inequality of Lemma~\ref{hardy}
+on a smaller interval. Thus
+\begin{equation}\label{integrability}
+ \int_0^h |F(t)|t^{-2}\dd<\infty.
+\end{equation}
+We show that this too is impossible.
+
+\begin{lemma}[Elementary interval bounds]\label{interval}
+For $0<s\le t\le h$,
+\begin{equation}\label{boxes}
+ \frac15\le t^2 P(t)\le\frac35,\qquad
+ -\frac12\le \frac{t B_{ss}(s,t)}{2P(t)}\le\frac54,\qquad
+ 0\le\frac{W(t,s)}{s P(s)}\le1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the details of a short reproducible interval proof to make the treatment
+of arbitrarily small parameters explicit. The accompanying \texttt{corner.py}
+uses integers only. Set $s=qt$, $0\le q\le1$, $0\le t\le h$, and write
+$C(x)=\sin(x)/x$, $C(0)=1$. The only possibly singular summand of
+$2B$ is $K(s,t)$. Use
+\[
+ A=C(t/2)^2+r(t)q(1+q)C(s/2)C((s+t)/2)=D(s,t)^2/t^2.
+\]
+Then $tK(s,t)=C(t/2)^2\sin^2(L-t/2)A^{-3/2}$, and
+\[
+ t^3 K_{ss}(s,t)=tK(s,t)
+ \left[15\left(\frac{r(t)(q+1/2)C(s+t/2)}A\right)^2
+ -\frac{3r(t)\cos(s+t/2)}A\right].
+\]
+Similarly $sK(t,s)$ uses numerator $q^3 C(s/2)^2\sin^2(L-s/2)$
+and squared-distance factor $q^2C(s/2)^2+r(s)(1+q)C(t/2)C((s+t)/2)$.
+For $t^2P(t)$ use the formula for $D_1(0,t)$ above. Thus all boxes,
+including those touching either axis, involve continuous functions
+with nonvanishing exact denominators.
+
+The script encloses $L$ between
+$1047197551196597746/10^{18}$ and the next grid point (e.g. by the
+alternating series in Machin's identity). At each operation it rounds
+outwards on this grid, using integer square roots. The first fourteen
+terms of the cosine and sinc series on $[-2,2]$ have remainder in
+$[0,10^{-15}]$. Starting with the whole rectangle, accept when all
+three interval inclusions hold; otherwise bisect both coordinates.
+The check ends with 514 accepted boxes.
+\end{proof}
+
+Write $A(s,t)=W(s,t)/(sP(t))$.
+For $s\le t$, Taylor's formula and \eqref{boxes} imply
+\[
+ -\frac54\frac{s}{t}\le A(s,t)-1\le\frac12\frac{s}{t},
+ \qquad 0\le A(t,s)\le\frac{s}{t}.
+\]
+In particular $A$ is bounded and tends to one as $s\downarrow0$ for fixed
+$t>0$. Set $d\omega(t)=tP(t)\dd$ and $\phi(t)=F(t)/t$.
+Then $\phi\in L^1(\omega)$ by \eqref{integrability}, and
+\eqref{eqsign} becomes
+$\phi(s)=\int A(s,t)\phi(t)\,d\omega(t)$. Thus $\phi$ is bounded,
+belongs to $L^2(\omega)$, and tends to $\int\phi\,d\omega$ at zero.
+This limit must be zero by \eqref{integrability}. Consequently
+\[
+ \int\phi^2\,d\omega=
+ \frac12\iint(A(s,t)+A(t,s)-1)\phi(s)\phi(t)\,d\omega(s)d\omega(t).
+\]
+The absolute kernel including the factor $1/2$ is bounded by
+$\tfrac34\min(s/t,t/s)$. Its row integral is at most
+$\tfrac34\cdot\tfrac35\cdot2=9/10$ by \eqref{boxes}.
+Using $2|\phi(s)\phi(t)|\le\phi(s)^2+\phi(t)^2$ gives $\phi=0$,
+contrary to $F+TF=1$. Both signs must occur arbitrarily near zero.
+
+\section{The exact corner law}\label{exponent}
+In fact the signs recur on a geometric scale. Put $\alpha=3/8$,
+$q(x)=1-(1+x+x^2)^{-3/2}$ as above and
+\[
+       \mathcal M(z)=\alpha\int_0^\infty q(x)x^{-1-z}\,dx
+                          \qquad(0<\Re z<1).
+\]
+\begin{thm}\label{zeros}
+There is precisely one solution $\gamma=\sigma+i\beta$ of
+$\mathcal M(\gamma)=1$ in $0<\Re z<1$, $\Im z>0$.
+For some $C\ne0$ and $\eta>0$,
+\[
+                F(s)=\Re(C s^\gamma)+O(s^{1+\eta}).
+\]
+The error after applying $s\partial_s$ to this formula is $O(s)$.
+In particular the successive zeros towards a corner are eventually
+simple, with ratio tending to $\exp(-\pi/\beta)$.
+\end{thm}
+For orientation only, numerical solution gives
+$\gamma\simeq 0.434581+0.372901\,i$ and ratio about $0.00021938$.
+The exponent and ratio do not change on normalizing the charge.
+
+\begin{proof}
+First split the symbol as
+\[
+ \mathcal M(z)=\alpha\left(\frac1z+\frac{3}{2(1-z)}\right)+E(z).
+\]
+The remainder is holomorphic on $-3<\Re z<2$; it uses
+$q(x)-3x/2$ up to one and $q(x)-1$ thereafter.
+For $x\le1$ one has $0\le3x/2-q(x)\le x^2$ by concavity and
+$(1-3x/2+x^2)^2(1+x+x^2)^3\ge1$ (group consecutive terms of
+the polynomial in pairs). For $x\ge1$ use $1-q(x)\le x^{-3}$.
+Thus for $0\le u=\Re z\le1$,
+\[
+        |E(z)|\le\alpha\left(\frac1{2-u}+\frac1{3+u}\right).
+\]
+On the left edge of the strip the real part of the rational term
+is at most $3\alpha/2$, on the right at most $\alpha$; adding
+the corresponding error leaves both below one. On the horizontal
+edges $|\Im z|=4$ the rational term has modulus at most $5\alpha/8$,
+and the same estimates apply at greater heights. Rouch\'e's theorem
+after multiplication by $z(1-z)$ gives the same number of zeros of
+$1-\mathcal M$ in the strip as for the rational approximation:
+two, since the latter quadratic has a nonreal pair with real part
+$13/32$. The edge poles cause no problem since after multiplication
+both values there are nonzero. There is no real root, as
+\[
+ \mathcal M(u)\ge \alpha q(1)\int_0^\infty
+         \min(1,x)x^{-1-u}\,dx
+       =\frac{\alpha q(1)}{u(1-u)}>1 .
+\]
+Thus the pair is simple.
+
+Now set $s=h e^{-v}$ and $f(v)=F(s)$ for $v\ge0$, extending $f$ by
+zero on $v<0$. Write $k(v)=\alpha q(e^{-v})$ and
+$g=f-k*f$ on the whole real line. The kernel of $k*f$ in arc length
+is $\alpha q(s/t)/t$. We record the regularity of the remainder:
+\begin{equation}\label{tails}
+ g(v)=c_0 e^{-v}+O(e^{-(1+\epsilon)v})\quad(v\to+\infty),
+ \qquad
+ g(v)=c_1+O(e^{3v})\quad(v\to-\infty)
+\end{equation}
+for some constants, also after one or two differentiations
+of both sides, reducing $\epsilon$ from the power bound so that
+$0<\epsilon<1$.
+
+Indeed, on $v>0$, by \eqref{eqsign} we integrate
+$R(s,t)=W(s,t)-\alpha q(s/t)/t$ against $F(t)$. On $s\le t$,
+$R(0,t)=0$ and $|\partial_s^j R(s,t)|\le C_j t^{-j}$ for
+$0\le j\le2$. To check this, put $s=xt$: $tW(xt,t)$ extends
+smoothly across $t=0$ for $0\le x\le1$, with value $\alpha q(x)$,
+by the rescaled formula in Lemma~\ref{interval}. On $t\le s$,
+$|(s\partial_s)^j R(s,t)|\le C_j$. In fact, put $t=ys$:
+$K(0,t)/2-\alpha/t$ is smooth at zero and
+$sK(s,ys)/2-\alpha y^2(1+y+y^2)^{-3/2}$ is smooth and vanishes
+at $s=0$ for $0\le y\le1$, using the formula for $D^2/s^2$;
+the other three reflected terms are smooth. Here $s\partial_s$
+at fixed $t$ becomes $s\partial_s-y\partial_y$.
+Subtracting the linear term $sR_s(0,t)$ and integrating costs at most
+\[
+ C\int_0^s(1+s/t)t^\epsilon\dd+
+ C\int_s^h(s/t)^2t^\epsilon\dd=O(s^{1+\epsilon}),
+\]
+also after up to two logarithmic derivatives, by the same bounds
+and Taylor's formula. This proves the first estimate; the second
+follows directly from $k$ and the integrability of $f$.
+
+Use the transform $\widehat f(z)=\int_{\mathbb R} e^{zv}f(v)\,dv$.
+For $0<\Re z<\epsilon$, Fubini gives
+\[
+               \widehat f(z)=\frac{\widehat g(z)}{1-\mathcal M(z)}.
+\]
+The right side continues meromorphically across the strip up to
+$\Re z<1+\epsilon$. The possible pole of $\widehat g$ at $1$ from
+\eqref{tails} is cancelled by the denominator. We may take a small
+$\eta\in(0,\epsilon)$ so that up to $\Re z=1+\eta$ no further zeros
+of the denominator intervene. Indeed the estimates for $E$ persist
+slightly beyond the strip at large heights; use compactness otherwise.
+
+Here are the details allowing an ordinary absolutely convergent contour
+shift. On any strip $0<u_0\le\Re z\le1+\eta$,
+$\mathcal M(z)=O(1/|\Im z|)$ at large heights, by integration by parts
+in the log variable on each half of the remainder integral.
+Also $\widehat g(z)=F(h)/(2-z)+O(|\Im z|^{-2})$ there.
+To see this, subtract $F(h)e^{-2v}\mathbf1_{v\ge0}$ from $g$, removing
+the jump at zero since $k*f$ is continuous. Subtract also $c_0e^{-v}$
+times a smooth cutoff, zero up to zero and one from one onwards.
+The remaining continuous function has integrable first and piecewise
+second derivatives with the indicated exponential weights, by
+\eqref{tails}. Integrate by parts twice, allowing a boundary term for
+a jump of the first derivative. For the cutoff exponential first
+integrate by parts with exponent $z-1$ to obtain a compactly supported
+integral divided by $1-z$, which continues and decays to arbitrary order.
+
+Subtract $F(h)/(2-z)$ also from $\widehat f$. Fourier inversion
+on a line $0<u_0<\min(\sigma,\epsilon)$ and the residue theorem,
+shifting to $1+\eta$, now give
+\[
+             f(v)=\Re(C' e^{-\gamma v})+O(e^{-(1+\eta)v})
+                    \quad(v\to+\infty).
+\]
+If the coefficient vanished, \eqref{integrability} would hold,
+which the Schur estimate of the previous section excluded without any sign assumption. For the derivative
+use $f'=g'+k'*f$ at $v>0$. On the whole line the exponential mode
+satisfies $k*e^{-\gamma v}=e^{-\gamma v}$.
+Since $k'(v)=O(e^{-v})$ at $+\infty$ and $O(e^{3v})$ at $-\infty$,
+the convolution against the remainder is $O(e^{-v})$, including
+the contribution from $v<0$ where the subtracted mode grows.
+This proves the claimed derivative bound. After dividing $f$ by
+$e^{-\sigma v}$ we have convergence in value and first derivative
+to a nonzero sinusoid, giving exactly one simple zero near each of
+its sufficiently late zeros.
+\end{proof}
+
+\appendix
+\section{Quantitative enclosures}\label{quant}
+We give independent numerical enclosures for Theorem~\ref{main}. In
+particular we do not fit an extrapolation at the corner. Let
+\[
+ a_0=0.00041309818874436479672419697328028388246027 .
+\]
+Then $a_0<a<a_0+10^{-44}$. The following entries are correct to
+absolute error less than $10^{-39}$, with densities taken with respect
+to arclength and the jump measured from outside the support:
+\[
+\begin{array}{r@{\quad}l}
+ \text{probability mass per vertex}&0.2993810637204720235908239189107256774074\\
+ \text{density jump}&0.0004650981441631095933161710438836396918\\
+ M^+&0.6675277364323660313219480831545299070907\\
+ M&0.6675277364323660374118543606285365767954\\
+ M-M^+&6.089906277474006669705\cdot10^{-18}.
+\end{array}
+\]
+The integer computation below is supplied as \texttt{cuts.py}. The analytic
+proof of strict inequality does not use it.
+
+\subsection*{The cut equation}
+For $0<x<h$, use $T_x$ for the integral from $x$ to $h$ with kernel
+$B$, and solve $G=1-T_xG$ by \eqref{norm}, extending $G$ by the same
+formula on $[0,x]$. Thus $\int_x^h|G|\le 3h$. Let $H(t)=1+d(t)+r(t)$
+and define
+\[
+ m_x=8-2\int_x^h HG,\quad Z_x=3\left(m_x+2\int_x^h G\right),
+ \quad \Phi_x=\int_0^x\sin(t/2)G(t)\dd .
+\]
+Use the unnormalized charge with vertex atoms $m_x$ and densities $G$ on
+the six central half-intervals $[x,h]$. Its vertex potential is $m_x+8$.
+With $Q=(m_x+8-U)/2$, \eqref{ode} gives $Q''+Q/4=G\mathbf1_{(0,x)}$,
+$Q(0)=Q'(h)=0$. Therefore
+\[
+ Q(s)=-\frac{2\Phi_x}{\cos(h/2)}\cos((s-h)/2)
+       +2\int_s^x\sin((t-s)/2)G(t)\dd ,
+\]
+where the integral is zero for $s\ge x$. For the normalized measure
+$\nu_x$, of mass one,
+\begin{equation}\label{enx}
+ I(\nu_x)=\frac{m_x+8}{Z_x}
+     +\frac{24\Phi_x}{Z_x^2\cos(h/2)}
+          \int_x^h\cos((t-h)/2)G(t)\dd .
+\end{equation}
+
+\paragraph{Probability calculation.}
+At $x=a_0$ and $a_0+10^{-44}$ respectively the values of $10^{51}\Phi_x$
+lie in $(-15,-14)$ and $(8,9)$. At $a_0$ also $6<m_x<7$,
+$21<Z_x<22$ and $G>0.008$ on $[x,h]$. For any intermediate cutoff
+the part omitted from this interval has $G$ mass at most $10^{-44}$
+since $0<G\le1$ on it. The $L^1$ change on the common interval is
+at most $2\cdot10^{-44}$ by \eqref{norm} and the inverse bound.
+Substitute back, using $B(s,t)\le0.4/t+3<1000$ for $a_0\le t\le h$,
+to see that the extended $G$ changes by at most $3\cdot10^{-41}$.
+Here only $K(s,t)$ in $2B$ can be large, and $K(0,t)\le0.75/d(t)$.
+These estimates give continuity and positivity centrally.
+Choose a zero of $\Phi_x$ by the intermediate value theorem.
+The corresponding charge is nonnegative and $Q=0$ centrally.
+Moreover $G$ increases on $[0,x]$ by Lemma~\ref{mono} applied to
+$G\mathbf1_{[x,h]}$: the mass lower bound follows from $m_x<7$,
+$H<2.04$. Thus $Q>0$ in the open gap. Indeed
+$\sin((t-s)_+/2)/\sin(t/2)$ is nondecreasing in $t$, and $G$ changes
+from negative to positive. This is precisely the contact criterion
+for the unique probability maximum by strict concavity, so $x=a$.
+The variations of $m_x,Z_x$ are below $4\cdot10^{-43}$ and
+$2\cdot10^{-42}$. In the range of cutoffs one has
+$|B_s(s,t)|\le3B(s,t)/d(t)$, so the change of $G(x)$, including
+the moving argument, is below $2\cdot10^{-40}$: use
+$T_xG(x)\le1$ and the ratio bound $e^{3\cdot10^{-44}/d(a_0)}$
+for the kernel under that displacement. Thus the jump changes by
+less than $10^{-40}$ after division by $Z_x$.
+
+\paragraph{Signed calculation.}
+Take $x=10^{-15}$. Here $6<m_x<7$, $21<Z_x<22$ and $|G|\le6$
+on $[0,h]$ by the computation below. The formula for $Q$ gives
+$\sup|Q|\le7x^2$. Extend the truncated density by zero, now
+denoting it by $G_0$. Its residual $1-G_0-TG_0$ on the half-arc
+equals $G$ on the omitted interval and zero elsewhere. Hence
+$\|F-G_0\|_1\le18x$ on the half-arc by \eqref{norm}. It follows
+that $|m-m_x|\le74x$, $|Z-Z_x|\le330x$ and, for the normalized
+signed optimum $\nu$, $\|\nu-\nu_x\|_{\rm TV}\le120x$.
+Indeed the unnormalized difference has variation at most $330x$ and
+$\|\nu_x\|_{\rm TV}\le (3\cdot7+6\cdot3h)/21<2$.
+Since $U_\nu$ is constant,
+\[
+ 0\le M-I(\nu_x)=\int (U_{\nu_x}-(m_x+8)/Z_x)\,d(\nu-\nu_x)
+                 \le120x^3 .
+\]
+Using the energy, not just the ratio in \eqref{enx}, matters here.
+
+\subsection*{Error bounds for the integer calculation}
+Subdivide $[x,h]$ into panels $[l,\min(4l,h)]$ with consecutive
+endpoints. Use the 96-point Gauss--Legendre rule on each, with nodes
+$t_i$ and weights $w_i$. We first control integration error for exact
+nodes and weights.
+
+On the Bernstein ellipse of parameter $5/2$ of a panel, including
+its interior,
+\[
+ l/4\le\Re z\le0.65,\quad |\Im z|\le1.575l,\quad
+ |\Im z|\le0.21,\quad |z|\le6l .
+\]
+For real $0\le y\le L$ the factorization
+\[
+ D(z,y)^2=(1-r(y)e^{i(z+y/2)})(1-r(y)e^{-i(z+y/2)})
+\]
+bounds each factor below in modulus by
+$\sin(\Re z+y/2)\ge(l+y)/8$, or by $0.2$ with $z$ replaced by $L-z$.
+Use the holomorphic square root positive on the real panel.
+By symmetry of $D$ these estimates work in either argument.
+Formula \eqref{kern} gives
+\[
+ |B(z,t)|\le2^{11}/l,\quad |B(s,z)|\le2^{19}/l
+ \quad(0\le s,t\le h).
+\]
+For instance $|d(z)|\le 2|z|$, $|\sin(L-z/2)|\le1.02$;
+the first bound uses the real numerator $\le y^2$.
+It follows from the integral equation that $|G(z)|\le2^{12}/l$.
+All integrands needed on the panels, including $B(s,z)G(z)$ and
+$G(z)\int_0^x\sin(s/2)B(s,z)\dS$, are bounded by $2^{32}/l^2$.
+The same estimates hold for a single reflected summand in $B$.
+
+Truncating the Chebyshev series at degree 191 leaves uniform error
+at most $4(2/5)^{192}$ times this bound by the Laurent series on
+the ellipse. The rule is positive and exact up to that degree.
+Multiplying by twice the panel length and summing the geometric
+series gives a uniform absolute error at most
+\begin{equation}\label{quad}
+          e_x=2^{40}(2/5)^{192}/x
+\end{equation}
+per integral, below $5\cdot10^{-50}$ even for the signed cut.
+For the moment integral use $G=1-T_xG$ and integrate by parts:
+$\int_0^x\sin(s/2)K(s,t)\dS$ is the endpoint difference of
+$\sin(s/2)D_s-\tfrac12\cos(s/2)D$. The same identity applies to
+the reflected chord with its derivative sign reversed.
+
+Here are details of the discrete calculation and roundoff bounds.
+The two grids use integer units $1/S=2^{-512}$ and $1/E=2^{-216}$.
+\begin{itemize}
+\item The floating starting values for Newton iteration play no role
+in the proof. The script brackets each of the 96 roots to within
+$1/S$ by exact opposite signs, with disjoint intervals, using the integer
+recurrence for $j!S^jP_j(z/S)$. The weight formula
+$2(1-t^2)/(96^2 P_{95}(t)^2)$ at the root uses
+$|P_{95}(z/S)|>10^{-5}$ (checked). Since $|P_{95}'|\le95^2$ by
+the polynomial Markov inequality, the weight error on the reference
+interval is below $10^{22}/S$.
+\item Machin's identity with 125 terms of each arctangent,
+rounded down in absolute value, gives $h$ within $2000/S$.
+Panel endpoints and scaled nodes are then within $10^{17}/S$
+of the exact ones: each interior endpoint scales a cutoff error by
+at most $4^{25}$, and the final endpoint uses $h$.
+The half-angle sine and cosine series use 64 terms on $[0,0.525]$,
+with argument errors propagated linearly; each recurrence error
+is at most $2/S$ damped by a factor below $1/2$ at the next step,
+and the Taylor tail is below $1/S$.
+\item For kernel evaluation use $D^2\ge0.8x^2$. In the integer distance
+formula the squared distance and the numerator have absolute errors
+at most $10^6/S$ for \emph{fixed grid arguments}, ignoring for now
+the node errors. Taking the square root by integer floor and forming
+the quotient gives error at most $10^9 x^{-5}/S+1/E$.
+For perturbation of either argument use $|D_s|,|D_t|\le1$ and
+the numerator in \eqref{kern}, of size $\le D^2$ and bounded first
+derivative: $|\nabla K|\le 100 x^{-3}$. Thus including the argument
+errors, each kernel entry has error below $2/E$. The flux primitive
+is on the finer grid; $D_s=r\sin(s+t/2)/D$ gives error below
+$10^{28} x^{-2}/S$. These generous bounds include reflection errors
+in the angles. In particular the rounded matrix for $w_j B(t_i,t_j)$
+has entry errors at most $5/E$.
+\item With the computed weights $\hat w_i$, the rounded matrix
+$\widehat T$ has weighted column sums
+$\sum_i\hat w_i\widehat T_{ij}<(2/3)\hat w_j$ (checked).
+The computed vector $f$ has $\max |f_i|\le2$ and residual below
+$10^{-58}+1/E$ in supremum norm (checked by the last integer iteration).
+The exact samples $G(t_i)$ solve the exact discrete system to error
+$e_x$. Equivalently compare using the rounded matrix and subtract
+the matrix error applied to $f$: the exact matrix has weighted
+$L^1$ norm below $0.67$ since $\min \hat w_i>10^{-24}$ and there
+are at most 2600 nodes. Hence
+\[
+          \sum_i\hat w_i|G(t_i)-f_i|\le4(e_x+10^{-56}).
+\]
+The same allowance holds for a right side computed to $5/E$
+and $\max|f_i|\le2000$, as used in the companion rendezvous calculation.
+\end{itemize}
+These errors in the integrals for $m_x,Z_x,\Phi_x$ and the cosine
+moment, including \eqref{quad} and the rounding of products
+$\hat w_i f_i$ to the $E$ grid, are bounded by
+$100(e_x+10^{-56})$ each. For $\Phi_x$ the moment multiplying $G$
+is bounded by the column integral. Substitution in \eqref{enx}
+costs less than $10^{-45}$ at the signed cut and $10^{-51}$
+at the two positive cuts. For the density and the panel envelopes,
+one may instead allow $10^5(e_x+10^{-56})/x$, still ample.
+For the lower bound on $G$ the script checks positive $f_i$ and
+bounds the integral from above on each panel $[l,r]$ by using
+$K(l,t)$ and $K(L-r,t)$ for the two first arguments, by monotonicity.
+For the signed bound on $|G|$ use absolute nodal values and $K(0,t)$
+for both first arguments. The reported ratios, jump and energies
+now give the stated enclosures.
+
+\paragraph{Scope of the formal proof.}
+The accompanying Lean library gives an independent proof of the strict
+Hardy obstruction using a logarithmic derivative, verifies the local
+estimates for the explicit chord kernel (with $b=0.002$), and proves
+that the half-arc equation cannot have a nonnegative continuous solution.
+It also proves infinite sign changes from the same equation and the
+bounds on $P,A$ just after Lemma~\ref{interval}, without assuming any
+corner limit. Those bounds use the separate interval calculation and
+Taylor's formula. The reduction from energy to the chord equation,
+the classification of the probability support, the power and Mellin
+analysis and the numerical enclosures are manuscript arguments, not
+part of that Lean proof.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{F} S. Finch, \emph{When Positivity Matters II: Reuleaux Triangle},
+\href{https://arxiv.org/abs/2612.01755}{arXiv:2612.01755}, 2026.
+\bibitem{LSW} G. Larcher, W. Ch. Schmid and R. Wolf,
+\emph{On the approximation of certain mass distributions appearing in
+distance geometry}, Acta Math. Hungar. \textbf{87} (2000), 295--316.
+\end{thebibliography}
+\end{document}
