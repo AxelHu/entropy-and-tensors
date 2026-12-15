@@ -1,13 +1,15 @@
-# Exact overlaps and full slices: a guide to the proofs
+# Exact overlaps and full slices for self-similar sets and measures
 
-[Hochman's question, p. 6](https://arxiv.org/pdf/1503.09043#page=6) · [Strongest set statement in Lean](fixed-slices/Statement.lean) · [Measure statement in Lean](similarity-dimension/Statement.lean) · [All papers](README.md)
+[Hochman's question, p. 6](https://arxiv.org/pdf/1503.09043#page=6) · [Fixed-direction statement in Lean](fixed-slices/Statement.lean) · [Measure statement in Lean](similarity-dimension/Statement.lean) · [All papers](README.md)
 
-**One fixed direction suffices.** Suppose a finite affinely irreducible
+**Hochman’s Conjecture 1.3 in arbitrary Euclidean dimension.** Suppose a finite affinely irreducible
 system of contracting similarities has a dimension drop but no exact
 overlaps. Then its attractor contains a compact subset of the same
 Hausdorff dimension, **every** nonempty slice of which in one
 nontrivial invariant direction has full dimension. This gives both
-Conjecture 1.3 and the stronger possibility suggested just below it.
+Hochman’s trichotomy and the stronger possibility suggested just below it.
+The proof uses the exact overlaps formula for self-similar measures, with
+no separation condition or restriction on rotations.
 
 For the shortest route to the original conjecture, start with
 [Full slices from exact quotient entropy](similarity-slices/paper.pdf).
@@ -78,6 +80,23 @@ entropies of long blocks to select one common direction. Only then
 does it use exact quotient maps to group separated cylinders and
 construct $F$.
 
+## Which direction?
+
+The [critical projection theorem](critical-slices/) characterizes one
+such $V$ intrinsically. Call $Y\subseteq X$ a carrier when the discarded
+points can be covered by countably many sets of Hausdorff dimension
+strictly below $D$. In the dimension-drop case without exact overlaps:
+
+- For **all** $W\subseteq V$ a single carrier $Y_*$ satisfies
+  $\dim_H\pi_WY_*=D-\dim W$.
+- Outside this family every carrier and every $W\not\subseteq V$
+  satisfy $\dim_H\pi_WY\ge D-\dim W+\eta$ for one $\eta>0$.
+
+The tested subspaces $W$ need not be invariant. These two conditions
+determine $V$ uniquely. They do not assert uniqueness among all
+directions admitting an isolated full slice, or that the whole
+attractor has the same projection dimension as the carrier.
+
 ## Checking the formal claims
 
 The [measure](similarity-dimension/Statement.lean),
@@ -97,7 +116,9 @@ lake env leanchecker --fresh -v FixedSlices
 ```
 
 The [audit](fixed-slices/Audit.lean) covers the combined local proof
-dependencies. The [earlier analytic proof](similarity-overlap/paper.pdf)
+dependencies. To check the [critical projection statement](critical-slices/Statement.lean)
+as well, follow the [additional instructions](critical-slices/#scope-and-checks).
+The [earlier analytic proof](similarity-overlap/paper.pdf)
 is an alternative exposition with [partially formalized arguments](similarity-overlap/);
 it is **not** an assumed theorem in the formal proof.
 

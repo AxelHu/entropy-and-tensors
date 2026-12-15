@@ -8,6 +8,8 @@ Each title in the catalogue leads to a short account of the result, the PDF,
 the LaTeX source and what has (and has not) been formalized. These are
 preprints, not peer-reviewed publications.
 
+**[Exact overlaps and full slices](papers/similarity-guide.md)** · Hochman’s Conjecture 1.3 for self-similar sets in any Euclidean dimension, the stronger fixed-direction conclusion and the entropy formula for self-similar measures. [Lean statements](papers/fixed-slices/Statement.lean).
+
 ## By subject
 
 <a name="a-rank-test-for-torsion-and-the-gap-between-abelian-and-mixed-linear-entropy"></a><a name="what-lean-verifies"></a><a name="sylow-coordinates-for-finite-groups-secret-sharing-and-the-geometry-of-code-tensors"></a><a name="what-lean-verifies-1"></a><a name="elementary-covers-and-the-operational-power-of-homomorphic-network-coding"></a><a name="what-lean-verifies-2"></a><a name="forcing-entropy-profiles-by-perfect-secret-sharing"></a><a name="what-lean-verifies-3"></a><a name="duality-changes-the-optimal-information-ratio-of-perfect-secret-sharing"></a><a name="what-lean-verifies-4"></a>
@@ -15,8 +17,6 @@ preprints, not peer-reviewed publications.
 **[Entropy, codes and secret sharing](papers/README.md#entropy-codes-and-secret-sharing)**
 
 Finite groups, entropy cones, networks, duality and fractal dimensions.
-
-[Exact overlaps and full slices: a guide to the proofs of Hochman’s Conjecture 1.3 and its strengthening](papers/similarity-guide.md)
 
 <a name="ingletons-inequality-for-finite-groups-of-nilpotency-class-at-most-three"></a><a name="what-lean-verifies-5"></a><a name="ingletons-inequality-for-odd-order-abelian-by-cyclic-groups"></a><a name="what-lean-verifies-6"></a><a name="local-triangles-and-the-entries-of-ingleton-offenders"></a><a name="what-lean-verifies-7"></a><a name="sharp-characteristic-subgroup-bounds-and-polynomial-commuting-probability"></a>
 
