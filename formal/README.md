@@ -54,6 +54,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [44](../papers/polynomial-spectrum/) | [`PolynomialSpectrum`](PolynomialSpectrum.lean) | [52 modules](PolynomialSpectrum/) | [BiasSpectrum](BiasSpectrum.lean), [PrimitiveInverse](PrimitiveInverse.lean) | [35](../papers/bias-spectrum/), [36](../papers/primitive-inverse/) |
 | [45](../papers/priced-cover/) | [`PricedCover`](PricedCover.lean) | [48 modules](PricedCover/) | [LocalDecoder](LocalDecoder.lean) | [39](../papers/arity-cost/), [43](../papers/block-descent/) |
 | [46](../papers/nilpotent-systems/) | [`NilpotentSystems`](NilpotentSystems.lean) | [39 modules](NilpotentSystems/) | [BiasSpectrum](BiasSpectrum.lean), [PolynomialSpectrum](PolynomialSpectrum.lean), [WordSpectrum](WordSpectrum.lean) | [42](../papers/word-spectrum/), [44](../papers/polynomial-spectrum/) |
+| [47](../papers/exterior-sieve/) | [`ExteriorSieve`](ExteriorSieve.lean) | [43 modules](ExteriorSieve/) | — | — |
 | [48](../papers/valued-hulls/) | [`ValuedHulls`](ValuedHulls.lean) | [39 modules](ValuedHulls/) | — | — |
 | [50](../papers/tolerance-trees/) | [`ToleranceTrees`](ToleranceTrees.lean) | [12 modules](ToleranceTrees/) | — | — |
 | [52](../papers/leray-colours/) | [`LerayColours`](LerayColours.lean) | [49 modules](LerayColours/) | — | — |

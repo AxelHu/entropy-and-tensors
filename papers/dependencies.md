@@ -31,6 +31,11 @@ formalization.
   The [Lean counterexample](../formal/GuardedDuality/Counterexample.lean)
   includes its own finite construction and MMRV proof. It does not assume
   the general cone equivalences of the paper.
+- [47](exterior-sieve/) proves the upper exponent for the site law
+  in Lean for fixed q, k and m. No exterior stability or moment
+  theorem from [Methawisal](https://arxiv.org/abs/2609.14340) is
+  needed as an input. The sharper signed pencil correction and
+  the two Poisson comparisons are derived in the manuscript.
 - [62](padic-overlap/) uses a finite prediction-error estimate for
   p-adic digits. Its proof does not assume a real exact-overlap theorem.
   For general stationary ergodic sources the manuscript requires a

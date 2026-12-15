@@ -1,0 +1,599 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A stopped exterior sieve for random alternating tensors},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\p}{\mathbb P}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\pois}{\operatorname{Pois}}
+\newcommand{\tv}{d_{\rm TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\one}{\mathbf1}
+\title{\vspace{-10mm}A stopped exterior sieve for random alternating tensors}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026\qquad Preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+At resonance the null $r$-spaces of a random alternating $k$-linear map
+form an approximately Poisson process. We determine the first
+signed error in the law of the entire configuration, in total variation.
+It comes from a random pencil of $q+1$ hyperplanes, except for a
+single trilinear form, when the pencil has $q^2+q+1$ members.
+This gives equivalent estimates for the three distances of
+Methawisal's Conjecture 8.3 and in particular its sharp exponent.
+The proof stops subset inversion at a loss of independence one exterior
+degree below the equations. Large supports of dependence are excluded
+by contraction to a block diagonal bilinear form. The argument never
+needs a high factorial moment of the random count.
+\end{abstract}
+
+\section{The first error}
+
+Fix a prime power $q$ and $k\ge3$, and put $h=k-1$. Write
+\[
+ c=m\binom rk /r,\qquad n=r+c,\qquad
+ V=\F_q^n,\qquad \G=\Gr(r,V),\qquad M=|\G|,
+\]
+where $m\ge1$ and $c$ are integers. For a uniformly random linear map
+$\Theta:\Lambda^k V\to\F_q^m$ let $\Z$ be the set of $U\in\G$ on
+which $\Theta$ vanishes, meaning $\Theta(\Lambda^k U)=0$.
+Use $\B$ for a set formed by including sites independently with
+probability $a=q^{-rc}$. The common mean size is
+\[
+          \mu=Ma\longrightarrow C_q=\prod_{i\ge1}(1-q^{-i})^{-1}.
+\]
+Throughout $r\to\infty$; estimates in this paper allow $m$ to vary.
+Indeed $m/n=O_k(r^{1-k})$, so even $mr/n=O_k(r^{2-k})=o(1)$.
+
+Methawisal \cite[Theorem 1.1]{M} proved approximation by $\B$,
+by the Poisson process of intensity $a$ per site, and, for the
+count, by $\pois(\mu)$, even uniformly in $q$ and $m$.
+His Conjecture 8.3 asks for the precise exponential rate at fixed
+$q,m,k$. One direction is in \cite[Proposition 6.13]{M}.
+We give a self-contained argument in both directions for fixed $q,k$.
+
+Call distinct $A,B\in\G$ \emph{neighbours} if $\dim(A\cap B)=r-1$.
+Let $[j]_q=(q^j-1)/(q-1)$ and define
+\[
+ s=\begin{cases}q^2+q+1 &(k,m)=(3,1),\\ q+1&\text{otherwise},\end{cases}
+ \quad \delta=\mu q[r]_q[c]_q q^{-kc},
+ \qquad \rho=\frac{\delta}{s(s-1)}.
+\]
+The parameter $\delta$ is the expected number of ordered neighbouring
+pairs in $\Z$. Indeed the number of neighbours is $q[r]_q[c]_q$;
+the extra $k$-th exterior dimension for the second is $\binom{r-1}{k-1}$
+and $m\binom{r-1}{k-1}=kc$. In particular
+\begin{equation}\label{scale}
+       \delta\sim\frac{q C_q}{(q-1)^2}\,q^{-hc+r}
+                     =\frac{q C_q}{(q-1)^2}\,q^{-hn+kr}.
+\end{equation}
+Choose a uniform flag $D<W$ of dimensions $r-1,r+1$, replacing
+$r-1$ by $r-2$ in the exceptional case. Let
+$\K=\{A\in\G:D\le A\le W\}$, of size $s$, and let $Y$ be uniform
+on $\G$. Use these choices independently of $\B$.
+
+\begin{thm}\label{first}
+As signed measures, with error in $\ell^1$,
+\[
+ \Law(\Z)-\Law(\B)
+  =\rho\bigl(\Law(\B\cup\K)-s\Law(\B\cup\{Y\})+(s-1)\Law(\B)\bigr)
+       +o(\rho).
+\]
+\end{thm}
+
+\begin{cor}\label{distances}
+Let $J\sim\pois(C_q)$ and $(J)_s=J(J-1)\cdots(J-s+1)$.
+Then
+\begin{align*}
+ \tv(\Law(\Z),\Law(\B))&=
+   \frac{\rho}2\bigl(1+\E|s-1-sJ/C_q|\bigr)+o(\rho),\\
+ \tv(\Law(|\Z|),\pois(\mu))&=
+   \frac{\rho}2\E\left|s-1-sJ/C_q+(J)_s/C_q^s\right|+o(\rho).
+\end{align*}
+The first estimate holds also with the independent Poisson process
+in place of $\B$, identifying sets with simple counting measures.
+For each of the three distances $d$,
+\[
+       \lim_{r\to\infty}\frac{-\log_q d}{m r^{k-1}}=\frac{k-1}{k!}.
+\]
+\end{cor}
+
+\begin{proof}[Derivation from Theorem~\ref{first}]
+The cost of changing from $\B$ to the independent Poisson process
+is $O(Ma^2)=o(\rho)$ by single-site comparison and a union bound.
+The law with one forced site has density $|\B|/\mu$ against
+$\Law(\B)$. Neither of these set laws has neighbours with probability
+bounded away from zero: the expected number under the unforced law
+is $\delta q^{-m\binom{r-1}k}$, and the second moment of the density
+is bounded. Thus the term with $\K$ is asymptotically disjoint from
+the other two. Apply convergence and uniform integrability to the
+remaining density difference. For the count, the forced sites add
+$s$ or $1$ to the background count with error probability $\le sa$.
+In the correction term alone replace this count by $J$ in total
+variation. Shifting $J$ by $s$ gives density $(J)_s/C_q^s$;
+shifting by one gives $J/C_q$. Both leading constants are positive
+and bounded away from zero (use $J=0$). Equation~\eqref{scale}
+gives the limits.
+\end{proof}
+
+The proof is split in two. Sections~\ref{stop}--\ref{upper}
+already prove the required upper exponent for all three distances.
+Sections~\ref{lift}--\ref{palm} recover the exact leading terms.
+The deterioration of high moments described in \cite[Proposition 6.11]{M}
+is not an obstacle: the boundary of our sieve sees the first
+dependency, not its full set of consequences.
+
+\section{Stopping subset inversion}\label{stop}
+
+For a finite set of sites and a real test $|f|\le1$ on its subsets,
+write
+\[
+     \partial_A f=\sum_{C\subseteq A}(-1)^{|A|-|C|} f(C).
+\]
+For a hereditary family $G$ of good sets containing $\varnothing$, put
+\[
+  Rf(S)=\sum_{\substack{A\subseteq S\\A\in G}}\partial_A f,\qquad
+  \Phi(S)=\sum_{\substack{A\subseteq S,\ A\in G\\
+                   y\in S\setminus A,\ A+y\notin G}}3^{|A|}.
+\]
+Here $A+y=A\cup\{y\}$. Call the pairs in the second sum exits.
+
+\begin{lem}\label{flux}
+We have $|f(S)-Rf(S)|\le2\Phi(S)$. Two random sets with the same
+inclusion probabilities on $G$ have the same expectation of $Rf$.
+If $S=U\sqcup K$ with $K$ nonempty and its good subsets are precisely
+those containing at most one member of $K$, then
+\[
+         Rf(S)=\sum_{y\in K} f(U+y)-(|K|-1)f(U).
+\]
+\end{lem}
+\begin{proof}
+On good $S$, inversion gives equality $Rf(S)=f(S)$.
+Otherwise every good subset $C$ of $S$ lies in some good $A$
+with an exit inside $S$: simply keep adding elements up to the
+first failure. The bound $|\partial_C f|\le 2^{|C|}$ thus costs
+at most $\sum_{C\subseteq A}2^{|C|}=3^{|A|}$ per exit; also
+$\Phi(S)\ge1$. The expectation assertion follows by linearity.
+The last formula follows by inversion on each $U+y$, correcting
+the repetitions of $U$.
+\end{proof}
+
+For subspaces $U_1,\ldots,U_t$ say \emph{free in degree $j$}
+if the subspaces $\Lambda^j U_i$ have direct sum. Subspaces in
+this definition may have different dimensions.
+
+\begin{lem}\label{contract}
+If free in degree $h\ge1$, they are free in degree $h+1$ and
+for every $Y\le V$,
+\[
+  \left(\sum_i\Lambda^{h+1}U_i\right)\cap\Lambda^{h+1}Y
+            =\bigoplus_i\Lambda^{h+1}(U_i\cap Y).
+\]
+\end{lem}
+\begin{proof}
+If $\sum f_i\in\Lambda^{h+1}Y$, contract with each linear functional
+annihilating $Y$. The contracted terms must vanish separately by
+freeness. Thus each $f_i$ belongs to $\Lambda^{h+1}Y$, as seen in
+a basis extending a basis of $Y$. The intersection of two exterior
+powers is the exterior power of the intersection, by an adapted basis.
+For freeness take $Y=0$.
+\end{proof}
+
+In particular, a good prefix of $t$ sites free in degree $h=k-1$
+has null probability $a^t$, and on adjoining a distinct $Y$ the
+joint null probability is exactly
+\begin{equation}\label{extension}
+     a^{t+1}\prod_{i=1}^t w(U_i,Y),\qquad
+     w(A,Y)=q^{m\binom{\dim(A\cap Y)}k}\quad(A\ne Y).
+\end{equation}
+Set $w(Y,Y)=1$ when enlarging sums to include repeated choices.
+
+\section{An unweighted exterior estimate}\label{rare}
+
+We require an estimate for independent \emph{uniform sites}, not
+for samples conditioned on nullity. Put $T=\lfloor n/4096\rfloor$.
+We have $r^2\le64n$ for large $r$ and $r+\log n=o(n)$.
+In fact $n\ge r+m\binom r3/r$ eventually. All constants may depend
+on $q,k$.
+
+\begin{lem}\label{failure}
+For $t\le T$, independently sample uniform subspaces of specified
+dimensions at most $2r$. The probability of failure of freeness in
+degree $h$ is at most $q^{-hn+O(r+\log n)}$.
+For sites of dimension $r$, failure with no pair intersecting in
+dimension at least $h$ has probability at most $q^{-(h+1)n+O(r+\log n)}$.
+\end{lem}
+\begin{proof}
+For the first assertion one can enlarge each space independently
+to a uniform $2r$-space. Thus consider a common width $w\le2r$,
+with $b=h$ for the first bound and $b=h+1$ for the second.
+Use independent uniform matrices $P_i:V^*\to\F_q^w$ and take
+the dual images, conditioning on all $P_i$ being onto. This
+conditioning costs at most a factor two by a union bound over
+nonzero functionals, since $tq^{w-n}=o(1)$. Before conditioning,
+the images under the combined $P$ of a basis of $V^*$ are $n$
+independent uniform rows in $(\F_q^w)^t$.
+
+A failure gives a nonempty support $I$ and nonzero alternating
+$h$-forms $f_i$ on the coordinate blocks, $i\in I$, with
+$\sum_{i\in I} P_i^*f_i=0$. If $b=h+1$, necessarily $|I|\ge3$.
+First consider $|I|\le2^{h-2}b$. Restrict $P$ to these output
+blocks and let $L$ be its image, of codimension $e$. Each coordinate
+block maps to the quotient by $L$ with rank at least $h$.
+Indeed a vector in its kernel, supported on that block and belonging
+to $L$, can be used as first argument of the relation. The remaining
+arguments project freely to this block. Thus the kernel is in the
+radical of a nonzero alternating $h$-form, which has codimension
+at least $h$. If $e=h$, every coordinate block maps onto the
+quotient. For distinct $i,j,l$ in $I$ prescribe any $i$-component
+of one row in $L$ supported on $i,j$, and independently any
+$i$-component of a second supported on $i,l$. The other arguments
+are arbitrary in $L$. Only the $i$-term survives, a contradiction.
+Thus always $e\ge b$ in the cases being estimated. For each fixed
+support of size $u$ there are at most $q^{bwu}$ possible rank-$b$
+tests to the space $\F_q^b$ annihilating all rows, each with
+probability $q^{-bn}$. Summing over these short supports proves
+the desired bound for them.
+
+If $|I|>2^{h-2}b$, contract on one common argument at a time until
+degree two. At each step a uniform argument keeps each nonzero
+component nonzero with probability at least $1-1/q\ge1/2$,
+so we can retain at least half simultaneously. We get a block
+diagonal bilinear form $D$ of rank $d\ge 2b$ vanishing on all
+pairs of rows, since each surviving alternating block has rank
+at least two.
+
+For fixed $D$ of rank at least $2j$ the probability of the last
+event is at most
+\begin{equation}\label{greedy}
+                  (n+1)^j q^{-j(n-j)} .
+\end{equation}
+Scan the rows $x$ keeping the span of the linear functionals
+$D(x,-)$, stopping its growth at dimension $j$. A row not increasing
+this span before the stop costs at least $j$ linear conditions by
+the rank bound; after the stop all rows must lie in the common
+kernel, again $j$ conditions. At most $j$ rows are uncharged,
+and their positions can be recorded in $(n+1)^j$ ways.
+
+Put $L_0=\lfloor n/4\rfloor$. For $2b\le d<2L_0$ there are
+at most $(t q^{2w})^d$ choices for $D$: record rank-one
+terms tagged by their blocks. With $j=\lfloor d/2\rfloor$
+and $v=\lceil\log_q(n+1)\rceil$, the contribution at rank
+$d$ is at most $q^{-j(n-j-6w-4v)}$ by \eqref{greedy}.
+This exponent in absolute value is least at $j=b$ for large $n$.
+For $d\ge2L_0$ use $j=L_0$ and at most $q^{tw^2}$ choices in
+total, with $tw^2\le n^2/16$. This costs $q^{-\Omega(n^2)}$.
+Summation finishes the proof.
+\end{proof}
+
+\section{The upper exponent}\label{upper}
+
+For fixed $Y$ and uniform $A\in\G$, write $\pi_d=\p(\dim(A\cap Y)=d)$.
+The usual subspace count is
+\[
+ \pi_d=\frac{\gauss rd\gauss c{r-d}q^{(r-d)^2}}M
+       \le C_q^2 q^{-d(n-2r+d)}.
+\]
+Indeed choose the intersection and the image modulo $Y$, then a
+map from the image to the quotient of $Y$ by the intersection.
+Counting ordered independent frames gives
+$q^{j(l-j)}\le\gauss lj\le C_q q^{j(l-j)}$ and the stated limit
+for $\mu$ by the product formula. Put
+\[
+                 g(d)=d(n-2r+d)-m\binom d k .
+\]
+On the integer interval $[k,r-2]$ this is concave, by taking second
+differences: $2-m\binom d{k-2}\le0$ for $d\ge k$. At the two ends,
+\[
+ g(k)=kn-O(r+m),\quad
+ g(r-2)=2hc-2r+4-\frac{k(k-1)c}{r-1}.
+\]
+As $2h>k$, the second is at least $kn$ eventually. At $r-1$
+we obtain $hc-r+1$. Consequently, uniformly in $Y$,
+\begin{align}
+ \E w(A,Y)-1 &\le q^{-hn+O(r)},\label{tilt}\\
+ \E[(w(A,Y)-1)\one_{\{A,Y\ {\rm not\ neighbours}\}}]
+              &\le q^{-kn+O(r+m)},\label{tilt2}\\
+ \E[w(A,Y)\one_{\{A\cap Y\ne0\}}]&\le q^{-n+O(r)}. \label{tilt3}
+\end{align}
+Here and below a logarithmic factor in the exponent from summing
+over $d$ is absorbed in $O(r)$.
+
+Take as good sets the families free in degree $h$, of size $<T$.
+In the expected exit charge of Lemma~\ref{flux}, order the $t$
+prefix sites $U_i$ and divide by $t!$. Thus each level $0\le t<T$
+for the null process contributes
+\begin{equation}\label{mult}
+ \frac{3^t\mu^{t+1}}{t!}\,
+    \E\left[\one_{\rm exit}\prod_{i=1}^t w(U_i,Y)\right],
+\end{equation}
+where the $t+1$ sites are independently uniform and the exit indicator
+requires distinctness. For $\B$ omit the product. The prefactors are
+uniformly summable. The $t=T-1$ prefactor is $q^{-\Omega(n\log n)}$,
+and the mean product is bounded by \eqref{tilt} and independence
+given $Y$. At earlier levels the unweighted probability of an exit is
+$\le q^{-hn+O(r+\log n)}$ by Lemma~\ref{failure}. The mean of the
+product minus one, even ignoring the exit restriction, is at most
+$q^{-hn+O(r+\log n)}$ by \eqref{tilt}. This proves
+\begin{equation}\label{basic}
+                 \tv(\Law(\Z),\Law(\B))\le q^{-hn+O(r+\log n)}.
+\end{equation}
+It already gives the new direction of Conjecture 8.3, including
+the count and the point process by the comparison used in
+Corollary~\ref{distances}. Notice why we stopped one degree early:
+there is no estimate on the weighted frequency of arbitrary bad
+tuples in this proof. We need only their \emph{unweighted} frequency
+and the exact cost of one extension.
+
+\section{Lifting a harmless collision}\label{lift}
+
+A pair meeting in dimension $h$ can be more frequent than the scale
+\eqref{scale}, yet by itself causes no dependence in degree $k$.
+We now change the good family. Still require size $<T$. In addition
+to the old sets allow a pair $A,B$ with $\dim(A\cap B)=h$ provided
+that, after replacing these two by $A+B$, the resulting list is
+free in degree $h$. In this second case the pair is unique, since
+no other pair can meet in dimension $\ge h$. The family is hereditary,
+and its members are free in degree $k$: apply Lemma~\ref{contract}
+to the merged list and use $\Lambda^k A\cap\Lambda^k B=0$.
+
+The unweighted probability that a list of distinct sites sampled
+as in \eqref{mult}, of length $<T$, fails this enlarged test
+is at most
+\begin{equation}\label{newbad}
+                  q^{-kn+O(r+\log n)} .
+\end{equation}
+Indeed if no pair meets in dimension $\ge h$ use the second bound
+in Lemma~\ref{failure}. A pair meeting in dimension $>h$ costs
+at least $kn-O(r)$ digits by the subspace count. Given intersection
+dimension exactly $h$ for a specified pair, the sum is uniform of
+dimension $2r-h$ independently of the remaining sites. The first
+bound in Lemma~\ref{failure} and the cost of the pair itself then
+give $2hn-O(r+\log n)$ digits. In all cases a polynomial in $n$
+for the choice of the pair is harmless. We estimate probabilities
+with distinctness imposed in the event, not division by its probability.
+
+\begin{lem}\label{merged}
+For a prefix with such a pair, the extension probability in
+\eqref{extension} is bounded above by the same expression times
+$q^{mr}$.
+\end{lem}
+\begin{proof}
+A relation with $\Lambda^kY$ splits separately for the merged block
+and each other site by contraction as in Lemma~\ref{contract}.
+For $z=u+v\in\Lambda^kY$ with $u\in\Lambda^k A$, $v\in\Lambda^k B$,
+the decomposition is unique. Map $z$ to the linear function
+$\lambda\mapsto\iota_\lambda u$ on $Y^\perp$, here denoting the
+annihilator in $V^*$. Its image values lie in
+$\Lambda^h(A\cap B)$ since $\iota_\lambda u=-\iota_\lambda v$.
+This target is one-dimensional, and the function factors through
+the restrictions to $A$. Hence the rank of the map from $z$ is
+at most $r$. In its kernel $u$ and $v$ belong to
+$\Lambda^k(A\cap Y)$ and $\Lambda^k(B\cap Y)$ separately.
+The extra dimension is therefore at most $r$, as required.
+\end{proof}
+
+\begin{lem}\label{pairweight}
+Fix $Y$. For $A,B$ independent uniform conditioned on
+$\dim(A\cap B)=h$ we have
+\[
+   \E[w(A,Y)w(B,Y)\one_{\{(A\cap Y)\ne0\ \mathrm{or}\ (B\cap Y)\ne0\}}]
+                                      \le q^{-n+O(r)} .
+\]
+\end{lem}
+\begin{proof}
+By symmetry assume $d=\dim(A\cap Y)\ge b=\dim(B\cap Y)$,
+so $d\ge1$ and $b\le(r+h)/2$. The marginal of $A$ is uniform.
+Given $A$ and $L=A\cap B$, the space $B/L$ is uniform of dimension
+$r-h$ in $V/L$ conditioned to avoid $A/L$. The conditioning costs
+at most a factor two for large $r$. For $b>h$ its intersection with
+$(Y+L)/L$ must have dimension at least $u=b-h$. This costs
+at most
+\[
+         O_q(1)q^{-u(n-2r+u)}
+\]
+in probability: choose a $u$-space of the fixed space of dimension
+at most $r$, and require its inclusion. The weight on $B$ is harmless
+in this range since
+\[
+     m\binom b k/u=(m/k)\binom b h
+       =c\binom b h\big/\binom{r-1}h
+       \le(2^{-h}+o(1))c .
+\]
+For $b\le h$ the weight is one. Thus the inner weighted expectation
+is bounded, and the outer expectation on $A$ is bounded by
+\eqref{tilt3}.
+\end{proof}
+
+Call an exit \emph{marked} if its prefix is free in degree $h$
+and the new point is a neighbour of at least one prefix site.
+All exits for $\B$ contribute $o(\delta)$ by \eqref{newbad}
+and the factorial tail. For $\Z$ all \emph{unmarked} exits also
+contribute $o(\delta)$. Here are details:
+\begin{itemize}
+\item For an ordinary free prefix the excess of the product
+over one on non-neighbour extensions is bounded in mean by
+$q^{-kn+O(r+m+\log n)}$ by \eqref{tilt2}, replacing each neighbour
+weight by one. Use \eqref{newbad} for the unit term.
+\item For a merged prefix use Lemma~\ref{merged}.
+The unit term costs at most $q^{mr}$ times \eqref{newbad}.
+For the excess, sum over the choice of the pair, imposing only
+its intersection dimension $h$. This costs $hn-O(r)$ digits.
+Given $Y$, the mean pair weight is at most $1+q^{-n+O(r)}$
+by Lemma~\ref{pairweight}, and the other sites contribute
+independently as in \eqref{tilt}. Thus even the full excess,
+including any neighbours, contributes at most
+$q^{-(h+1)n+O(mr+\log n)}$ after paying for the pair.
+\end{itemize}
+The unit cost at the size cutoff uses the factorial tail instead
+of \eqref{newbad}; $mr=o(n)$ throughout. This proves the assertion.
+
+For marked exits count every possible mark for an upper bound.
+By \eqref{extension} the expected charge with prefix size $t\ge1$
+is at most
+\begin{equation}\label{marked}
+  \delta\,\frac{3^t\mu^{t-1}}{(t-1)!}
+                \left(1+q^{-hn+O(r)}\right)^{t-1}.
+\end{equation}
+Indeed designate the neighbour of $Y$ in $t$ ways; the two-site
+factor including $\mu^2$ is exactly $\delta$. We can drop all
+other restrictions after applying \eqref{extension}.
+After division by $\delta$ this bound is uniformly summable.
+For fixed $t$, up to $o(\delta)$ in this bound, the span $W$ of
+the marked pair and the other $t-1$ sites have direct sum.
+To see this, replace the remaining weights by one at mean cost
+$o(1)$ given the pair, by \eqref{tilt}. Independent uniform sites
+avoid a given span of dimension $O_t(r)$ with probability
+$1-q^{-n+O_t(r)}$ by a union bound over lines.
+
+\section{The law at a marked pair}\label{palm}
+
+Fix neighbours $A,B$, put $W=A+B$, $L=A\cap B$, and fix a bounded
+number of other sites $U_i$ with $W,\{U_i\}$ in direct sum.
+Condition on all these sites being null.
+
+\begin{lem}\label{inside}
+With probability $1-o(1)$, the null sites inside $W$ are precisely
+the hyperplanes through $L$ in the ordinary case, and those through
+a uniform hyperplane of $L$ in the exceptional case.
+\end{lem}
+\begin{proof}
+Choose $x,y$ completing $L$ to $A,B$, respectively. On $W$ the only
+free part of $\Theta$ is an independent uniform map
+$\beta:\Lambda^{k-2}L\to\F_q^m$ obtained by inserting $x,y$.
+All hyperplanes containing $L$ are null. For a hyperplane not
+containing $L$, its intersection $H$ with $L$ is a hyperplane
+of $L$, and nullity is equivalent to $\beta(\Lambda^{k-2}H)=0$:
+use lifts of $x,y$ modulo $L$ in that hyperplane. The probability
+for any such $H$ to work is bounded by
+$[r-1]_q q^{-m\binom{r-2}{k-2}}=o(1)$ unless $(k,m)=(3,1)$.
+In that case $\beta$ is a nonzero linear functional with probability
+$1-o(1)$, and precisely the hyperplanes through its kernel are null.
+\end{proof}
+
+\begin{lem}\label{outside}
+Given the stipulated null sites and even a fixed compatible value of
+$\Theta|_{\Lambda^k W}$, the law of the set of all other null sites
+outside $W$, excluding the stipulated $U_i$, differs from the law
+of $\B$ by $o(1)$ in total variation, uniformly in the data.
+\end{lem}
+\begin{proof}
+On the domain excluding the $U_i$ and all sites inside $W$, use
+as good sets those of size less than a fixed $J_0$ which together
+with $W,\{U_i\}$ have direct sum. The inclusion probabilities
+match the Bernoulli ones: values on these new exterior powers are
+independent of all stipulated data. Given a good null prefix, write
+$V_i$ for all its blocks together with $W,\{U_i\}$. These have
+ordinary direct sum. The conditional probability at an additional
+available site $Y$ is at most
+\[
+                     a q^{m\sum_i\binom{d_i}k},
+           \qquad d_i=\dim(Y\cap V_i)\le r-1.
+\]
+Use Lemma~\ref{contract}; inconsistent fixed values can only make
+this probability zero.
+
+For random uniform $Y$ in the full Grassmannian, specified
+intersection dimensions $d_i$ with $\sum_i d_i\le r$ have
+probability at most
+\[
+              C_q^{O(\#\{i\}+1)}
+                   q^{-\sum_i d_i(n-r-\dim V_i+d_i)} .
+\]
+Choose the individual intersections and require $Y$ to contain
+their direct sum. Thus the total weighted contribution for any
+positive intersections on the available domain is $o(1)$: for
+each positive $d_i\le r-1$ the cost after weighting is at least
+$g(d_i)-d_i\ge n-O(r)$ uniformly by Section~\ref{upper}, and there are
+only polynomially many patterns for fixed $J_0$ and fixed number
+of stipulated sites. If the intersections are zero the weight
+is one, and meeting the span nontrivially still costs
+$n-O_{J_0,\#\{i\}}(r)$ digits by the line bound.
+
+It follows by summing over good prefixes (at most $M^t/t!$ of
+size $t$, each of probability $a^t$) that expected exit charges
+under both laws are $o(1)$ below the size cutoff; the cutoff
+itself costs at most $(1+o(1))3^{J_0-1}\mu^{J_0}/(J_0-1)!$ each.
+Apply Lemma~\ref{flux}, then send $J_0\to\infty$. Restoring the
+excluded sites in the independent law costs $O(a([r+1]_q+\#\{U_i\}))$.
+\end{proof}
+
+Call a configuration regular if it consists of a pencil as in
+Theorem~\ref{first} and other sites having direct sum together
+with its $(r+1)$-space, with total size $<T$. Its ordered neighbour
+count is $s(s-1)$, and its pencil is determined by the configuration:
+the sites with neighbours are exactly that pencil. By the last two
+lemmas, conditional on the marked pair and any fixed number of
+other stipulated sites in direct sum as above, regularity holds
+with probability $1-o(1)$. Indeed the independent background is
+tight in size, and given a bounded size its uniform sites have
+the required directness with high probability. Thus the marked
+charge on \emph{irregular} configurations has expectation
+$o(\delta)$: use the fixed-$t$ direct-sum conclusion following
+\eqref{marked}, condition on the nominated sites being null, then
+use the uniformly summable bound \eqref{marked} for the tail.
+The unmarked charge was already negligible.
+
+\begin{proof}[Proof of Theorem~\ref{first}]
+For $|f|\le1$ apply Lemma~\ref{flux} with the enlarged good family.
+The two stopped expectations agree. The independent law and the
+irregular part of the null law contribute $o(\delta)$ to the two
+stopping errors. On a regular configuration $U\sqcup K$ with
+pencil $K$ the good subsets contain at most one pencil member
+and all such subsets are good. Hence the remaining error
+$f-Rf$ is
+\[
+      f(U\cup K)-\sum_{y\in K}f(U+y)+(s-1)f(U).
+\]
+To average this bounded expression on the regular event, first
+bias the null law by its ordered neighbour count divided by
+$\delta$. Equivalently choose a uniform ordered neighbouring pair,
+then condition the map on nullity of the pair. This is immediate
+by summation since every such pair has the same hit probability.
+On the regular event the change of law is the constant $1/\rho$.
+Under the biased law the regular event has probability $1-o(1)$
+and, there, the pencil and background have joint law within $o(1)$
+of $(\K,\B)$ in total variation. This follows from
+Lemmas~\ref{inside} and~\ref{outside} with no other stipulated
+sites: the flag is uniform by linear invariance, and the background
+estimate is uniform even given the internal map. A uniform member
+of $\K$ is uniform on $\G$. Multiplication by $\rho$ gives the
+claimed formula with uniform error for all such $f$, proving the
+$\ell^1$ assertion.
+\end{proof}
+
+\paragraph{Formal scope.}
+The accompanying Lean library proves the upper bound
+\eqref{basic} for fixed $q,k,m$ in the form of an eventual
+$q^{-hn+C_{k,m}r}$ estimate for all tests bounded by one,
+starting with the uniform law of the linear map and the independent
+site law. It uses alternating forms on a dual space, representing
+sites by kernels of quotient maps. The finite estimates give the
+dependence on auxiliary parameters before the final specialization.
+The merger rank bound and the signed inversion identity on an
+isolated pencil are also formalized. The first-order asymptotic
+analysis, the extension to varying $m$, and the Poisson and
+count comparisons are manuscript arguments.
+
+\begin{thebibliography}{9}
+\bibitem{M} P. Methawisal,
+\emph{Poisson laws and exterior stability for random alternating tensors},
+preprint (2026), \href{https://arxiv.org/abs/2609.14340}{arXiv:2609.14340}.
+\end{thebibliography}
+\end{document}
