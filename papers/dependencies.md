@@ -113,6 +113,13 @@ formalization.
   not assumed. See the [standalone statement](diagonal-dimension/Statement.lean)
   of the no-exact-overlap corollary and the
   [axiom audit](diagonal-dimension/Audit.lean).
+- [72](similarity-overlap/) uses finite estimates from
+  [62](padic-overlap/), [66](diagonal-overlap/) and
+  [70](diagonal-dimension/). Its [audit](similarity-overlap/Audit.lean)
+  covers the finite list tests, entropy budget and annulus count,
+  not the geometric hypotheses or the dimension formula. The slice
+  corollary uses [Hochman, Theorem 6.13](https://arxiv.org/pdf/1503.09043#page=82)
+  on conservation of dimension for invariant projections.
 
 ## Tensor and code arguments
 
