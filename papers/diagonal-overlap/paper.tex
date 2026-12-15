@@ -1,0 +1,1099 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=.95in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Exact overlaps for nonhomogeneous diagonal measures},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\law}{\mathcal L}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ra}{\rightarrow}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\err}{\mathrm{err}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\title{\vspace{-11mm}Exact overlaps for nonhomogeneous diagonal measures\\and products of similarities}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\bits}{\mathcal B}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\calH}{\mathcal H}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an exact-entropy formula for the dimension of every
+finite diagonal self-affine Bernoulli measure with invertible
+strictly contracting maps. It allows exact overlaps and coincident
+Lyapunov exponents. If each coordinate system has no exact overlaps
+and no two coordinates have the same list of signed ratios, the
+answer is the Lyapunov dimension capped by the ambient dimension.
+In particular, the homogeneity hypothesis in Rapaport's
+Theorem 1.2 can be removed.
+
+The formula applies more generally to simultaneous products of
+similarities when the linear parts have zero random-walk entropy
+rate. The proof estimates the variance of a block along \emph{every}
+path of future scales. Reading an independent history backwards,
+we select disjoint blocks whose unresolved translations give a
+Gaussian perturbation at the present scale. The perturbation tests
+all possible directions, including when the different rates have
+equal means.
+\end{abstract}
+
+\section{Results}
+
+Let $\A$ be a finite alphabet and $(W_i)_{i\ge0}$ independent
+letters with positive probabilities $(p_a)_{a\in\A}$. Use
+base-two logarithms and entropy. First consider
+\[
+       f_a(x)_i=b_{a,i}+\lambda_{a,i}x_i,\qquad
+       x\in\R^d,\quad 0<|\lambda_{a,i}|<1.
+\]
+Write $f_v$ for a word composition, first letter outermost, and
+$\mu$ for the law of $Y=\lim_n f_{W_{[0,n)}}(0)$.
+Order the coordinates by
+$\chi_i=-\sum_a p_a\log|\lambda_{a,i}|$ from smallest to
+largest. Put $h=H(W_0)$.
+For $J\subseteq\{1,\dots,d\}$ let $R(J)$ be the entropy rate
+of the \emph{exact affine compositions restricted to the
+coordinates in $J$}, with $R(\varnothing)=0$. More explicitly
+it is the limit of the entropy of this length-$n$ observation
+divided by $n$. The entropy is subadditive by composition.
+
+\begin{thm}\label{diagonal}
+Suppose no two coordinates have identical signed ratio lists:
+for $i\ne j$ there is some $a$ with
+$\lambda_{a,i}\ne\lambda_{a,j}$. Put $s_0=0$ and
+\[
+     s_k=\min_{J\subseteq\{1,\dots,k\}}
+           \left\{R(J)+\sum_{\substack{i\le k\\i\notin J}}\chi_i\right\}.
+\]
+Then
+\begin{equation}\label{diag}
+        \boxed{\displaystyle \dim\mu=\sum_{k=1}^d
+                          \frac{s_k-s_{k-1}}{\chi_k}.}
+\end{equation}
+If, in addition, each individual coordinate system has no exact
+overlaps, then $s_k=\min(h,\chi_1+\cdots+\chi_k)$. In this case
+$\dim\mu$ is the Lyapunov dimension capped at $d$.
+\end{thm}
+
+Here dimension is the almost sure local dimension and hence the
+Hausdorff dimension of this exact dimensional measure.
+For the hypothesis on overlaps it is enough that distinct
+words of each common length give distinct maps on the
+coordinate in question. There is no lower bound on the
+distance between distinct maps. Equal \emph{absolute} ratios
+and equal Lyapunov exponents are both allowed. The general
+formula below covers even identical signed lists.
+
+\paragraph{Relation to prior work.}
+Rapaport \cite[Theorem 1.2]{R} established the no-overlap
+conclusion for a common diagonal linear part and distinct
+Lyapunov exponents, and explicitly left removal of homogeneity
+for further work \cite[p.~4]{R}. Theorem~\ref{diagonal}
+answers that question. His set theorem
+\cite[Theorem 1.1]{R} already includes nonhomogeneous systems:
+passing to homogeneous subsystems is useful for a set but
+changes the measure. We record the signed variant for sets
+in \S\ref{applications}. See also \cite{R0,Feng} for results
+under exponential separation.
+
+The exact entropy formula on the line was proved by OpenAI
+\cite{O} and by Kittle and Kogler \cite{KK}. The latter discuss
+the higher-dimensional similarity case with virtually solvable
+rotation group in their supplementary work; see
+\cite[pp.~3,6--7]{KK}. Our focus here is on measures with
+several different contraction scales. We use the threshold
+method of \cite{KK}, the multiscale geometry of diagonal
+systems, and a selection of disjoint old intervals related
+to the one in our $p$-adic work \cite{PA}. Our earlier result
+\cite{RA} with scalar linear parts treats arbitrary ergodic
+inputs for certain classes of ratios. Here we assume Bernoulli
+inputs, but impose no algebraic condition on any ratio.
+
+\subsection{Products with the same input letters}
+
+Let $E=E_1\oplus\cdots\oplus E_g$ be an orthogonal sum of
+nonzero Euclidean spaces, $\dim E=d$. Take
+\[
+    f_a(x)=b_a+L_a x,\qquad
+    L_a=\bigoplus_{i=1}^g r_{a,i}O_{a,i},
+       \quad 0<r_{a,i}<1,\quad O_{a,i}\in O(E_i).
+\]
+These are simultaneous products: the \emph{same} letter
+is used on all the factors. Merge factors for which the
+lists $(r_{a,i})_a$ agree. Thus from now on these positive
+lists are pairwise distinct. Write
+\[
+ \ell_{a,i}=-\log r_{a,i},\quad
+ 0<\ell_-\le\ell_{a,i}\le\ell_+,\quad
+ \chi_i=\sum_a p_a\ell_{a,i},\qquad \chi_1\le\cdots\le\chi_g.
+\]
+Use $O_a=\bigoplus_i O_{a,i}$ and let $G$ be the compact
+group generated topologically by the $O_a$. For a word $v$
+use $f_v(x)=B(v)+L(v)x$, $O(v)$ its orthogonal part and
+$T_i(v)$ the sum of the $\ell_{a,i}$ along it. Thus
+$L(v)=\bigoplus_i 2^{-T_i(v)}O(v)_i$. We assume only the
+following entropy condition on the linear parts:
+\begin{equation}\label{lin}
+                     H(L(W_{[0,n)}))=o(n).
+\end{equation}
+This holds for all diagonal systems: the letter counts suffice.
+It holds, for example, also for any finite rotation group and
+for commuting rotations. No restriction is placed on the translations.
+
+By a product subspace we mean $V=\bigoplus V_i$ with $V_i\le E_i$.
+Let $\pi_V$ denote orthogonal projection onto $V^\perp$,
+viewed as quotienting by $V$. Write
+\[
+              c(V)=\sum_i\chi_i\dim V_i .
+\]
+When $V$ is $G$-invariant the maps descend to the quotient.
+Write $R_V$ for the entropy rate of their exact compositions,
+equivalently of
+\[
+                (L(W_{[0,n)}),\pi_V B(W_{[0,n)}))
+\]
+by \eqref{lin}. In a subsystem retaining selected factors
+we always use the induced actions on those factors.
+For $k=1,\ldots,g$ let $Y^{(k)}$ be the first $k$ components
+of $Y$.
+
+\begin{thm}\label{main}
+Under \eqref{lin} the projection information of the full system is
+\begin{equation}\label{eqmain}
+      \boxed{\displaystyle s:=I(W_0;Y)=
+         \min_{\substack{V\text{ product}\\ G V=V}}
+                                  \big\{c(V)+R_V\big\}.}
+\end{equation}
+With $s_0=0$, compute $s_k=I(W_0;Y^{(k)})$ by this same
+formula on the first $k$ factors. Then
+\begin{equation}\label{LY}
+               \dim\mu=\sum_{k=1}^g\frac{s_k-s_{k-1}}{\chi_k}.
+\end{equation}
+\end{thm}
+
+Indeed \eqref{LY} follows from Feng and Hu
+\cite[Theorem 2.11]{FH} for simultaneous products of conformal
+systems: their projection entropy for a Bernoulli input is
+$H(W_0)-H(W_0\mid Y^{(k)})$, since the next coding is independent
+of the initial letter. This also gives exact dimensionality.
+Ties in $\chi$ have no effect on the answer by telescoping.
+In particular \eqref{LY} does not require splitting factors
+with the same list of positive ratios.
+
+To deduce Theorem~\ref{diagonal}, within a merged group the
+orthogonal matrices are diagonal signs. The hypothesis on
+signed lists makes the simultaneous sign characters there
+pairwise distinct. Consequently every common invariant subspace
+is a coordinate subspace: project onto any joint sign eigenspace
+by multiplying the appropriate matrices $(I\pm O_{a,i})/2$.
+The minimum in \eqref{eqmain} is then over coordinate subsets.
+At the ends of merged groups it gives exactly the displayed
+$s_k$ of Theorem~\ref{diagonal}, ordering ties to keep those
+groups together. Only the ends of entire ties matter in
+\eqref{diag}. With no overlaps in each individual coordinate,
+$R(J)=h$ for every nonempty $J$, proving the last assertion.
+
+\paragraph{Proof plan for \eqref{eqmain}.}
+A line in a single factor is saturated if, on average over
+rotations, quotienting by it loses its full information capacity.
+Saturation reduces the dimension by passing to an invariant
+quotient. Otherwise an independent small-step sum of unit
+variance increases the entropy of the coding by a positive
+rate at a sufficiently fine fixed scale. This remains true
+for lines mixing several factors, even those with equal mean
+contraction rates. If $s<R_0$, we produce this sum from the
+actual past of the coding, without changing its law. A variance
+lower bound uniform over paths of scales and an occupation
+estimate for disjoint blocks are the main steps. The gain
+contradicts the information rate defining $s$.
+
+\section{Rotations and saturated subspaces}\label{rot}
+
+Scale all translations by a common factor so that every
+finite or infinite coding from zero belongs to the unit ball.
+Write $T(t)=T(W_{[0,t)})$ and similarly $O(t), L(t), B(t)$.
+The vector $T(t)$ has $g$ coordinates. Let
+\[
+  \D_z x=(\lfloor 2^{\lfloor z_i\rfloor}x_i\rfloor)_{i\le g},
+             \qquad H_z(X)=H(\D_z X),
+\]
+using coordinatewise floors in fixed orthonormal bases,
+including on vectors represented in the ambient space after
+projection. Equivalently, one may use a grid without the
+inner floors, up to $O_d(1)$ bits. We use this comparison
+frequently: if a label determines another up to $M$ possibilities,
+the latter entropy is at most the former plus $\log M$.
+A fixed translation or a rotation within each factor, even
+combined with a bounded displacement in units of the grid,
+costs only a constant. Changing $z$ to $z'$ costs at most
+$\sum_i\dim E_i(1+|z_i-z'_i|)$ bits. In particular, for an
+interval of $l$ independent letters, the mean cost of replacing
+the log contractions by $l\chi$ is $O(\sqrt l+1)$ by bounded
+second moments. If the depths are not given, one may include
+the depth vector at cost $O(\log(l+1))$ by the letter counts.
+
+For any product subspace define
+\[
+       \phi(V)=I(W_0;\pi_V Y),\qquad
+       \sigma(V)=\int_G\phi(uV)\,du
+\]
+with normalized Haar measure. In particular
+$\sigma(0)=s$. The following also handles non-invariant
+directions.
+
+\begin{lem}\label{Haar}
+For each product subspace,
+\begin{equation}\label{haar}
+             \lim_n \frac1n\int_G H_{n\chi}(\pi_{uV}Y)\,du
+                           =\sigma(V).
+\end{equation}
+On any compact family of product subspaces on which
+$\sigma(V)>a$, one has $H_{n\chi}(\pi_VY)>na$ uniformly
+for all sufficiently large $n$.
+\end{lem}
+
+\begin{proof}
+Work on a finite union of products of Grassmannians with
+their usual compact topology. Conditional probability
+prediction gives increasing bounded continuous functions
+$\phi_j(V)$ tending pointwise to $\phi(V)$. Indeed take
+$h$ plus the largest expected log score among the first
+$j$ continuous predictors of the letter from $\pi_VY$,
+including the constant predictor $(p_a)_a$. Use a countable
+dense list of continuous probability vectors on the unit
+ball with positive entries. For each fixed $V$ this
+supremum is the asserted information: smooth an optimal
+measurable predictor towards the uniform law and approximate
+it in mean by continuous predictors with a positive floor.
+Such approximation follows from regularity of finite Borel
+measures on a compact metric space, first approximating a
+finite partition away from a set of arbitrarily small measure.
+Thus $\sigma$ is lower semicontinuous as well.
+
+For any continuous $F$ on these Grassmannians,
+\begin{equation}\label{cesaro}
+      n^{-1}\sum_{j<n}\E F(O(j)^{-1}V)
+                 \longrightarrow \int_G F(uV)\,du
+                     \qquad\text{uniformly in }V .
+\end{equation}
+The averages are equicontinuous, since the rotations act
+isometrically. Any uniform subsequential limit is fixed by
+the averaging operator for a single inverse rotation. On
+each orbit a maximizer is then a maximizer along the
+semigroup of inverse rotations, dense in that orbit.
+Indeed the closure of the semigroup contains each generator's
+inverse by recurrence of powers in a compact group. Thus
+the limit is constant on each orbit, with the claimed value
+by Haar invariance.
+
+For the upper bound in \eqref{haar} use
+\[
+ I(W_{[0,n)};\pi_VY)=\sum_{i<n}\E\phi(O(i)^{-1}V).
+\]
+Given the prefix through $i$ letters, subtracting its
+projected translation and applying $L(i)^{-1}$ gives
+the next coding modulo $O(i)^{-1}V$. This proves the identity
+by the chain rule and independence of the future.
+The grid entropy exceeds this information by at most
+$O(\sqrt n+1)$: given the prefix through $n$ letters,
+the residual in factor $j$ has size at most $2^{-T_j(n)}$.
+Integrate over $G$.
+
+For a matching lower bound test the grid information about
+the letters with indices $i<(1-\eps)n$ by the same chain rule.
+Given such a prefix, the grid observation determines the
+next projected coding up to error at most
+$C_d\max_j 2^{T_j(i)-\lfloor n\chi_j\rfloor}$.
+This bound tends to zero uniformly in those indices a.s.,
+by the law of large numbers. Project approximations back
+onto the unit ball. For fixed $j$ in the list of predictors,
+use the best of its first $j$ predictors for the known
+direction at each step. Uniform continuity of their log
+scores and boundedness give
+\[
+   H_{n\chi}(\pi_VY)\ge
+        \sum_{i<(1-\eps)n}\E\phi_j(O(i)^{-1}V)-o_{j,\eps}(n),
+\]
+uniformly in $V$. Apply \eqref{cesaro}, and let $\eps$
+decrease to zero. The continuous Haar averages of $\phi_j$
+increase to $\sigma$. Integrating or using the bound for
+each fixed $V$ gives \eqref{haar}. On the indicated compact
+family one index $j$ already gives an average strictly
+above $a$ throughout, by a finite subcover; leave room for
+the factor $1-\eps$. This proves the uniform assertion.
+\end{proof}
+
+Two consequences are
+\begin{align}
+   s&\le c(V)+\sigma(V),                                         \label{cap}\\
+   \sigma(U)+\sigma(V)&\ge\sigma(U\cap V)+\sigma(U+V).             \label{submod}
+\end{align}
+The first counts grid cells in a bounded fibre, losing
+at most $n c(V)+O_d(1)$ bits. For the second use entropy
+submodularity: the two grid observations jointly recover
+the intersection quotient up to bounded error and each
+recovers the sum quotient up to bounded error. For clarity,
+the map from the intersection quotient to the pair of
+quotients has a bounded linear left inverse on each factor.
+The constants may depend on the two subspaces but do not
+change under a common rotation. The common label $Z$
+of the sum quotient has $H(Z\mid X_i)=O(1)$ for either
+individual observation $X_i$, so
+$I(X_1;X_2)\ge H(Z)-O(1)$. Average and use \eqref{haar}.
+
+Call $V$ saturated if \eqref{cap} is an equality.
+Since $c$ is modular, \eqref{submod} implies that the sum
+and intersection of two saturated spaces are saturated.
+Every rotate of a saturated space by $G$ is saturated.
+Hence the span of its orbit, already the sum of finitely
+many of its rotates, is an invariant saturated space.
+
+For invariant $V$, \eqref{haar} gives
+$\sigma(V)\le R_V$: specify the exact map and allow the
+$O(\sqrt n+1)$ tail bound as before. Thus \eqref{eqmain}
+has its asserted upper bound. We use induction on dimension,
+the zero space being immediate. If there is a saturated
+line in a single factor, pass to the quotient by the
+nonzero invariant saturated span $V$ just found.
+Condition \eqref{lin} passes to this quotient, and the new
+information is $\sigma(V)=s-c(V)$. An invariant product
+subspace of the quotient lifts to one containing $V$,
+with costs adding and exact rates unchanged. This proves
+the result by induction in this case. Otherwise there are
+constants $\delta>0$ and $l_0$ such that
+\begin{equation}\label{uniform}
+       H_{l\chi}(\pi_J Y)\ge l(s-\chi_i+4\delta)
+         \quad(l\ge l_0,\ J\text{ any line in }E_i).
+\end{equation}
+Indeed use lower semicontinuity, compactness and
+Lemma~\ref{Haar}. We will show $R_0=s$ in this remaining case.
+
+\section{A uniform gain from small summands}\label{gainsec}
+
+In the rest of the proof assume \eqref{uniform}. We first
+test with Gaussian noise. Importantly, the direction of the
+noise need not lie in a single factor.
+
+\begin{lem}\label{line}
+Let $\xi$ be centred normal with variance in $[1/d,2]$,
+independent of the letters. For all sufficiently large $k$,
+uniformly over all unit vectors $v\in E$ and such variances,
+\[
+             H_{k\chi}(Y+v\xi)\ge k(s+2\delta).
+\]
+\end{lem}
+\begin{proof}
+Fix a large $l$ first and put $Z=Y+v\xi$. At a start $t$
+write $v_i$ for the component of $v$ in $E_i$ and set
+\[
+  M_t=\max_i 2^{T_i(t)}\|v_i\|\ \ge\ 1/\sqrt g,\qquad
+  z=L(t)^{-1}v/M_t .
+\]
+For all but $o_l(k)$ starts $0\le t\le k-l$ in expectation,
+uniformly over $v$, all components of $z$ except one have
+norm at most $2^{-l\ell_+-2}$. Here and below a subscript
+on a little-oh error for $k\to\infty$ indicates parameters
+held fixed. To prove this, ignore zero components. A bad start
+requires a pair with
+\[
+    T_i(t)-T_j(t)+\log(\|v_i\|/\|v_j\|)
+                          \in [-l\ell_+-2,l\ell_++2].
+\]
+If the one-letter log difference is constant, it is nonzero
+by the merging convention, so the number of possible times
+is bounded for fixed $l$. Otherwise the variance is positive
+and the central limit theorem gives probability $o(1)$ as
+$t\to\infty$, uniformly over every translate of this fixed
+interval. This last assertion follows from uniform convergence
+of distribution functions to the continuous Gaussian limit
+after centring and scaling. Sum over the pairs and average
+in $t$. No gap of mean exponents is needed.
+
+For the entropy increment from $t$ to $t+l$ give the prefix
+of $t$ letters and $J_t=\lfloor M_t\xi\rfloor$. The coarse
+label $\D_{T(t)}Z$ then costs $O_d(1)$ bits, since
+$Y=B(t)+L(t)Y_t$ with $Y_t$ a fresh copy of $Y$ and the
+residual noise in normalized coordinates has bounded size.
+Up to translation and a blockwise rotation the normalized
+variable is
+\[
+                 Y_t+z U,\qquad U=\{M_t\xi\}.
+\]
+At the fine end first use deterministic additional depths
+$l\chi$. At a good start we may replace $z$ by its unit
+component in one factor $E_i$, at bounded grid cost.
+Write $J$ for the resulting line. The entropy in this
+experiment, averaged over $J_t$ given the prefix, is at least
+\begin{equation}\label{test}
+              H_{l\chi}(\pi_JY)+l\chi_i-O_d(1).
+\end{equation}
+Indeed the sum grid gives the projected grid up to bounded
+error. Even given $Y_t$ it gives $\lfloor 2^{\lfloor l\chi_i\rfloor}
+U\rfloor$ up to a bounded number of possibilities, by the
+unit component along $J$. The latter has entropy at least
+$l\chi_i-O_d(1)$ conditional on $J_t$, in the mean over
+that label. To see this with $q=\lfloor l\chi_i\rfloor$,
+the normal density bound gives
+$H(\lfloor 2^q M_t\xi\rfloor)\ge q+\log M_t-O_d(1)$,
+while $H(J_t)\le\log M_t+O_d(1)$ by comparison with the
+integer weights proportional to $(1+|a|/M_t)^{-2}$.
+The two nested digits give the claim.
+
+For precision, the chain-rule summation used here is as
+follows. On a grid of disjoint intervals of length $l$ with
+a fixed offset, record the coarse-to-fine labels at the
+successive depths $T(t)$, together with their depth vectors.
+They are determined by $\D_{T(k)}Z$ and the depth list,
+by monotonicity. The list costs
+$O((k/l+2)\log(l+1))$ bits by the letter counts in the
+intervals and end fragments. In the chain rule for each
+next pair (depth, label), condition further on the prefix
+and $J_t$. All previous labels and depths are known up to
+a bounded entropy because the current coarse label is.
+More explicitly, retain this coarse label in conditioning
+and pay $O_d(1)$ bits to drop it after the prefix and $J_t$
+are supplied. The next pair specifies the label at depths
+$T(t)+l\chi$ up to a mean cost $O(\sqrt l+1)$, by bounded
+moments of the depth differences. This comparison does not
+condition the fresh letters on a future depth.
+Finally $\D_{T(k)}Z$ and $\D_{k\chi}Z$ differ in entropy
+by $O(\sqrt k+\log(k+1))$, including the cost of $T(k)$.
+All these entropies are finite by the Gaussian tail bound.
+
+Use \eqref{uniform} in \eqref{test}, discard bad starts
+and sum over the $l$ offsets. It follows that
+\[
+ \liminf_{k\to\infty}\ \inf_{v,\xi}
+   k^{-1}H_{k\chi}(Y+v\xi)
+        \ \ge\ s+4\delta-O(l^{-1/2}+l^{-1}\log(l+1)).
+\]
+Choosing $l$ large proves the assertion.
+\end{proof}
+
+\begin{cor}\label{small}
+For all sufficiently large $k$ there exists $b_0(k)$
+such that if $Z$ is a sum of finitely many independent
+centred vectors of norms at most $2^{-b_0(k)}$, independent
+of $Y$, and $1\le\tr\Cov Z\le 2$, then
+\[
+                   H_{k\chi}(Y+Z)\ge k(s+\delta).
+\]
+\end{cor}
+\begin{proof}
+Any centred Gaussian with trace in $[1,2]$ gives at least
+$k(s+2\delta)-O_d(1)$ by taking its largest eigenvalue
+direction and conditioning on the independent perpendicular
+part. This includes singular Gaussians. At fixed $k$,
+if the maximum summand norm tends to zero, pass to a
+subsequence of converging covariances. The sums converge
+weakly to the corresponding Gaussian by the triangular
+array central limit theorem, or by Taylor expansion of
+characteristic functions since the sum of third absolute
+moments tends to zero. The limit stays independent of $Y$.
+For a rigorous grid comparison average the fine entropy
+over translations of the grid by one cell in each coordinate,
+at cost at most $d$ bits. This average is lower semicontinuous
+under weak convergence: almost every shift has null boundaries
+for the limiting measure, then apply Fatou's lemma to the
+nonnegative cell contributions and the shifts. A contradiction
+argument gives the corollary, allowing the fixed grid costs
+inside $\delta k$.
+\end{proof}
+
+\section{Exact uncertainty along a path of rectangular grids}
+\label{rect}
+
+We need a finite-support estimate uniform over all the future
+scales. We give details of the change from equal scales to
+rectangles, since their eccentricities can be arbitrarily large.
+
+Let $q_j\in\Z_{\ge0}^d$ be coordinatewise nondecreasing
+with
+\begin{equation}\label{paths}
+    a h-1\le q_{j+h,c}-q_{j,c}\le A h+1
+      \qquad(1\le c\le d,\ j,h\ge0)
+\end{equation}
+for fixed $0<a\le A$. Use the positive diagonal matrix $D_j$
+with entries $2^{q_{j,c}}$. For $\theta\in[0,1)^d$ and a
+finite-support random vector $X$ let
+\[
+   C_j^\theta(X)=\lfloor D_j(X-\theta)\rfloor,\qquad
+   V_j^\theta(X)=\E\,\tr\Cov(D_jX\mid C_j^\theta(X)),\qquad
+   \Theta=\{0,1/3,2/3\}^d .
+\]
+In particular each $V_j^\theta$ is at most $d$; the conditional
+trace before taking expectation is also at most $d$.
+Use $H(X)$ for exact discrete entropy. Throughout this section
+constants may depend on $d,a,A$, but not on $q_0$.
+
+\begin{lem}\label{energy}
+For every path \eqref{paths},
+\begin{align}
+     \sum_{j\ge0} V_j^\theta(X)&\le C H(X),                       \label{upvariance}\\
+  m\big(H(X)-H(C_0^0(X))\big)&\le H(X_1+\cdots+X_m)
+               + C_m\left(1+\sum_{j\ge0,\ \theta\in\Theta}
+                                 V_j^\theta(X)\right),            \label{downvariance}
+\end{align}
+where the $X_i$ are independent copies of $X$.
+\end{lem}
+
+\begin{proof}
+For \eqref{upvariance}, fix a point $x$ of positive probability.
+In a cell at $j$ compare with an independent point in that
+cell. A first different child at step $u+1$, $u\ge j$,
+gives squared distance in $D_j$ units at most
+$4d\,2^{-2a(u-j)}$. Its probability is at most the
+conditional probability of missing the correct child in
+the level $u$ cell containing $x$. Sum over $j\le u$ and
+then over $u$, using $1-p\le-\log p$ and the product of
+the correct probabilities. The result is at most a constant
+times $-\log\pr(X=x)$. Average over $x$.
+
+Here is the one-dimensional threshold estimate used for
+\eqref{downvariance}. For independent finite-support real
+$U,V$, put $D(U)=\E|U-U'|$ with an independent copy.
+Then
+\begin{equation}\label{threshold}
+   \int_{\R}H(\mathbf1_{\{U\le b\}}\mid U+V)\,db
+                       \le C\sqrt{D(U)D(V)}.
+\end{equation}
+This is the threshold calculation from Kittle and Kogler
+\cite[proof of Lemma 2.2]{KK}, keeping the geometric mean;
+see \cite[\S3]{RA}. We recall it briefly. Given $U+V=s$,
+predict the event and its complement with weights
+\[
+  F_U(b)(1-F_V(s-b)),\qquad (1-F_U(b))F_V(s-b),
+\]
+where $F$ denotes a distribution function. Null cases do
+not matter and the finitely many endpoint equalities can
+be discarded. The expected log loss bounds entropy. Integrating
+pathwise over $b=U+t$, $t>0$, the loss is bounded by
+\[
+ C\sqrt{\frac{1-F_U(U+t)}{F_U(U+t)}}\,
+  \sqrt{\frac{F_V(V-t)}{1-F_V(V-t)}},
+\]
+using $\log(1+x)\le C\sqrt{x}$. For $Z=F_U(U+t)$,
+$\E\sqrt{(1-Z)/Z}\le C\sqrt{\E(1-Z)}$: on $Z\ge1/2$
+use Cauchy--Schwarz, and on the rest, of probability
+$e\le2\E(1-Z)$, integrate $z^{-1/2}$ from zero to $e$
+since $Z$ stochastically dominates a uniform variable.
+Apply this also to $-V$, use independence and Cauchy--Schwarz
+in $t$, noting $\int_0^\infty\pr(U'>U+t)\,dt=D(U)/2$.
+Reflection treats $b<U$. This gives \eqref{threshold}.
+
+We spell out how the integrated inequality works for a
+path. Choose independent uniform shifts in $[0,1)^d$ for
+the $m$ input grids, kept fixed through the refinements.
+Condition on the exact sum and reveal the input cells
+successively. At level zero this costs at most
+$m(H(C_0^0(X))+d)$ bits. The cells eventually separate
+the finite supports. Thus it remains to bound the average
+total entropy of the refinements. A fixed initial number of
+steps costs $O_m(1)$ by \eqref{paths}.
+
+Choose a fixed integer $p$ with $ap-1\ge2$. For $j\ge p$
+each shifted parent at $j$ is contained in a cell at $j-p$
+of some grid from $\Theta$, using the three equally spaced
+boundary offsets separately in each coordinate. For a cell $B$
+at depth $u$ put
+\[
+ d_u(B)=\E(\|D_u(X-X')\|\mid X,X'\in B),
+\qquad
+ d_u^\theta=\sum_B\pr(X\in B)d_u(B)
+\]
+where $X'$ is an independent copy and the sum runs over the
+cells of that grid. The refinement
+from $j$ to $j+1$, averaged over the input shifts, costs at
+most
+\begin{equation}\label{thresholdsum}
+                       C_m\sum_{\theta\in\Theta} d_{j-p}^\theta .
+\end{equation}
+To verify this, split the refinement into all individual
+threshold tests at its internal cuts. In coordinate $c$ the
+parent has side $r=2^{-q_{j,c}}$ and has a bounded number of
+cuts. For a cut $b$ of input $i$, retain only coordinate $c$
+of the sum in conditioning, along with the joint parent cell.
+For a product $P$ of shifted parents inside a covering product
+$B=\prod B_l$ of larger cells, the weighted conditional
+entropy of this test on $P$ is at most that on $B$: condition
+further on membership in $P$. Bound by summing over all
+covering products. For fixed $B$, the number of possible
+parents in the other $md-1$ coordinates is bounded by a
+constant depending on $m$ and \eqref{paths}. Summing the cuts
+of a fixed relative position in the tested coordinate and
+averaging its shift gives intensity $db/r$, since $1/r$ is
+an integer. We may integrate on the full real line.
+Given $B$, the variables remain independent. By
+\eqref{threshold} and the triangle inequality for independent-copy
+distances, the bound for this product is at most
+\[
+      C_m\pr(B)\sum_l d_{j-p}(B_l).
+\]
+Indeed the dispersion in the tested coordinate of each
+variable is at most $2^{-q_{j-p,c}}d_{j-p}(B_l)$, and
+$2^{-q_{j-p,c}}/r$ is bounded. Sum over products and shift
+choices to get \eqref{thresholdsum}.
+
+Finally
+\begin{equation}\label{compare}
+       \sum_{j\ge0}d_j^\theta
+        \le C\left(1+\sum_{u\ge0,\ \omega\in\Theta}
+                                           V_u^\omega(X)\right).
+\end{equation}
+For $j\ge p$ classify unequal pairs within a parent $P$ at
+level $j$ by the last $l\ge j$ for which their distance in
+$D_l$ units in maximum norm is at most one. Their distance
+in $D_j$ units is $O(2^{-a(l-j)})$, and in $D_{l-p}$ units
+it is bounded below by a positive constant by the upper
+increment bound in \eqref{paths}. They lie together in a
+cell $B$ of some $\Theta$ grid at $l-p$. The unnormalized
+mass of such pairs in $P\cap B$ is bounded by
+\[
+ C\pr(P\cap B)^2\,\tr\Cov(D_{l-p}X\mid P\cap B)
+\]
+by the second moment estimate for two independent points.
+Divide by $\pr(P)$ for the conditioning in $d_j^\theta$,
+use $\pr(P\cap B)\le\pr(P)$, and sum over $P$ by concavity
+of variance inside $B$. Sum over the covering cells and
+then use the geometric factor for $j\le l$. Initial terms
+are bounded, proving \eqref{compare}. Combining the bounds
+and using independence of the input copies proves
+\eqref{downvariance}.
+\end{proof}
+
+\section{Old blocks at the present scale}\label{old}
+
+Suppose for contradiction that $R_0>s$. We will construct
+the noise of Corollary~\ref{small} using old letters only.
+The constants in this section do not depend on the small
+step parameter $b$ below. Block lengths and distances into
+the past may depend on $b$ and need not satisfy any
+effective bounds.
+
+\subsection{A variance bound uniform in the following path}
+
+For a fresh $n$-word $v$ write $X=B(v)$, $\Lambda=L(v)$.
+Fix an integer $b\ge0$, and take \emph{any} one-sided
+path $u_1,u_2,\dots$ of letters, read from the present
+backwards. In the coordinates of factor $i$, use
+\begin{equation}\label{gridpath}
+       q_{j,c}= b+\left\lfloor T_i(v)+
+                                 \sum_{t=1}^j\ell_{u_t,i}\right\rfloor .
+\end{equation}
+This path is fixed given $\Lambda$ and satisfies
+\eqref{paths}. Let $\theta$ be uniform on $\Theta$,
+independent of $v$. For each $j$ put
+\[
+         V_j=\tr\Cov(D_j X\mid\Lambda,\theta,C_j^\theta(X)),
+\]
+a random variable evaluated at the observed cell.
+There are constants $c_*,C_*>0$ such that for every $b$,
+for all sufficiently large $n$ depending on $b$, and
+\emph{uniformly over the path},
+\begin{equation}\label{uniformvariance}
+        c_* n\le\sum_{j\ge0}\E V_j\le C_* n .
+\end{equation}
+The expectation is over the fresh word and the grid.
+The upper bound follows directly from \eqref{upvariance}
+given $\Lambda$.
+
+For the lower bound, $H(X)\ge nR_0-o(n)$ by \eqref{lin}.
+On the other hand
+\[
+                 H(C_0^0(X)\mid\Lambda)\le ns+o_b(n).
+\]
+Indeed the grid here uses $T(v)+b$ in each factor. Attach an
+independent tail to obtain $Y$, paying $O_b(1)$ for the
+cell ambiguity, and compare with $H_{n\chi}(Y)=ns+o(n)$
+using Lemma~\ref{Haar}. The expected difference of depths
+costs $O(\sqrt n)$.
+
+Use the short-block conditioning in
+\cite[Corollary 3.4]{KK}. Split $v$ into consecutive
+words of a fixed length $a_0$ and a possible shorter tail.
+Let $U$ be the list of linear parts of these words, which
+determines $\Lambda$. By \eqref{lin}, choosing $a_0$
+sufficiently large first ensures $H(U)\le (R_0-s)n/3$
+for large $n$. Thus for some $\gamma>0$ independent of $b$,
+\[
+              H(X\mid U)-H(C_0^0(X)\mid U)\ge\gamma n .
+\]
+Given $U$, the translation is a sum with known linear
+coefficients: at each short-block position only
+$|\A|^{a_0}$ possible translation vectors need be listed.
+The entropy of the sum of $m$ independent copies from the
+conditional law is therefore at most
+$\lceil n/a_0\rceil|\A|^{a_0}\log(m+1)$, by recording the
+multiplicities at each position. Take $m$ fixed large enough
+to make this at most $m\gamma n/2$ for large $n$. Apply
+\eqref{downvariance} given $U$ and average. Dropping the
+extra conditioning from $U$ to $\Lambda$ can only increase
+the mean conditional variance in each cell, by the variance
+decomposition. This proves \eqref{uniformvariance}, with a
+constant allowing for the uniform choice of $\theta$.
+
+For fixed $b,n$ the sum in \eqref{uniformvariance} ends by
+a finite age $H(b,n)$ independent of the path: distinct
+values of $X$ form a finite set and every coordinate depth
+increases at least linearly. No bound on $H(b,n)$ in terms
+of $n$ is used.
+
+\subsection{Reading from the present backwards}
+
+Consider the time just before a fresh letter. Use an infinite
+independent past temporarily; only finitely many positions
+will be needed. Number its letters $1,2,\dots$ backwards.
+An age $j$ offers the block in positions $j+1,\dots,j+n$,
+composed in chronological order, with the $j$ intervening
+letters in \eqref{gridpath}. Give each potential block a
+fresh independent uniform shift in $\Theta$, independent of
+the letters. Write $Z_j$ for the value of $V_j$ for this
+candidate. It uses only the last $j+n$ letters and the one
+shift. Crucially the $Z_j$ are evaluated on \emph{different}
+words. We claim
+\begin{align}
+        c_*n\le \sum_{j\ge0}\E Z_j&\le C_*n,                      \label{first}\\
+  \sum_{l\ge j+n}\E[Z_l\mid\mathcal P_{j+n}]&\le C_*n ,
+                                                                      \label{back}
+\end{align}
+where $\mathcal P_t$ gives the last $t$ letters and all
+shifts of candidates wholly within that interval.
+For \eqref{first}, first average the candidate block and its
+shift at each age, independently of the intervening letters.
+The resulting means are integrated along one common infinite
+path of intervening letters by linearity of expectation.
+Apply \eqref{uniformvariance} pointwise on that path.
+For \eqref{back}, the first $j+n$ letters of this path
+are fixed, but at every older age the corresponding candidate
+word is still independent of all intervening letters.
+Integrate the remaining path and use the same upper bound,
+discarding the omitted initial ages. This is the reason
+for requiring uniformity over paths: matching a vector of
+mean depths would not suffice.
+
+\begin{lem}\label{band}
+For any prescribed minimum age $A_0$ we can choose $n$ and
+a finite band of older positions, and independently of the
+letters sample disjoint $n$-blocks in that band, so that
+their total $Z_*$ of the variables $Z_j$ satisfies
+\[
+             \E Z_*\ge c_0,\qquad \E Z_*^2\le C_0
+\]
+for positive constants independent of $A_0,b$.
+\end{lem}
+\begin{proof}
+Choose $n$ sufficiently large for \eqref{uniformvariance}
+and $d A_0\le c_*n/2$. Consider consecutive ages starting
+at $A_0$ and ending beyond $H(b,n)$, padding to a multiple
+of $2n$ ages. By \eqref{first} their summed expectations
+are at least $c_*n/2$.
+Divide these ages into chunks of length $n$. Toss a fair
+coin to retain either all even or all odd chunks. In each
+retained chunk choose one age independently and uniformly.
+The corresponding blocks are disjoint since distinct chosen
+ages differ by at least $n$. The finite band includes the
+$n$ positions behind its last age.
+Each age has probability $1/(2n)$ of selection, and any
+distinct pair has probability at most $1/n^2$ and zero
+unless disjoint. Since $0\le Z_j\le d$, independence of
+the choices from the data gives
+\begin{align*}
+ \E Z_*&\ge c_*/4,\\
+ \E Z_*^2&\le \frac d{2n}\sum_j\E Z_j+
+            \frac2{n^2}\sum_j\E\left[ Z_j
+                    \sum_{l\ge j+n}\E(Z_l\mid\mathcal P_{j+n})\right]
+               \le dC_*/2+2C_*^2,
+\end{align*}
+using \eqref{back}. Here the sums in the upper bound
+can extend over all ages. This proves the lemma.
+\end{proof}
+
+\subsection{A conditional decomposition of the actual past}
+
+Stack $m$ such finite bands, choosing each new minimum
+age beyond all the letters used in previous bands, and
+using fresh choices. Lengths may differ from band to band.
+Write $Z_{\rm tot}$ for the total of the selected $Z_j$
+over all bands. Even though the more distant tests use the
+nearer intervening letters, Cauchy--Schwarz gives
+\[
+ \E Z_{\rm tot}\ge c_0 m,\qquad
+ \E Z_{\rm tot}^2\le C_0m^2,\qquad
+ \pr(Z_{\rm tot}\ge c_0m/2)\ge c_0^2/(4C_0)=:\eta>0 .
+\]
+The last inequality follows by bounding the first moment
+below the threshold by $c_0m/2$. In particular $\eta$ is
+independent of $b$ and $m$.
+
+Place this finite arrangement immediately before day $t$ in
+$W_{[0,t)}$ for any $t$ sufficiently large to contain it.
+Give only the sampling choices (coins, ages and grid shifts,
+not the cell labels of unselected candidates), the letters
+outside the selected
+blocks in that prefix, and the linear part of each selected
+block. Conditional on these data the selected translations
+are independent, by independence of the original letters.
+They remain so after giving their individual cells in
+\eqref{gridpath}: the scales and intervening products for
+each block are already known because all the blocks are
+disjoint. We have not revealed any additional letters
+inside a selected block.
+
+In the normalized coordinates of the present, that is,
+after applying $L(t)^{-1}$, the contribution of a selected
+block $v$ followed by a word $w$ of length $j$ is
+\[
+                    L(w)^{-1} L(v)^{-1} B(v).
+\]
+The orthogonal factors do not affect trace, and the
+magnitudes compare with $D_j$ by \eqref{gridpath}.
+Hence the conditional covariance trace of this contribution
+lies between $4^{-b}Z_j$ and $4^{1-b}Z_j$. Its centred norm
+is at most $2^{1-b}\sqrt d$. All these conditional variances
+are known at the individual cells. In particular the event
+above is measurable with the data actually revealed,
+even though the earlier second moment estimate used
+a filtration of full intervening letters.
+
+Choose $b$ large enough that $4^{1-b}d\le1$, then $m$
+so large that $4^{-b}c_0m/2\ge1$. Whenever there is total
+conditional trace at least one, take just enough blocks
+in a fixed order to reach one, with overshoot at most one.
+Call this success. Reveal the remaining blocks exactly;
+on failure reveal all. The selection used only the
+already given data, hence the retained contributions are
+still conditionally independent. We have obtained a
+conditioning field $\mathcal H_t$ including $L(t)$ and a
+representation
+\begin{equation}\label{decomp}
+              Y=y_t+L(t)(Y_t+P_t)
+\end{equation}
+with $y_t$ known. Given $\mathcal H_t$, the fresh coding
+$Y_t$ has law $\mu$, independent of $P_t$. On failure
+$P_t=0$. On success it is a sum of independent centred
+vectors of norm at most $2^{1-b}\sqrt d$, with total trace
+in $[1,2]$. The success probability is at least $\eta$.
+The choice variables are auxiliary and independent of the
+letters; \eqref{decomp} is a decomposition of the original
+law, with no tilt.
+
+\section{Contradiction at the natural rate}
+
+For the original coding let
+\[
+             F(t)=H(\D_{T(t)}Y\mid T(t)).
+\]
+Then $F(t)=st+o(t)$ by Lemma~\ref{Haar} and the grid
+comparison in \S\ref{rot}, including $H(T(t))=O(\log(t+1))$.
+For a fixed $k$ consider
+\[
+ I_{t,k}=H(\D_{T(t+k)}Y\mid
+                    \D_{T(t)}Y,T(t),T(t+k)).
+\]
+The grids are nested. Consequently
+\begin{equation}\label{budget}
+             I_{t,k}\le F(t+k)-F(t)+O(\log(k+1)),
+\end{equation}
+since adding $T(t+k)$ to $T(t)$ costs at most the entropy
+of the next $k$ counts. There is no need to condition on
+all earlier depths, which could disclose letters inside the
+selected blocks.
+
+Now take $k$ arbitrarily large. Choose $b$ depending on $k$
+so $2^{1-b}\sqrt d\le2^{-b_0(k)}$ in Corollary~\ref{small}.
+Make the choices of \S\ref{old}, and take $t$ large enough
+to use \eqref{decomp}. Then
+\begin{equation}\label{contradict}
+          I_{t,k}\ge sk+\eta\delta k-o(k)
+\end{equation}
+with error independent of the lengths of the bands and $t$.
+Indeed, add $\mathcal H_t$ to the conditioning and remove
+$T(t+k)$ at cost $O(\log(k+1))$; alternatively include the
+next depth with the next label at that cost. Compare the
+next grid with the one at $T(t)+k\chi$, at mean cost
+$O(\sqrt k+1)$ using the known depth difference in the
+comparison. In the resulting lower bound we use
+\[
+             H(\D_{T(t)+k\chi}Y\mid\mathcal H_t)
+                  -H(\D_{T(t)}Y\mid\mathcal H_t).
+\]
+The second term is $O_d(1)$ by \eqref{decomp}: in coarse
+cell units the unknown displacement has bounded second
+moment, and a known translation does not change this entropy
+by more than $d$ bits. The entropy bound for integer vectors
+of bounded second moment follows by comparison with weights
+proportional to $(1+\|a\|)^{-d-2}$. The first term is,
+up to bounded grid cost, the mean conditional entropy at
+$k\chi$ of $Y_t+P_t$. On failure this is $sk+o(k)$ by
+Lemma~\ref{Haar}. On success it is at least $k(s+\delta)$
+by Corollary~\ref{small}. This proves \eqref{contradict}.
+
+For each fixed $k$ the time from which this holds is finite,
+however large. Sum \eqref{budget} and \eqref{contradict}
+over successive disjoint $k$-intervals starting after that
+time. Dividing by elapsed time and letting the number of
+intervals tend to infinity gives
+\[
+       s\ \ge\ s+\eta\delta-o(1)-O(\log(k+1)/k).
+\]
+Letting $k$ tend to infinity is impossible. Thus $R_0=s$
+in the nonsaturated case. This completes the induction of
+\S\ref{rot} and the proof of both theorems.
+
+\section{Consequences and examples}\label{applications}
+
+\subsection{Signed ratios and the attractor}
+
+Under the two hypotheses of the last part of
+Theorem~\ref{diagonal}, the attractor $K$ satisfies
+\[
+               \dim_H K=\min(d,\dim_{\rm aff}\{f_a\}).
+\]
+Relative to \cite[Theorem 1.1]{R}, the distinction between
+two ratio lists need only be a distinction of \emph{signed}
+ratios. We give the short argument. For $0\le t<d$, put
+$m=\lfloor t\rfloor$, and for a permutation $\sigma$ define
+\[
+       w_{\sigma,t}(a)=
+          \left(\prod_{i=1}^m|\lambda_{a,\sigma(i)}|\right)
+                    |\lambda_{a,\sigma(m+1)}|^{t-m},
+\]
+using the full product at $t=d$. The diagonal singular value
+function is the maximum over $\sigma$ of the corresponding
+products along each word. Its pressure is therefore
+$\log\max_\sigma\sum_a w_{\sigma,t}(a)$, since replacing the
+maximum by a sum over permutations costs at most $\log(d!)$
+before normalization. Take $t$ at the zero of this pressure,
+or $d$ if the pressure remains nonnegative there. This is
+the capped affinity dimension. The upper bound follows
+also by covering word boxes by cubes of side the
+$(m+1)$st largest side for any trial exponent in $(t,d)$:
+the cost per box is at most a constant times its singular
+value function and the total decays exponentially.
+
+Choose a maximizing permutation at $t$ and take the
+positive letter law proportional to $w_{\sigma,t}$.
+The Gibbs identity gives
+\[
+              h\ \ge\ -\sum_a p_a\log w_{\sigma,t}(a).
+\]
+Putting the mean log contractions in increasing order can
+only decrease the right side. Thus the capped Lyapunov
+dimension for this law is at least $t$, giving the reverse
+bound by Theorem~\ref{diagonal}. In particular a Bernoulli
+law attains the dimension of the attractor in this case.
+
+\subsection{Two coordinates}
+
+If $\chi_1\le\chi_2$ and the signed lists differ,
+write $R_i=R(\{i\})$ and $R_{12}=R(\{1,2\})$. Then
+\[
+ \begin{split}
+    s_1&=\min(\chi_1,R_1),\\
+    s_2&=\min(\chi_1+\chi_2,\chi_1+R_2,\chi_2+R_1,R_{12}),\\
+    \dim\mu&=\left(\frac1{\chi_1}-\frac1{\chi_2}\right)s_1
+                                      +\frac{s_2}{\chi_2}.
+ \end{split}
+\]
+The term $\chi_1+R_2$ need not be redundant.
+For example use the maps
+\[
+    (x,y)\longmapsto
+       \left(\tfrac23 x+a,\ \tfrac14 y+b\right),
+                \qquad a,b\in\{0,1\},
+\]
+with the two digits independent and fair at each step.
+Each coordinate has $2^n$ distinct length-$n$ translations:
+for the first, clear denominators and reduce at the earliest
+different power of two; for the second use base four.
+Thus $R_1=R_2=1$, $R_{12}=2$. The minimum for $s_2$ is
+strictly attained by $\chi_1+R_2$, and the dimension is $3/2$.
+There are genuine overlaps between the \emph{labels} in each
+coordinate because two letters give the same coordinate map.
+
+For the signed distinction itself, replace the two multipliers
+by $\lambda,-\lambda$ and use only $(a,b)=(0,0),(1,1)$,
+with $\lambda=2/3$. The same parity argument shows that
+neither coordinate has exact overlaps. The dimension for
+fair letters is $1/\log(3/2)$, even though the two mean
+rates and the two absolute lists agree. With the two
+multipliers instead both $2/3$, the coding lies on the
+diagonal and has dimension one. The invariant subspace
+in Theorem~\ref{main} accounts for this change.
+
+\paragraph{Scope.}
+The results are for independent letters, invertible strictly
+contracting maps and \eqref{lin}. The formulas use Shannon
+entropy and do not assert absolute continuity at full dimension.
+They do not settle the case of positive entropy rate of the
+linear parts, or the general noncommuting nonconformal problem.
+
+\paragraph{Formal scope.}
+The accompanying Lean development proves the finite sampling
+and second moment argument in \S\ref{old}, starting from the
+pathwise test bounds. It also proves the invariant-coordinate
+lemma and an abstract lattice version of the saturation
+reduction: a largest minimizer is invariant and admits no
+strictly larger minimizing extension. The calculation with
+a real threshold is also available in the earlier
+\texttt{RealOverlap.TestArea} library. The dimension theorems,
+the passage to rectangular grids, and the probabilistic limit
+arguments here are manuscript proofs, not formalizations.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}\raggedright
+\bibitem{PA} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/padic-overlap}{Exact overlaps and dimensions of $p$-adic self-similar measures},
+preprint, 2026.
+\bibitem{RA} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/real-overlap}{Exact overlap formulas for ergodic projections and $L^q$ dimensions},
+preprint, 2026.
+\bibitem{FH} D.-J. Feng and H. Hu,
+Dimension theory of iterated function systems, \arX{1002.2036}.
+\bibitem{Feng} Z. Feng,
+Dimension of diagonal self-affine measures with exponentially
+separated projections, \arX{2501.17378}.
+\bibitem{KK} S. Kittle and C. Kogler,
+The exact overlaps conjecture for self-similar measures on the real
+line, \arX{2610.10511}.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{The entropy-rate dimension formula for self-similar measures on the line},
+2026.
+\bibitem{R0} A. Rapaport,
+Dimension of diagonal self-affine sets and measures via
+non-conformal partitions, \arX{2309.03985}.
+\bibitem{R} A. Rapaport,
+The exact overlaps conjecture for diagonal self-affine sets,
+\arX{2612.02048}.
+\end{thebibliography}
+\end{document}

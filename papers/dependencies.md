@@ -49,6 +49,12 @@ formalization.
   manuscript uses Feng and Hu for exact dimensionality and Feng for
   average contraction; its dynamical and limiting arguments are not
   consequences of the Lean statements alone.
+- [66](diagonal-overlap/) uses the threshold idea from Kittle and
+  Kogler and the coding dimension theorem of Feng and Hu. Lean checks
+  disjoint sampling and the second moment from the stated test bounds,
+  the lattice saturation deduction and the diagonal invariant-space
+  lemma. The analytic estimates, saturation criterion and dimension
+  formulas are manuscript arguments.
 
 ## Tensor and code arguments
 
