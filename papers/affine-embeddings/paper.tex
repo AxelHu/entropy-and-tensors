@@ -1,0 +1,959 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Delayed choices and affine images of self-similar sets},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\state}{\mathcal S}
+\newcommand{\code}{\mathcal C}
+\newcommand{\logcard}[1]{\log\left|#1\right|}
+\newcommand{\capn}{\mathsf P}
+\title{\vspace{-11mm}Delayed choices and affine images\\of self-similar sets}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $X,Y$ be self-similar sets in finite-dimensional real normed spaces.
+Suppose the defining cylinders of $Y$ are strongly separated. If a
+nonconstant affine image of $X$ lies in $Y$, then each generating
+contraction ratio of $X$ has a positive integer power equal to a product
+of generating contraction ratios of $Y$. The affine map may be singular;
+we impose no separation on $X$. This gives the strong-separation case
+of the embedding conjecture of Feng, Huang and Rao and, in particular,
+the real-line conjecture stated by Algom, Hochman and Wu.
+
+We need no estimate for the delay before an old choice of source
+word becomes visible in a renormalized affine map. We count that
+choice at the resolutions where it becomes visible. At a common observation time, changes to
+several old words can be combined with changes to the initial map.
+A sumset inequality then rules out a positive rate of delayed choices.
+The proof uses finite experiments and is formalized in Lean.
+\end{abstract}
+
+\section{The scale obstruction}\label{statement}
+
+Let $E,F$ be finite-dimensional real normed spaces. Write
+\[
+ X=\bigcup_{i\in I}\phi_i(X)\subset E,\qquad
+ Y=\bigcup_{j\in J}\psi_j(Y)\subset F
+\]
+for nonempty compact attractors of finite families of contracting
+similarities. Thus $\phi_i(x)=p_i+\alpha_i U_i x$ and
+$\psi_j(y)=q_j+\beta_j V_j y$, with $U_i,V_j$ surjective linear
+isometries and $0<\alpha_i,\beta_j<1$. Negative scalar slopes on
+the line are included. The target has \emph{strong separation} if
+the sets $\psi_j(Y)$ are pairwise disjoint. Write $\beta_v$ for the
+product along a word $v$ in the target alphabet; empty products are one.
+Composition is in written order, with the outermost map first.
+
+\begin{thm}\label{main}
+Suppose the target has strong separation. If an affine map $f:E\to F$
+satisfies $f(X)\subseteq Y$ and $|f(X)|>1$, then for each $i\in I$
+there exist an integer $h\ge1$ and a nonempty target word $v$ such that
+\begin{equation}\label{scale}
+                         \alpha_i^h=\beta_v .
+\end{equation}
+Equivalently, $\log\alpha_i=\sum_{j\in J}c_{ij}\log\beta_j$ for
+some $c_{ij}\in\mathbb Q_{\ge0}$.
+\end{thm}
+
+\paragraph{Embedding and intersection questions.}
+Feng, Huang and Rao \cite[Conjecture 1.2]{FHR} ask for the
+nonnegative rational coefficients for affine embeddings of totally
+disconnected self-similar sets. Theorem~\ref{main} gives this when
+the target has strong separation. It does not handle all totally
+disconnected targets. On the line, Algom, Hochman and Wu
+\cite[Conjecture 1.1]{AHW} ask if a source log ratio outside the
+rational \emph{span} rules out an affine embedding for strongly
+separated systems. The answer is yes; the cone obstruction is stronger.
+For example, let the two endpoint maps on $[0,1]$ have ratios
+$1/4,1/15$ for the target and $4/15,4/15$ for the source.
+The source log ratio is a difference of the two target log ratios.
+But $(4/15)^h$ cannot equal a product of reciprocals of integers
+for any $h>0$, so there is no affine embedding.
+
+No injectivity, even on $X$, is assumed. For instance, if $C$ is
+the two-endpoint Cantor set of ratio $1/4$, then $C\times[0,1]$
+projects to $C$. The source has a similarity presentation by taking
+the two horizontal choices and the four vertical quarter intervals.
+It is not totally disconnected.
+
+There is also an intersection consequence in Euclidean space.
+Suppose $X,Y\subset\R^d$ are nonsingletons, $Y$ has strong separation,
+$\dim_{\rm H} X$ is its similarity dimension, and some $\log\alpha_i$
+is outside the stated cone. By Theorem~\ref{main} and
+\cite[Theorem 1.1]{FHR}, for every $L\ge1$,
+\[
+   \sup_f \dim_{\rm H}\big(Y\cap f(X)\big)<\dim_{\rm H} X .
+\]
+Here $f$ ranges over the $C^1$ diffeomorphisms of $\R^d$ with
+$\sup_{y\in Y}\kappa(D_y f^{-1})\le L$, where $\kappa$ denotes
+the condition number. This uses the quoted external theorem.
+It is not a sharp slicing formula.
+
+\paragraph{How a scale return is forced.}
+One approach to the embedding problem is to study the size of sets
+of relative scales; see \cite{FX,H,AHW}. We also renormalize affine
+maps, but do not need any dimension bound on an orbit of scales.
+Instead, consider two possible sources of variation in the location
+of a normalized map:
+\begin{enumerate}
+\item Change the initial affine map, keeping its linear part nearly
+fixed. Maximize the logarithm of the number of distinguishable
+locations at resolution $\alpha^T$, where $\alpha$ is the common
+binary source ratio after a reduction. Call this maximum $\capn_T$.
+Over time the initial choice must become visible in the emitted
+target word.
+\item Keep the initial map fixed and change some old source
+letters. In the absence of a scale return, the emitted target
+words of a block can eventually be distinguished by looking at
+the map \emph{after} the block. We prove this by excluding
+recurrent affine coincidences. We need no uniform bound on the precision required to do this.
+\end{enumerate}
+We measure the second contribution by sliding an observation window
+over all possible delays. In a single window the newly visible choices
+act, up to small errors, by independent translations. The first
+contribution uses the full asymptotic rate available at large scales;
+the second would contribute a fixed additional rate. A power bound
+for sums near $Y$ makes these contributions additive with coefficient
+one on the first. This contradicts the definition of the limiting
+lower rate of $\capn_T$.
+
+All logarithms are natural. Probabilities and Shannon entropies below
+refer only to finite sets.
+
+\section{Reduction to a binary source}\label{binary}
+
+We will prove the following special case.
+
+\begin{prop}\label{bin}
+Assume the hypotheses of Theorem~\ref{main}, with two source maps
+of common ratio $\alpha<\min_j\beta_j$. Then
+$\alpha^h=\beta_v$ for some $h\ge1$ and some target word $v$.
+\end{prop}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+Fix one source generator $A$ of ratio $a$ and let $z\in X$
+be its fixed point. There is a finite source word inducing a map
+$B$ with $f(Bz)\ne f(z)$. Indeed all word images of $z$ form a
+dense subset of $X$: at any depth they meet each cylinder, and
+the maximal cylinder diameter tends to zero. Put $b_0=\size(B)$,
+where $\size$ denotes the similarity ratio.
+
+For each sufficiently large $m$, take the two maps
+\[
+                    A^m B,\quad BA^m.
+\]
+The images of $X$ converge uniformly to $z$ and $Bz$ respectively,
+so their images under $f$ are disjoint for all such $m$. The new
+attractor lies in $X$ (take the closure of the word orbit of the
+first map's fixed point) and its $f$-image is not a singleton.
+The common ratio is $a^m b_0<\min_j\beta_j$. Proposition~\ref{bin}
+therefore puts $m\log a+\log b_0$ in the nonnegative rational
+cone of the $\log\beta_j$.
+
+Here is the rational direction argument, to avoid any use of
+closedness on the real line. Suppose $m u+w$ is a nonnegative
+rational combination of a fixed finite list of real numbers for
+an unbounded set of integers $m$. One can discard a generator
+if the list is rationally dependent. Take a rational relation
+with at least one positive coefficient, and for each $m$ subtract
+the largest nonnegative multiple of that relation which preserves
+nonnegativity. This rational multiple zeros out some coefficient.
+Pass to an unbounded subset on which the same coefficient vanishes
+and repeat. On the resulting independent list, two distinct values
+of $m$ give rational coordinates for $u,w$. Uniqueness forces the
+coordinates of $m u+w$ to be affine in $m$, so their slopes are
+nonnegative. Applying this to $u=\log a$ and clearing denominators
+gives~\eqref{scale}. The product is nonempty since $a<1$.
+\end{proof}
+
+For the rest of the proof use the hypotheses of Proposition~\ref{bin},
+with source alphabet $\{0,1\}$, and assume
+\begin{equation}\label{nr}
+             \alpha^h\ne\beta_v
+          \qquad(h\ge1,\ v\text{ any target word}).
+\end{equation}
+Fix a basepoint $z\in X$ and constants
+\[
+ b=\min_j\beta_j,\quad
+ g>0,\quad D\ge \max(1,\diam X,\diam Y),
+\]
+where $g$ is a lower bound on the distance between distinct
+first-level target pieces. In particular $0<\alpha<b<1$.
+Constants in what follows may depend on the fixed systems and the
+given affine map.
+
+\section{Normalized affine maps}\label{normalized}
+
+For $y\in Y$ and $q>0$ write $[y]_q$ for the shortest prefix of
+its unique address whose ratio is at most $q$. For $q\ge1$ this
+is the empty word. We will use
+\begin{equation}\label{read}
+ [y]_q=[y']_q\ \Longrightarrow\ \|y-y'\|\le Dq,\qquad
+ \|y-y'\|\le gq\ \Longrightarrow\ [y]_q=[y']_q .
+\end{equation}
+Indeed, distinct stopping words separate after a common prefix
+of ratio strictly greater than $q$. For $0<q<1$ every stopping
+ratio is in $(bq,q]$. Also any word $v$ is a stopping word at
+its own ratio $\beta_v$.
+
+Write $L_f$ for the linear part of an affine map $f$. Put
+$H_X=\lin(X-X)$, the linear span of the differences. Each $U_i$
+maps $H_X$ onto itself: it maps it into itself, and is injective
+in finite dimension. We use the upper norm on $H_X$, not a lower
+bound on the smallest singular value. Take $r=g/D$ and fix
+$\kappa>0$ small enough as below. A state is a pair
+$\sigma=(\rho,f)$ satisfying
+\begin{equation}\label{legal}
+ r\le\rho\le r/b,\qquad
+ f(X)\subset Y,\qquad
+ \|L_f\|\le\rho,\qquad \|L_f|_{H_X}\|\ge\kappa\rho .
+\end{equation}
+This is a compact set $\state$: the constraints are closed,
+and the bounds on $L_f$ and $f(z)$ give boundedness.
+For a state $\sigma$ and a source word $u$ of length $h$ define
+\begin{equation}\label{step}
+ q=\rho\alpha^h/r,\qquad v=\big[f(\phi_u z)\big]_q,\qquad
+ \sigma\cdot u=\left(\rho\alpha^h/\beta_v,\ \psi_v^{-1} f\phi_u\right).
+\end{equation}
+Write $v=e_\sigma(u)$ and call it the emitted word. Juxtaposition
+of maps denotes composition. For the empty input $v$ is empty.
+If $h>0$ then $q\le\alpha^h/b<1$.
+
+The diameter of $f\phi_u(X)$ is at most $\rho\alpha^hD=gq$.
+By~\eqref{read} all its points are in $\psi_v(Y)$, so the
+new map still sends $X$ into $Y$. The bounds on the new scalar
+follow from the stopping rule. Both operator norms in~\eqref{legal}
+are multiplied by $\alpha^h/\beta_v$, since the source isometry
+preserves $H_X$. This proves that $\sigma\cdot u$ is a state. To see that
+$\state$ is nonempty, start with the given map $f_0$ and any positive
+$\rho_0>\|L_{f_0}\|$. Take
+$\kappa=\|L_{f_0}|_{H_X}\|/\rho_0>0$ by nonconstancy. Formula~\eqref{step}
+applied to a sufficiently long word then gives a state, since
+$q<1$ suffices for the new scalar bounds even if $\rho_0$ lies
+outside the initial range.
+
+The stopping rules concatenate:
+\[
+ e_\sigma(uu')=e_\sigma(u)e_{\sigma\cdot u}(u'),\qquad
+ \sigma\cdot (uu')=(\sigma\cdot u)\cdot u'.
+\]
+Indeed the cut for $u$ is the same on all of $f\phi_u(X)$ and
+the next threshold is divided by its stopping ratio.
+For all $h\ge0$ we have
+\begin{equation}\label{rates}
+ b\alpha^h\le\beta_{e_\sigma(u)}\le\alpha^h/b,\qquad
+             |e_\sigma(u)|\le C_0 h .
+\end{equation}
+The ratio bounds also follow by comparing the old and new
+scalars, and the length bound uses $\max_j\beta_j<1$.
+In particular, at a fixed input length $n$ the number of emitted
+\emph{ratios} is at most $(1+C_0 n)^{|J|}$, by counting letters.
+
+\paragraph{Repairing a proposed output.}
+A concatenation of replacement words need not a priori be the
+output of the stopping rule. We only need it to give a state.
+Suppose $u'$ has the length of $u$ and $\beta_{v'}=\beta_{e_\sigma(u)}$.
+Write $h_0$ for the map in $\sigma\cdot u$. If
+\begin{equation}\label{repair}
+      \sup_{x\in X}\|\psi_{v'}^{-1} f\phi_{u'}(x)-h_0(x)\|\le g ,
+\end{equation}
+then the proposed map with the scalar of $\sigma\cdot u$ is a state.
+In fact $f\phi_{u'}(x)\in Y$ is within $g\beta_{v'}$ of
+$\psi_{v'}h_0(x)\in\psi_{v'}Y$. Apply~\eqref{read} at $\beta_{v'}$;
+the scalar and norm conditions hold independently of the words
+having been read by the stopping rule.
+
+\section{A return to an affine coincidence}\label{avoidance}
+
+Give the space $\Aff(E,F)$ of affine maps its usual finite-dimensional
+topology. Use the notation $\|f-f'\|_X=\sup_{x\in X}\|f(x)-f'(x)\|$,
+which can be a seminorm on differences. Fix a block length $n\ge1$.
+Consider two source words $u,u'$ of length $n$ and two target
+words $v,v'$ of length at most $C_0 n$ with $\beta_v=\beta_{v'}$.
+For precision $j\ge0$ the associated test is the closed condition
+\begin{align}
+ \big\|\psi_v^{-1}f\phi_u-\psi_{v'}^{-1}f\phi_{u'}\big\|_X
+           &\le\alpha^j,\label{test}\\
+ \|f\phi_u(x)-f\phi_{u'}(x)\|&\ge g\alpha^n
+                            \qquad(x\in X).\label{different}
+\end{align}
+We call a state bad at $(n,j)$ if its affine map passes at least
+one of these finitely many tests. The second condition is important
+for singular maps. We are excluding coincidences of outputs which
+were separated before normalization, not every coincidence of
+source words.
+
+\begin{lem}[Incompatible return]\label{flat}
+Let $S$ be an affine subspace of $\Aff(E,F)$ on which the two
+maps in~\eqref{test} agree on $X$, and suppose $S$ contains a map
+$f$ satisfying~\eqref{different}. For any words $a,w$, put
+$P=\phi_{ua}$, $Q=\psi_w$. Then the affine automorphism
+$G(h)=Q^{-1}hP$ cannot map $S$ into itself.
+\end{lem}
+
+\begin{proof}
+If it did, finite dimension would give $G(S)=S$.
+Let $x\in X$ be fixed by $\phi_a\phi_u$, and put
+$z_0=\phi_u x$, $z_1=\phi_{u'}x$. Thus $Pz_0=z_0$.
+Since the two target ratios agree, for every $h,k\in S$ we have
+\begin{equation}\label{metricpair}
+ \|h(z_0)-k(z_0)\|=\|h(z_1)-k(z_1)\|.
+\end{equation}
+Indeed one can apply the respective inverse target maps at the two
+points, use agreement on $x$, and cancel the identical scale factors.
+
+Write $p=\size(P)<1$, $q=\size(Q)$, $U$ for the linear isometry
+of $P$ after removal of $p$, and $e=z_0-z_1$. Apply
+\eqref{metricpair} to $G^{-l}h=Q^lhP^{-l}$ and $G^{-l}k$.
+At $z_0$ their distance is $q^l\|h(z_0)-k(z_0)\|$.
+Subtract the evaluations at $z_1$ and use the triangle inequality:
+\[
+ (q/p)^l\|(L_h-L_k)U^{-l}e\|
+       \le 2q^l\|h(z_0)-k(z_0)\|.
+\]
+The powers of a linear isometry in finite dimension return
+arbitrarily late to the identity: take differences of far-apart
+indices of a convergent subsequence in the compact isometry group.
+It follows that $L_h e=L_k e$ for all $h,k\in S$.
+
+In particular, comparing $G^l f$ with $f$ yields
+\[
+                    \|L_f U^l e\|=(q/p)^l\|L_f e\|.
+\]
+The factor $\|L_f e\|$ is nonzero by~\eqref{different}.
+The left side is bounded and returns arbitrarily close to that
+positive value. Hence $q=p$, contradicting~\eqref{nr}.
+No negative iterate used here needs to satisfy~\eqref{legal}.
+\end{proof}
+
+Take an initial state $\sigma$ and a word of $T$ independent fair
+bits. At time $t$ let $\sigma_t$ be the state after the first $t$
+bits, with $\sigma_0=\sigma$. We use starts $2ni$ for $0\le i<M$
+with $2nM\le T$.
+
+\begin{lem}[Rare tests]\label{rare}
+For every $\eta>0$ there are $j_0,C$, depending on $n,\eta$
+but not on $T,M,\sigma$, such that for $j\ge j_0$
+\[
+       \E\#\{i<M:\sigma_{2ni}\text{ is bad at }(n,j)\}
+                          \le\eta M+C .
+\]
+\end{lem}
+
+\begin{proof}
+It suffices by a finite union to treat a single test. Denote its
+decreasing closed sets of affine maps by $K_j$ and the affine
+solution set of the exact agreement in~\eqref{test} by $S_0$.
+An empty solution set is allowed.
+Call a decreasing family $D_j$ rare if the assertion holds with
+membership of the map in $D_j$ in place of badness.
+
+We prove rarity for every decreasing family of closed sets
+$D_j\subseteq K_j$ with $\bigcap_jD_j\subseteq S$ for an affine
+subspace $S\subseteq S_0$, by induction on its dimension.
+If $S\cap D_0$ contains no map of a state, compactness of the
+projection of $\state$ shows that eventually $D_j$ contains none.
+This includes the empty case. Otherwise Lemma~\ref{flat} applies
+to $S$ for every $G$ there. The closed family
+\[
+                      D_j\cap G^{-1}D_j
+\]
+is rare by induction, as its limiting set lies in
+$S\cap G^{-1}S$, either empty or of strictly smaller dimension.
+
+Mark a visit to $D_j$ if its next $n$ bits are $u$. Each visit
+is marked with conditional probability $2^{-n}$, since the state
+at the start depends only on earlier bits. Fix an integer $l>0$.
+In any realization at most $M/l+1$ marks have no further mark
+among the next $l$ starts under consideration. For each remaining
+mark the input until such a return has the form $ua$ of length
+at most $2nl$, and its emitted word $w$ has length at most $2C_0nl$.
+The affine map at this mark belongs to $D_j\cap G^{-1}D_j$ for
+one of these finitely many pairs $a,w$. First choose $l$ large
+enough that $2^n/l<\eta/2$, then apply rarity to the finite union
+with coefficient $\eta/2^{n+1}$. Taking expectations and multiplying
+the marked bound by $2^n$ proves the induction step.
+Use $D_j=K_j$, $S=S_0$ to finish.
+\end{proof}
+
+\section{Reading old decisions at their actual precision}\label{readout}
+
+For an affine difference $\Delta$ there is a system constant
+$C_1\ge1$ such that
+\begin{equation}\label{panel}
+ \|\Delta(x)-\Delta(y)\|\le C_1\|\Delta\|_X\,\|x-y\|
+                          \qquad(x,y\in X).
+\end{equation}
+Indeed choose a basis of $H_X$ from $X-X$. Its images under
+$L_\Delta$ have norms at most $2\|\Delta\|_X$, so the operator
+norm on $H_X$ has the required bound. Fix $d$ with
+$C_1D\alpha^d\le1/2$. For any one sample $x_j$ from each source
+cylinder $\phi_j X$, $|j|=d$, we get
+\begin{equation}\label{guard}
+                    \|\Delta\|_X\le 2\max_{|j|=d}\|\Delta(x_j)\| .
+\end{equation}
+
+\paragraph{Information left in the map.}
+Partition the linear isometries of $F$ into finitely many classes of
+operator-norm diameter at most $\delta>0$; write $\pi$ for the class.
+For a fixed starting state $\sigma$, let $u$ run over the uniform
+binary words of length $n$, and write
+$v_u=e_\sigma(u)$ and $f_u$ for the map of $\sigma\cdot u$.
+For $q\in\mathbb N$ set
+\[
+ \code_q(u)=\left(\beta_{v_u},\ \pi(V_{v_u}^{-1}),\
+        \big([f_u(x)]_{\alpha^q}\big)_{x\in X}\right),
+       \qquad H_q=H(\code_q(u)).
+\]
+Here $V_v$ is the isometry part of $\psi_v$. Even the last entry
+is a function of a finite word, with finitely many possible values.
+For fixed $q,\delta$, uniformly in $\sigma$,
+\begin{equation}\label{coarse}
+                       H_q=O_{q,\delta}(\log(n+2)).
+\end{equation}
+In fact the first entry has polynomially many values by
+\eqref{rates}, and the third has a bounded number by compactness
+of $\state$ and~\eqref{read}: maps within $g\alpha^q$ in the
+seminorm have identical third entries. Conversely equal third
+entries imply distance at most $D\alpha^q$ in the seminorm.
+
+There is an integer $d_0>0$ such that at every state at least two
+different words are emitted by inputs of length $d_0$. The diameters
+of $f(X)$ for states are bounded away from zero by compactness and
+\eqref{legal}. If there were only one output then all of $f(X)$
+would lie in a cylinder of diameter at most $D\alpha^{d_0}/b$.
+When $d_0\mid n$, each emitted word has multiplicity at most
+$(2^{d_0}-1)^{n/d_0}$. To see this, a prescribed output determines
+its own stopping prefix for the first $d_0$ bits, as the threshold
+is fixed. There are at most $2^{d_0}-1$ inputs for this prefix;
+given each, apply the same argument to the remaining output in
+the new state.
+
+Suppose now that $\sigma$ is not bad at $(n,j)$ and
+$D\alpha^q\le\alpha^j$. Then $\code_q(u)$ determines $v_u$.
+Otherwise two inputs with the same label and distinct outputs pass
+\eqref{test}, and the distinct stopping words at the common threshold
+$\rho\alpha^n/r$ give~\eqref{different} by~\eqref{read}.
+Consequently for $d_0\mid n$
+\begin{equation}\label{fine}
+            H_q\ge h n,\qquad
+ h=\log 2-\frac{\log(2^{d_0}-1)}{d_0}>0 .
+\end{equation}
+This is where the argument allows many input words to have
+identical effects. The lower bound only uses the rate of the
+emitted word.
+
+\paragraph{Observable translations.}
+Fix an integer $K\ge1$ and write
+\begin{equation}\label{scales}
+       \tau_l=(g/8)\alpha^l,\qquad N=4K,\qquad s=2\tau_N .
+\end{equation}
+A mesh at separation $s$ in a nonempty finite set means a maximal
+$s$-separated subset, so every point is within $s$ of the mesh.
+Make all such choices deterministically.
+
+Consider the old block $u$ followed by a specified suffix $l$ of
+length $a\ge d$; we call $a$ the age. Put
+$w=e_{\sigma\cdot u}(l)$. Allow any replacement $u'$ satisfying
+\begin{equation}\label{match}
+                          \code_{a+K}(u')=\code_{a+K}(u).
+\end{equation}
+Its effect, evaluated at the basepoint after undoing the original
+target suffix, is
+\begin{equation}\label{effect}
+ e(u';u,l)=
+   \beta_w^{-1}V_w^{-1}\big((f_{u'}-f_u)(\phi_l z)\big),
+ \qquad \|e(u';u,l)\|\le S_K:=D\alpha^K/b .
+\end{equation}
+The bound uses~\eqref{rates} and~\eqref{match}.
+Let $A(\sigma,u,l)$ be a mesh at separation $s$ of these effects.
+The target suffix is that of the actual word, not of a new trajectory.
+
+\begin{lem}[Observation with a short guard]\label{probes}
+For all sufficiently large $K$, all $a\ge d$ and independent
+uniform $u,l$ of lengths $n,a$,
+\[
+       H_{a+2K}-H_{a+K}\ \le\
+                 2^d\,\E\logcard{A(\sigma,u,l)} .
+\]
+\end{lem}
+
+\begin{proof}
+Fix $u$ and the part $l_0$ of $l$ after its first $d$ bits.
+For every $u'$ in~\eqref{match}, round its effects to the meshes
+for each of the $2^d$ suffixes $j l_0$, $|j|=d$.
+If two alternatives give the same tuple, the difference $\Delta$
+of their maps is bounded at each $\phi_j\phi_{l_0} z$ by
+$2s\alpha^a/b$, by~\eqref{rates} and~\eqref{effect}.
+Thus $\|\Delta\|_X\le4s\alpha^a/b\le g\alpha^{a+2K}$
+for all large $K$, by~\eqref{guard} and~\eqref{scales}.
+The two alternatives have the same fine label, by~\eqref{read}
+and the first two entries in~\eqref{match}.
+
+The number of possible fine labels in the coarse class of $u$
+is therefore at most the product of the $2^d$ mesh sizes.
+The logarithm bounds the entropy conditional on that class;
+this holds for every representative $u$ and every $l_0$.
+Average over both and use $H(B)-H(A)\le H(B\mid A)$.
+\end{proof}
+
+\paragraph{Summing over ages.}
+Use again the starts $i=2nj$ for $0\le j<M$ in a fair binary path.
+The block is on $[i,i+n)$, and at time $t=i+n+a$ the suffix
+is on $[i+n,t)$. Form $A_{i,t}$ with the actual starting state
+$\sigma_i$, block and suffix. The following choice of parameters
+will let us use only finitely many ages. In particular it does
+not require any estimate for the precision in Lemma~\ref{rare}.
+
+\begin{lem}\label{slide}
+Put $\gamma=h/(4\cdot2^d)>0$. Fix a sufficiently large $K$,
+a partition as above and an integer $R\ge d$.
+There are $n>R$, $J_0\ge1$ and $C_2$ such that for every initial
+state and all $M,T$ with $T\ge 2nM+R+J_0$,
+\[
+ \E\sum_{j=0}^{M-1}\sum_{a=R}^{R+J_0-1}
+        \logcard{A_{2nj,\,2nj+n+a}}
+             \ \ge\ \gamma K n M-C_2 .
+\]
+\end{lem}
+
+\begin{proof}
+Take $n$ a large multiple of $d_0$ so that~\eqref{coarse} gives
+$H_q\le hn/2$ for all $q\le R+2K$. Use Lemma~\ref{rare}
+at $\eta=1/4$ and fix the resulting test precision $j_0$.
+Take $J_0\ge K$ large enough that
+$D\alpha^{R+J_0+K}\le\alpha^{j_0}$.
+For each start which is not bad at $(n,j_0)$,
+\[
+ \sum_{a=R}^{R+J_0-1}(H_{a+2K}-H_{a+K})\ \ge\ Khn/2
+\]
+by cancellation of all but the first and last $K$ terms and
+\eqref{fine}. Given the input before that start, the block and
+each following suffix are still independent uniform words.
+Apply Lemma~\ref{probes} and sum over ages. At bad starts just
+use nonnegativity of the log sizes. The expected number of good
+starts is at least $3M/4-O(1)$, which suffices.
+\end{proof}
+
+\section{Information in the initial map}\label{capacity}
+
+For an affine difference $\Delta$ set
+$\osc_X\Delta=\sup_{x,y\in X}\|\Delta(x)-\Delta(y)\|$.
+The anchor of a state $(\rho,f)$ is $f(z)\in Y$.
+For each integer $T\ge0$ consider nonempty finite sets $\mathcal P$
+of states with the following properties:
+\begin{enumerate}
+\item all states have the same scalar $\rho$;
+\item every pair of maps satisfies $\osc_X(f-f')\le\tau_T/4$;
+\item anchors of distinct states are at distance at least $\tau_T$.
+\end{enumerate}
+Define $\capn_T$ to be the maximum of $\log|\mathcal P|$.
+Singletons are allowed. Packing in the bounded set $Y$ gives
+\begin{equation}\label{lin}
+                        0\le\capn_T\le C_3(T+1)
+\end{equation}
+and existence of the maximum. We will need the second property
+both to preserve separation over time and to combine changes of
+the initial map with changes of old blocks.
+
+Fix $N=4K$ as in~\eqref{scales}. Choose an integer $W\ge N$
+large enough that
+\begin{equation}\label{window}
+                      \tau_W/(4b)\le\tau_N/16 .
+\end{equation}
+Let $T=W+U$ and fix a binary word $\omega$ of length $T$.
+For a state $\sigma\in\mathcal P$ write $v_t(\sigma)$ for the
+word it emits along $\omega$ through time $t$. In the class
+with this same history, all time-$t$ scalars coincide.
+For $t<U$ let $B_t=B_t(\sigma,\omega)$ be a mesh at separation
+$s$ of the time-$t$ anchors of states in the class. Use the same
+mesh for every member of a class.
+
+\begin{lem}\label{sweep}
+For any such $\omega$, with $\sigma$ uniform on $\mathcal P$,
+\[
+             \sum_{t=0}^{U-1}\E_\sigma\logcard{B_t}
+                        \ge N\logcard{\mathcal P}-O_{N,W}(1).
+\]
+\end{lem}
+
+\begin{proof}
+Upon undoing the same history, oscillations are at most
+$\tau_T/(4b\alpha^t)=\tau_{T-t}/(4b)$ by~\eqref{rates}.
+For $t<U$ this is at most $\tau_N/16$. Two anchors assigned
+to the same mesh point are at distance at most $2s$.
+The maps therefore differ by at most $2s+\tau_N/16<g\alpha^N$
+on $X$, and emit the same next word along the next $N$ bits,
+by~\eqref{read} and the common scalar.
+Writing $H_t=H_\sigma(v_t)$ gives
+\[
+        H_{t+N}-H_t\le H_\sigma(v_{t+N}\mid v_t)
+                              \le \E_\sigma\logcard{B_t}.
+\]
+For $t\le N$ we have $H_t=O_N(1)$ by~\eqref{rates}. For
+$U\le t\le U+N$, different initial states with the same history
+have time-$t$ anchors at distance at least
+\[
+          \frac{\tau_T-\tau_T/4}{\alpha^t/b}
+                        \ge 3b\tau_W/4 .
+\]
+Indeed the two original maps are evaluated at the same new point
+of $X$ before the common target inverse is applied.
+Packing bounds every history class by a constant depending on $W$,
+so $H_t\ge\logcard{\mathcal P}-O_W(1)$.
+Sum the differences and telescope.
+\end{proof}
+
+\paragraph{Using the same capacity at a shorter scale.}
+Suppose that every point of a finite nonempty set $S\subset F$
+is within $\tau_N/32$ of the anchor of a state, all these states
+having the same scalar and oscillation distance at most $\tau_N/8$
+from one fixed map. Take a mesh at separation $\tau_N$ of the
+witnessing anchors. Selecting a state for each mesh point gives a
+set admissible in the definition of $\capn_N$. Hence
+\begin{equation}\label{shortcover}
+ S\subset Y+\overline B(0,s/64),\qquad
+ S\text{ is covered by at most }\exp(\capn_N)
+                  \text{ balls of radius }s.
+\end{equation}
+
+\section{Combining the two kinds of variation}\label{joint}
+
+The key point is that the effects for different blocks can be
+used independently, even though every effect was defined along
+the original path. Fix $K$, with $N,s$ as in~\eqref{scales}, and
+an integer $L\ge1$ with
+\begin{equation}\label{swing}
+                           L S_K\le g/2 .
+\end{equation}
+Choose $R\ge d$, $W\ge N$, $\delta>0$ and $\xi>0$ such that
+\begin{align}
+ (L+1)\xi&\le\tau_N/64,\nonumber\\
+ C_1S_K D\alpha^R+L\delta S_K&\le\xi,\qquad
+             \tau_W/(4b)+L\delta D\le\xi .\label{parameters}
+\end{align}
+This is possible by first choosing $\xi$, then $\delta$ small
+and $R,W$ large. In particular~\eqref{window} holds.
+Use the partition of diameter at most $\delta$ in Section~\ref{readout}.
+
+Take $\mathcal P$ as in Section~\ref{capacity}, $\sigma\in\mathcal P$,
+a binary path $\omega$ of length $T=W+U$ and $t<U$.
+Consider a set $\mathcal I$ of starts $i$ of length-$n$ blocks,
+all with $i+n+R\le t$, and with $i+n+R\le i'$ whenever $i<i'$
+are in $\mathcal I$. These blocks have at least $R$ unchanged
+letters after them before another change or the end at $t$.
+Use the sets $A_{i,t}$ and $B_t$ defined above for $\sigma,\omega$.
+
+\begin{lem}[Simultaneous changes]\label{jointlem}
+If $|\mathcal I|\le L$, then~\eqref{shortcover} holds with
+\[
+                       S=B_t+\sum_{i\in\mathcal I} A_{i,t} .
+\]
+\end{lem}
+
+\begin{proof}
+Choose one effect $e_i\in A_{i,t}$ for each block, with its
+witnessing alternative word, and put $e=\sum_i e_i$.
+Let $p$ be the input through time $t$, $v=e_\sigma(p)$.
+The starts and ends of our blocks partition $p$ into blocks
+and gaps and, by concatenation, partition $v$ into their emitted
+words. In each selected block substitute both the alternative
+input and its output calculated \emph{from the original state
+at the start of the block}. Leave all gap words unchanged.
+Write $p',v'$ for the results. By~\eqref{match}, $|p'|=|p|$,
+$\beta_{v'}=\beta_v$, and
+\[
+                  \|V_{v'}^{-1}-V_v^{-1}\|\le L\delta .
+\]
+This last bound telescopes products of isometries, and holds for
+every suffix starting at a block boundary as well. Target word
+lengths need not be preserved.
+
+For an initial map $f$ write
+\[
+ H(f)=\psi_v^{-1} f\phi_p,\qquad H'(f)=\psi_{v'}^{-1} f\phi_{p'} .
+\]
+First take $f$ from $\sigma$. Insert the changes from latest to
+earliest. At the instant of inserting a particular block $u\mapsto u'$,
+the prefix before it is still the original one. Write $l,w$
+for the original following input and output through time $t$,
+and $l',w'$ for their already changed versions.
+Thus $\beta_{w'}=\beta_w$. The change in the resulting affine
+map, at any $x\in X$, is exactly
+\begin{equation}\label{exactchange}
+          \beta_w^{-1}V_{w'}^{-1}
+                      \Delta(\phi_{l'} x),\qquad
+           \Delta=f_{u'}-f_u ,
+\end{equation}
+where $f_u,f_{u'}$ are computed from the original state at the
+start of this block. This is a subtraction of two compositions
+with a common outer target inverse, so the translation of that
+inverse cancels. There is no need to assume intermediate choices
+are legal.
+
+Compare~\eqref{exactchange} with~\eqref{effect}. The two evaluation
+points are at distance at most $D\alpha^R$, since the suffixes
+start with the same $R$ letters. Also
+$\beta_w^{-1}\|\Delta\|_X\le S_K$ by~\eqref{match} and~\eqref{rates}.
+Using~\eqref{panel}, the change differs from $e_i$ by at most
+$C_1S_K D\alpha^R+L\delta S_K\le\xi$. It follows that
+\[
+                         \|H'(f)-H(f)-e\|_X\le L\xi .
+\]
+
+Now choose any point of $B_t$ and an initial state in the same
+history class giving that anchor, with initial map $\tilde f$.
+The difference
+\[
+   (H'(\tilde f)-H'(f))-(H(\tilde f)-H(f))
+\]
+has seminorm at most
+$\beta_v^{-1}\tau_T/4+L\delta D\le\xi$. Indeed the first term
+bounds the change of argument in $\tilde f-f$ by the defining
+oscillation condition on $\mathcal P$. For the change of isometry
+use $\|H(\tilde f)-H(f)\|_X\le D$, since both original time-$t$
+maps send $X$ into $Y$. Thus
+\begin{equation}\label{all}
+                  \|H'(\tilde f)-H(\tilde f)-e\|_X
+                                \le (L+1)\xi\le\tau_N/64 .
+\end{equation}
+Since $\|e\|\le L S_K\le g/2$ and $\tau_N\le g/8$,
+the repair observation~\eqref{repair} gives a genuine state with
+map $H'(\tilde f)$ and the common time-$t$ scalar.
+
+Its anchor is within $\tau_N/64$ of the selected point of $B_t$
+plus $e$. Its oscillation distance from $H(f)$ is at most
+$2\tau_N/64+\tau_N/16<\tau_N/8$, by~\eqref{all} and
+\eqref{window}. Hence the witnesses required for~\eqref{shortcover}
+exist with the same reference map for every choice.
+\end{proof}
+
+\section{The contradiction}\label{finish}
+
+We use the following form of the simultaneous growth estimate from
+\cite{AG}; a proof is included in the appendix.
+
+\begin{lem}[Simultaneous growth]\label{many}
+There are constants $c>0,C\ge0$ depending only on the target
+system and ambient normed space such that the following holds.
+Let $s>0$. Suppose $B,A_1,\ldots,A_l$ are finite nonempty sets
+in $F$, each $s$-separated, whose sum lies within $s/64$ of $Y$
+and is covered by $H$ balls of radius $s$. Then
+\[
+                  \log|B|+c\sum_i\log|A_i|\le\log H+C .
+\]
+Neither constant depends on $l$.
+\end{lem}
+
+Take $K$ large and $N=4K$. By~\eqref{lin}, we can choose
+$L=l_0 K$ with a fixed positive integer $l_0$ such that
+\[
+                       cL\log 2>\capn_N+C .
+\]
+As $S_K$ decays exponentially, \eqref{swing} holds for all large
+$K$. Choose $R,W,\delta,\xi$ as in~\eqref{parameters}, and
+\emph{then} use Lemma~\ref{slide} to choose $n,J_0,C_2$.
+All these are fixed before choosing the total duration.
+
+At time $t$ take the starts $i=2nj$ for $0\le j<M$
+whose ages $t-i-n$ belong to $[R,R+J_0)$.
+Write $\mathcal I_t$ for this set. The separation required in
+Section~\ref{joint} holds since $n>R$.
+We claim, pointwise in the path and initial state, that
+\begin{equation}\label{pay}
+          \log|B_t|+c\sum_{i\in\mathcal I_t}\log|A_{i,t}|
+                              \le \capn_N+C \qquad (t<U).
+\end{equation}
+For any subfamily of at most $L$ starts this follows from
+Lemmas~\ref{jointlem} and~\ref{many}. If $L$ of the sets $A_{i,t}$
+had at least two points each, using just those sets would contradict
+the choice of $L$. Use the subfamily of all nonsingleton sets;
+the rest contribute zero. This proves~\eqref{pay} without any
+bound on $J_0$.
+
+For any $U\ge 2nM+R+J_0$ put $T=W+U$ and take $\mathcal P$
+attaining $\capn_T$. Sum~\eqref{pay} over $t<U$ and average
+independently over the uniform choices of $\sigma\in\mathcal P$
+and the fair input of length $T$. The first term is bounded below
+using Lemma~\ref{sweep} for each fixed input. Every pair of
+start and age in Lemma~\ref{slide} occurs, so we may apply that
+lemma for each fixed initial state. Thus
+\begin{equation}\label{ledger}
+  N\capn_T+c\gamma K n M\le U(\capn_N+C)+O_K(1),
+\end{equation}
+where the error may depend on all choices already made for $K$,
+but not on $M,U,T$.
+
+Let $\lambda=\liminf_{j\to\infty}\capn_{4j}/(4j)$, finite by
+\eqref{lin}. Take the smallest $U\ge 2nM+R+J_0$ for which
+$T=W+U$ is a multiple of four. Divide~\eqref{ledger} by $NT$
+and send $M\to\infty$. Since $nM/T\to1/2$ and $N=4K$, we get,
+for every sufficiently large $K$,
+\[
+                   \lambda+c\gamma/8\le(\capn_{4K}+C)/(4K).
+\]
+The lower limit over $K$ gives a contradiction. This proves Proposition~\ref{bin} and hence
+Theorem~\ref{main}.
+
+\paragraph{Where strong separation enters.}
+The stopping gap identifies target prefixes, both on a whole
+source cylinder and after all substitutions have been made. It also
+gives the uniform obstruction to long approximate progressions
+used in Lemma~\ref{many}. The proof needs neither a separation
+rate for unequal products of contraction ratios nor a growth bound
+for the group generated by the isometries.
+
+\paragraph{Formal scope.}
+Theorem~\ref{main}, including noninjective affine maps and both
+arithmetic formulations, has an end-to-end Lean proof.
+The \href{\base/blob/main/papers/affine-embeddings/Statement.lean}
+{standalone statement} uses only Lean and mathlib notation for
+the input data and conclusion. The formal proof uses finite
+averages and a discrete version of the final rate contradiction
+along multiples of four. It imports the formalized sumset estimate
+of~\cite{AG}. The external intersection consequence in
+Section~\ref{statement} is not part of the formalization.
+
+\appendix
+\section{Why the growth estimate has only one loss}\label{growth}
+
+For completeness we give the argument from~\cite{AG} specialized
+to Lemma~\ref{many}. For a nonzero step $v$ and any $y\in Y$,
+there is an integer $0\le j\le m$ with
+\begin{equation}\label{ap}
+                  \dist(y+jv,Y)>\tfrac14\|v\|
+\end{equation}
+for a fixed $m$. In fact, any chain in $Y$ with steps at most $r$
+has endpoints at distance at most $(D/g)r$: take their last
+common prefix of ratio $\beta$ if they differ; a step exiting
+the child containing the first endpoint has length at least
+$g\beta$, and the endpoint distance is at most $D\beta$.
+A failure of~\eqref{ap} would give a chain of step at most
+$3\|v\|/2$ with endpoints at distance at least $(m-1/4)\|v\|$.
+Fix $m>2D/g+1$.
+
+\paragraph{A finite estimate.}
+For finite nonempty $P,A\subset F$, suppose $A$ is $\rho$-separated
+and, whenever $y\in P$ and $\|v\|\ge\rho>0$,
+some $0\le j\le m$ has $\dist(y+jv,P)>\|v\|/8$. We show
+\begin{equation}\label{finite}
+                           |P+A|\ge |P|\,|A|^{c_0}
+\end{equation}
+with $c_0>0$ depending only on $m$ and the space.
+
+First let $X_0,Y_0$ be independent and uniform on $A,P$.
+We claim, with a fixed integer $Q$,
+\begin{equation}\label{multi}
+ \sum_{j=0}^m H(Y_0+jX_0)
+        \ge (m+1)\log|P|+\frac{\log|A|}{2Q}.
+\end{equation}
+Induct on $|A|$, the singleton case being immediate. Let $r$
+be the smallest radius of a closed ball centered in $A$ containing
+strictly more than half of $A$, so $r\ge\rho$. Cover this ball
+by $Q/2$ open balls of radius $r/(16(m+1))$ by finite-dimensional
+compactness and scaling. One contains a subset $C\subset A$ of
+size at least $|A|/Q$. For $z\in C$, at least half of $A$ is
+at distance $\ge r$ from $z$, by minimality. For any such point
+$x$ and any $y\in P$, some test $y+jx$ lies outside
+$P+j\cdot C$, where $j\cdot C=\{ju:u\in C\}$. Otherwise
+$y+j(x-z)$ is always within $j\diam C\le\|x-z\|/8$ of $P$.
+
+Set $J_1=\mathbf{1}_{X_0\in C}$ and $Z_j=Y_0+jX_0$. If a
+conditional law is supported on a set of unconditional mass
+$1-p$, its relative entropy against the unconditional law is
+at least $-\log(1-p)\ge p$ by conditioning on that set. Thus
+\[
+ \sum_j I(J_1;Z_j)\ge
+  \pr(J_1=1)\sum_j\pr(Z_j\notin P+j\cdot C)\ge 1/(2Q).
+\]
+Apply induction on each side of the split. The weighted average
+of the logarithms of the two new input sizes is $\log|A|-H(J_1)$,
+and $H(J_1)\le\log 2<1$. Adding back the mutual information
+gives~\eqref{multi}.
+
+Choose a nonempty $P_0\subset P$ minimizing
+$\theta=|P_0+A|/|P_0|$. By Petridis' inequality~\cite{P},
+\[
+              |P_0+j\cdot A|\le |P_0+\underbrace{A+\cdots+A}_{j}|
+                           \le\theta^j|P_0| .
+\]
+Indeed, adding $A$ to $P_0+U$ costs a factor at most $\theta$
+for every nonempty finite $U$. Order the translates $P_0+u$.
+If $D_u\subset P_0$ is the part already covered after translating
+by $u$, the new contribution of $P_0+A+u$ is at most
+$|P_0+A|-|D_u+A|\le\theta(|P_0|-|D_u|)$.
+Sum over $u$ and iterate. Now $P_0$ inherits the hypothesis on $P$;
+apply~\eqref{multi} to $P_0$ and bound the entropies by logarithms
+of cardinalities. This gives~\eqref{finite}, for instance with
+$c_0=1/(2Q(m+1)^2)$.
+
+\paragraph{Resolution and iteration.}
+Absorb singleton summands by translating $B$ and let $l$ count
+the remaining summands. Round $B,A_1,\ldots,A_l$ to a common
+lattice of mesh $s/(C_4(l+1))$ in fixed coordinates, with $C_4$
+large enough that each point moves by at most $s/(64(l+1))$.
+Each input retains its cardinality and is $s/2$-separated.
+The rounded sum is within $s/32$ of $Y$ and is covered by $H$
+balls of radius $2s$. By~\eqref{ap}, the sum has the avoidance
+property in~\eqref{finite} above $\rho=s/2$: the two point
+changes cost at most $s/16\le\|v\|/8$.
+A translate of every partial sum lies in the full sum. Thus we can
+iterate~\eqref{finite} on the rounded sets, with no requirement
+that the partial sums themselves be separated. Counting lattice
+points in the covering balls gives, for $d_F=\dim F$,
+\[
+        |B|\prod_i|A_i|^{c_0}
+           \le H(C_5(l+1))^{d_F}.
+\]
+Since $\sum_i\log|A_i|\ge l\log2$, the logarithm of the polynomial
+factor is at most $\frac12 c_0\sum_i\log|A_i|+O(1)$.
+This proves Lemma~\ref{many} with $c=c_0/2$.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{AG} AxelHu, with Dot, One-sided power growth for sumsets,
+\href{\base/tree/main/papers/additive-growth}{preprint and formal proof}.
+\bibitem{P} G. Petridis, New proofs of Pl\"unnecke-type estimates
+for product sets in groups, \arX{1101.3507}.
+\bibitem{AHW} A. Algom, M. Hochman and M. Wu,
+New results on embeddings of self-similar sets via renormalization,
+\arX{2410.19648}.
+\bibitem{FHR} D.-J. Feng, W. Huang and H. Rao,
+Affine embeddings and intersections of Cantor sets,
+\arX{1406.5318}.
+\bibitem{FX} D.-J. Feng and Y. Xiong,
+Affine embeddings of Cantor sets and dimension of $\alpha\beta$-sets,
+\arX{1609.05784}.
+\bibitem{H} M. Hochman,
+On the dimension of $\alpha\beta$-sets, \arX{2410.19640}.
+\end{thebibliography}
+\end{document}

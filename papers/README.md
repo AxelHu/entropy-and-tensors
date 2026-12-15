@@ -24,6 +24,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 76 | [Full slices from exact quotient entropy](similarity-slices/) | [PDF](similarity-slices/paper.pdf) · [TeX](similarity-slices/paper.tex) · [Lean](../formal/SimilaritySlices.lean) |
 | 77 | [A principal ideal of critical projections of self-similar sets](critical-slices/) | [PDF](critical-slices/paper.pdf) · [TeX](critical-slices/paper.tex) · [Lean](../formal/CriticalSlices.lean) |
 | 78 | [One-sided power growth for sumsets](additive-growth/) | [PDF](additive-growth/paper.pdf) · [TeX](additive-growth/paper.tex) · [Lean](../formal/AdditiveGrowth.lean) |
+| 80 | [Delayed choices and affine images of self-similar sets](affine-embeddings/) | [PDF](affine-embeddings/paper.pdf) · [TeX](affine-embeddings/paper.tex) · [Lean](../formal/AffineEmbeddings.lean) |
 
 ## Ingleton and finite groups
 

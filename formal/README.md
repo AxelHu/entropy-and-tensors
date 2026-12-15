@@ -85,4 +85,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [77](../papers/critical-slices/) | [`CriticalSlices`](CriticalSlices.lean) | [47 modules](CriticalSlices/) | [FixedSlices](FixedSlices.lean) | — |
 | [78](../papers/additive-growth/) | [`AdditiveGrowth`](AdditiveGrowth.lean) | [22 modules](AdditiveGrowth/) | — | — |
 | [79](../papers/tangent-median/) | [`TangentMedian`](TangentMedian.lean) | [8 modules](TangentMedian/) | — | — |
+| [80](../papers/affine-embeddings/) | [`AffineEmbeddings`](AffineEmbeddings.lean) | [64 modules](AffineEmbeddings/) | [AdditiveGrowth](AdditiveGrowth.lean) | — |
 | [81](../papers/graph-menus/) | [`GraphMenus`](GraphMenus.lean) | [14 modules](GraphMenus/) | — | — |

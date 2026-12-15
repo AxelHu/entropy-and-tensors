@@ -165,6 +165,12 @@ formalization.
   Petridis inequality. Its [audit](additive-growth/Audit.lean)
   checks all 23 modules. The box-dimension consequences and entropy
   counterexample are manuscript arguments.
+- [80](affine-embeddings/) uses the uniform many-summand estimate of
+  [78](additive-growth/) to prove the ratio constraint on nonconstant
+  affine images in strongly separated targets. Its
+  [audit](affine-embeddings/Audit.lean) checks the 88-module closure.
+  The intersection consequence in the paper uses the separate
+  theorem of Feng, Huang and Rao and is not part of that formalization.
 
 ## Tensor and code arguments
 
