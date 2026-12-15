@@ -43,6 +43,12 @@ formalization.
   The below-one formula with variable algebraic multipliers uses the
   common sign condition (S). The dimension and flag results are
   manuscript arguments, not Lean statements.
+- [64](real-overlap/) reuses finite-law definitions from [62](padic-overlap/).
+  Lean proves the real threshold integral, the multiplicity bound and
+  a finite sampling obstruction given the scale-overlap bound. The
+  manuscript uses Feng and Hu for exact dimensionality and Feng for
+  average contraction; its dynamical and limiting arguments are not
+  consequences of the Lean statements alone.
 
 ## Tensor and code arguments
 

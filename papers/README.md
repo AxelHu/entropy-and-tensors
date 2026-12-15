@@ -14,6 +14,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 04 | [Forcing entropy profiles by perfect secret sharing](secret-forcing/) | [PDF](secret-forcing/paper.pdf) · [TeX](secret-forcing/paper.tex) · [Lean](../formal/SecretForcing.lean) |
 | 05 | [Duality changes the optimal information ratio of perfect secret sharing](guarded-duality/) | [PDF](guarded-duality/paper.pdf) · [TeX](guarded-duality/paper.tex) · [Lean](../formal/GuardedDuality.lean) |
 | 62 | [Exact overlaps and dimensions of p-adic self-similar measures](padic-overlap/) | [PDF](padic-overlap/paper.pdf) · [TeX](padic-overlap/paper.tex) · [Lean](../formal/PadicOverlap.lean) |
+| 64 | [Exact overlap formulas for ergodic projections and L^q dimensions](real-overlap/) | [PDF](real-overlap/paper.pdf) · [TeX](real-overlap/paper.tex) · [Lean](../formal/RealOverlap.lean) |
 
 ## Ingleton and finite groups
 

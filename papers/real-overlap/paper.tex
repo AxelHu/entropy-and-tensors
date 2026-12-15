@@ -1,0 +1,1966 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=.95in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Exact overlap formulas for ergodic projections and Lq dimensions},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\law}{\mathcal L}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ra}{\rightarrow}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\err}{\mathrm{err}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\title{\vspace{-11mm}Exact overlap formulas for ergodic projections\\and $L^q$ dimensions}
+\author{AxelHu, with Dot\thanks{Research with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For real similarities with a common scalar ratio, the dimension
+of the projection of \emph{any} stationary ergodic source is the
+minimum of an exact entropy expression over linear quotients.
+On the line it is the smaller of one and the entropy rate of the
+exact compositions divided by the Lyapunov exponent. No separation
+is assumed, and exact overlaps are allowed. We also treat unequal
+algebraic ratios and powers of a common base, always with arbitrary
+translations. The ergodic formula extends to average contraction,
+allowing individual expanding maps.
+
+For independent symbols we obtain the corresponding $L^q$ formula
+up to $q=\infty$, and for a common ratio a fractional formula
+below one. On the line every closed subshift in the stated classes
+carries an ergodic law of full projected dimension. The main
+argument reveals contributions of distant blocks in order of
+spatial resolution. The bounded cost of real carries is absorbed
+by amplifying variance within each long packet of scales.
+\end{abstract}
+
+\section{Introduction}
+
+Use base-two logarithms. Let $\A$ be a finite alphabet and
+\[
+ f_a(x)=b_a+r_a x,\qquad b_a\in\R^d,\qquad
+ r_a\in\R,\qquad 0<|r_a|<1 .
+\]
+The multipliers are scalars, possibly negative. For a word $v$
+let
+\[
+ f_v(x)=B(v)+\Lambda(v)x,\qquad
+ T(v)=-\log|\Lambda(v)|,
+\]
+composing from left to right with the first letter outermost.
+Put $\ell_a=-\log|r_a|$, and denote the least and greatest
+$\ell_a$ by $\ell_-$ and $\ell_+$. For a stationary ergodic
+two-sided process $W$ write
+\[
+ Y_i=\lim_{m\to\infty} B(W_{[i,i+m)}),\qquad
+ \chi=\E\ell_{W_0},\qquad \mu=\law(Y_0).
+\]
+For a subspace $V$ let $\pi_V$ be orthogonal projection onto
+$V^\perp$, viewed as taking the quotient by $V$. Define
+\[
+ Z_V(v)=(\pi_V B(v),\Lambda(v)),\qquad
+ R_V=\lim_m \frac{H(Z_V(W_{[0,m)}))}{m}.
+\]
+These are \emph{exact} observations, with no rounding. Their
+entropy is subadditive by composition. The multiplier itself
+costs only $O(\log(m+1))$ bits by letter counts.
+
+We will use either of two elementary conditions on the ratios:
+\begin{description}
+\item[(A)] All $r_a$ are algebraic over $\Q$.
+\item[(B)] $|r_a|=\lambda^{m_a}$ with $0<\lambda<1$ and
+positive integers $m_a$.
+\end{description}
+In particular (B) includes any common absolute ratio, with
+no algebraicity restriction.
+
+\begin{thm}\label{main}
+Under \textup{(A)} or \textup{(B)}, for every stationary
+ergodic letter law the coding measure $\mu$ is exact dimensional
+and
+\begin{equation}\label{dimension}
+ \boxed{\displaystyle
+       \dim\mu=\min_{V\le\R^d}\left\{\dim V+\frac{R_V}{\chi}\right\}.}
+\end{equation}
+In dimension one this is $\min(1,R_0/\chi)$.
+\end{thm}
+
+As usual $\dim\mu$ denotes the almost sure local dimension
+(and hence the Hausdorff dimension) of an exact dimensional law.
+If the words give distinct maps at each length, $R_0$ is just
+the entropy rate of the process. The theorem does not require
+a lower bound on the distances between unequal compositions.
+For the average-contracting extension see Theorem~\ref{avgthm}.
+The restriction on the ratios can also be replaced by a short
+additive description of the supported words, stated in
+\S\ref{finish}.
+
+\begin{cor}\label{subshift}
+On the line, under \textup{(A)} or \textup{(B)}, take any
+nonempty closed two-sided subshift $X$ and its projected set $K$.
+Sum over the \emph{distinct} maps of words of length $m$ in
+the language of $X$, and let $s_*$ solve
+\[
+   \lim_{m\to\infty}\frac1m\log\sum_{g} |g'|^{s_*}=0.
+\]
+Then $\dim_H K=\dim_B K=\min(1,s_*)$, and some ergodic
+invariant probability on $X$ projects to this dimension.
+\end{cor}
+
+For $q\in[0,\infty]$ write $H_q$ for the R\'enyi entropy,
+using log support size, Shannon entropy and negative log
+largest mass at $0,1,\infty$, respectively, and
+$(1-q)^{-1}\log\sum p_i^q$ otherwise. Use
+$\D_t(x)=\lfloor 2^t x\rfloor$ componentwise. Put
+\[
+      D_q(\mu)=\lim_{n\to\infty} n^{-1}H_q(\D_n(Y_0)).
+\]
+For iid letters of positive weights $\rho(a)$, let
+$\cC_n$ be the finite prefix code of words first reaching
+$T\ge n$, with product cylinder law $\rho_n$. Set
+\[
+       R_{q,V}^*=\lim_n n^{-1}H_q(Z_V(v)),\quad v\sim\rho_n.
+\]
+For common absolute ratio this is the exact order-$q$
+entropy rate per letter divided by $\chi$; for unequal ratios
+it is essential to specify the clock.
+
+\begin{thm}\label{moments}
+For iid letters under \textup{(A)} or \textup{(B)}, the limits
+for $1\le q\le\infty$ exist and
+\begin{equation}\label{high}
+        D_q(\mu)=\min_V\{\dim V+R_{q,V}^*\}.
+\end{equation}
+For $0\le q<1$, suppose \textup{(B)} or suppose \textup{(A)}
+with the additional assumption that at each place of the number
+field generated by the $r_a$, their absolute values there are
+either all at least one or all at most one. Then
+\begin{equation}\label{low}
+ D_q(\mu)=\lim_n\max_Q\min_V
+   \left\{\dim V+\frac{H_Q(Z_V)-\frac q{1-q}D(Q\Vert\rho_n)}n\right\},
+\end{equation}
+where $Q$ ranges over laws on $\cC_n$, and $D$ denotes relative
+entropy. Equivalently one can take exact rates along weighted
+flags, then take the infimum over flags. On the line, for
+$0<q<1$, this becomes
+\begin{equation}\label{line}
+         D_q(\mu)=\min_{0\le w\le1}
+            \{1-w+w R^*_{\theta,0}\},\qquad
+                 \theta=\frac{q}{q+(1-q)w}.
+\end{equation}
+\end{thm}
+
+We prove a separate variational principle above one for weak
+Gibbs laws, even for general contracting similarities on arbitrary
+subshifts, in \S\ref{pressure}. We do not assert absolute
+continuity from dimension one. Nor do we claim the unrestricted
+entropy-rate conjecture in higher dimensions for general rotations.
+
+\paragraph{Context.}
+Feng and Hu \cite{FH} established exact dimensionality for
+conformal projections of ergodic laws, describing the answer
+by projection entropy. Our task is to replace that entropy
+by \emph{finite-word exact coincidences}. Hochman's inverse
+theorem \cite{H}, Shmerkin's $L^q$ theorem \cite{S}, and
+Jordan and Rapaport's result for ergodic projections \cite{JR}
+are central precedents in the exponentially separated case on
+the line. Rapaport \cite{R} treated algebraic ratios for
+self-similar measures. The real-line entropy-rate formula for
+independent letters with arbitrary ratios was proved in
+\cite{O,KK}. In that setting the ratio assumptions here are
+unnecessary. Kittle and Kogler also discuss higher-dimensional
+extensions for independent letters in their supplementary work.
+
+The present argument concerns arbitrary ergodic dependence
+and the moment formulas. It uses the scale ordering from our
+$p$-adic argument \cite{PA}, with two changes. First, a
+threshold estimate in the proof of \cite[Lemma 2.2]{KK} gives
+a real entropy-loss bound involving \emph{overlap} between
+the scales of different inputs. Second, knowing all the coarse
+input cells does not specify the coarse cell of their sum.
+Instead we allow a bounded mean cost on a long packet of
+scales, then amplify the past noise many times and recover
+a positive gain in a positive proportion of the shorter packets
+inside it. The cost must be paid per long packet, not per short
+one. With dependent inputs, one must also account for the cost
+of conditioning on the set of scales where noise arrives.
+
+
+\section{Local entropies in all directions}\label{local}
+
+Write $H_t(X)=H(\D_t X)$ and use the same notation for laws.
+Use $\HH$ for entropy of a conditional law as a \emph{random
+variable}, so $H(X\mid\mathcal F)=\E\HH(X\mid\mathcal F)$.
+A bounded translation, any translation of the grid, an
+orthogonal change of coordinates or a bounded change in the
+scale parameter affects entropy by at most a constant at the
+same resolution. Indeed if labels in one description allow
+at most $K$ possibilities for the other, the latter entropy
+is at most the former plus $\log K$. This works also for
+R\'enyi entropy, by grouping and counting. In particular
+uniformly bounded displacements in units of the finest cell
+cost $O_d(1)$ throughout. We may scale all translations by
+a common factor and suppose all translations of words and
+infinite strings have norm at most one.
+
+Use $\cF_j=\sigma(W_i:i<j)$ for the exact past.
+Write $s_V=\dim\law(\pi_V Y_0)$, $s=s_0$. By
+\cite[Theorem 2.8]{FH} these laws are exact dimensional, since
+the quotient systems are again similarities. Thus
+$H_t(\pi_V Y_0)/t\to s_V$. For instance the lower bound follows
+by comparing cells with balls and Fatou's lemma. For the
+upper bound, apart from arbitrarily small exceptional mass,
+each point has mass at least $2^{-t(s_V+\eps)}$ in its radius
+$2^{-t}$ ball for all large $t$. A disjoint selection at each
+scale bounds the number of cells needed there by
+$O_d(2^{t(s_V+\eps)})$, and the exceptional part costs at most
+$dt+O_d(1)$ per unit mass.
+
+Let $B_m,\Lambda_m,T_m$ denote the data of the first $m$
+symbols. We have
+\begin{equation}\label{localrate}
+    \frac{H(\Lambda_m,\D_{T_m}(\pi_V B_m)\mid\cF_0)}m
+                \longrightarrow \chi s_V .
+\end{equation}
+Indeed this observation and $\D_{m\chi}(\pi_V Y_0)$ determine
+one another up to $O(\log(m+1))+O_d(\E|T_m-m\chi|)=o(m)$
+bits in either direction: give the multiplier and compare
+resolutions using the bounded tail. Removing the past from
+the left costs at most $H(W_{[0,m)})-mh=o(m)$, where $h$ is
+the entropy rate of $W$. In particular
+\[
+             s\le\dim V+s_V,\qquad \chi s_V\le R_V .
+\]
+The first inequality counts a fibre in a bounded region.
+We call $V$ saturated when that inequality is equality.
+It suffices to prove
+\begin{equation}\label{nosat}
+     \text{no saturated line}\quad\Longrightarrow\quad
+                       R_0=\chi s .
+\end{equation}
+Indeed quotient by a saturated $V$ of largest dimension
+(possibly zero); a saturated line there would give a larger
+saturated subspace. The zero-dimensional case is immediate.
+
+Here is the uniformity fact needed for \eqref{nosat}. The next
+lemma permits extra information depending on the future, provided
+it has boundedly many possible values given the past.
+
+\begin{lem}\label{locallower}
+Suppose no line is saturated. There is $\delta>0$ such that
+for every fixed $K$ and any additional label $L$ with at most
+$K$ values given $\cF_0$,
+\begin{align}
+ \E\sup_{J\ {\rm line}}\left(s-1+3\delta-
+   k^{-1}\HH(\D_k(\pi_J Y_0)\mid\cF_0,L)\right)_+&\to0,\notag\\
+ \E\left(s-k^{-1}\HH(\D_k(Y_0)\mid\cF_0,L)\right)_+&\to0 .
+                                                           \label{localdef}
+\end{align}
+The errors are uniform in $L$, which may depend on $k$.
+\end{lem}
+
+\begin{proof}
+We give the lower bound by testing short projected words.
+For a fixed subspace $J$ and word length $m$, put
+\[
+   M_j^m(J)=\left(\Lambda(v),\D_{T(v)}(\pi_J B(v))\right),
+ \quad v=W_{[j,j+m)},\qquad
+   \phi_j^m(J)=\HH(M_j^m(J)\mid\cF_j).
+\]
+For all $J'$ sufficiently close to $J$, with neighbourhood
+depending on $m$, the projected translations of any such
+word differ by at most $2^{-m\ell_+}$. Thus given $\cF_j$
+and $\D_k(\pi_{J'}Y_0)$, whenever $T_j\le k-m\ell_+$, one
+can specify $M_j^m(J)$ in at most $C\log(m+1)$ bits. In fact
+the known prefix gives $\pi_{J'}Y_j$ with error
+$O(2^{T_j-k})$ by division by the scalar multiplier. Give
+the next multiplier, with polynomially many possibilities,
+then use the bounded tail and the neighbourhood condition.
+All constants here are independent of the directions.
+
+Apply the conditional mutual information chain rule to
+$\D_k(\pi_{J'}Y_0)$ and successive $m$-letter words, given
+$\cF_0,L$. For each of the $m$ offsets include the initial
+fragment first, discard its nonnegative contribution, then
+keep the words starting at $j$ with $T_j\le k-m\ell_+$.
+This condition is known from $\cF_j$. Averaging the offsets
+gives
+\begin{align}
+ &\HH(\D_k(\pi_{J'}Y_0)\mid\cF_0,L) \notag\\
+ &\quad\ge \E\left[
+ \frac1m\sum_{j:\ T_j\le k-m\ell_+}
+   \left(\HH(M_j^m(J)\mid\cF_j,L)-C\log(m+1)\right)
+                                      \ \middle|\ \cF_0,L\right].
+                                                        \label{short}
+\end{align}
+Here and below such sums start at $j=0$.
+One can replace the conditional entropy inside by
+$\phi_j^m(J)$ at cost $o(k)$ in $L^1$ for fixed $m$,
+uniformly over the label. On each offset grid the sum of expected
+divergences for the next $m$ letters upon adding $L$ to the
+past is at most $H(L\mid\cF_0)\le\log K$ by the chain rule,
+even keeping all words up to the deterministic upper time
+$k/\ell_-$. Use Pinsker and uniform continuity of entropy on
+a fixed finite alphabet.
+
+By the ergodic theorem, after division by $k$, the resulting
+inner expression converges in $L^1$ to
+\[
+             \frac{\E\phi_0^m(J)-C\log(m+1)}{m\chi}.
+\]
+Indeed the number of retained starts divided by $k$ tends
+to $1/\chi$ and is bounded. Conditioning preserves the $L^1$
+bound against this constant. By \eqref{localrate} the displayed
+quantity tends to $s_J$ as $m\to\infty$. Since
+$s_J>s-1$ for every line, take one sufficiently large $m$ for
+each line and then a finite subcover. Some common $\delta>0$
+gives constants greater than $s-1+3\delta$ on this finite
+cover. This proves the first assertion; using just $J=0$
+and any target below $s$ gives the second.
+All suprema over directions here can equivalently be bounded
+by the finite list of errors from \eqref{short}; outer
+expectations may be used.
+\end{proof}
+
+We will apply this proof also at random starting indices.
+More precisely, at index $j$ an extra label may be defined
+using the entire past and future. Several labels with at
+most $K$ possibilities each can be combined if their number
+is bounded. The conclusion is unchanged when expressed at
+$j$ by stationarity, even if the rules differ with $j$. For selected indices we
+will sum these bounds with bounded multiplicity, not assume
+the process at a stopping index is stationary.
+
+
+\section{Information lost at common scales}\label{threshold}
+
+For a law on $\R^d$ write $D(X)=\E\|X-X'\|$ with an
+independent copy. If $\mathcal P$ is a partition let
+$D(X;\mathcal P)$ be the mean of this dispersion inside
+the cells, sampling two independent points \emph{after}
+choosing the cell with its original mass. Put
+\[
+  \Theta=\{0,1/3,2/3\}^d,\quad
+  \D_t^\theta(x)=\D_t(x-\theta),\quad
+  d_t(X)=2^t\sum_{\theta\in\Theta}D(X;\D_t^\theta).
+\]
+We use the same symbol for a label and its partition.
+
+\begin{lem}\label{loss}
+For independent finitely supported $X_1,\ldots,X_m$ in the
+unit ball of $\R^d$,
+\[
+ \sum_i H(X_i)-H\left(\sum_i X_i\right)
+ \le C_{m,d}\left(1+\sum_{t\ge0}\sum_{i\ne j}
+                             \sqrt{d_t(X_i)d_t(X_j)}\right).
+\]
+\end{lem}
+
+\begin{proof}
+First recall the threshold calculation of Kittle and Kogler
+\cite[proof of Lemma 2.2]{KK}. Retaining the geometric mean
+there gives, for independent real variables of finite support,
+\begin{equation}\label{KK}
+ \int_\R H(\mathbf1_{\{X\le a\}}\mid X+Y)\,da
+                      \le C\sqrt{D(X)D(Y)}.
+\end{equation}
+Here is a derivation to make explicit the dependence on both
+inputs. Write $F_X(a)=\pr(X\le a)$, $T_X(u)=\pr(X'>X+u)$.
+For $u>0$ put $Z=F_X(X+u)$, which dominates a uniform variable
+and has $\E(1-Z)=T_X(u)$. Then
+\[
+          \E\sqrt{(1-Z)/Z}\le C\sqrt{T_X(u)} .
+\]
+On $Z\ge1/2$ use Cauchy--Schwarz. On the rest, of probability
+$e\le2T_X(u)$, integrate $v^{-1/2}$ from $0$ to $e$ using
+quantiles. Given $X+Y=s$ predict the threshold event and its
+complement with weights proportional to
+\[
+        F_X(a)(1-F_Y(s-a)),\qquad (1-F_X(a))F_Y(s-a).
+\]
+Outside finitely many threshold values the realized event has
+positive weight. The mean log loss bounds the entropy above.
+For the realized $a=X+u$, $u>0$, the loss is
+\[
+ \log\left(1+
+     \frac{1-F_X(X+u)}{F_X(X+u)}
+     \frac{F_Y(Y-u)}{1-F_Y(Y-u)}\right).
+\]
+Use $\log(1+z)\le C\sqrt z$, independence and the preceding
+bound, also with $-Y$, to obtain mean at most
+$C\sqrt{T_X(u)T_Y(u)}$ for almost every $u$. Reflection
+handles $a=X-u$. Integrate after this pathwise change of
+variable, using Cauchy--Schwarz and
+$\int_0^\infty T_X(u)\,du=D(X)/2$. This proves \eqref{KK}.
+
+Write $S=\sum X_i$ and choose independent uniform shifts of
+the dyadic grids for every input and coordinate, held fixed
+across resolutions. Reveal all cell labels successively given
+$S$. The first two levels cost $O_{m,d}(1)$; at a refinement
+of parents of side $r=2^{-j}$, $j\ge2$, bound the increment
+by summing over the individual midpoint tests. For a test
+in coordinate $h$ of input $i$, drop all but $S_h$ from
+the conditioning on the sum.
+
+Here are details of averaging a midpoint test. Each parent
+box is contained in a box of side $4r$ from one of our
+$\Theta$ grids at level $j-2$, since the three boundary
+offsets are equally spaced in each coordinate. For a product
+of parent boxes $C$ and a covering product $A$ of such larger
+boxes, at a fixed threshold $a$ we have
+\[
+ \pr(C) H(\mathbf1_{\{X_{ih}\le a\}}\mid S_h,C)
+ \le \pr(A) H(\mathbf1_{\{X_{ih}\le a\}}\mid S_h,A).
+\]
+This follows by conditioning further on membership in $C$.
+Sum the upper bound over all covering choices. For a given
+$A$ there are at most $4^{md-1}$ choices of parents in the
+other coordinates, and summing midpoints in the tested
+coordinate and averaging its shift has intensity $da/r$.
+We may integrate over all $a$ on the right. Conditional on
+$A=\prod A_j$ the inputs are independent, so \eqref{KK}
+bounds this contribution by
+\[
+ \frac{C_{m,d}}r\pr(A)
+ \sum_{l\ne i}
+ \sqrt{D(X_i\mid X_i\in A_i)D(X_l\mid X_l\in A_l)} .
+\]
+We used the triangle inequality for dispersion. Sum over
+the cells of each product grid and use Cauchy--Schwarz.
+This gives the required pair bound at $t=j-2$.
+The refined labels eventually distinguish the finite supports,
+so the total cost equals $H((X_i)_i\mid S)$.
+\end{proof}
+
+\subsection*{Comparing dispersion with variance}
+
+For a finite-support $X$ let
+\[
+ v_t^\theta(X)=4^t\E\tr\Cov(X\mid\D_t^\theta(X)).
+\]
+Here $\Cov$ is the covariance of the conditional law, before
+taking expectation. We will need a comparison that permits a
+change in scale and an arbitrary change of grid.
+
+\begin{lem}\label{compare}
+For any partition $\mathcal P$ into axis-aligned cubes of side at most
+$2^{-t}$, $t$ an integer at least $3$,
+\[
+  2^tD(X;\mathcal P)
+     \le C_d \sum_{u\ge t}2^{t-u}
+                 \sum_{\theta\in\Theta} v_{u-3}^\theta(X).
+\]
+\end{lem}
+
+\begin{proof}
+Use the maximum norm to classify pairs within each parent
+$P\in\mathcal P$ by distance in $(2^{-u-1},2^{-u}]$.
+Each such pair lies in a common cell $C$ of a grid from
+$\Theta$ at level $u-3$. Bound the unnormalized pair mass
+there, with both points in $P\cap C$, by
+\[
+   2^{2u+3}\pr(P\cap C)^2 \tr\Cov(X\mid P\cap C).
+\]
+This is the second moment bound for two independent points.
+Divide by $\pr(P)$ for the parent conditioning and use
+$\pr(P\cap C)\le\pr(P)$. Summing the remaining weighted
+variances over $P$ costs at most $\pr(C)\tr\Cov(X\mid C)$
+by concavity. The distance factor is at most
+$\sqrt d\,2^{-u}$. Sum over the covering grids and over $u$.
+\end{proof}
+
+
+\section{Revealing blocks in order of resolution}\label{packets}
+
+From here through \S\ref{finish} assume there is no saturated
+line. Fix a large block length $n$ and a multiple $N$ of $n$,
+as large as desired. Write $M=N/n$, $V_i=W_{[in,(i+1)n)}$,
+$0\le i<M$. Use $P$ for the true law and $Q$ for the product
+of the block marginals. On these $N$ letters,
+\begin{equation}\label{kl}
+             D(P\Vert Q)\le M(H(V_0)-nh)=o(N).
+\end{equation}
+We always let $n\to\infty$, uniformly for $N$ as above;
+subscripts on $o$ indicate parameters held fixed in this limit.
+
+Put $A_i=T_{in}$, $J_i=\lceil A_i\rceil$ for $0\le i\le M$,
+and let
+\[
+     U=(\Lambda(V_i))_{0\le i<M},\qquad
+     X_i=\Lambda_{in}B(V_i).
+\]
+Thus $\sum_i X_i=B_N$, and $H(U)=O(M\log(n+1))$.
+Fix $\theta\in\Theta$. At integer resolution $t\ge0$ reveal
+\[
+       \G_t=\sigma\left(U,\ \D_t^\theta X_j:\ J_j\le t,\ j<M\right).
+\]
+Under $Q$ the conditional blocks given a history are independent.
+For $J_j\le t$ write
+\[
+   m_{jt}=\E_Q(X_j\mid\G_t),\qquad
+   v_{jt}=4^t\tr\Cov_Q(X_j\mid\G_t).
+\]
+These are evaluated at the observed history, often distributed
+according to $P$. For $t<J_M$, the current block is the unique
+$i=i(t)$ with $J_i\le t<J_{i+1}$; take $n\ell_->1$. Write
+$C_t,Z_t$ for the following independent variables under the
+reference conditional law given $\G_t$:
+\begin{equation}\label{current}
+  C_t=2^t(X_i-\theta)-\D_t^\theta X_i,\qquad
+  Z_t=2^t\sum_{j<i}(X_j-m_{jt}).
+\end{equation}
+In expressions like $H_k(C_t+Z_t)$ and $H_k(\pi_J C_t)$
+the entropy is that of this reference law at the indicated
+history. Outside expectations on histories are with respect to
+$P$ unless indicated otherwise. Denote by $\cI_k$ the random
+set of starts $0\le t<J_M$ with $t+k\le J_{i+1}$.
+All membership decisions are made from $U$ alone.
+In sums over valid starts one can sum to $\lceil N\ell_+\rceil$
+using indicators.
+
+\subsection{Two estimates on histories}
+
+For a fixed positive integer $k$,
+\begin{equation}\label{hist}
+ \sum_{t\ge0}\E_P D\left(P(\G_{t+k}\mid\G_t)\Vert
+                           Q(\G_{t+k}\mid\G_t)\right)=o_k(N).
+\end{equation}
+The notation means conditional laws of finite history labels.
+Apply the chain rule on each of the $k$ residue classes and
+use \eqref{kl}. In particular one can replace the distribution
+of the refinement from $t$ to $t+k$ by its reference one
+in sums of bounded tests, with total error $o_k(N)$ for
+$O(N)$ starts. This also works for conditional entropies of
+finite labels of fixed size by continuity.
+
+There is a useful pathwise bound. For a fixed block, multiplier
+data and observed value $x=X_j$, sample $X'_j$ from the
+reference law inside its level $t$ cell. Let $q_j(x)$ be the
+reference probability of this $x$ given $U$, i.e.\ the mass
+of $B(V_j)$ given its own multiplier. Then
+\begin{equation}\label{pointwise}
+ \sum_{t\ge J_j} 2^t\E_Q(\|X'_j-x\|\mid\G_t)
+                         \le C_d(-\log q_j(x)).
+\end{equation}
+Indeed a first different child at level $r+1$, $r\ge t$,
+contributes at most $\sqrt d\,2^{t-r}$ times the conditional
+probability of missing the correct child inside the level $r$
+cell. Sum the geometric weights and use $1-p\le-\log p$
+and the product of correct child probabilities. The estimate
+controls also $2^t\|x-m_{jt}\|$, the conditional mean deviation
+about $m_{jt}$ up to a factor two, and $v_{jt}$ up to a
+dimensional constant by bounded cell diameter. Thus for
+\[
+   L_t=\sum_{j:\,J_j\le t}2^t\E_Q(\|X_j-m_{jt}\|\mid\G_t)
+\]
+(sums over blocks always have $j<M$) we have
+\begin{equation}\label{carrysums}
+ \sum_{t\ge0}\E_P\left[L_t+
+  \sum_{j:\,J_j\le t}\left(2^t\|X_j-m_{jt}\|+v_{jt}\right)\right]
+                    \le C N .
+\end{equation}
+The right side of \eqref{pointwise} has the same expectation
+under either law because it uses only one block.
+
+\subsection{Current cells}
+
+\begin{lem}\label{currentcells}
+For fixed $k$,
+\begin{equation}\label{ctotal}
+          \sum_{t\in\cI_k}^{\E} H_k(C_t)
+                          = k\chi s N+o_k(N),
+\end{equation}
+where $\sum^{\E}$ means expectation of the sum. Moreover, with
+$\delta$ from Lemma~\ref{locallower}, let
+\[
+  e_k(C)=|k^{-1}H_k(C)-s|
+       +\sup_{J\ {\rm line}}(s-1+2\delta-k^{-1}H_k(\pi_J C))_+ .
+\]
+Then
+\begin{equation}\label{errors}
+    \lim_{k\to\infty}\limsup_{n\to\infty}
+       \frac1N\sum_{t\in\cI_k}^{\E} e_k(C_t)=0 .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+For block $i$ first compare the laws of its word given
+$\cF_{in},U$ under $P$ and given $U$ under $Q$. The sum
+of expected divergences over the blocks is at most
+\[
+        M H(V_0)-H_P(W_{[0,N)}\mid\cF_0,U)
+              \le M(H(V_0)-nh)+H_P(U)=o(N).
+\]
+Indeed the reference laws condition just on the own
+multiplier, so the cross entropy is at most $M H(V_0)$.
+The sum of expected divergences between the true conditional
+laws with and without $U$ given $\cF_{in}$ is at most
+$H_P(U)$ by the chain rule. In both comparisons the starting
+position, sign and absolute scale of the block are given
+by $\cF_{in}$. When $U$ is dropped use all positions
+$t=J_i,\ldots,J_i+\lfloor n\chi\rfloor-1$ of this block's
+own grid, ignoring the end restriction. The expected number
+changed is at most
+\[
+         \sum_i\E|J_{i+1}-J_i-n\chi|+O((k+1)M)=o_k(N).
+\]
+The same extension is harmless for the reference cells;
+continue refining just this block if necessary.
+
+Apply the chain rule to both comparisons along the own
+shifted grid on each of $k$ offsets, starting at $J_i$ or
+later. Consequently in our sums the laws of the next $k$
+digits inside the own cell can be replaced by their true
+laws given $\cF_{in}$ and that cell, with total entropy error
+$o_k(N)$. The laws with $U$ in the comparisons are evaluated
+on the observed histories, so these changes use only
+Pinsker's inequality and finite-alphabet continuity as in
+\eqref{hist}. For the projected tests one may first replace
+$C_t$ by the lower corner of its $k$-cell and restore it at
+the end, at cost $O_d(1)$ per test uniformly over all lines.
+The finite-alphabet continuity error for the corners is also
+uniform, since the output alphabets have bounded size for
+fixed $k$.
+
+Now sum the full, unprojected conditional entropies by the
+chain rule on $k$ offsets in the true law given $\cF_{in}$.
+Each offset contributes $\chi s n+o_k(n)$ per block:
+the initial label costs $O_{d,k}(1)$ and the final label is
+the block translation at relative resolution $n\chi+O(k+1)$,
+up to a known grid change. Use \eqref{localrate} and the
+same resolution comparison as there. This proves \eqref{ctotal}.
+
+For lower deviations condition further on the past
+$\cF_j$ at the first $j\ge in$ with $T_j\ge t$. This is
+a stopping index for the past, with $t$ determined at the
+start. The positive part of a deficit, also after taking a
+supremum, cannot increase on averaging refined conditional
+laws, by concavity of entropy. Apart from $o_k(N)$ starts
+in expectation there are at least
+$\lceil(k+2)/\ell_-\rceil$ letters left in the block at $j$:
+only an end strip of bounded width for fixed $k$ and the
+possible overrun of the deterministic length are lost.
+This good condition is known at the stopping index.
+Given $\cF_j$, $2^t(X_i-\theta)$ is a known translation
+plus a signed scalar of magnitude in $[2^{-\ell_+},1]$
+times $Y_j$, up to $O(2^{-k})$ error on this event.
+The level $t$ cell is therefore an extra label of uniformly
+bounded size given $\cF_j$. The $k$-digit entropies, also
+after projection, differ from those for $Y_j$ with this
+label by $O(1)$.
+
+To sum Lemma~\ref{locallower} here, fix a deterministic
+$j$ in its block. At most $\lceil\ell_+\rceil+2$ choices
+of $t$ have this first crossing, with the choices known
+from $\cF_j$. Use the labels for those choices, filled
+with a dummy on unused events; one may condition on all
+of them by the same concavity. Thus the normalized error
+per $j$ tends to zero with $k$ by stationarity and the
+uniformity in that lemma. This bounds the lower deviations
+in \eqref{errors}. For the full entropy the upper deviation
+then follows by \eqref{ctotal} and
+$\E|\cI_k|=\chi N+o_k(N)$.
+\end{proof}
+
+\subsection{What a long packet can cost}
+
+\begin{lem}\label{budget}
+Let $Z_t^{[m]}$ be the sum of $m$ independent copies of $Z_t$
+at the given history, independent of $C_t$. For each fixed
+$m$ and each integer $D\ge1$,
+\begin{equation}\label{budgetineq}
+   \sum_{t\in\cI_D}^{\E}
+    (H_D(C_t+Z_t^{[m]})-H_D(C_t))\le C_m N+o_{D,m}(N),
+\end{equation}
+where $C_m$ does not depend on $D$.
+\end{lem}
+
+\begin{proof}
+We first take $m=1$. Below we compare the actual output
+$Y_0$ with the reference sum of the started blocks. We spell
+out the comparison because the actual output is \emph{not}
+measurable in the history at the finer resolution.
+
+We use two elementary facts for integer vectors $L$.
+First $H(L)\le C_d+(d+1)\E\log(1+\|L\|)$ by coding with
+a probability proportional to $(1+\|L\|)^{-d-1}$.
+Second, for conditional laws whose mean first moments are
+bounded after averaging, truncating to a ball of radius $R$
+and one extra label changes the mean entropy by $o_R(1)$
+as $R$ grows. Indeed the mean exceptional probability tends
+to zero and its contribution to the code length tends to
+zero by sublinear logarithmic growth. These facts apply also
+to averages of total weight bounded by a constant instead of
+one. In particular with a fixed first moment bound, averaged
+vanishing total variation suffices to compare mean entropies.
+
+At a start $t\in\cI_D$ put $v=t+D$. Use the terminal proxy
+\[
+            B_{t,v}=\sum_{j\le i(t)}m_{jv},
+\]
+which is $\G_v$-measurable. Under $P$ the integer difference
+$\D_vY_0-\D_v B_{t,v}$ costs at most $C N$ bits in total
+conditional entropy summed over starts: the tail after the
+current block contributes $O(1)$ in units of $2^{-v}$,
+and use \eqref{carrysums} and the first coding bound.
+The same argument at resolution $t$, with $B_{t,t}$
+already known, gives
+\begin{equation}\label{lowcarry}
+       \sum_{t\in\cI_D}^{\E} \HH_P(\D_tY_0\mid\G_t)\le C N .
+\end{equation}
+
+Use also the hybrid experiment, history $\G_t$ distributed
+as under $P$, further data distributed as under $Q$ given
+that history. The conditional mean error in using $B_{t,v}$
+for $\sum_{j\le i(t)}X_j$ in this experiment, in terminal
+units given $\G_v$, is at most $L_v$. In using this bound
+restrict $L_v$ to the terms $j\le i(t)$, writing $L_{t,v}$
+for that sum. Under the hybrid law its mean summed over
+starts is at most $2^{D+1}\sum_t\E_P L_t=O_D(N)$: use
+the triangle inequality with the earlier centres and take
+conditional expectations. Under $P$ the corresponding
+bound is $CN$ by \eqref{carrysums}. For \emph{fixed} $D$
+we can therefore transfer the mean of $\log(1+L_{t,v})$
+from the hybrid law to $P$ at total cost $o_D(N)$.
+Truncate first, apply \eqref{hist} to the bounded history
+test, and use the first moments on the tails. The coding
+bound and Jensen's inequality now give total error entropy
+at most $CN+o_D(N)$ also in the hybrid comparison, with
+$C$ independent of $D$.
+
+Finally $\D_v B_{t,v}-\D_v B_{t,t}$ is a history label with
+first moment $O_D(1)$ on average under both laws. This follows
+from \eqref{carrysums} by inserting the actual $X_j$ under
+$P$, and from conditional expectation of distances to the
+earlier centres in the hybrid law. The second coding fact
+and \eqref{hist} thus transfer its conditional entropy given
+$\G_t$ at cost $o_D(N)$. The subtracted label was already
+known. Combining the comparisons, and using the known
+translation in \eqref{current}, yields
+\[
+   \sum_{t\in\cI_D}^{\E} H_D(C_t+Z_t)
+    \le \sum_{t\in\cI_D}^{\E}\HH_P(\D_{t+D}Y_0\mid\G_t)
+                                      +CN+o_D(N).
+\]
+After paying \eqref{lowcarry}, the increments on the right
+sum to at most
+$D H_{\lceil N\chi\rceil}(Y_0)+o_D(N)$.
+Indeed up to this deterministic horizon, give $\D_t Y_0$,
+drop the other conditioning and restrictions for an upper
+bound in expectation, then sum on $D$ offsets. The excess
+length costs $O_D(1+\E|J_M-N\chi|)=o_D(N)$.
+Use exact dimensionality and subtract \eqref{ctotal} for
+$k=D$ to get \eqref{budgetineq} for one copy.
+
+For the general case round each summand down in units
+$2^{-D}$. Entropies of the rounded sums differ from those
+of the sums rounded once by $O_d(\log(m+1))$.
+For independent discrete summands, the increase on adding
+one noise copy is its mutual information with the resulting
+sum. This increase can only decrease if independent noise
+was added earlier, by data processing. Sum the one-copy
+estimate $m$ times and absorb the rounding constants.
+\end{proof}
+
+\section{Amplifying variance inside a packet}\label{amplify}
+
+We record a simple consequence of the central limit theorem.
+It is important that the approximation is needed at a
+\emph{fixed} number $k$ of digits.
+
+\begin{lem}\label{gauss}
+For each $k$ there exists $b_0(k,d)$ with the following
+property. Let $G$ be a sum of independent centred vectors of
+norm at most $\sqrt d\,2^{-b}$, $b\ge b_0$, with total covariance
+trace between one and two. For every independent $C$ in the
+unit cube,
+\[
+       H_k(C+G)\ge k+\inf_{J\ {\rm line}}H_k(\pi_J C)-C_d .
+\]
+The constant $C_d$ is independent of $k$.
+\end{lem}
+
+\begin{proof}
+For a centred Gaussian take a unit eigenvector for the largest
+eigenvalue, at least $1/d$, and let $J$ be its line. Condition
+on the Gaussian's orthogonal component, independent of the
+component on $J$. The sum label now gives the label of
+$\pi_J C$ up to $O_d(1)$ bits. Given even $C$ itself, the
+probability of a sum cell is at most $C_d2^{-k}$ by the
+one-dimensional density bound. The chain rule proves the
+claim in this case, including singular Gaussian laws.
+
+For general sums let $b$ tend to infinity along a putative
+counterexample sequence at fixed $k$. Pass to convergent
+subsequences of the covariances and the laws of $C$. The
+sums converge in law to the indicated Gaussian by the
+triangular array central limit theorem (or by multiplying
+characteristic functions, the summed third moments being
+$O_d(2^{-b})$). Independence gives joint convergence.
+For clarity, replace $H_k(X)$ by
+\[
+       \overline H_k(X)=\int_{[0,1]^d}
+                       H(\lfloor 2^k X+z\rfloor)\,dz .
+\]
+This costs at most $d$ bits and gives a lower semicontinuous
+function of the law, continuous on laws of common bounded
+support: almost all shifts have null boundaries for the
+limit law, then use Fatou or bounded convergence. Use the
+single limiting eigenline for the projected entropies.
+Allowing the fixed rounding constants and one additional bit
+gives the claim.
+\end{proof}
+
+\begin{prop}\label{sparse}
+For any $\eta>0$ and each fixed grid $\theta$,
+\[
+      \sum_{0\le t<J_M}^{\E}
+          \mathbf1_{\{\sum_{j<i(t)}v_{jt}\ge\eta\}}=o(N).
+\]
+\end{prop}
+
+\begin{proof}
+Suppose the sum is at least $\alpha N$ along a subsequence
+for some $\alpha>0$. Call such a history active.
+We use short packets of $k$ digits inside a long packet of
+$D$ digits. Choose $k$ large, then $b\ge b_0(k,d)$ with
+$d\,4^{-b}\le1$, then $m$ large compared to $4^b/(\eta\alpha)$,
+and finally $D$ large. These parameters are fixed as
+$n\to\infty$.
+
+For $t\in\cI_D$ use the reference experiment of
+Lemma~\ref{budget}, adding $m$ independent copies of the
+old noise to the current cell. Fix an offset $u$ a multiple
+of $k$ with $u+\max(k,b)\le D$. Refine the old cells of
+each copy to level $t+u+b$. Let $p_t$ be the conditional
+probability at $\G_t$ that one copy is active there. At
+this position the current index is unchanged except possibly
+at the right endpoint, which we may exclude by keeping
+$u+\max(k,b)<D$. Activity depends only on the old cells
+and clocks. Consequently
+\[
+             \sum_{t\in\cI_D}^{\E}p_t\ge \alpha N-o_D(N)
+\]
+by \eqref{hist}, since shifting the starts and losing the
+boundary strips costs $O((D+1)M)$. If at least
+$\lceil4^b/\eta\rceil$ copies are active, the fine variances
+of the individual old blocks across copies sum to at least
+$4^b$, in fine units. The probability of this event is
+at least $p_t-\lceil4^b/\eta\rceil/m$, by bounding the mean
+fraction active on its complement. Hence for $m$ sufficiently
+large the total expected number of successful starts at this
+offset is at least $\alpha N/2$ for all large $n$.
+
+On success select a subcollection of the individual blocks
+by their fine cells, with total fine variance between $4^b$
+and $4^b+d$. This is possible by adding terms in order.
+Freeze all unselected variables exactly. On failure freeze
+all old variables. Given the fine cells the selected variables
+are still independent, since selection uses only those cells
+and other revealed data. In units of level $t+u$, after
+centring, their sum $G$ has trace in $[1,2]$ on success and
+each summand has norm at most $\sqrt d\,2^{-b}$. It is zero
+on failure.
+
+To see the gain in entropy, put $S=C_t+Z_t^{[m]}$ in
+initial packet units. Write
+\[
+       C'=2^u C_t-\D_u C_t
+\]
+with its law inside the current $u$-cell. In the increment
+$H_{u+k}(S)-H_u(S)$ condition additionally on this current
+cell and the old data just revealed. The increment is a
+conditional entropy, since the dyadic grids nest. In units
+of level $u$ the remaining variable is $C'+G$ up to known
+translation. Its integer part costs $O_d(1)$ bits by its
+bounded centred moment, independently of $m,b,D$. Translation
+of the fine grid has bounded cost too. On failure this gives
+at least $H_k(C')-O_d(1)$; on success Lemma~\ref{gauss}
+gives at least
+\[
+       H_k(C')+2\delta k-k e_k(C')-O_d(1).
+\]
+Averaging $H_k(C')$ over the current refinement gives
+precisely $H_{u+k}(C_t)-H_u(C_t)$.
+
+The expected error from $e_k(C')$ summed over $t$ is at
+most
+\[
+              \sum_{r\in\cI_k}^{\E}e_k(C_r)+o_D(N).
+\]
+Indeed the reference refinement of the current cell gives
+exactly the reference current law at $r=t+u$, independently
+of the refined old data. Replace the history at $r$ by the
+true one using \eqref{hist}; $e_k$ is bounded. In particular
+we need uniformity in the line selected by the old noise,
+not an average over a direction chosen in advance.
+
+By Lemma~\ref{currentcells}, for sufficiently large $k$
+and then large $n$, the difference of increments summed over
+starts is at least $\alpha\delta k N/2$ per such offset.
+The remaining length at the end of the long packet loses
+at most $C_d N$ in total: for one increment of any length
+freeze the old noise completely and condition on the current
+coarse cell as on failure. Sum the short increments.
+As $D$ can be arbitrarily large after fixing $k,b,m$,
+this contradicts \eqref{budgetineq}. This proves the
+proposition.
+\end{proof}
+
+\section{Sparse scales and a short list}\label{finish}
+
+We prove \eqref{nosat} under the following sufficient hypothesis.
+For some $a>0$ and $C<\infty$, for each large $n$ all vectors
+\begin{equation}\label{list}
+       2^{-ar}B(v),\qquad 0\le r<n,\ r\in\Z,\quad
+                   |v|=n,\quad P(V_0=v)>0
+\end{equation}
+are subset sums of a single list of at most $Cn$ vectors,
+allowing repetitions in the list. The property passes to
+quotients.
+
+Suppose towards contradiction that $R_0>\chi s$. This means
+that a positive rate of exact entropy is left after a block's
+own time interval. We will show it cannot all be encoded on
+the sparse scales of Proposition~\ref{sparse}.
+
+\subsection{Conditioning on the exceptional times}
+
+For each $n$ take $N$ so large that for every $i<M/2$
+all the values of $X_i$ given $U$ are separated in every grid
+at level $J_M$. Indeed there are finitely many distinct
+translations at length $n$, and $J_M-A_i\ge N\ell_-/2$.
+There is no required quantitative separation. Use the first
+$M'=\lfloor M/2\rfloor$ blocks as test blocks.
+
+Let $E$ consist of $0\le t<J_M$ where for at least one
+$\theta\in\Theta$ the sum of old $v_{jt}$ is at least
+$\eta_n$, for some $\eta_n\downarrow0$ sufficiently slowly.
+Then $\E|E|=o(N)$ by Proposition~\ref{sparse}, and
+$H(E)=o(N)$ by binary entropy and concavity. Put $F=(E,U)$.
+For each test block additionally reveal its own end labels
+\[
+      D_i=(\D_{J_{i+1}}^\theta X_i)_{\theta\in\Theta}.
+\]
+Given $U$, one such label gives all the others up to a
+bounded number of choices. Given the own multiplier, the
+relative precision is $T(V_i)+O(1)$, and the sign and
+grid change are fixed by $U$. Hence
+\begin{equation}\label{end}
+      H(D_i\mid U)\le\chi s n+o(n)
+\end{equation}
+by the unconditional form of \eqref{localrate}: one may first
+give the own relative label and then use bounded overlap.
+Furthermore
+\begin{equation}\label{maskinfo}
+  \sum_{i<M} I(V_i;F)\le
+          H(F)+\sum_{i<M}H(V_i)-H((V_i)_{i<M})=o(N).
+\end{equation}
+The inequality follows by conditional subadditivity. The
+exact translation alone has entropy $nR_0+o(n)$ because the
+multiplier is cheap. By \eqref{end} and \eqref{maskinfo},
+for some $\gamma>0$ and all sufficiently large $n$,
+\begin{equation}\label{remaining}
+       \frac1{M'}\sum_{i<M'}H(B(V_i)\mid F,D_i)\ge\gamma n.
+\end{equation}
+
+Write $\nu_i$ for the conditional law of $X_i$ given $F,D_i$.
+We need its \emph{own} dispersions, not reference dispersions
+weighted by the true histories. To transfer the estimates,
+fix a grid $\theta$ and use its old centres $m_{ir}$ for
+$r\ge J_{i+1}$. They depend only on $U$ and the own cell at
+$r$. Put
+\[
+       L_{ir}=2^r(m_{i,r+1}-m_{ir}).
+\]
+These vectors have norm at most $\sqrt d$, and their
+conditional second moments inside the cell under the reference
+law are at most $v_{ir}$ by the variance decomposition.
+For the child distribution under $\nu_i$ inside that same
+cell,
+\begin{equation}\label{transfer}
+         \E_{\nu_i}(\|L_{ir}\|^2\mid\text{cell})
+                 \le C_d(v_{ir}+\Delta_{ir}),
+\end{equation}
+where $\Delta_{ir}$ is the divergence of that child distribution
+from the reference one. Indeed the entropy inequality for
+a test $0\le Z\le d$ gives
+$\E_{\rm new}Z\le D({\rm new}\Vert{\rm old})
++\log\E_{\rm old}2^Z$ and the last term is bounded by
+$C_d\E_{\rm old}Z$.
+
+Summed in expectation over the test blocks and
+$r\ge J_{i+1}$, the divergences cost $o(N)$. To check
+this, the chain rule from the own end cell upwards gives
+the divergence of $\nu_i$ relative to the law given $U$
+and that cell under $Q$. Before conditioning on cells,
+the expected divergence given $F$ from the law under $Q$
+given $U$ is at most $I(V_i;F)$: work first with letters
+and note the reference law conditions on the own multiplier.
+Revealing the same end cell on both sides cannot increase
+this mean budget by the chain rule, since its grid and
+precision are given by $U$. The remaining end labels cost
+$O_d(1)$ extra per block by bounded overlap. Apply
+\eqref{maskinfo}.
+
+By the choice of $N$, all terms for the test blocks vanish
+at and after $J_M$. Before then the summed expected old
+$v_{ir}$ for $r\ge J_{i+1}$ are $O(N)$ by \eqref{carrysums}
+and, restricting to $r\notin E$, at most
+$\eta_n\lceil N\ell_+\rceil=o(N)$. The same conclusions
+therefore hold for $\|L_{ir}\|^2$ by \eqref{transfer},
+because averaging the new conditional laws gives the true
+histories for all these tests.
+
+For a point of the new law and $t\ge J_{i+1}$,
+\[
+  4^t\|X_i-m_{it}\|^2
+        \le 2\sum_{r\ge t}2^{t-r}\|L_{ir}\|^2
+\]
+by telescoping and Cauchy--Schwarz. The new conditional
+variance is no larger than its mean squared error about the
+old centre. Choose integers $l_n\to\infty$ sufficiently
+slowly that $l_n\E|E|=o(N)$, and write $E^{+l}$ for the
+integer $l$-neighbourhood of $E$. It follows that
+\begin{equation}\label{vnew}
+ \sum_{i<M'}\E\sum_{t\ge J_{i+1}}
+      \mathbf1_{\{t\notin E^{+l_n}\}}
+                    v_t^\theta(\nu_i)=o(N).
+\end{equation}
+Indeed terms with $r-t>l_n$ cost $O(2^{-l_n}N)$ and the
+others use only $r\notin E$. Without the restriction the
+bound is $O(N)$.
+
+\subsection{Randomly displacing the scales}
+
+Given $F$, choose $i$ uniformly from the test indices, take
+$D_i$ with its conditional law given $F$, and choose an
+independent uniform integer $r$ in $[0,n)$. With these
+parameters known, take
+\[
+          X=2^{-ar} B(V_i)
+\]
+under the corresponding conditional law. Denote that law by
+$\xi$. Its mean exact entropy is at least $\gamma n$ by
+\eqref{remaining}; its support is in the unit ball. Mark
+a nonnegative integer $t$ for these parameters if
+\[
+        s'=\lfloor t+A_i-ar\rfloor\in E^{+(2l_n+3)} .
+\]
+Two facts are needed:
+\begin{align}
+  &\pr(t\text{ marked}\mid F)
+             \le C_a |E^{+(2l_n+3)}|/N \quad\text{for each } t ,
+                                                       \label{mark}\\
+  &\E\sum_{t\text{ unmarked}} d_t(\xi)=o(n),\qquad
+               \sum_{t\ge0}d_t(\xi)\le Cn
+                         \quad\text{for every choice}. \label{disp}
+\end{align}
+In \eqref{mark} constants can also depend on the system.
+For a fixed target integer in the enlarged set, at most
+$O(1)$ indices are possible since the $A_i$ are spaced
+at least $n\ell_-$ apart, and then only $O_a(1)$ shifts $r$.
+
+For \eqref{disp}, $X$ is a signed rescaling of $X_i$ by
+$2^{A_i-ar}$. If $s'<J_{i+1}+3$, use the support diameter
+given the end labels to bound $d_t(\xi)$ by
+$C_d2^{s'-J_{i+1}}$, summable with constant cost. Otherwise
+each grid in the definition of $d_t$ pulls back to a
+partition into cubes of side at most $2^{-s'}$.
+Lemma~\ref{compare} bounds the contribution by
+\[
+       C_d\sum_{h\ge0}2^{-h}
+                        \sum_{\theta\in\Theta}v_{s'+h-3}^\theta(\nu_i).
+\]
+For unmarked $t$ and $h\le l_n$ these indices are outside
+$E^{+l_n}$. Sum over $t$, then average over the index and
+labels using \eqref{vnew}; the tail $h>l_n$ costs
+$O(2^{-l_n}N/M')$. This proves the first assertion. For
+the second, apply \eqref{pointwise} to the law $\xi$ itself,
+starting at zero on each grid and averaging over its atoms:
+dispersion sums cost at most a constant times its entropy,
+which is at most $n\log|\A|$.
+
+Finally, given $F$, take $m$ independent samples of the
+parameters and of the corresponding variables. Given all
+parameters the variables are independent. For any two of
+their laws $\xi,\xi'$,
+\[
+          \E\sum_{t\ge0}\sqrt{d_t(\xi)d_t(\xi')}=o(n).
+\]
+If either scale is unmarked, use Cauchy--Schwarz and
+\eqref{disp}. On doubly marked scales use the arithmetic
+mean, independence given $F$ and \eqref{mark}; the
+expectation of the right side of \eqref{mark} is $o(1)$,
+and the total dispersion bound is uniform. Apply
+Lemma~\ref{loss} conditionally and then average. The mean
+entropy of the sum given the parameters is at least
+$m\gamma n-o_m(n)$. But \eqref{list} bounds it by
+$Cn\log(m+1)$, since the multiplicity of each entry lies
+in $[0,m]$. Choosing $m$ large and then $n$ large gives
+a contradiction. This proves \eqref{nosat}.
+
+\subsection{Verification of the list}
+
+In case (B) take $a=-\log\lambda$. A list consists of
+$\pm\lambda^j b_c$ for $c\in\A$ and
+$0\le j\le n(1+\max_c m_c)$. The exponents along a word
+strictly increase. In case (A) take $a=1$. In a rational
+basis of the number field containing $1$ as a basis vector,
+the matrices of multiplication by the finitely many $r_c$
+have a common integer denominator $D$. Every coefficient
+of $b_c$ in \eqref{list}, summing over occurrences, thus has
+coordinates with common denominator $(2D)^n$ and integer
+numerators of size at most exponential in $n$, by the
+matrix product bound. Use signed binary digits of those
+numerators, multiplying each basis element times $b_c$
+by each needed binary weight divided by $(2D)^n$.
+This gives $O(n)$ entries. Theorem~\ref{main} follows.
+
+\section{Subshifts on the line}
+
+We prove Corollary~\ref{subshift}. For real $u$ let
+\[
+     P(u)=\lim_m m^{-1}\log\sum_g |g'|^u
+\]
+with the same convention on distinct maps. The limit exists
+by submultiplicativity, and the slopes of its secants lie
+between $-\ell_+$ and $-\ell_-$. Since $P(0)\ge0$, the
+specified zero exists and is unique. We claim
+\begin{equation}\label{vp}
+       P(u)=\max_{\sigma\ {\rm ergodic}}
+             \{ R_0(\sigma)-u\chi_\sigma\},
+\end{equation}
+with invariant probabilities on $X$. The lower bound follows
+by the finite Gibbs inequality applied to the exact maps
+under $\sigma$. For the other direction give each map its
+normalized weight $|g'|^u$, choose one representative path
+in $X$ per map, and call the resulting law $Q_m$. Writing
+$S$ for the shift, let $\sigma$ be a subsequential limit of
+$m^{-1}\sum_{j<m}S^j_*Q_m$, necessarily invariant.
+
+For fixed $b$, split the $m$-word on each of the $b$ offset
+grids into $b$-words and two boundary fragments. The exact
+maps of the pieces determine the whole map. Subadditivity
+of entropy, averaging the offsets, and concavity give
+\[
+ \limsup \frac{H_{Q_m}(Z_0(W_{[0,m)}))}{m}
+       \le b^{-1}H_\sigma(Z_0(W_{[0,b)}))
+\]
+along the subsequence; the fragments cost $O(b)$ and for
+fixed $b$ the labels are functions of finitely many symbols.
+Let $b\to\infty$. The normalized mean clock converges to
+$\chi_\sigma$, so $P(u)\le R_0(\sigma)-u\chi_\sigma$.
+
+The rate $R_0$ integrates over the ergodic decomposition.
+Indeed the mutual information of the component with the
+exact label is bounded by that with the word, which is
+$o(m)$ by affinity of entropy rate (equivalently, the invariant
+field is contained modulo null sets in the infinite past).
+Divide by $m$ and use bounded convergence. Thus an ergodic
+component attains \eqref{vp}.
+
+At the zero $s_*$ choose such a component and apply
+Theorem~\ref{main} to obtain the Hausdorff lower bound and
+the stated law. For $u>s_*$ the sum of weights even over
+all lengths is finite. Cover by distinct maps first reaching
+$T\ge t$: each covers a set of diameter $O(2^{-t})$ and
+has weight at least $2^{-u(t+\ell_+)}$. Their number is
+$O_u(2^{ut})$, giving the upper box bound and the result.
+
+\section{High orders and a variational principle}\label{pressure}
+
+For this section only allow arbitrary contracting similarities
+of $\R^d$, with orthogonal parts and contraction factors
+$2^{-\ell_a}$, on any nonempty closed two-sided subshift
+$X$. The notation $B,T,Y$ has the same meaning with the
+appropriate linear parts. Suppose $\rho$ is a probability
+on $X$ with a continuous potential $\varphi$ and a number
+$P_0$ satisfying
+\begin{equation}\label{gibbs}
+  \log\rho[W_{[0,m)}]=
+       \sum_{j<m}\varphi(S^j W)-mP_0+o(m)
+\end{equation}
+uniformly for $W\in X$, where brackets denote cylinders.
+This is the weak Gibbs condition used here. No separation
+or arithmetic hypothesis is needed in the next theorem.
+
+\begin{thm}\label{variational}
+Write $\mu_\sigma$ for the law of $Y_0$ under $\sigma$.
+For $1<q\le\infty$ put $c=q/(q-1)$, with $c=1$ at infinity.
+Then the limit defining $D_q(\mu_\rho)$ exists and
+\[
+  D_q(\mu_\rho)=
+     \min_{\sigma\ {\rm ergodic}}
+      \left\{\dim\mu_\sigma+
+          c\frac{P_0-h_\sigma-\int\varphi\,d\sigma}{\chi_\sigma}\right\}.
+\]
+Here $h_\sigma$ is entropy rate and the minimum runs over
+invariant ergodic probabilities on $X$.
+\end{thm}
+
+\begin{proof}
+Let $\tau=\tau_n$ be first passage of $T$ to $n$, and let
+$V=W_{[0,\tau)}$. Write $\rho_n$ for the law of $V$ and
+$L=\D_n B(V)$. This label differs by a bounded number of
+cells from $\D_n Y_0$. For a law $Q$ on the stopped words,
+\begin{align}
+ H_q(L;\rho_n)
+   &=\min_Q\{H_Q(L)+cD(Q\Vert\rho_n)\}\notag\\
+   &=\min_Q\left\{-c\E_Q\log\rho_n(V)
+              -(c-1)H_Q(V)-H_Q(V\mid L)\right\}. \label{finitehigh}
+\end{align}
+This is the finite Gibbs formula, minimizing first within
+each fibre using the original conditional law. At infinity
+one can take a heaviest fibre.
+
+For a sequence of such $Q$, extend each word to a path in
+$X$, with any conditional law, and pass to a subsequence
+along which the occupation probabilities
+\[
+        \frac{\E_Q\sum_{j<\tau}\delta_{S^j W}}{\E_Q\tau}
+\]
+converge to $\sigma$. They have invariant limits by telescoping.
+We have $n/\E_Q\tau\to\chi_\sigma$ by bounded overshoot, and
+$-\E_Q\log\rho_n(V)/\E_Q\tau\to P_0-\int\varphi\,d\sigma$
+by \eqref{gibbs}. The entropy estimates are
+\begin{align}
+       \limsup H_Q(V)/\E_Q\tau &\le h_\sigma,\notag\\
+       \limsup H_Q(V\mid L)/\E_Q\tau &\le
+           c_\sigma:=H_\sigma(W_0\mid\cF_0,Y_0). \label{predict}
+\end{align}
+Here the conditional entropy on the right uses the exact
+infinite point.
+
+To prove the second estimate take any strictly positive
+continuous probability predictor for $W_0$ using the last
+$b$ past symbols and $Y_0$. Such predictors approximate
+the infimal mean log loss $c_\sigma$: condition on growing
+finite pasts and the point, smooth the finite probability
+vectors away from zero, and approximate by continuous
+vectors in $L^1$ on the compact input space, normalizing
+after truncation. One may define them on a common closed
+ball containing all points and the approximations below.
+Use the predictor successively given the word prefix and
+$L$. The event $j<\tau$ is known before predicting the
+$j$th symbol. For $j\ge b$ and $T_j\le n-A$, inverting the
+prefix similarity on $2^{-n}L$ recovers $Y_j$ up to
+$O(2^{-A})$. Use a uniform predictor on the at most
+$b+O(A+1)$ other positions. By the chain rule, entropy is
+bounded by the expected sum of these log losses. First take
+the subsequential limit, then $A\to\infty$, using uniform
+continuity and the occupation law. Optimize to get
+\eqref{predict}. Omitting the point gives the first estimate.
+
+For a fixed ergodic $\sigma$ take $Q$ to be its stopped
+word law with the original extensions. Then $\tau/n\to
+1/\chi_\sigma$ in $L^1$ and the occupation limit is $\sigma$,
+by the ergodic theorem and bounded ratios. Both estimates
+in \eqref{predict} are equalities in the limit. For the
+first compare to words of deterministic length
+$\lfloor n/\chi_\sigma\rfloor$, at mean cost $o(n)$ by giving
+the length and the missing symbols. For the second the
+reverse bound follows from
+\[
+ H_\sigma(V\mid L)\ge H_\sigma(V\mid\cF_0,Y_0)-O(1)
+    =\sum_{j\ge0}\E_\sigma
+        \mathbf1_{\{j<\tau\}}\HH_\sigma(W_j\mid\cF_j,Y_j)-O(1)
+\]
+with the obvious interpretation of the error term. The label
+$L$ costs bounded entropy given $Y_0$, and the known prefix
+converts $Y_0$ to $Y_j$ invertibly. Use the ergodic theorem
+for the bounded conditional entropies. Subtracting the
+limits, $H_\sigma(L)/n\to\dim\mu_\sigma$ by \cite{FH}, so
+\begin{equation}\label{exactconditional}
+           h_\sigma-c_\sigma=\chi_\sigma\dim\mu_\sigma .
+\end{equation}
+
+For general invariant $\sigma$ both $h_\sigma$ and
+$c_\sigma$ integrate over ergodic components since the
+invariant field is contained in the infinite past modulo
+null sets. Take optimizing $Q$ along a liminf subsequence
+in \eqref{finitehigh}. By \eqref{predict}, its normalized
+limit is at least
+\[
+      \frac{c(P_0-\int\varphi\,d\sigma)-(c-1)h_\sigma-c_\sigma}
+           {\chi_\sigma}.
+\]
+By \eqref{exactconditional} this is an average of the
+claimed scores, weighted by the component exponents. On
+the other hand taking the stopped law of each fixed ergodic
+source bounds the limsup by that source's score. Thus the
+limits agree and a component attains the minimum.
+\end{proof}
+
+\subsection{Exact rates for the iid law}
+
+Return to the scalar setting and the full shift with iid
+weights $\rho$. For any fixed $V$ and $q\in[0,\infty]$
+the limit $R_{q,V}^*$ exists. Indeed concatenate independent
+words of $\cC_n$ and $\cC_m$; in an iid path this reaches
+at least $n+m$ and differs by only $O(1)$ final letters
+from the first passage to $n+m$. The two exact labels give
+their composition. Giving the discarded suffix recovers the
+shorter exact label by inversion. Thus the entropy sequence
+is subadditive up to a constant, by independence and bounded
+splitting. In particular $R^*_{1,V}=R_V/\chi$ for the iid
+law, using a comparison to deterministic lengths as in
+\eqref{predict}; for any ergodic law the same Shannon
+comparison holds, since adding or removing a known suffix
+is invertible.
+
+For every $q$, given $Z_V$ at first passage, the possible
+output cells number $O(2^{n\dim V})$ by covering a tube
+about a bounded affine fibre. Hence $D_q\le\dim V+R^*_{q,V}$
+whenever the left side exists. This and Theorem~\ref{main}
+already handle $q=1$. For $q>1$ use Theorem~\ref{variational}
+with $\varphi(W)=\log\rho(W_0)$ and $P_0=0$. Take its
+minimizing law $\sigma$ and a minimizing subspace $V$ for
+that law in Theorem~\ref{main}. Using the same stopped law
+of $\sigma$ as a test in the first line of \eqref{finitehigh}
+with $Z_V$ in place of $L$ gives
+\[
+ R^*_{q,V}\le R_V(\sigma)/\chi_\sigma+
+          c\,\frac{-h_\sigma-\int\varphi\,d\sigma}{\chi_\sigma}.
+\]
+The reverse bound in \eqref{high} follows, including at
+infinity.
+
+\section{Low orders: exact labels on a flag}\label{flags}
+
+Fix $0\le q<1$, put $c=q/(1-q)$ and let $L_n$ be the
+max--min on the right of \eqref{low} before taking the limit.
+The Gibbs formula now maximizes $H_Q(L)-cD(Q\Vert\rho_n)$
+for $L=\D_n B(V)$ on the stopped code. Indeed keep the
+reference conditionals within fibres and optimize on labels.
+At zero one just maximizes entropy of the label. Counting
+the cells allowed by $Z_V$ as before, and allowing for the
+bounded terminal tail, gives
+\begin{equation}\label{upperlow}
+                   H_q(\D_n Y_0)\le n L_n+O_d(1).
+\end{equation}
+
+For a finitely supported probability $w$ on subspaces put
+\[
+ L_n(w)=\max_Q\left\{\sum_V w_V
+       \left(\dim V+\frac{H_Q(Z_V)}{n}\right)
+                              -\frac{c}{n}D(Q\Vert\rho_n)\right\}.
+\]
+A flag means a nested set of subspaces. We claim
+\begin{equation}\label{flag}
+ L_n=\min_{w\ \mathrm{on\ a\ flag}} L_n(w),\qquad
+ L:=\lim_n L_n=\inf_{w\ \mathrm{on\ a\ flag}}\lim_n L_n(w).
+\end{equation}
+
+For the first equality, any $V$ can be shrunk to the span
+of all differences in $V$ between translations in the code
+with equal multiplier. This preserves its partition by
+exact labels. Hence a finite list suffices. Use convex
+minimax: the score is concave continuous in $Q$ and linear
+in $w$. Among minimizing $w$ on this list maximize the mean
+squared dimension. For two incomparable subspaces $U,V$
+of positive weight transfer equal positive mass from each
+to $U+V$ and $U\cap V$, respectively. This cannot raise any
+score since
+\[
+ H_Q(Z_U)+H_Q(Z_V)
+       \ge H_Q(Z_{U\cap V})+H_Q(Z_{U+V}).
+\]
+The joint observation is equivalent to the intersection
+quotient and both individual observations determine the sum
+quotient. Dimensions are modular. The sum is on the list;
+shrink the intersection if necessary. A drop of dimension
+would strictly improve the optimum, while otherwise the
+mean squared dimension strictly increases. Thus a flag
+suffices. Allowing arbitrary flags cannot lower the finite
+optimum by max--min $\le$ min--max.
+
+For each $w$, $nL_n(w)$ is subadditive up to a constant
+independent of $w$. Indeed, as in the argument for exact
+stopped rates, concatenating $\cC_n$ and $\cC_m$ under the
+product reference law gives a word extending the passage
+to $n+m$ by a bounded number of letters. Lift any law on
+$\cC_{n+m}$ to this pair by retaining the reference conditional
+law of the extension. This preserves divergence, which is
+at least the sum of the marginal divergences. Each projected
+exact entropy of the prefix is bounded by the sum of the
+two marginal exact entropies plus a constant for the discarded
+suffix. Therefore $\lim_n L_n(w)$ exists and is at most
+$L_n(w)+C/n$ for each $n$, with the same $C$. Take the
+infimum in $w$ and use $L_n\le L_n(w)$ for every fixed $w$
+to conclude \eqref{flag}.
+
+The fixed-flag expression uses only exact laws. Write
+$V_1\subsetneq\cdots\subsetneq V_k$ for the support with
+weights $w_i$. Put $Z_i=Z_{V_i}$, with $Z_{k+1}$ constant,
+and $\theta_i=q+(1-q)\sum_{j\le i}w_j$. Start with
+$G_0(z_1)=\pr_{\rho_n}(Z_1=z_1)^q$ on the support and set
+\[
+ G_i(z_{i+1})=
+    \left(\sum_{z_i\mapsto z_{i+1}}G_{i-1}(z_i)^{1/\theta_i}
+                                                    \right)^{\theta_i}.
+\]
+Then
+\[
+       L_n(w)=\sum_i w_i\dim V_i+
+                         \frac{\log G_k}{n(1-q)} .
+\]
+Indeed optimize first within each $Z_1$-fibre by retaining
+the reference conditionals. Multiplying the remaining
+entropy and divergence terms by $n(1-q)$ gives the mean
+of $\log G_0$ plus $\sum_i\theta_i H_Q(Z_i\mid Z_{i+1})$.
+Conditional Gibbs maximization from the finest level upwards
+gives the recursion, with all $\theta_i$ positive even at
+$q=0$.
+
+On the line assign weight $w$ to zero and $1-w$ to the
+whole space. The latter label retains the multiplier, which
+costs $O(\log(n+1))$ uniformly under any stopped word law.
+Thus for $0<q<1$,
+\[
+ L_n(w)=1-w+\frac{w}{n}H_{q/(q+(1-q)w)}(Z_0;\rho_n)
+                  +O(\log(n+1)/n).
+\]
+The infimum of the limiting expressions is a minimum, since
+the variational expressions are uniformly Lipschitz in $w$.
+At zero we get $\min(1,R^*_{0,0})$. These give the announced
+formulas once sharpness of \eqref{upperlow} is proved.
+
+\section{Realizing the low-order bound}\label{realize}
+
+For this section assume (B), or (A) with the place condition
+in Theorem~\ref{moments}. We adapt the simultaneous realization
+argument of \cite[\S\S9--10]{PA}. Two points matter here:
+the estimate for exact splittings may depend on the
+\emph{fixed} quotient, and spatial cells are not compatible
+with arbitrary scalar concatenation.
+
+\subsection{Splitting exact compositions}
+
+\begin{lem}\label{carry}
+For a fixed quotient $V$ and words $u,v$ each of at most
+$N$ letters, a given $Z_V(uv)$ permits at most
+$(N+1)^{C_V}$ pairs $(Z_V(u),Z_V(v))$.
+\end{lem}
+
+\begin{proof}
+Give the multiplier of $u$, at polynomial cost by counts.
+The second multiplier follows from the product. Write the
+projected digits in a basis of their span over the field of
+the multipliers (use $\Q(\lambda)$ in (B)). It suffices to
+treat each coordinate. The difference of a possible suffix
+translation from a fixed one is both a difference of forward
+expansions and a difference of prefixes divided by the common
+first multiplier, with the appropriate sign.
+
+In the algebraic case clear a fixed denominator so all
+digit coordinates are algebraic integers. At a place where
+all multipliers have absolute value at most one use the
+forward expression. At a place where all have absolute value
+at least one use the prefix expression, whose coefficients
+are inverse products. Thus each difference is integral at
+every finite place and has size $O(N)$ at every archimedean
+embedding. The ring of integers is a lattice in the
+archimedean embedding space, giving polynomially many
+choices. Case (B) with algebraic base satisfies the place
+condition automatically.
+
+For a transcendental base clear a common polynomial denominator
+so the digit coordinates are integer polynomials of degree
+at most some $b$. The forward expression uses nonnegative
+powers only. The prefix expression has degrees at most $b-1$,
+because the partial exponent before any digit is strictly
+less than the total. Coefficients are uniformly bounded,
+since within any word at most $b+1$ translates contribute
+to one power. Transcendence makes this a Laurent polynomial
+identity, giving only boundedly many differences.
+\end{proof}
+
+\subsection{Two rates on a block law}
+
+Allow any finite complete prefix code of nonempty words,
+meaning its cylinders partition the infinite strings, and
+any law $Q$ on it. Use $\rho_{\rm code}$ for the reference
+product cylinder weights on that code. This class includes
+all $\cC_n$ for $n\ge1$ and is closed under independent
+concatenation. Put $\bar T=\E_Q T$ and define
+\begin{align*}
+ d(Q)&=D(Q\Vert\rho_{\rm code})/\bar T,\qquad
+ h_V(Q)=H_Q(Z_V)/\bar T,\\
+ a_V(Q)&=\frac1{\bar T}
+     \left(\sum_t Q(T=t)\overline H_t(\pi_V B\mid T=t)-C_d\right),\\
+ r_V(Q)&=\lim_{j\to\infty}h_V(Q^j),\qquad
+ s_V(Q)=\lim_{j\to\infty}a_V(Q^j),
+\end{align*}
+where $Q^j$ denotes independent concatenation and the
+shift-averaged entropy is as in Lemma~\ref{gauss}, now at
+any real scale.
+
+Before normalization, divergence is additive and exact
+entropy subadditive. The numerator in $a_V$ is superadditive
+for a sufficiently large fixed $C_d$. To see this, condition
+further on the two individual times $t,u$ given their sum.
+For projected translations $X,Y$ the fine cell of
+$X+\Lambda_1Y$ at $t+u$ determines the $t$-cell of $X$
+up to bounded ambiguity since $\abs{\Lambda_1}=2^{-t}$.
+Given the full first block the fine label has entropy that
+of $Y$ at $u$ up to a bounded cost, since the blocks are
+independent given their respective times. The chain rule
+thus gives the sum of the two entropies less a constant,
+also after the grid shifts. The subtraction in $a_V$ absorbs
+that constant. Consequently $r_V$ is an infimum and $s_V$
+a supremum over repeats.
+
+If the code words have at most $N$ letters, Lemma~\ref{carry}
+gives
+\begin{equation}\label{fixedcarry}
+      h_V(Q)-C'_V\log(N+1)/\bar T\le r_V(Q)\le h_V(Q).
+\end{equation}
+Indeed in $2^j$ repeats split in balanced halves down to
+single blocks. The cost per block is at most a constant
+times $\sum_{k\ge1}2^{-k}\log(2^k N+1)=O(\log(N+1))$.
+The hypotheses on multipliers persist for the code system.
+For $j$ repeats, the mean absolute discrepancy between total
+time and $j\bar T$ is $o(j)$ and the time entropy is
+$O_Q(\log(j+1))$ by counts. The same comparison as in
+\eqref{localrate} therefore identifies $s_V(Q)$ with the
+dimension of the quotient coding law of the iid block
+system.
+
+Use two scores
+\[
+        f_V(Q)=\dim V+r_V(Q)-c d(Q),\qquad
+        g_V(Q)=\dim V+s_V(Q)-c d(Q).
+\]
+They are uniformly bounded because word entropy and
+divergence are bounded by the expected negative log reference
+weight, itself at most a constant times $\bar T$.
+Theorem~\ref{main} on the quotient for this block system
+gives
+\begin{equation}\label{expand}
+       g_V(Q)=\min_{W\supseteq V} f_W(Q)
+             =\min\big\{ f_V(Q),\inf_{W\supsetneq V}g_W(Q)\big\}.
+\end{equation}
+
+\subsection{Simultaneous realization}
+
+Two properties of $V\mapsto g_V(Q)$ on the compact disjoint
+union of the Grassmannians will be used.
+\begin{enumerate}
+\item It is lower semicontinuous: $s_V(Q)$ is a supremum
+of finite-precision expressions continuous in $V$ by the
+grid averaging and bounded supports.
+\item There is a \emph{countable} Borel partition independent
+of $Q$ on whose parts all these functions are constant.
+Let $\cL$ be the countable collection of spans of finite
+sets of differences of translations of words with equal
+multiplier, allowing all lengths and the empty set. Then
+\[
+       g_V(Q)=\inf_{U\in\cL}
+               \{\dim(V+U)+r_U(Q)-c d(Q)\}.
+\]
+For one direction use $r_{V+U}\le r_U$. For the other,
+shrink any $W\supseteq V$ to the span $U$ of all indicated
+differences lying in $W$; $U\in\cL$ by finite dimensionality,
+$r_U=r_W$ and $V+U\subseteq W$. For fixed $\dim V$, group
+together the $V$ with the same values of all $\dim(V+U)$.
+There are only countably many profiles: for a nonzero
+exterior vector representing $V$, test its wedge products
+with sublists of a chosen basis of each $U$. Their coordinates
+give countably many linear functionals on a fixed finite
+dimensional space. Those vanishing on a given vector are
+determined, among this list, by a finite basis of their span.
+\end{enumerate}
+
+\begin{lem}\label{simultaneous}
+Given finitely many $f$ and $g$ scores and any $\eps>0$,
+one can choose a single block law $Q$ with all these scores
+greater than $L-\eps$.
+\end{lem}
+
+\begin{proof}
+Induct on the largest codimension among the $g$ scores.
+With no such scores or only codimension zero, use the
+optimizing laws of \eqref{low} on $\cC_n$. Here $\bar T=n+O(1)$
+and the words have $O(n)$ letters, so \eqref{fixedcarry}
+suffices for the finitely many fixed subspaces and
+$g_{\R^d}=f_{\R^d}$.
+
+Replace each requested $g_V$ of largest codimension by the
+single $f_V$ and the family of $g_W$ for all $W\supsetneq V$,
+as in \eqref{expand}. The resulting index space $K$ is a finite
+disjoint union of points and closed subfamilies of Grassmannians,
+hence compact metrizable. Write $u(Q,k)$ for its scores.
+Every finite collection is achievable by induction. We show
+how to achieve the entire family at once.
+
+For any probability measure $\eta$ on $K$, some $Q$ satisfies
+$\int u(Q,k)\,d\eta(k)>L-\eps/4$: keep a finite set of types
+carrying sufficiently much mass in the countable partition,
+use induction on one representative of each, and use uniform
+boundedness for the rest. For each $Q$ the displayed strict
+inequality gives an open set of measures in the weak topology
+by lower semicontinuity. Compactness gives finitely many
+laws $Q_1,\ldots,Q_J$ working between them. Consequently a
+convex combination of their scores is $>L-\eps/2$
+\emph{everywhere} on $K$. Indeed take the closed convex hull
+of the bounded vectors $(u(Q_j,k))_{j\le J}$ as $k$ varies.
+Every point of this hull has maximum coordinate at least
+$L-\eps/4$, by considering finitely supported $\eta$ and
+taking limits. Separation from the box with all coordinates
+$\le L-\eps/2$ gives the stated combination, with nonnegative
+weights summing to one.
+
+We implement this finite mixture by a single block law.
+Concatenate independent repetitions of the $Q_j$ in $J$
+consecutive runs. Choose integer repetition counts giving
+the desired proportions of \emph{expected times} to within
+an arbitrarily small error, then allow common multiples.
+Divergence per unit time averages exactly. For the finitely
+many $f$ scores, the exact entropy of the concatenation is
+at least the sum of the exact run entropies less $O(\log(N+1))$
+for maximum length $N$, by Lemma~\ref{carry} at the finitely
+many joins and fixed quotients. Apply \eqref{fixedcarry}
+once more to the concatenation. Maximum length is at most
+a fixed multiple of expected time for these fixed codes,
+so the costs are negligible. Each run's normalized exact
+entropy is already at least $r_V(Q_j)$.
+
+For the $g$ scores use superadditivity of the numerator in
+$a_V$. At each point of the compact family of $g$ indices,
+sufficiently many repetitions of each $Q_j$ realize the
+required weighted lower bound with strict slack, by the
+definition of $s_V$. The same finite choices work on a
+neighbourhood by continuity. Take a finite subcover, then a
+common multiple of all repetition counts, respecting the
+chosen proportions and making the runs as long as needed.
+Superadditivity preserves the lower bounds under multiples.
+Thus the concatenated law has every score $>L-\eps$.
+This closes the induction.
+\end{proof}
+
+Take the single request $g_0$ in Lemma~\ref{simultaneous}.
+In an iid sequence of the resulting blocks stop at the first
+block boundary at or beyond time $N$. Its expected block
+count is $N/\bar T+O_Q(1)$ by bounded overshoot and Wald's
+identity. The divergence of the stopped sequence relative
+to the stopped reference code sequence is this count in
+expectation times the one-block divergence, by the chain
+rule. The reference process gives exactly the original iid
+law on infinite letters by completeness of the code.
+At precision $N$ the stopped translation and infinite
+output differ by a bounded number of cells under either law.
+Use the stopped translation label and the finite Gibbs
+lower bound, then exact dimensionality of the iid block law,
+to get
+\[
+ \liminf_{N\to\infty}N^{-1}H_q(\D_N Y_0)
+                 \ge s_0(Q)-c d(Q)>L-\eps .
+\]
+Together with \eqref{upperlow} and \eqref{flag} this proves
+\eqref{low} and \eqref{line}. At zero the same block law
+has dimension $s_0(Q)$ on the attractor. Thus in these
+cases the Hausdorff and box dimensions of the attractor
+also agree with $D_0$, since every occupied cell meets the
+attractor and the closures of the occupied cells cover it.
+
+\section{Average contraction}\label{average}
+
+The following extension permits, for instance, positive
+frequencies of expanding letters. Its formulation in terms
+of the past and the real value is useful even when that
+value has heavy tails.
+
+\begin{thm}\label{avgthm}
+Let the alphabet be finite, $f_a(x)=b_a+r_ax$ with nonzero
+real scalar $r_a$, and $W$ stationary ergodic with
+$\chi=-\E\log|r_{W_0}|>0$. Suppose either all multipliers
+are algebraic, or $|r_a|=\lambda^{m_a}$ with a common
+$0<\lambda<1$ and arbitrary $m_a\in\Z$. Then the coding
+law is exact dimensional and
+\[
+     h-H(W_0\mid\cF_0,Y_0)=\chi\dim\mu
+                 =\min_{V\le\R^d}\{\chi\dim V+R_V\}.
+\]
+On the line one may instead assume that for some $C$ and
+infinitely many $m$, words of length $m$ of equal multiplier
+have either identical translations or translations at least
+$2^{-Cm}$ apart.
+\end{thm}
+
+Here $R_V$ is still computed per original letter. In the
+last alternative take all words over the alphabet in the
+separation assumption. The alternatives involving algebraic
+multipliers or a common base require no separation, even
+on the line. The moment and set statements of the preceding
+sections are not being extended to expanding maps.
+
+\begin{proof}
+Exponential decay of the products almost surely gives the
+coding point. The first equality and exact dimensionality
+follow also for all projections from Feng
+\cite[Theorems 1.2 and 1.3]{Feng}: there is a single
+Lyapunov exponent $-\chi$ in our logarithmic units, and
+the two conditioning partitions are the past and the past
+joined with the point. We give the proof of the last
+equality, including the changes needed for unbounded
+return times.
+
+\subsection*{Bounded endpoints and an induced system}
+
+Fix $0<c<\chi$. There is a positive probability event $A$
+on which
+\[
+       T(W_{[-k,0)})\ge ck\quad(k\ge1),
+                     \qquad \|Y_0\|\le B
+\]
+for some fixed $B$. Indeed the two-sided partial sums of
+$\ell_{W_i}-c$, based at zero, tend to $-\infty$ to the
+left. They attain a maximum over times $\le0$. At a
+maximizer the past inequalities hold, so by stationarity
+and a countable union they hold with positive probability
+at zero. Then choose $B$ large. Take the induced shift on
+$A$, a probability preserving ergodic system under
+$P_A=P(\cdot\mid A)$, and encode by its successive return
+words. Its alphabet is countable; the original length $L$
+of one letter has mean $l=1/P(A)$ by Kac's lemma. Its time
+$\ell$ satisfies
+\[
+             c L\le\ell\le C_0 L,\qquad \E_A\ell=l\chi
+\]
+by the endpoint property and the return integral formula.
+The translations are bounded by $2B$, since both endpoints
+are bounded and the return map contracts. All induced strings
+therefore have bounded coding points and word translations
+after a common scaling. Their projection laws under the
+induced process are the original ones restricted on the
+symbolic side and projected. These are absolutely continuous
+with respect to the original projected laws and have the
+same almost sure local dimensions, by differentiation of
+finite measures. No Markov or prefix-code property of the
+return words is asserted.
+
+The exact entropy rate in the induced system is $lR_V$.
+First, at deterministic original length $m$, conditioning
+the original process on $A$ preserves $R_V$. For any fixed
+$b$, the offset-grid entropy bound of \S7 applies because
+the Ces\`aro averages of the shifts of $P_A$ converge to
+$P$ on cylinders by the ergodic theorem. Thus the limsup is
+at most $R_V$; the same holds on the complement if it has
+positive mass. Mixing costs at most one bit, which forces
+convergence on $A$. Now the length of $n$ return words is
+$ln+o(n)$ in $L^1$ by the induced ergodic theorem. Give this
+length at cost $O(\log(n+1))$, and the intervening original
+symbols at mean cost $o(n)$ to compare to $\lfloor ln\rfloor$.
+One can add or remove the suffix by exact composition or
+inversion, proving the assertion. Here and below a nonnegative
+integer of mean $O(n)$ costs $O(\log(n+1))$ bits, for example
+by a geometric code.
+
+\subsection*{Countable letters in the packet proof}
+
+We apply \S\S\ref{local}--\ref{finish} to the induced
+system. For this paragraph all clocks, entropies, words,
+pasts and indices are in the induced system. Its exponent
+is $l\chi$. Its one-symbol entropy is finite, bounded by
+$H(L)+l\log|\A|$ using the original alphabet. Every induced
+$n$-word can be specified given its total original length
+$L^{(n)}$ in at most $C L^{(n)}$ bits by marking the cuts
+in the original string. In particular the multiplier costs
+$O(\log(n+1))$ by original counts, and the rate comparison
+\eqref{localrate} applies without change: the exponents
+have finite mean, their sums converge in normalized $L^1$,
+and the projected laws are bounded and exact dimensional.
+
+Here are the modifications for the local lower bound.
+In \eqref{short} at fixed $m$ replace $M_j^m$ by one dummy
+symbol when the total original length of that word exceeds
+$m^2$. This loses $o(m)$ bits in expectation as $m\to\infty$,
+by the preceding description bound, length entropy, and
+uniform integrability of $L^{(m)}/m$. The retained alphabet
+is finite. Replace the margin $m\ell_+$ by $C_0m^2$, and
+use neighbourhoods guaranteeing error $2^{-C_0m^2}$.
+Specify the dummy flag and, when retained, the multiplier
+at cost $O(\log(m+1))$. This proves the same lower bound:
+the cutoff is fixed as $k\to\infty$ and the number of
+starts is bounded by $1+k/c$. All uses of entropy
+continuity in that argument are now for the finite test.
+
+In \S\ref{packets} include the total original lengths of
+all $n$-blocks in $U$. Its entropy is still
+$O(M\log(n+1))$. Each conditional block given the clocks
+and lengths has finite support. All comparisons based on
+\eqref{kl} and the chain rule hold for countable histories
+by finite entropy, or by monotone truncation. The bound
+\eqref{pointwise} now uses the conditional mass given both
+own length and multiplier, of mean log cost at most the
+block entropy. Deterministic upper limits on the packet
+indices may be replaced by sums over all nonnegative times:
+membership is known at time zero and the total expected
+weight is $O(N)$ since $\E J_M=l\chi N+O(1)$. Thus the
+averaged Pinsker and truncation bounds still apply, and
+$\E|J_M-l\chi N|=o(N)$ controls excess times.
+
+In Lemma~\ref{currentcells} discard from the lower estimate
+times crossed by a single letter of time greater than $R$.
+In expectation their number is at most
+$N\E_A[(1+\ell)\mathbf1_{\{\ell>R\}}]$. For retained
+crossings the multiplicity is at most $\lceil R\rceil+2$
+and the relative scalar has magnitude at least $2^{-R}$.
+Crossings in the final $O_k(1)$ letters per block cost
+$O_k(M)$ positions in expectation by the finite first
+moment. Use the local bound with $R$ fixed, then let
+$R\to\infty$ after the limits in \eqref{errors}.
+These changes give Lemmas~\ref{currentcells} and
+\ref{budget} and Proposition~\ref{sparse} as stated, with
+the induced exponent. In particular there is no assumption
+on the tail of the original $Y_0$.
+
+\subsection*{Short lists and the end of the argument}
+
+Choose a fixed $K>l$. Use the test blocks of \S\ref{finish}
+only when $L^{(n)}\le Kn$, a decision known from $U$;
+on other test indices use the constant zero variable and
+no entropy. This costs $o(n)$ per test index in expectation
+by the length description and uniform integrability.
+For these retained words, $N$ may again be taken large
+enough for full separation by time $J_M$, since there
+are only finitely many such words and $J_M-A_i\ge cN/2$
+for test indices. For the mask, use
+$H(E\mid U)\le \E[J_M]\,h_2(\E|E|/\E[J_M])=o(N)$ by
+conditioning on the clocks and concavity of binary entropy
+$h_2$. The bound outside $E$ is $\eta_n\E J_M=o(N)$
+per grid. Thus \eqref{maskinfo}--\eqref{disp} go through:
+all terminal comparisons and second-moment bounds are applied
+only on the retained indices, whose inclusion is given by
+$U$. In particular each resulting law has entropy $O(n)$
+uniformly. The starting times are spaced by at least $cn$.
+
+For algebraic multipliers, the binary list argument of
+\S\ref{finish} uses only the $O(n)$ bound on original
+length and not individual contraction. In case of common
+absolute powers use entries $\pm\lambda^j b_a$ with
+$|j|\le C_1 n$. Exponents can now repeat, but at most $Kn$
+entries are used \emph{counted with multiplicity}. Thus $m$
+summands use a nonnegative integer count vector of length at
+most $C_2n$ and total at most $mKn$. Its log cardinality is
+$O(n\log(m+1))$ by stars and bars. This suffices for the
+same contradiction. Applying the argument on the largest
+saturated quotient proves the claimed minimum after dividing
+the induced rates by $l$.
+
+\subsection*{The alternative separation hypothesis on the line}
+
+For completeness here one can bypass the list and the
+mask transfer. Take $n=\lfloor m/K\rfloor$ along the
+separated lengths $m$. The same lower bound $2^{-Cm}$
+holds for differences at every shorter common length with
+equal multiplier by appending a common suffix. Given $U$,
+a retained block's original length is fixed, and it is
+resolved by level $J_{i+1}+C_3 n$ for a fixed sufficiently
+large $C_3$ (allow for the fixed rescaling). Choose $N$
+so that this is before $J_M$ on all test indices.
+
+At any $t$ only $O(1)$ of the intervals
+$[J_{i+1},J_{i+1}+C_3 n]$ are present, since the ends
+are spaced by at least $cn$. By Proposition~\ref{sparse}
+and boundedness of each $v_{it}$, the sum of their individual
+$v_{it}$ over these intervals has expectation $o(N)$.
+For a fixed grid use the reference conditional entropy of
+the next $k$ digits of this single block given its cell.
+It is at most
+\[
+               C_d+(dk+C_d)4^k v_{it}.
+\]
+Indeed outside a ball of radius $2^{-t-k}$ about the
+conditional centre the mass is at most $4^k v_{it}$,
+while inside it only boundedly many subcells occur.
+The reference digit entropy here is evaluated on true
+histories. The starting position and grid may depend on
+other blocks, so we must compare the two laws. Given $U$, the true conditional block law and
+the reference conditional block law have total expected
+divergence over blocks $o(N)$ by \eqref{kl} and conditional
+subadditivity. Apply the chain rule from the end cell on
+$k$ offsets and Pinsker to replace the reference \emph{next
+digit entropies} by the true ones given $U$ and the own
+cell, at cost $o_k(N)$ as in Lemma~\ref{currentcells}.
+One offset per block suffices, using starts spaced by $k$.
+Their number is $O(N/k+M)$, so the remaining entropy after
+the end labels, given $U$, is at most $O(N/k)+o_k(N)$.
+Let $k\to\infty$. This contradicts \eqref{remaining} if
+there is no saturated line and the proposed equality fails.
+On the line saturation already gives dimension one.
+\end{proof}
+
+\paragraph{What the Lean library proves.}
+The \texttt{RealOverlap} library proves the threshold
+inequality \eqref{KK} for arbitrary finitely supported
+real laws, including measurability and integrability over the
+real cut. With natural logarithms its constant is $36$.
+It also proves the entropy bound for repeated list entries:
+$m$ summands using a common list of length $D$ and at most
+$L$ entries each, counted with multiplicity, have sum entropy
+at most $D\ln(m+1)+L$ in nats. Given a fixed-parameter
+scale-overlap bound of the form in Lemma~\ref{loss}, the
+finite sparse-sampling theorem combines it with the list
+bound. The passage from thresholds to grids, the dynamical
+and limiting arguments, the optimization and the dimension
+theorems are manuscript proofs.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{PA} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/padic-overlap}{Exact overlaps and dimensions of $p$-adic self-similar measures},
+preprint, 2026.
+\bibitem{Feng} D.-J. Feng,
+Dimension of invariant measures for affine iterated function systems,
+\arX{1901.01691}.
+\bibitem{FH} D.-J. Feng and H. Hu,
+Dimension theory of iterated function systems, \arX{1002.2036}.
+\bibitem{H} M. Hochman,
+On self-similar sets with overlaps and inverse theorems for entropy,
+\arX{1212.1873}.
+\bibitem{JR} T. Jordan and A. Rapaport,
+Dimension of ergodic measures projected onto self-similar sets with
+overlaps, \arX{1908.00271}.
+\bibitem{KK} S. Kittle and C. Kogler,
+The exact overlaps conjecture for self-similar measures on the real
+line, \arX{2610.10511}.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{The entropy-rate dimension formula for self-similar measures on the line},
+2026.
+\bibitem{R} A. Rapaport,
+Proof of the exact overlaps conjecture for systems with algebraic
+contractions, \arX{2001.01332}.
+\bibitem{S} P. Shmerkin,
+On Furstenberg's intersection conjecture, self-similar measures,
+and the $L^q$ norms of convolutions, \arX{1609.07802}.
+\end{thebibliography}
+\end{document}
