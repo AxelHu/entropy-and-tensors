@@ -324,6 +324,13 @@ formalization.
   Theorem 3.17, assumes joint independence. Our qualitative ring
   criterion uses its Corollary 3.5, Remark 2.18, Lemma 3.14 and the
   first dichotomy of Theorem 3.8, not Theorem 3.17.
+- [69](eliminate/) separates the proof rules of
+  [Manners](https://arxiv.org/abs/2109.05731v1), Conjecture 7.3.2.
+  The binary separation does not use the analytic implications or
+  regularity. Its Lean syntax extends [67](marked-complexity/).
+  The marked cube interpretation of the integer test uses the
+  qualitative criterion of 67; the complexity statement reduces
+  [graph three-colourability](https://doi.org/10.1016/0304-3975(76)90059-1).
 
 ## Convexity, tolerance and set systems
 

@@ -1,0 +1,627 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Elimination versus iterated Cauchy--Schwarz},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\p}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\R}{\mathrm{reg}}
+\newcommand{\non}{\mathrm{other}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\vbar}{\,\big|\,}
+\renewcommand{\emptyset}{\varnothing}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rel}{\operatorname{Rel}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\im}{\operatorname{im}}
+\title{\vspace{-10mm}Elimination versus iterated Cauchy--Schwarz}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026\qquad Preprint}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HHh}{\mathsf H}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\soft}{\operatorname{soft}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\U}{\mathrm U}
+\newcommand{\mc}{\mathsf c}
+\newcommand{\bF}{\mathbf F}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ph}{\varphi}
+\newcommand{\ci}{\mathcal C}
+\newcommand{\ordp}{\vdash}
+\newcommand{\extp}{\vdash'}
+\newcommand{\tagg}{\gamma}
+\newcommand{\mat}{\operatorname{Mat}}
+\newcommand{\code}{\mathsf F}
+\newcommand{\req}{\mathsf R}
+\begin{document}
+\maketitle
+\begin{abstract}
+Eliminating even one common term from two derivations can do
+strictly more than any number of ordinary Cauchy--Schwarz and
+morphism steps. This disproves Manners' Conjecture 7.3.2.
+With a single sum constraint at the input, we classify both
+proof systems. The extended system tests one linear dependence;
+the ordinary system must cut it into pieces subject to a colour
+restriction, an NP-complete problem even for a fixed input of
+three scalar slots. Nonetheless the extended test is exactly
+what is needed for a power inequality in this case. For arbitrary
+linear data we give an integer presentation of the extended system.
+In particular, derivability of a marked Gowers cube in this system
+characterizes qualitative marked true complexity.
+\end{abstract}
+
+\section{The separation}
+A linear datum is a list of linear maps $A_i:X\to W_i$, indexed
+by a finite set $I$. All spaces here are finite-dimensional over a
+common prime field $\F_p$. Call the indices \emph{slots}; the maps
+read out the values in those slots. For a target $B_j:Y\to W'_j$
+indexed by $J$, a tracking request $\gamma$ specifies, for each
+$j$ in some $M\subseteq J$, a colour $f(j)\in I$ with
+$W'_j=W_{f(j)}$ and a sign $\eps_j=\pm1$. The other slots are free.
+Signs are formal, even in characteristic two.
+
+We use the syntax of Manners \cite[Definitions 2.1.8, 2.1.17,
+7.3.1]{M}, suppressing step counts by existential quantification.
+Here is the full list of rules for $A\ordp_\gamma B$:
+\begin{itemize}
+\item A morphism step substitutes $\theta:Y\to X$.
+Each $A_i\theta$ must be zero (if sent to the sink), or be
+$\sigma_i B_{\alpha(i)}$ for a linear map $\sigma_i$.
+We may track $\alpha(i)$ positively to $i$ if no other slot is
+sent there and $\sigma_i$ is the identity.
+\item A CS step at $S\subseteq I$ takes two copies of the input,
+on variables $x,x'$ with $A_i x=A_i x'$ for all $i\in S$.
+Delete the slots in $S$ on both sides, keeping all others with
+their original colours, positive on the left and negative on the right.
+\item Compose requests by composing partial functions and
+multiplying signs, or forget any tracking information.
+\end{itemize}
+For $A\extp_\gamma B$ there is one additional rule (B), called
+\emph{Eliminate}. From two data already derived from $A$, match
+some left slots bijectively to some right slots of the same
+tracked colours and signs. Restrict the pair of variables to
+equality on matched slots and delete those slots. Keep all
+remaining tracking information, reversing the signs on the right.
+Ordinary CS is symmetric: it must operate on two copies of
+\emph{one} datum. Eliminate is not so constrained.
+
+Write $\ci_r(V)$ for the datum on $\{(x_1,\ldots,x_r)\in V^r:
+\sum_i x_i=0\}$ reading the $r$ coordinates, where $V\ne0$.
+We drop $V$ when understood and call these data circuits.
+\begin{thm}\label{t:sep}
+Track the first $r$ slots of $\ci_{r+1}$ positively, in order,
+to the slots of $\ci_r$. For every $r\ge3$,
+\[
+ \ci_r\extp_\gamma\ci_{r+1}\qquad\text{but}\qquad
+ \ci_r\not\ordp_\gamma\ci_{r+1}.
+\]
+One Eliminate step with a singleton matching suffices. Ordinary
+derivability fails even if the signs are left unspecified.
+\end{thm}
+Thus the distinction persists for nonzero, pairwise
+nonproportional scalar forms over $\F_2$, with $r=3$.
+The substitution at the last step is important: in
+Section~\ref{s:cut} we also give a fully tracked separation where
+the last step itself is a single elimination. These examples
+concern exact syntactic entailment, not the validity of the
+associated inequalities. We prove a sharp power bound for the
+first separation in Section~\ref{s:analytic}.
+
+\paragraph{A direct obstruction.}
+Think of the input equation as one row, whose terms are all
+tracked. Under ordinary proofs it can branch into many rows.
+A row with \emph{all} colours still present must be an unaltered
+copy up to overall sign. As soon as a colour is lost from that
+row it can never be recovered there. On a circuit target there is
+no dependence on a proper subset, so to use all colours one would
+need to keep the entire row unaltered. Eliminate can instead
+splice together two rows missing different colours.
+
+\section{The cut criterion}\label{s:cut}
+Take $A=\ci_r(V)$, $r\ge3$, and any target $B$ with tracking
+request $\gamma$ as above. A subset $P\subseteq M$ is
+\emph{balanced} if there are linear maps $L_j:W'_j\to V$ with
+\begin{equation}\label{e:bal}
+    \sum_{j\in P}\eps_j B_j+\sum_{j\notin M}L_j B_j=0 .
+\end{equation}
+Equivalently the first sum vanishes on the common kernel of the
+free readouts, by extending a linear map from their joint image.
+A \emph{cut} is a partition of $M$ into pieces $P$, each satisfying
+one of these conditions:
+\begin{itemize}
+\item it misses at least one colour and is balanced;
+\item its colours occur bijectively, its signs agree, and
+$\sum_{j\in P}B_j=0$ exactly.
+\end{itemize}
+Free readouts can be used in any number of pieces of the first kind.
+\begin{thm}\label{t:cut}
+For every such target and request,
+\[
+ \ci_r\ordp_\gamma B\ \Longleftrightarrow\ \text{a cut exists},
+ \qquad
+ \ci_r\extp_\gamma B\ \Longleftrightarrow\ M\text{ is balanced}.
+\]
+In the second equivalence at most one singleton Eliminate is needed.
+\end{thm}
+
+\subsection*{Necessity}
+A stronger invariant for ordinary proofs is the existence of a
+family of identities as in \eqref{e:bal}, their tracked parts
+partitioning $M$ and satisfying the cut conditions. The input
+has one such identity. We may follow the ordinary proof in
+sequence, keeping the composite tracking from the input:
+forgetting at an intermediate point only turns tracked slots
+into free ones. Compose the coefficients with the $\sigma_i$
+in a morphism step and collect all terms routed to each new
+slot, dropping sinks. A tracked slot receives just its own
+term. No old row can gain a tracked colour. A row retaining
+every colour was of the second kind, and each of its terms
+must still be tracked, so it remains of the second kind.
+The same reasoning applies to forgetting.
+
+In a CS step, consider an old row. If its tracked slots outside
+$S$ do not see every colour, subtract the right row from the
+left row. All contributions on $S$ cancel; the new row misses
+a colour. Otherwise the old row is of the second kind and
+none of its terms are in $S$. Keep the left row and the negative
+right row \emph{separately}. This verifies the invariant; rows
+without tracking may always be discarded.
+
+For the extended rules one need only preserve a single identity.
+Subtract right from left at an Eliminate step: the two matched
+terms cancel by the tracking requirement. More precisely, any
+linear identity $\sum_i D_i A_i=0$ propagates with prescribed
+coefficients $\eps_j D_{f(j)}$ and arbitrary new coefficients on
+free slots. This statement composes, so applies even to
+Eliminate steps internal to a subproof.
+Take $D_i=1_V$ for the circuit.
+
+\subsection*{Sufficiency}
+A signed circuit reads slots $x_j\in V$ subject just to
+$\sum_j\eps_j x_j=0$. We will produce them with specified colours
+and signs. The sign on each tracked slot is the corresponding
+sign in this equation.
+
+\begin{lem}\label{l:flood}
+Every signed circuit coloured by a proper subset of the $r$
+colours is ordinarily derivable. For $m$ slots it costs
+$O(\log(m+2))$ CS steps.
+\end{lem}
+\begin{proof}
+Apply CS to the original circuit at just one missing colour.
+This produces one slot of either sign in each remaining colour.
+Indeed CS at a single pivot of a signed circuit produces another
+signed circuit: given all nonpivot values, solve for the pivot
+on each side. Agreement is exactly the new signed equation,
+with signs reversed on the right. The identification in both
+directions is by a morphism respecting the surviving slots.
+
+If there are at least $a$ slots of each sign per remaining colour,
+two more CS steps, pivoting at slots of two different colours,
+give at least $4a-2\ge2a$ per sign. Use this until all requested
+multiplicities are available. Send unused slots to zero by a
+morphism and select the desired slots. This also works for the
+empty list.
+\end{proof}
+
+Several independent derivations from the same source can be
+combined ordinarily when the individual derivations are ordinary.
+Indeed, CS at the empty set gives independent copies; an unwanted
+copy may be set to zero. This allows reversing \emph{all} signs
+or taking two copies both positive. To run an ordinary derivation
+on one factor of a product, carry the other factor unchanged
+through morphisms. At a CS step on the active factor only, keep
+the left idle copy and send the extra idle copy to zero. Induct
+on the number of steps. Thus each piece in a cut can be handled
+independently. For the second kind take an original circuit
+in the required orientation. For the first kind use
+Lemma~\ref{l:flood}, adding one auxiliary positive slot for each
+free correction, coloured from the same proper palette. A final
+morphism substitutes the specified $B_j$ and the corrections
+$L_jB_j$ simultaneously in the product. Corrections may collide
+at free positions but never at tracked ones. For empty $M$
+simply send all source slots to zero. This proves ordinary
+sufficiency.
+
+For the extended system, start with just the one balanced
+identity. As above, view it as a signed circuit including extra
+slots for the corrections. Choose three distinct colours $a,b,c$.
+Split the slots into a left list missing $a$ and a right list
+missing $b$. Negate the signs requested on the right. Append
+one positive slot of colour $c$ to each list and apply
+Lemma~\ref{l:flood} to each. Eliminate the two appended slots:
+each is forced to be minus its own side's signed subtotal, so
+agreement is precisely the desired equation. The final morphism
+again substitutes the readouts and corrections. This proves
+Theorem~\ref{t:cut}.
+
+\paragraph{Circuits as targets.}
+In $\ci_s$, $s\ge2$, a dependence must have the same coefficient
+on every slot, by testing inputs supported on two slots.
+Consequently for nonempty $M$, balance holds exactly when the
+tracked signs agree as field elements. A cut in this case must
+have a single piece. If every colour occurs, it must be a
+bijection, \emph{all} slots must be tracked, and the signs must
+agree formally. This proves Theorem~\ref{t:sep}.
+
+\paragraph{Fully tracked example.}
+Over $\F_2$ write the source as $(x,y,x+y)$, with colours
+$X,Y,Z$. Apply CS at $X$, taking the two triples
+$(a,c,a+c)$ and $(a,b,a+b)$. Eliminate the positive $Y$ slot
+against $Y$ of an original $(d,c,d+c)$. The five remaining slots
+with their signed colours are
+\[
+ (b,Y^-),\quad (a+b,Z^-),\quad (a+c,Z^+),\quad
+ (d,X^-),\quad (d+c,Z^-).
+\]
+Their sole dependence is the sum. All three colours are present
+and there are five slots, so no ordinary derivation can track
+this request. In particular the availability of stashing
+techniques in \cite[Section 5]{M} does not imply that an arbitrary
+prescribed singleton splice can be reproduced with all remaining
+tracking intact.
+
+\section{Analytic meaning for a circuit}\label{s:analytic}
+Take block length $n$, and apply all readouts coordinatewise.
+Write $\Lambda_A(f)=\E_{x\in X^n}\prod_i f_i(A_i x)$, using
+complex functions of modulus at most one. Let $T_B(f)$ be the
+supremum of $|\Lambda_B(g)|$ when each tracked $g_j$ is a
+translate of $f_{f(j)}$, conjugated for negative sign, and the
+free functions are arbitrary of modulus at most one.
+Here and below the same letter $f$ for the colour assignment and
+the family of inputs is distinguished by its argument or subscript.
+Allow independent translation vectors in the block spaces, as in
+the block version of \cite[Corollary 2.1.19]{M}.
+\begin{thm}\label{t:power}
+Suppose $A=\ci_r(V)$ and $m=|M|>0$. Write $m_i$ for the
+multiplicities of the colours, and $b=\max_i m_i$.
+Balance is equivalent to an estimate
+$|\Lambda_A(f)|\le T_B(f)^\lambda$ for some fixed $\lambda>0$
+and all $n,f$. In fact one can take
+\[
+                \lambda=\min\{1/b,(r-2)/m\}.
+\]
+If balance fails one can have $|\Lambda_A(f)|=1$, $T_B(f)=0$.
+For the request in Theorem~\ref{t:sep} the exponent $(r-2)/r$
+is optimal.
+\end{thm}
+\begin{proof}
+If balance fails, choose a common zero of the free readouts
+where the signed sum on $M$ is nonzero. Take all input functions
+equal to one character nontrivial on that vector, with $n=1$.
+Translation of the output variable by the common zero multiplies
+the integrand by a nontrivial scalar, whereas the input product
+is identically one.
+
+Now assume balance. For characters $\chi$ of $V^n$ put
+$a_i(\chi)=|\widehat f_i(\chi)|$ with normalized Fourier
+transform. Then
+\[
+ |\Lambda_A(f)|\le\sum_\chi\prod_i a_i(\chi),\qquad
+ T_B(f)\ge Q:=\max_\chi\prod_{i:m_i>0} a_i(\chi)^{m_i}.
+\]
+The first inequality is Fourier inversion. For the second take
+$g_j=\chi\circ L_j$ at free slots, using \eqref{e:bal}, and
+extract the Fourier coefficient of $\Lambda_B(g)$ in the
+independent translation variables at frequencies
+$\chi^{\eps_j}$. The character on the target variable cancels by
+balance, so the absolute coefficient equals the displayed product.
+After removing the factor bounded by $Q^\lambda$ in the first
+sum, the remaining powers $1-\lambda m_i$ are nonnegative and
+sum to at least two. Decrease them to sum to two. H\"older and
+$\sum_\chi a_i(\chi)^2\le1$ give the claim.
+
+For sharpness identify $V^n$ additively with $\F_q^2$, $q>2$,
+$N=q^2$, choosing a suitable $n$. Identify its characters by a
+fixed nontrivial additive character $\psi$ on $\F_q$ and the
+dot product. Prescribe
+\[
+ \widehat f_i(u,v)=N^{-1/2}\psi(\alpha_i uv),\qquad
+ \alpha_i\ne0,\quad\sum_i\alpha_i=0.
+\]
+Pairs and a zero-sum triple of nonzero elements suffice.
+The inputs have modulus one by summing over $u$ first in Fourier
+inversion. The input average is $N^{1-r/2}$. On $\ci_{r+1}$,
+with all $r$ tracked slots positive, the Fourier sum is
+$N^{-r/2}$ times the free function evaluated at the sum of the
+shifts. Thus $T_B=N^{-r/2}$, proving sharpness.
+\end{proof}
+
+\section{An integer test for Eliminate}\label{s:test}
+We now return to arbitrary linear data $A,B$. For a test space
+$U$ let $\code_A(U)$ be the free abelian group on symbols
+$[i,D]$ for all $i\in I$ and nonzero linear maps $D:U\to W_i$,
+writing $[i,0]=0$. Pullback acts by precomposition. Define
+\[
+ \req_A(U)=
+  \left\langle\sum_{i\in I}[i,A_i a]\ :\
+  a:U\longrightarrow X\ \text{linear}\right\rangle_{\Z}
+    \subseteq \code_A(U).
+\]
+Thus $\req_A$ is a subfunctor, generated by just one relation.
+\begin{thm}\label{t:integer}
+One has $A\extp_\gamma B$ if and only if
+$\im B_j\subseteq\im A_{f(j)}$ for every $j\in M$ and
+\begin{equation}\label{e:int}
+ \sum_{j\in M}\eps_j[f(j),B_j]\ \in\
+  \req_A(Y)+\sum_{j\notin M} B_j^*\code_A(W'_j).
+\end{equation}
+In particular this is a finite integer matrix test, without
+a search over intermediate data or proof lengths.
+\end{thm}
+\begin{proof}
+The image requirement is immediate by induction: each tracked
+readout is obtained by precomposition from its source readout.
+For the second requirement, give every output slot a label
+$u_j\in\code_A(W'_j)$, prescribed on $M$ to be
+$\eps_j[f(j),1_{W'_j}]$. We want their total pullback to lie
+in $\req_A(Y)$. The identity request admits such labels.
+A morphism step precomposes the old labels with the $\sigma_i$
+and collects by slot. CS and Eliminate take the difference
+on the fibre product, where all matched contributions cancel.
+For arbitrary composition, labels for $A\extp B$ induce a
+natural map $\code_B\to\code_A$ sending $[j,D]$ to $D^*u_j$;
+it takes $\req_B$ to $\req_A$ by construction. Apply it to
+the labels of the second proof. This proves necessity.
+
+Conversely, expand \eqref{e:int} as an equality between a signed
+sum of generators of $\req_A(Y)$ and a list of demands: the
+tracked terms and signed individual symbols pulled back at the
+free slots. Give every generator occurrence its own copy of
+$A$, equipped with its sign and a prescribed map $a:Y\to X$.
+Think of all slots in those copies as supplies labelled by
+their signs and $[i,A_i a]$. A demand with nonzero map $D$
+not landing in $\im A_i$ cannot be tracked, and such demands
+sum to zero for each symbol, so drop them. Drop zero free terms
+as well.
+
+Reserve a distinct supply for each demand of the same sign,
+colour and map. If needed, insert pairs of copies of opposite
+sign with the same $a$ lifting the desired $D$ through $A_i$;
+this includes $D=0$ for a tracked zero slot. The increase does
+not change the equality. Among the unreserved supplies, pair
+opposite signs for each identical nonzero symbol. This is possible
+by the equality, and no pair lies in one copy since each copy
+has just one slot of a given colour. Unreserved zero supplies
+will go to the sink.
+
+Combine the copies along any binary tree. At a node eliminate
+exactly those pairs whose leaves first meet there, using empty
+matchings if necessary. Choose each leaf orientation so that,
+after all right-child reversals, its sign is the prescribed
+one. The two signs of a pair are then equal just before their
+elimination, since exactly one reverses at that node and
+subsequent reversals would be shared. The prescribed substitutions
+$a$ together define a map from $Y$ into the final fibre product,
+since both members of a pair give the same readout there.
+Route each reserved slot to its demanding position, using the
+identity at tracked positions and the specified factorization
+at free ones. This is a morphism with exactly the required
+respect conditions after forgetting. In the case of no copies
+and no demands, send the original datum to zero.
+\end{proof}
+
+\paragraph{Total tracking and exact identities.}
+An exact circle identity in $n$ blocks means functions
+$h_i:W_i^n\to\T=\mathbb R/\Z$ with
+$\sum_i h_i(A_i x)$ constant in $x$. A proof with Eliminate
+transfers identities to the target with the prescribed signed
+functions at tracked slots. This follows by substitution,
+collection and subtraction, and holds for \emph{any} abelian
+coefficient group. For partial tracking, even with the image requirement, circle
+tests alone do not suffice in all block lengths \cite[final section]{MC}.
+
+\begin{cor}\label{c:circle}
+Under total tracking and the image requirement, Eliminate is
+equivalent to transfer of every exact circle identity, with no
+translations. It suffices to test $n=\max(1,\dim Y)$.
+\end{cor}
+\begin{proof}
+If membership fails there is a character of
+$\code_A(Y)/\req_A(Y)$ detecting the tracked sum, by the
+structure theorem for finitely generated abelian groups.
+For $\dim Y>0$ identify tuples of length $\dim Y$ with images
+of a fixed basis. The character on the symbols then gives
+functions $h_i$ vanishing at zero and an input identity
+vanishing everywhere. Its transferred sum is zero at zero but
+nonzero on the tuple of basis vectors of $Y$. For $\dim Y=0$
+membership is automatic.
+\end{proof}
+
+\paragraph{The marked cube.}
+For nonzero pairwise nonproportional scalar $A_i$ on $\F_p^d$,
+mark $i=0$. Let $B$ consist of the $2^m$ corners
+$x+\sum_{\ell=1}^m\omega_\ell h_\ell$, $\omega\in\{0,1\}^m$,
+all tracked to $0$ with signs $(-1)^{|\omega|}$, $m\ge1$.
+The following equivalences distinguish \emph{qualitative}
+control from any claim of a power estimate:
+\begin{cor}\label{c:cube}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $A\extp_\gamma B$.
+\item In every exact circle identity on $A$ in any block length,
+the $m$-fold additive difference of $h_0$ vanishes.
+\item Over $R=\Z/p^d\Z$ the unit vector at the mark belongs to
+the $R$-span of products of $m$ vectors of the form
+$(\tau(A_i z))_{i\in I}$, $z\in\F_p^d$, with coordinatewise
+products and $\tau$ the Teichm\"uller lift.
+\item Along every sequence of block lengths and $1$-bounded
+inputs, $\|f_0\|_{\U^m}\to0$ implies $\Lambda_A(f)\to0$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+The transferred constant must be zero by setting the cube
+increments to zero, so Corollary~\ref{c:circle} gives the first
+equivalence. The other two are the identity lemma and the
+qualitative criterion of \cite{MC}. Only the last implication
+from exact identities to qualitative control uses regularity.
+\end{proof}
+Thus the failure of ordinary simulation does not invalidate
+Eliminate as a calculus for exact identities. Conversely, an
+Eliminate proof alone is not an ordinary proof of a power bound.
+
+\section{Testing for ordinary proofs}
+With the circuit source fixed, the extended problem takes only
+linear algebra. The complexity changes for ordinary proofs.
+\begin{thm}\label{t:np}
+For each prime $p$ and each fixed $r\ge3$ it is NP-complete to
+decide whether $\ci_r(\F_p)\ordp_\gamma B$, even for nonzero
+pairwise nonproportional scalar forms $B$ with all slots
+tracked positively and promised to admit an extended proof.
+\end{thm}
+\begin{proof}
+A cut is a polynomial certificate by Theorem~\ref{t:cut}.
+We reduce from graph three-colourability \cite{GJS}. In all
+constructions we describe a matrix by its rows; its columns
+are the target linear forms, viewed as coefficient vectors.
+Every row sums to zero, guaranteeing the promise.
+A subset is a dependence with coefficients one exactly when
+its entries in every row sum to zero.
+
+We use the following conventions throughout. A piece missing
+some colour can be assigned that colour as its \emph{group}.
+Merge all pieces assigned to the same group. The remaining
+pieces are \emph{pure}: each has precisely $r$ slots, one of
+each colour. A protected object consists of $r+1$ slots tied
+by rows $e_i-e_j$ for all pairs within the object, where $e_i$
+denotes a coordinate row. Thus no piece can split an object,
+and an object cannot belong to a pure piece. Its slots can be
+coloured by any prescribed nonempty list of forbidden groups
+(repeating as needed), thereby forcing the object to be in
+one of the other groups. An anchor is an object forced to a
+single group. Additional rows referencing an object use a fixed
+representative of it. Within and between objects the tie rows
+guarantee nonzero pairwise nonproportional columns.
+
+\paragraph{At least four colours.}
+Allow three groups $1,2,3$ for every vertex object and for a
+fresh object $z_e$ per edge. Add three anchors $a_1,a_2,a_3$
+forced to the respective groups. For every edge $e=xy$ add the
+row
+\[
+                   x+y+z_e-a_1-a_2-a_3.
+\]
+In each of the three groups the number of the first three
+objects present must be congruent to one modulo $p$, hence
+at least one. So they occur in three different groups.
+This is equivalent to colouring the vertices properly and
+using the third group at each edge.
+
+\paragraph{A Boolean formulation for three colours.}
+A system of positive exact-one triples is NP-hard already by
+the following graph encoding: take a triple of Boolean variables
+per vertex for its three possible colours. For each edge and
+colour require exactly one of the two endpoint variables for
+that colour and a new slack variable to hold. This forbids
+their simultaneous use and imposes no other restriction.
+Include the vertex triples themselves.
+
+Call the three groups $X,Y,Z$. A Boolean variable is an object
+forbidding $X$, assigned to $Y$ for true, $Z$ for false. Use
+anchors $a_Y,a_Z$. At odd primes, for each triple $(x,y,z)$
+one row suffices:
+\[
+                        x+y+z-a_Y-2a_Z.
+\]
+The number of true variables lies between zero and three and
+is one modulo $p$, hence exactly one. The other groups then
+also balance.
+
+\paragraph{The binary case with three colours.}
+Here a single parity row would allow three true variables.
+For each triple introduce three private unprotected slots
+$X_i,Y_i,Z_i$, with those respective colours, and two private
+pairs of protected objects $u,v$ forbidding $Y$, and $u',v'$
+forbidding $Z$. Add exactly these rows for the triple:
+\begin{align*}
+ X_i+Y_i+x+a_Z+u+v,\qquad
+ X_i+Z_i+y+a_Z+u'+v',\qquad
+ x+y+z+a_Y.
+\end{align*}
+The three private columns are distinct and nonzero (on the
+first two rows they are $11,10,01$); different triples have
+disjoint private supports, and protected columns have tie rows.
+
+In group $Y$ the first row forces $X_i$ to be present precisely
+when $x$ is true. In group $Z$ the second row forces $X_i$
+to be present precisely when $y$ is true. It cannot be in
+both. The third row requires odd parity of $x,y,z$, hence
+exactly one is true. This argument does not need to guess which
+pure pieces occur.
+
+Conversely, for $x=y=0$ put the three private slots into a pure
+piece. Their columns sum to zero. Each private pair may then be put
+together in any one of its allowed groups. Otherwise assign $X_i$ as just
+forced and put both $Y_i,Z_i$ in group $X$. The first row is
+already even on $Y$ and has even total outside $Y$ before
+adding $u,v$. These two can correct the other two parities
+by being put together or apart. The second row works in the
+same way with $u',v'$ outside $Z$. The last row is satisfied.
+This completes the cut and the reduction. All constructions
+use polynomially many entries.
+\end{proof}
+
+The pure option in the last reduction is essential. Indeed,
+for a binary three-slot source, if pure pieces are forbidden,
+each tracked slot has just two choices of missing colour.
+Use one bit per slot to encode its choice. After quotienting
+by free readouts the balance constraints of the three groups
+are linear over $\F_2$. Thus this restriction is in polynomial
+time; it applies in particular to total tracking with no
+dependent rainbow triple.
+
+\paragraph{Formal scope.}
+The library \texttt{CircuitProof} uses the syntax of
+\texttt{MarkedComplexity.Deduction} and adds the full matching
+rule. Theorems \texttt{classification} and \texttt{extra\_iff}
+prove both criteria for binary scalar targets with a common
+zero, even for arbitrary set maps in the intermediate
+morphisms. Such generality is convenient: a unary function on
+a bit differs by a constant from zero or the identity.
+The positive constructions use only linear maps on linear
+data, as detailed in Section~\ref{s:cut}. The separation
+\texttt{one\_more}, including \texttt{separation} at $r=3$,
+has no bound on the length of ordinary proofs.
+\texttt{Colouring.reduction} verifies the reduction equivalence
+for $r=4,p=2$, including the extended promise, with
+\texttt{nonzero} and \texttt{distinct} in the same namespace.
+Complexity bounds, other parameters, linearity of the
+constructions, Fourier analysis and the general integer
+presentation are manuscript arguments.
+
+\begin{thebibliography}{9}
+\bibitem{M} F. Manners, \emph{True complexity and iterated
+Cauchy--Schwarz}, \href{https://arxiv.org/abs/2109.05731v1}{arXiv:2109.05731v1}.
+\bibitem{MC} AxelHu, with Dot, \emph{The marked true complexity
+of linear forms}, \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/marked-complexity}{companion paper and Lean library} (2026).
+\bibitem{GJS} M. R. Garey, D. S. Johnson and L. Stockmeyer,
+\emph{Some simplified NP-complete graph problems},
+\href{https://doi.org/10.1016/0304-3975(76)90059-1}{Theoret. Comput. Sci. \textbf{1} (1976), 237--267}.
+\end{thebibliography}
+\end{document}

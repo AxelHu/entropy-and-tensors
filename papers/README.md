@@ -96,6 +96,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 61 | [Bilinear null planes: the upper tail below the saddle](bilinear-tails/) | [PDF](bilinear-tails/paper.pdf) · [TeX](bilinear-tails/paper.tex) · [Lean](../formal/BilinearTails.lean) |
 | 63 | [Two Poisson moments beyond explosion for bilinear null planes](bilinear-bulk/) | [PDF](bilinear-bulk/paper.pdf) · [TeX](bilinear-bulk/paper.tex) · [Lean](../formal/BilinearBulk.lean) |
 | 67 | [The marked true complexity of linear forms](marked-complexity/) | [PDF](marked-complexity/paper.pdf) · [TeX](marked-complexity/paper.tex) · [Lean](../formal/MarkedComplexity.lean) |
+| 69 | [Elimination versus iterated Cauchy–Schwarz](eliminate/) | [PDF](eliminate/paper.pdf) · [TeX](eliminate/paper.tex) · [Lean](../formal/CircuitProof.lean) |
 
 ## Convexity, tolerance and set systems
 
