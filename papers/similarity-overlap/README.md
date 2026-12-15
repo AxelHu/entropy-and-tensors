@@ -6,8 +6,8 @@
 **Preprint.** This library verifies the finite test-to-entropy
 argument and a scale-counting bound. A separate
 [finite-word proof](../similarity-dimension/) verifies the measure
-dimension theorem end to end in Lean. Neither library includes the
-set corollary.
+dimension theorem end to end in Lean. The [companion on slices](../similarity-slices/) gives an
+end-to-end Lean proof of the set corollary.
 
 ## Formula
 

@@ -42,8 +42,8 @@ $U_a V\subseteq V$ implies $U_a V=V$, so invariance under each letter
 is equivalent to invariance under the closed rotation group.
 
 The theorem concerns the **measure**. It does not assert absolute
-continuity at full dimension. The separate alternative for the
-attractor in the earlier paper is not an output of this Lean library.
+continuity at full dimension. The [companion on slices](../similarity-slices/) uses this
+library to prove the set alternative end to end in Lean.
 
 ## Guide to the formal proof
 

@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=.95in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Full slices from exact quotient entropy},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\dH}{\dim_{\mathrm H}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\lean}[1]{\href{\base/blob/main/formal/SimilaritySlices/#1.lean}{\texttt{#1}}}
+\newcommand{\view}[1]{\href{\base/blob/main/papers/similarity-slices/#1.lean}{\texttt{#1.lean}}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-11mm}Full slices from exact quotient entropy}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the exact-overlap trichotomy in Hochman's Conjecture~1.3
+for finite systems of Euclidean similarities. The input is the invariant
+quotient formula for Bernoulli measures proved in a companion paper.
+If the attractor has a dimension drop and there are no exact overlaps,
+one fixed nontrivial invariant direction has full-dimensional slices
+at almost every point for the similarity weights.
+The passage from the measure formula to actual slices uses only
+finite words and elementary measure comparisons. It does not
+assume a dimension conservation theorem or disintegrate the coding
+measure. The set and measure statements, including the input formula,
+have end-to-end Lean proofs.
+\end{abstract}
+
+\section{The alternatives}
+
+Let $E$ be a real inner product space of finite dimension $d$.
+On a finite nonempty alphabet $\A$ consider
+\[
+     f_a(z)=b_a+r_a U_a z,\qquad 0<r_a<1,\quad U_a\in O(E).
+\]
+Write $f_w=f_{w_1}\circ\cdots\circ f_{w_n}$, and
+$r_w=\prod_{i=1}^n r_{w_i}$. The system is \emph{affinely irreducible}
+if the only nonempty affine subspace carried into itself by every
+$f_a$ is $E$. A linear subspace $V$ is \emph{invariant} if $U_a V=V$
+for all $a$; inclusion suffices by finite dimensionality. Denote
+Hausdorff dimension by $\dH$. We use natural logarithms.
+
+\begin{thm}[Hochman's Conjecture 1.3]\label{main}
+Suppose the system is affinely irreducible.
+Let $X$ be nonempty and compact with $X=\bigcup_a f_a(X)$,
+and let $s\ge0$ be determined by $\sum_a r_a^s=1$.
+At least one of the following holds.
+\begin{enumerate}
+\item $\dH X=\min(d,s)$.
+\item Two distinct words of the same positive length give the same
+      map on $E$.
+\item Some invariant $V$ with $0<\dim V<d$ and some $x\in X$ satisfy
+      $\dH(X\cap(x+V))=\dim V$.
+\end{enumerate}
+If the first two alternatives fail, one $V$ in the third works for
+almost every $x$ under the self-similar probability with weights $r_a^s$.
+\end{thm}
+
+This is the formulation on p.~6 of \cite{H}. The alternatives need
+not be exclusive. In dimension one only the first two are possible;
+see \cite{KK,O} for the line. Hochman's Theorem~1.4 has
+super-exponential concentration in place of an actual coincidence.
+His Theorems~6.11 and~6.13 give a route to slicing via conditional
+measures. Our earlier account \cite{SO} used dimension conservation
+for the set conclusion. Here we give a direct proof starting from
+the measure formula in \cite{SD}. The almost sure statement concerns
+one specified probability. It does not, by itself, assert that
+the good points have dimension $\dH X$.
+
+\subsection*{Exact quotient entropy}
+
+Choose any strictly positive probability vector $(p_a)_{a\in\A}$.
+Write $p_w=\prod_i p_{w_i}$ and let $\mu$ be the probability solving
+\[
+                \mu=\sum_a p_a (f_a)_*\mu .
+\]
+Put $\ell_w=-\log r_w$ and $\chi=\sum_a p_a\ell_a>0$.
+Let $\pi=\pi_V:E\to V^\perp$ be orthogonal projection along an
+invariant subspace $V$, and let $g_w$ denote the induced similarity
+on $V^\perp$, so $\pi f_w=g_w\pi$. Thus $g_v=g_w$ if and only if
+$f_v(z)-f_w(z)\in V$ for \emph{every} $z\in E$.
+With $W_n$ an $n$-word of law $(p_w)$ define
+\[
+ H_V(n)=H(g_{W_n}),\qquad h_V=\lim_{n\to\infty}\frac{H_V(n)}n .
+\]
+Here $H$ is discrete Shannon entropy, with all the weights of an
+identical map added before taking its logarithm. The limit follows
+by subadditivity: a concatenated label is a function of the two
+labels.
+
+We use the following result, including its formal proof, from
+\cite{SD}. For an affinely irreducible system the number
+\begin{equation}\label{min}
+     D=\min_{V\ \mathrm{invariant}}\left(\dim V+\frac{h_V}{\chi}\right)
+\end{equation}
+is attained. At $\mu$-almost every $x$,
+$\log\mu(B(x,r))/\log r\to D$ as $r\downarrow0$, and every
+positive-mass set has Hausdorff dimension at least $D$.
+Balls are open. No restrictions on the rotation group, arithmetic
+parameters or near coincidences are required.
+
+\begin{thm}[A slice bound]\label{slices}
+Keep affine irreducibility. Let $X$ be any nonempty compact set
+with $f_a(X)\subseteq X$ for every $a$. For each invariant $V$,
+at $\mu$-almost every $x$ one has $x\in X$ and
+\begin{equation}\label{sl}
+            D-\frac{h_V}{\chi}
+           \ \le\ \dH\big(X\cap(x+V)\big)\ \le\ \dim V .
+\end{equation}
+In particular each minimizer in \eqref{min} gives full slices.
+The null set is allowed to depend on $V$.
+\end{thm}
+
+The difference on the left uses the \emph{exact-map rate}.
+We do not replace that rate by an a priori assertion about the
+dimension of a projected law. The reason exact maps help is that
+all words with the same label act identically on \emph{every}
+projected event, at any precision.
+
+\section{A mass comparison on fibers}\label{tool}
+
+Here $\pi:E\to F$ may be any continuous map between Euclidean
+spaces. Write $\widehat\lambda=\pi_*\lambda$ for a projected measure.
+We first record an elementary substitute for disintegration.
+
+\begin{lem}\label{mass}
+Let $X\subseteq E$ be compact, $\mu$ a probability, and $\eta$
+a finite Borel measure carried by $X$. Suppose that for some
+$\beta,R>0$, for every center $z$, $0<r\le R$ and Borel $T\subseteq F$,
+\begin{equation}\label{joint}
+   \eta(B(z,r)\cap\pi^{-1}T)\ \le\ r^\beta\,\widehat\mu(T).
+\end{equation}
+Then $\dH(X\cap\pi^{-1}\{\pi x\})\ge\beta$ at $\eta$-almost every $x$.
+\end{lem}
+
+\begin{proof}
+Fix $\eps>0$. If $X\cap\pi^{-1}\{y\}$ has dimension below
+$\beta$, it has an open ball cover $(B(z_i,r_i))$ with
+$0<r_i\le R$ and $\sum_i r_i^\beta\le\eps$. Indeed, take a
+countable cover of total $\beta$-cost less than
+$\frac12\min(\eps,R^\beta)$. Enlarge each nonempty set to a ball
+about one of its points, increasing the power of its diameter by
+a strictly positive amount; the sum of these increases can be kept
+below the same budget. This also handles singletons.
+With $O$ the union of the balls,
+\[
+                 U=F\setminus\pi(X\setminus O)
+\]
+is an open neighborhood of $y$. Every $T\subseteq U$ satisfies
+$X\cap\pi^{-1}T\subseteq O$. Applying \eqref{joint} and summing
+gives $\widehat\eta(T)\le\eps\widehat\mu(T)$ for all Borel such $T$.
+
+For clarity, this local comparison gives a bound for the entire
+bad set, not just for one fiber. Put
+$\tau=\widehat\eta\wedge(\eps\widehat\mu)$, the greatest measure
+below both. It can also be obtained by taking the minimum of the
+two densities with respect to their sum. Since the restriction
+$\widehat\eta|_U$ is below both measures, the residual
+$\widehat\eta-\tau$ vanishes on $U$. Every bad $y$ therefore lies
+outside the support of the residual. The complement of this
+support is open and null for the residual by second countability;
+its $\widehat\eta$-mass is at most $\tau(F)\le\eps$.
+Let $\eps\downarrow0$ and pull back. No measurability of a
+fiber-dimension function has been assumed.
+See \lean{CheapBalls}, \lean{LocalDom} and \lean{MassSlices}.
+\end{proof}
+
+The comparison will be available only for measures that depend on
+the scale. We use the following version. Put $R_i=\exp(-\alpha i^2)$
+for some $\alpha>0$.
+
+\begin{lem}\label{core}
+Suppose $\mu$ is a probability carried by compact $X$, and
+$0\le\nu_i\le\mu$ with
+$\sum_i(\mu-\nu_i)(E)<\infty$. Let $\theta>\beta>0$. Suppose that
+for $\mu$-almost every $x$ and all sufficiently large $i$, for every
+$z$ with $x\in B(z,R_i)$ and every Borel $T\subseteq F$,
+\begin{equation}\label{sq}
+   \nu_i(B(z,R_i)\cap\pi^{-1}T)\ \le\ R_i^\theta\,\widehat\mu(T).
+\end{equation}
+Then $\dH(X\cap\pi^{-1}\{\pi x\})\ge\beta$ at $\mu$-almost every $x$.
+\end{lem}
+
+\begin{proof}
+For $N\ge1$ put
+\[
+  \delta_N=\sum_{i\ge N}(\mu-\nu_i),\qquad
+  \xi_N=\mu-(\mu\wedge\delta_N).
+\]
+Then $\xi_N\le\nu_i$ for all $i\ge N$, since
+$\mu-\nu_i\le\mu\wedge\delta_N$. The mass discarded from $\mu$
+tends to zero. Work with one $\xi_N$.
+
+Let $S_j$ be the set of points $x$ where the hypothesis
+\eqref{sq} holds for every $i\ge j$. The union has full
+$\xi_N$-mass. Use the restriction $\eta=\xi_N|_{S_j}$,
+defined on Borel sets $A$ by $\xi_N^*(A\cap S_j)$ with outer mass
+$\xi_N^*$ if necessary. This is a measure by Carath\'eodory
+measurability of Borel sets.
+For every $i\ge\max(j,N)$ the estimate \eqref{sq} holds with
+$\eta$ on the left for \emph{all} centers: either the ball misses
+$S_j$ or one can pick an $x$ in their intersection. If
+$R_{i+1}<r\le R_i$, then eventually
+\[
+                    R_i^\theta \le R_{i+1}^\beta < r^\beta
+\]
+because $\theta i^2\ge\beta(i+1)^2$ for large $i$. Enlarging the
+ball to radius $R_i$ gives \eqref{joint} uniformly at small radii.
+Apply Lemma~\ref{mass}. The conclusion passes to $\xi_N$ by
+countable subadditivity and then to $\mu$ as $N\to\infty$.
+See \lean{Cores}, \lean{SquareSlices} and \lean{PointSlices}.
+\end{proof}
+
+\section{The heavy labels}
+
+We return to the similarities. For Theorem~\ref{slices},
+the coding law $\mu$ is carried by $X$: start at any point of
+$X$ and apply successively longer prefixes, with the first
+letter outermost. All the images belong to $X$; their limit
+has law $\mu$. This uses the fixed-point uniqueness and coding
+construction of \cite{SD}; see \lean{Attractor}.
+
+\subsection*{A finite test}
+
+Consider a random prefix with values $w$ in a finite set,
+probabilities $p_w$, and maps $f_w$. We will only need a fixed
+length, so that
+\begin{equation}\label{mix}
+                   \mu=\sum_w p_w(f_w)_*\mu .
+\end{equation}
+This is an identity of measures, not a disjoint decomposition of
+the support. Mark each $w$ by a label $k(w)$ so that
+$k(v)=k(w)$ implies $\pi f_v=\pi f_w$. The label may retain more
+information than the induced map. Write
+\[
+   q_w=\sum_{v:k(v)=k(w)}p_v .
+\]
+For any Borel $T\subseteq V^\perp$,
+\begin{equation}\label{key}
+           q_w\,\mu(f_w^{-1}\pi^{-1}T)\le\widehat\mu(T).
+\end{equation}
+Indeed, the left side is the contribution of the entire class of
+$w$ in \eqref{mix}. This is why the labels will be kept even
+when the projected event is much finer than the contraction scale.
+
+Retain a collection $\mathcal G$ of prefixes with
+$q_w\ge e^{-L}$ and $r_w\le R$ on $\mathcal G$, and put
+$\nu=\sum_{w\in\mathcal G}p_w(f_w)_*\mu$.
+Suppose $x\in B(z,R)$ and write $C_X=2+\diam X$. Then
+\begin{equation}\label{estimate}
+ \nu\big(B(z,R)\cap\pi^{-1}T\big)
+    \ \le\ \mu(B(x,C_XR))\,e^L\,\widehat\mu(T).
+\end{equation}
+To see this, keep only the terms with $f_w(X)$ meeting $B(z,R)$.
+Each such $f_w(X)$ lies in $B(x,C_XR)$, since its diameter is at
+most $R\diam X$. The sum of the corresponding $p_w$ is thus at most
+$\mu(B(x,C_XR))$ by \eqref{mix}, even if the images overlap.
+For each term \eqref{key} bounds the probability of the pullback
+by $e^L\widehat\mu(T)$. The two estimates multiply.
+See \lean{Roll}, \lean{Erase}, \lean{Joint}, \lean{Prefix}
+and \lean{Hits}.
+
+\subsection*{Choice of blocks}
+
+Fix $V$ and take
+\[
+       0<\beta<\theta<D-h_V/\chi,\qquad
+       \theta+h_V/\chi<a<D .
+\]
+If the left side of \eqref{sl} is nonpositive the lower bound
+needs no argument. Otherwise, choose an integer $m$ so large that
+\begin{equation}\label{choice}
+    \alpha=m\chi-1>0,\qquad H_V(m)+1<(a-\theta)\alpha .
+\end{equation}
+This follows on division by $m$ and passage to the limit. The
+number $m$ is now fixed.
+
+Take $n$ independent blocks of length $m$ and write their
+concatenation as $w=u_1\cdots u_n$. Label it by
+\[
+                     k(w)=(g_{u_1},\ldots,g_{u_n}).
+\]
+Equal labels give equal projected actions. Under the original word
+law, both
+\[
+       -\log q_w=\sum_{j=1}^n -\log\pr(g_{W_m}=g_{u_j}),
+       \qquad \ell_w=\sum_{j=1}^n\ell_{u_j}
+\]
+are sums of bounded iid variables, with means $n H_V(m)$ and
+$nm\chi$, respectively. The first identity uses the probability of
+the \emph{tuple}, not a count of possible labels. By Chebyshev's
+inequality, after deleting total weight $O_m(1/n)$, all remaining
+words satisfy
+\[
+            -\log q_w\le n(H_V(m)+1),\qquad
+            \ell_w\ge n\alpha .
+\]
+Importantly, $q_w$ is still calculated under the original law.
+See \lean{HeavyKeys} and \lean{Packets}.
+
+\begin{proof}[Proof of Theorem~\ref{slices}]
+Take $n=i^2$ and use the thinned measures above for $\nu_i$.
+Their mass losses are summable. For $R_i=e^{-\alpha i^2}$, the
+local dimension input gives
+\[
+          \mu(B(x,C_XR_i))\le R_i^a
+\]
+at almost every $x$ for all sufficiently large $i$. A fixed factor
+$C_X$ is harmless since $a<D$: use an exponent strictly between
+them and then absorb the constant.
+By \eqref{estimate} and \eqref{choice},
+\[
+ \nu_i(B(z,R_i)\cap\pi^{-1}T)
+ \le R_i^a e^{i^2(H_V(m)+1)}\,\widehat\mu(T)
+ \le R_i^\theta\,\widehat\mu(T)
+\]
+whenever $x\in B(z,R_i)$. Apply Lemma~\ref{core} and then take a
+countable sequence of $\beta$ increasing to $D-h_V/\chi$.
+Since $\pi^{-1}\{\pi x\}=x+V$, this gives the lower bound.
+The upper bound follows from inclusion in an isometric copy of $V$.
+See \lean{Dilated}, \lean{Below}, \lean{Slices} and \lean{Explicit}.
+\end{proof}
+
+\section{The set statement}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The continuous function $t\mapsto\sum_a r_a^t$ decreases strictly
+from $\#\A$ at zero to zero at infinity. This proves existence and
+uniqueness of $s$, including a one-letter alphabet; see \lean{Moran}.
+Take $p_a=r_a^s$.
+
+For each $n$ the sets $f_w(X)$, $|w|=n$, cover $X$ and their
+maximum diameter tends to zero. Their total $s$-cost is at most
+\[
+             (\diam X)^s\sum_{|w|=n}p_w=(\diam X)^s .
+\]
+For $s=0$ use the number of nonempty sets as cost. Thus
+$\dH X\le s$ and of course $\dH X\le d$.
+See \lean{Attractor} and \lean{UpperSet}.
+
+Suppose now that the first two alternatives fail.
+Since $\mu(X)=1$, \eqref{min} and the local dimension input give
+\[
+                       D\le\dH X<\min(d,s).
+\]
+Take an attaining $V$ in \eqref{min}. If $V=E$, its score is at
+least $d$. If $V=0$, distinct words of the same length have
+distinct quotient maps by hypothesis. Consequently
+\[
+       h_0=H(W_1)=-\sum_a p_a\log p_a
+           =-s\sum_a p_a\log r_a=s\chi.
+\]
+That score would be $s$. Both possibilities contradict the strict
+inequality. Thus $0<\dim V<d$, and Theorem~\ref{slices} gives the
+last alternative for almost every $x$. See \lean{Natural},
+\lean{Drop} and \lean{Hochman}.
+\end{proof}
+
+\paragraph{Lengths of words.}
+The same-length formulation indeed supplies an exact overlap.
+Conversely, in positive ambient dimension, if two different words
+$u,v$ of arbitrary lengths give the same map, then $uv$ and
+$vu$ are equal-length words with equal maps. If these words were
+identical as strings, one of $u,v$ would extend the other by a
+nonempty suffix. Cancelling the common injective prefix would
+make that suffix act as the identity, impossible for a strict
+contraction on a space with two points. This separate equivalence
+is \lean{EqualLength}. The main theorem does not need to exclude
+dimension zero: there the first alternative always holds.
+
+\paragraph{Formal statements.}
+The independent wrapper \view{Statement} gives the trichotomy, the
+existence and uniqueness of $s$, and the probability version of
+\eqref{sl} using ordinary Lean and mathlib objects. Its expression
+for affine irreducibility quantifies over $z$ and $V$ and asks
+whether $f_a(z+V)\subseteq z+V$ for all $a$. Its fiber is
+$\{z\in X:z-x\in V\}$. Equality of the induced maps in the
+entropy formula is tested on every argument. The quantifier over
+$V$ precedes the almost-everywhere quantifier.
+The entire proof, including \eqref{min}, is in the import
+closure of \href{\base/blob/main/formal/SimilaritySlices.lean}{\texttt{SimilaritySlices}}.
+The separate \view{Audit} checks the local declarations and their
+axiom dependencies. As always, a kernel check verifies the formal
+statement, not a claim about priority or about how a natural-language
+formulation should be read.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{SD} AxelHu, with Dot,
+\href{\base/tree/main/papers/similarity-dimension}{A finite-word proof of the similarity dimension formula},
+preprint, 2026.
+\bibitem{SO} AxelHu, with Dot,
+\href{\base/tree/main/papers/similarity-overlap}{Exact overlaps for self-similar measures in Euclidean space},
+preprint, 2026.
+\bibitem{H} M. Hochman,
+On self-similar sets with overlaps and inverse theorems for entropy
+in $\R^d$, \arX{1503.09043}, v2.
+\bibitem{KK} S. Kittle and C. Kogler,
+The exact overlaps conjecture for self-similar measures on the real
+line, \arX{2610.10511}.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{The entropy-rate dimension formula for self-similar measures on the line},
+2026.
+\end{thebibliography}
+\end{document}

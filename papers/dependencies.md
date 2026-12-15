@@ -139,7 +139,13 @@ formalization.
   exact-dimensionality or Lie group structure theorem. See the
   [statement](similarity-dimension/Statement.lean) and the
   [audit](similarity-dimension/Audit.lean) of all 459 local modules
-  in its import closure. The attractor corollary is separate.
+  in its import closure.
+- [76](similarity-slices/) builds on [74](similarity-dimension/)
+  to prove the attractor trichotomy of [72](similarity-overlap/)
+  end to end in Lean. Heavy exact quotient labels and simultaneous
+  ball comparisons give full slices without importing a dimension
+  conservation theorem. Its [audit](similarity-slices/Audit.lean)
+  includes the 459 modules from 74 and 25 further modules.
 
 ## Tensor and code arguments
 

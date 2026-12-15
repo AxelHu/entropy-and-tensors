@@ -20,6 +20,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 70 | [A finite-scale proof of the diagonal dimension formula](diagonal-dimension/) | [PDF](diagonal-dimension/paper.pdf) · [TeX](diagonal-dimension/paper.tex) · [Lean](../formal/DiagonalDimension.lean) |
 | 72 | [Exact overlaps for self-similar measures in Euclidean space](similarity-overlap/) | [PDF](similarity-overlap/paper.pdf) · [TeX](similarity-overlap/paper.tex) · [Lean](../formal/SimilarityOverlap.lean) |
 | 74 | [A finite-word proof of the similarity dimension formula](similarity-dimension/) | [PDF](similarity-dimension/paper.pdf) · [TeX](similarity-dimension/paper.tex) · [Lean](../formal/SimilarityDimension.lean) |
+| 76 | [Full slices from exact quotient entropy](similarity-slices/) | [PDF](similarity-slices/paper.pdf) · [TeX](similarity-slices/paper.tex) · [Lean](../formal/SimilaritySlices.lean) |
 
 ## Ingleton and finite groups
 
