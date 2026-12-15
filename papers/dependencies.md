@@ -413,3 +413,9 @@ formalization.
   the literature. Its geometric consequences use [56](tolerance-clocks/)
   and [58](extreme-balls/). The LP-type interpretation and passage
   from collapsibility to a Leray bound are manuscript arguments.
+- [83](steiner-matching/) proves the Euclidean bound, the equality
+  classification and distinct-point sharpness in Lean. It constructs
+  the matching certificate using Tutte's theorem, without assuming
+  the matching-polytope theorem, and checks the rational intervals
+  by kernel reduction. Its [audit](steiner-matching/Audit.lean)
+  covers 56 local modules, independent of [81](graph-menus/).

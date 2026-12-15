@@ -1,7 +1,7 @@
 name = "EntropyAndTensors"
 version = "0.1.0"
 srcDir = "formal"
-defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree", "OddCyclic", "LocalTriple", "QuadraticTPP", "DigitTPP", "PowerCover", "NeumannGap", "FlagPacking", "MatchTPP", "PriceDigits", "CharacterProfile", "SpectralFlags", "CatalyticCodes", "ReplicaBounds", "PolarSigns", "FourCopies", "WireMoments", "DyadicLift", "GroupCompression", "CyclicCovers", "SliceDescent", "BiasCompression", "LayerCriterion", "CountableCorner", "QuotientBaer", "LayerPacking", "SlidingPencil", "MixedSubstitution", "TwinFiltration", "BiasSpectrum", "PrimitiveInverse", "LocalDecoder", "BiasRigidity", "ArityCost", "CommutingGraph", "LayerTree", "WordSpectrum", "BlockDescent", "PolynomialSpectrum", "NilpotentSystems", "ValuedHulls", "ToleranceTrees", "LerayColours", "TolerancePairs", "ToleranceClocks", "ExtremeBalls", "ExactTuza", "PricedCover", "PadicOverlap", "ExteriorSieve", "RealOverlap", "DiagonalOverlap", "FactorialThreshold", "NullWindow", "AffineOverlap", "ExteriorEntropy", "SecondTransition", "DiagonalDimension", "BilinearMoments", "BilinearExplosion", "SimilarityOverlap", "BilinearTails", "BilinearBulk", "SpectralResidue", "MarkedComplexity", "CircuitProof", "SimilarityDimension", "SimilaritySlices", "FixedSlices", "CriticalSlices", "TangentMedian", "AdditiveGrowth", "GraphMenus", "AffineEmbeddings"]
+defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree", "OddCyclic", "LocalTriple", "QuadraticTPP", "DigitTPP", "PowerCover", "NeumannGap", "FlagPacking", "MatchTPP", "PriceDigits", "CharacterProfile", "SpectralFlags", "CatalyticCodes", "ReplicaBounds", "PolarSigns", "FourCopies", "WireMoments", "DyadicLift", "GroupCompression", "CyclicCovers", "SliceDescent", "BiasCompression", "LayerCriterion", "CountableCorner", "QuotientBaer", "LayerPacking", "SlidingPencil", "MixedSubstitution", "TwinFiltration", "BiasSpectrum", "PrimitiveInverse", "LocalDecoder", "BiasRigidity", "ArityCost", "CommutingGraph", "LayerTree", "WordSpectrum", "BlockDescent", "PolynomialSpectrum", "NilpotentSystems", "ValuedHulls", "ToleranceTrees", "LerayColours", "TolerancePairs", "ToleranceClocks", "ExtremeBalls", "ExactTuza", "PricedCover", "PadicOverlap", "ExteriorSieve", "RealOverlap", "DiagonalOverlap", "FactorialThreshold", "NullWindow", "AffineOverlap", "ExteriorEntropy", "SecondTransition", "DiagonalDimension", "BilinearMoments", "BilinearExplosion", "SimilarityOverlap", "BilinearTails", "BilinearBulk", "SpectralResidue", "MarkedComplexity", "CircuitProof", "SimilarityDimension", "SimilaritySlices", "FixedSlices", "CriticalSlices", "TangentMedian", "AdditiveGrowth", "GraphMenus", "AffineEmbeddings", "SteinerMatching"]
 
 [[require]]
 name = "mathlib"
@@ -244,3 +244,6 @@ name = "GraphMenus"
 
 [[lean_lib]]
 name = "AffineEmbeddings"
+
+[[lean_lib]]
+name = "SteinerMatching"

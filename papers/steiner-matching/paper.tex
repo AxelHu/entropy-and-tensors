@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=.9in,vmargin=.78in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Minimum Steiner stars versus maximum matchings in Euclidean space},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rk}{\widetilde{\mathrm R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\lean}[1]{\href{\base/blob/main/formal/SteinerMatching/#1.lean}{\texttt{#1}}}
+\newcommand{\view}[1]{\href{\base/blob/main/papers/steiner-matching/#1.lean}{\texttt{#1.lean}}}
+\title{\vspace{-10mm}Minimum Steiner stars versus maximum matchings in Euclidean space}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\begin{abstract}
+The minimum sum of distances to an even family of points in
+$\R^d$, $d\ge3$, is at most $\sqrt{2d/(d+1)}$ times the maximum
+total length of a perfect matching. Equality for a nonconstant
+family characterizes a regular $d$-simplex with equal multiplicities.
+In particular the three-dimensional ratio is $\sqrt{3/2}$, the
+lower endpoint in Fekete and Meijer's table. We compare the second
+moment of a weighted covariance matrix with the odd cuts of a
+matching dual. Only cuts having a three-point side require an
+additional argument, which includes a finite rational check.
+\end{abstract}
+
+\section{Statement}
+
+Let $x_1,\ldots,x_k$ be a nonempty even family in $\R^d$, and let
+$d_{ij}=|x_i-x_j|$. Put
+\[
+ F=\min_{y\in\R^d}\sum_i |x_i-y|,
+ \qquad M=\max_{\text{pairings }\mathcal P}\sum_{\{i,j\}\in\mathcal P}d_{ij}.
+\]
+The center in $F$ is unrestricted: this is a \emph{Steiner} star,
+not the star required to have a prescribed vertex as center.
+The triangle inequality gives $M\le F$.
+
+\begin{thm}\label{main}
+If $d\ge3$ then
+\[
+ F\le c M,\qquad c=\sqrt{\frac{2d}{d+1}}.
+\]
+If $M>0$, equality holds exactly for the vertices of a regular
+$d$-simplex with the same multiplicity at each vertex.
+The constant is sharp also for distinct points.
+\end{thm}
+
+Fekete and Meijer \cite[Table~1 and Section~7]{FM} give bounds
+$\sqrt{3/2}$ and $\sqrt2$ in three dimensions and suggest that
+the lower bound is tight. They prove the planar value $2/\sqrt3$;
+on a line both objectives agree. The theorem settles the
+three-dimensional entry for $F/M$, not the conjectures about
+the ratio of the two types of stars. A consequence for ordinary
+stars is that a bound $B_d$ on their minimum length divided by $F$
+gives $cB_d$ against $M$, in place of $\sqrt{2}B_d$.
+
+The dimension-free comparison and a refinement in terms of the
+\emph{number of labels} can be obtained from first moments (see
+also \cite{GM}). To see dimension one has to keep track of the rank.
+In the absence of odd-cut prices a single covariance calculation
+does this. The problem is that these prices reduce the matching
+objective. We show that the same prices force an even greater
+loss in the covariance calculation.
+
+\section{A choice of matching prices}
+
+By the perfect matching polytope theorem \cite{E} and linear
+programming duality, we may choose real $r_i$ and nonnegative
+$z_S$ on unordered splits $S$ into two odd parts of size at
+least three, so that
+\begin{equation}\label{dual}
+ \delta_{ij}=\sum_{S\text{ separating }i,j} z_S,\qquad
+ d_{ij}\le r_i+r_j-\delta_{ij},\qquad
+ M=R-Z,\quad R=\sum_i r_i,\quad Z=\sum_S z_S .
+\end{equation}
+These are the degree equations and the constraints that each odd
+cut be crossed at least once. A singleton price, if used, can be
+subtracted from its vertex price and then removed. Among optimal
+duals minimize $\sum_{i<j}\delta_{ij}$; this finite linear program
+is bounded below. Call positive splits priced and pairs attaining
+equality in \eqref{dual} tight. Every edge of a maximizing pairing
+is tight, and each priced split has exactly one edge of that pairing
+crossing it.
+
+No two priced splits cross. Indeed suppose sides $A,B$ have all four
+regions nonempty. If $|A\cap B|$ is odd, move equal amounts from
+$A,B$ to $A\cap B,A\cup B$; otherwise move them to $A\setminus B,
+B\setminus A$. This decreases the separation sums between the two
+opposite discarded regions and leaves the others unchanged. Remove
+any singleton prices. This contradicts the choice of dual.
+
+\begin{lem}\label{prices}
+For $k\ge4$ one has
+\begin{equation}\label{sand}
+ \delta_{ij}\le\min(r_i,r_j),\qquad
+ |r_i-r_j|+\delta_{ij}\le d_{ij}\le r_i+r_j-\delta_{ij}
+ \quad(i\ne j).
+\end{equation}
+In a three-point side of a priced split every pair is tight and
+internal separation sums are zero.
+\end{lem}
+\begin{proof}
+Given $i$, use a tight matched pair $u,v$ avoiding $i$. The triangle
+inequality gives $2r_i\ge\delta_{iu}+\delta_{iv}-\delta_{uv}\ge0$.
+If $\delta_{ij}>0$, the priced sides containing $j$ but not $i$ are
+nested. The smallest contains a tight matched pair; using it for
+$u,v$ gives $r_i\ge\delta_{ij}$.
+
+In either side of any priced split, each $i$ has a tight neighbor
+in that side. Otherwise we could decrease $r_i$ and that split's
+price equally by a small amount. Take a tight neighbor $l$ in
+the smallest priced side containing $i$ but not $j$. Every priced split separating $i,j$ puts $l$ with $i$; every other split
+contributes equally to $\delta_{lj}$ and $\delta_{li}$.
+Hence $\delta_{lj}-\delta_{li}=\delta_{ij}$ and
+$d_{ij}\ge d_{il}-d_{lj}\ge r_i-r_j+\delta_{ij}$.
+When $\delta_{ij}=0$, take a matched neighbor of $i$ instead,
+with the conclusion immediate if it is $j$. Interchange $i,j$
+to finish \eqref{sand}.
+
+A priced triple cannot be subdivided by another priced split.
+If $a,b$ in the triple are not tight, decrease $r_a,r_b$ and
+the split price equally and increase the remaining vertex price
+of the triple by the same amount. This preserves optimality and
+feasibility for a small change, again a contradiction.
+\end{proof}
+
+We may assume $k\ge4$ and $M>0$. If $r_i=0$ for some $i$, then
+no split is priced, and taking $x_i$ as center gives $F\le R=M$.
+Rescale so $R=1$ and assume $r_i>0$ from now on. If $Z>0$ then
+$k\ge6$ and
+\begin{equation}\label{Z}
+ 6(k-3)Z\le 2\sum_{i<j}\delta_{ij}\le k-1,\qquad
+ Z\le 5/18 <1-1/\sqrt{2}.
+\end{equation}
+The first inequality counts crossing pairs and the second uses
+\eqref{sand}.
+
+\section{Two moments}
+
+Write $w_i=1/r_i$, $W=\sum_i w_i\ge k^2$. Translate the points so
+$\sum_i w_i x_i=0$ and put
+\[
+ S=\sum_i w_i x_i x_i^\top,\quad V=\operatorname{tr} S
+ =\sum_i w_i |x_i|^2\ge F^2,\quad b_i=|x_i|^2-r_i^2.
+\]
+The inequality follows by Cauchy--Schwarz and $R=1$.
+For each pair put
+\[
+ P_{ij}=d_{ij}^2-(r_i-r_j)^2,\qquad
+ H_{ij}=(r_i+r_j)^2-d_{ij}^2.
+\]
+Both are nonnegative. For the first moment we have
+\begin{align}
+ W V&=\sum_{i<j} w_i w_j d_{ij}^2
+   =W+k(k-2)-\sum_{i<j}w_iw_j H_{ij},\label{first}\\
+ w_iw_j H_{ij}&\ge 2\delta_{ij}(w_i+w_j)-\delta_{ij}^2w_iw_j
+ \ge \tfrac32\delta_{ij}(w_i+w_j).\notag
+\end{align}
+Every priced split contributes at least $3W$ to the sum of $w_i+w_j$
+over its crossing pairs. Therefore
+\begin{equation}\label{rough}
+ (V-1+\tfrac92 Z)W\le k(k-2).
+\end{equation}
+In particular, if $k\le d+1$ and $Z>0$ then
+$V\le2-2/k-\tfrac92 Z<c^2(1-Z)^2$.
+
+The second moment is the identity
+\begin{align}
+ T&:=\sum_{i<j} w_iw_j\big(P_{ij}H_{ij}+(b_i-b_j)^2\big)
+ \notag\\
+ &=2\big(1-(V-1)^2-\operatorname{tr} S^2\big)
+ \le 4V-4V^2/c^2 .\label{second}
+\end{align}
+Indeed, writing $q=x_i\cdot x_j$, the expression inside the sum
+before weighting is $4[r_i^2r_j^2-(b_i-q)(b_j-q)]$. Sum over
+ordered pairs, including the zero diagonal. The linear terms in $q$
+vanish, and $\operatorname{tr} S^2\ge V^2/d$ gives the bound.
+
+If $Z=0$, \eqref{second} proves the theorem, including rigidity:
+equality $F=c$ forces $V=c^2$ and $T=0$. Equality in Cauchy--Schwarz
+gives $|x_i|=c r_i$, so all $b_i$ equal implies all $r_i$ equal.
+Then $P_{ij}H_{ij}=0$ implies a single positive distance among
+distinct locations. Equality in the trace estimate gives full rank,
+so these locations form a regular $d$-simplex. The centroid condition
+and equal norms give equal multiplicities (take inner products with
+each vertex). Conversely the center of that simplex minimizes the sum
+by symmetry, and a pairing avoiding identical locations is possible
+by pairing opposite positions in a list sorted by location. The
+circumradius is $c/2$ times the side length. Finally, perturb repeated
+points by arbitrarily small amounts to see sharpness for distinct
+points; both objectives change by at most the sum of the perturbations.
+
+For the rest of the proof suppose
+\begin{equation}\label{contra}
+  k\ge6,\qquad 3\le d\le k-2,\qquad Z>0,\qquad F\ge f:=c(1-Z).
+\end{equation}
+Since $V\ge f^2>c^2/2$ by \eqref{Z}, the right side of \eqref{second}
+is decreasing in $V$, so
+\begin{equation}\label{bill}
+ T\le(8-4Z) f^2 Z .
+\end{equation}
+For a priced split $U|U^c$, denote summation over its crossing pairs
+by $\sum_\times$. It suffices to prove
+\begin{equation}\label{goal}
+ C_U:=\sum_\times g_{ij}>(8-4Z) f^2,\qquad
+ g_{ij}=\frac{P_{ij}H_{ij}}{r_i r_j\delta_{ij}}.
+\end{equation}
+Indeed $T\ge\sum_S z_S C_S$ by the definition of $\delta_{ij}$,
+omitting unpriced splits.
+
+\section{What a split costs}
+
+\begin{lem}\label{pair}
+For a crossing pair write $l=d_{ij}$, $r=\max(r_i,r_j)$,
+$s=\min(r_i,r_j)$, $\delta=\delta_{ij}$. Then
+\begin{align}
+ g_{ij}&\ge 4l-\delta^2/l\ge 3l,\label{pair1}\\
+ g_{ij}&\ge 8l-4\delta(r/s+s/r+1)+7\delta^2/\sqrt{rs}.\label{pair2}
+\end{align}
+\end{lem}
+\begin{proof}
+By \eqref{sand}, $P\ge\delta(2l-\delta)$ and $H\ge\delta(2l+\delta)$.
+Use monotonicity of $PH/(P+H)$ and $P+H=4rs$ for \eqref{pair1}.
+For \eqref{pair2} let $a=s^2-(l-r)^2$. Then
+$\delta(2s-\delta)\le a\le 2rl$ since $s\le r$. Thus
+\[
+ PH=a(4rl-a)\ge\delta(2s-\delta)(4rl-\delta(2s-\delta)).
+\]
+Divide by $rs\delta$, use $l\le r+s-\delta$ in the negative term
+$-4l\delta/s$, then $4(r+s)-\delta\ge7\sqrt{rs}$.
+\end{proof}
+
+Write $t=|U|$, $n=k-t\ge t$, $D=\sum_\times d_{ij}$,
+$J_U=\sum_{i<j\in U}d_{ij}$, and
+\[
+ E=\frac2k\sum_{i<j}d_{ij},\qquad a=\frac{3(k-3)}k.
+\]
+
+\begin{lem}\label{dist}
+One has
+\begin{align}
+ e:=\frac{f^2}{1-aZ}\le E\le 2(1-1/k)-2aZ,\label{E}\\
+ D\ge D_0:=\frac{t}{k}\big((k-2t)f+t e\big).\label{D}
+\end{align}
+\end{lem}
+\begin{proof}
+The upper bound in \eqref{E} follows by summing \eqref{dual}.
+At a minimizing center $y$ there are vectors $u_i$ of norm at most
+one with $\sum u_i=0$ and $u_i\cdot(x_i-y)=|x_i-y|$. Indeed the
+unit vectors towards the noncoincident points sum to a vector of
+norm at most the number of coincidences, by the one-sided directional
+derivative in that direction. Distribute the negative of the sum
+equally among the coincidences, if any. Now
+\begin{align*}
+ (kF)^2
+ &=\left(\sum_{i<j}(u_i-u_j)\cdot(x_i-x_j)\right)^2\\
+ &\le (kE/2)\sum_{i<j}d_{ij}|u_i-u_j|^2\\
+ &\le kE\sum_{i<j}d_{ij}(1-u_i\cdot u_j)
+ \le k^2 E(1-aZ).
+\end{align*}
+Indeed each off-diagonal row sum of $1-u_i\cdot u_j$ is at most $k$,
+and on every priced cut the sum is $tn+|\sum_{i\in U}u_i|^2\ge ka$.
+This proves \eqref{E}; the denominator is positive by \eqref{Z}.
+
+Euclidean distance has negative type, giving
+\[
+ D\ge(n/t)J_U+(t/n)J_{U^c},
+ \quad\text{equivalently}\quad
+ D\ge t E/2+(n-t)J_U/t.
+\]
+For completeness, for a cut metric the first inequality reduces to
+the square of the difference of the fractions of $U$ and $U^c$ on
+one side, times $tn$. Integrate over thresholds of a scalar projection,
+then average over unit directions: the average absolute projection
+is a fixed positive multiple of length. Using the points of $U$ as
+centers gives $D\ge t F-2J_U$. Combine the last two bounds with
+weights $2t/k$ and $(n-t)/k$, respectively, to get \eqref{D}.
+\end{proof}
+
+For $t\ge5$, \eqref{pair1} gives $C_U\ge3D_0$. If $k\ge12$, this
+proves \eqref{goal} since
+\[
+ \frac{3D_0}{f^2}\ge\frac{3t}{k}\left(\frac{k-2t}{\sqrt{2}}+t\right)>8.
+\]
+For $t\ge7$ the right side is at least $3t/2$; for $t=5$ its minimum
+is at $k=12$. If $k=10,t=5$, then $D_0=5e/2$. For $Z\ge1/30$
+we have $3D_0>8 f^2$, since $a=21/10$. For $Z<1/30$ use
+$C_U\ge4D_0-25Z>8 f^2$ by \eqref{pair1} and $f^2>1$.
+Thus only triples remain.
+
+\section{The three-point side}
+
+Suppose $t=3$ and let $L=\sum_\times\delta_{ij}^2/d_{ij}$.
+We improve the center estimate by using the centroid $m$ of $U$.
+For fixed $j$ on the other side put $l_i=d_{ij}$, $\rho=\sum_{i\in U} l_i$.
+By Lemma~\ref{prices} the values $\delta_{ij}$ coincide, say with
+$\delta>0$, and
+\[
+ |l_i-l_h|\le r_i+r_h-2\delta=d_{ih}-2\delta
+ \qquad(i\ne h\text{ in }U).
+\]
+Hence, with sums restricted to $U$,
+\begin{align*}
+ \rho^2-9|x_j-m|^2
+ &=\sum_{i<h}\big(d_{ih}^2-(l_i-l_h)^2\big)
+ \ge12\delta^2+4\delta\sum_{i<h}|l_i-l_h|,\\
+ \rho\sum_i\frac{\delta^2}{l_i}
+ &=9\delta^2+\delta^2\sum_{i<h}\frac{(l_i-l_h)^2}{l_i l_h}
+ \le9\delta^2+\delta\sum_{i<h}|l_i-l_h|.
+\end{align*}
+Dividing the first inequality by $\rho+3|x_j-m|\le2\rho$
+shows $\rho-3|x_j-m|\ge\frac23\sum_i\delta^2/l_i$.
+As $3\sum_{i\in U}|x_i-m|\le2J_U$, this gives
+$D\ge3F-2J_U+2L/3$. Combine as in Lemma~\ref{dist} and use
+\eqref{pair1} to obtain
+\begin{equation}\label{A}
+ C_U\ge4D-L\ge4D_0+(5/3-16/k)L,\qquad 0\le L\le JZ,\quad J=3(k-3).
+\end{equation}
+For $k\ge24$ the coefficient is positive. Moreover,
+\[
+ f<c\le \sqrt{2-2/(k-1)}\le\frac{3(k-6)}{2k-9},
+\]
+the last comparison following after squaring from
+$k(k^2-29k+126)\ge0$.
+Thus $4D_0>8f^2$, as desired.
+
+For small $k$ sum \eqref{pair2}. We have
+\[
+ \sum_{i<j}(r_i/r_j+r_j/r_i-2)=W-k^2,\qquad
+ \sum_\times\sqrt{r_i r_j}\le\sqrt{J}/2,
+\]
+the latter by Cauchy--Schwarz since the sums of the radii on
+the two sides have product at most $1/4$. Thus for $s\ge\sqrt J$,
+\begin{equation}\label{B}
+ C_U\ge 8D_0-4Z(W-k^2)-12u+14u^2/s,\qquad
+ u=\min(JZ,3s/7).
+\end{equation}
+Indeed the quadratic bounds the contribution at
+$\sum_\times\delta_{ij}\in[0,JZ]$ from below by its minimum.
+
+To improve the upper bound for $W$ in \eqref{rough}, suppose
+$\ell$ is a lower bound on the weight of every triple, and
+$W\le B$. Then
+\begin{align}
+ \ell'&=\frac{9}{1-(k-3)^2/(B-\ell)}
+   \quad\text{is also such a lower bound},\label{ell}\\
+ W&\le\frac{k(k-2)-2Z(k-6)\ell+Z^2 B^2/4}{f^2-1+6Z}.\label{upd}
+\end{align}
+For \eqref{ell}, the complementary radii sum to at least
+$(k-3)^2/(B-\ell)$ by Cauchy--Schwarz. As their sum is strictly
+less than one, $B-\ell>(k-3)^2$. Apply the same inequality to the
+triple itself. For \eqref{upd} note that on any priced
+split with smaller side $A$ of size $h$,
+\[
+ \sum_\times(w_i+w_j)=hW+(k-2h)\sum_{i\in A}w_i
+ \ge3W+(k-6)\ell .
+\]
+Indeed $W\ge2\ell$ by taking disjoint triples. In \eqref{first}
+use the first bound for the $H$ terms with
+$\sum_{i<j}\delta_{ij}^2 w_i w_j\le Z\sum_S z_S W^2/4$.
+Both $f^2-1+6Z$ and $f^2-1+9Z/2$ increase from $c^2-1>0$.
+
+\section{Small triples: rational certificate}\label{small}
+
+Here we give the entire finite check for \eqref{goal}. There is only
+one continuous variable $Z$. For each even $k=6,8,\ldots,22$ and
+integer $3\le d\le k-2$, start with $[l,h]=[0,5/18]$ and apply the
+following test. If it does not succeed, bisect and test both halves.
+Let
+\[
+ p(x)=\frac{2d}{d+1}(1-x)^2,\quad
+ c_-=\frac{\lfloor 10^5 c\rfloor}{10^5},\quad
+ s=\frac{\lceil20\sqrt{J}\rceil}{20},\quad
+ e_-=\frac{p(h)}{1-al},
+\]
+\[
+ D_-=\frac3k\big((k-6)c_-(1-h)+3e_-\big),\quad
+ Q=(8-4l)p(l).
+\]
+The roots here need only integer squaring and comparison.
+The test is:
+\begin{enumerate}
+ \item If $e_->2(1-1/k)-2al$ or
+ $4D_-+\min(0,5/3-16/k)Jh>Q$, succeed.
+ \item Set $B=k(k-2)/(p(l)-1+9l/2)$,
+ $u=\min(Jh,3s/7)$.
+ \item If $B<k^2$ or $8D_--4h(B-k^2)-12u+14u^2/s>Q$, succeed.
+ \item At most twice, start at $\ell=0$ and apply \eqref{ell} twice,
+ then replace $B$ by the smaller of $B$ and
+ \[
+ \frac{1}{1000}\left\lceil
+ \frac{1000\big(k(k-2)-2l(k-6)\ell+h^2 B^2/4\big)}
+ {p(l)-1+6l}\right\rceil ,
+ \]
+ and repeat step 3.
+\end{enumerate}
+Step 1 uses \eqref{E} and \eqref{A}; steps 2--4 use \eqref{rough},
+\eqref{B} and \eqref{upd}. In particular, the quadratic in step 3
+is minimized on $[0,Jh]$, not evaluated at an arbitrary endpoint.
+At each step $B$ bounds $W$ above, $D_-$ bounds $D_0$ below and
+$Q$ bounds the right side of \eqref{goal} above.
+
+For reproducibility the table reports the first sufficient number
+of updates (step 4) per row. Its counts include all dimensions in
+the indicated range. Depth zero denotes the initial interval.
+\[
+\begin{array}{c|rrrrrrrrr}
+ k&6&8&10&12&14&16&18&20&22\\\hline
+ \text{updates}&0&2&1&0&0&0&0&0&0\\
+ \text{maximum depth}&6&10&9&6&5&5&5&5&5\\
+ \text{successful leaves}&19&57&53&50&54&62&72&79&87
+\end{array}
+\]
+All leaves succeed. This proves \eqref{goal} in the remaining
+cases and contradicts \eqref{bill}, completing the proof of
+Theorem~\ref{main}.
+
+\paragraph{Verification.}
+The \href{\base/tree/main/formal/SteinerMatching}{Lean development}
+includes the bound (\lean{Upper}), distinct-point sharpness
+(\lean{Sharp}) and the equality criterion (\lean{Equality}).
+Rather than import the linear programming result, \lean{Matching}
+constructs the needed certificate by odd-set contraction and
+Tutte's theorem. The rational test in \lean{Dec} uses the
+unrounded update and a uniform depth cap of ten; the kernel
+checks the test by reduction. See \view{Statement} for the
+three statements and \view{Audit} for the axiom checks.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{GM} AxelHu, with Dot,
+\emph{Graph menus for asymptotic circuit complexity},
+\href{\base/tree/main/papers/graph-menus}{preprint}, Section~4.
+\bibitem{E} J. Edmonds, \emph{Maximum matching and a polyhedron
+with $0,1$-vertices}, \href{https://www.math.u-szeged.hu/~hajnal/courses/MSc_Optimalizalas/Edmonds.pdf}{J. Res. Nat. Bur. Standards B 69 (1965), 125--130}.
+\bibitem{FM} S. P. Fekete and H. Meijer,
+\emph{On minimum stars and maximum matchings},
+\href{https://doi.org/10.1007/s004540010007}{Discrete Comput. Geom. 23 (2000), 389--407}.
+\end{thebibliography}
+\end{document}

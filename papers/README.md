@@ -117,3 +117,4 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 56 | [Interval clocks and convex tolerance in all dimensions](tolerance-clocks/) | [PDF](tolerance-clocks/paper.pdf) · [TeX](tolerance-clocks/paper.tex) · [Lean](../formal/ToleranceClocks.lean) |
 | 58 | [Extreme points after optimal deletion from a smallest enclosing ball](extreme-balls/) | [PDF](extreme-balls/paper.pdf) · [TeX](extreme-balls/paper.tex) · [Lean](../formal/ExtremeBalls.lean) |
 | 60 | [Exact ground sets for intersecting set-pair systems with a short side](exact-tuza/) | [PDF](exact-tuza/paper.pdf) · [TeX](exact-tuza/paper.tex) · [Lean](../formal/ExactTuza.lean) |
+| 83 | [Minimum Steiner stars versus maximum matchings in Euclidean space](steiner-matching/) | [PDF](steiner-matching/paper.pdf) · [TeX](steiner-matching/paper.tex) · [Lean](../formal/SteinerMatching.lean) |

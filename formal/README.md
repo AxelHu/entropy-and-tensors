@@ -87,3 +87,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [79](../papers/tangent-median/) | [`TangentMedian`](TangentMedian.lean) | [8 modules](TangentMedian/) | — | — |
 | [80](../papers/affine-embeddings/) | [`AffineEmbeddings`](AffineEmbeddings.lean) | [64 modules](AffineEmbeddings/) | [AdditiveGrowth](AdditiveGrowth.lean) | — |
 | [81](../papers/graph-menus/) | [`GraphMenus`](GraphMenus.lean) | [14 modules](GraphMenus/) | — | — |
+| [83](../papers/steiner-matching/) | [`SteinerMatching`](SteinerMatching.lean) | [55 modules](SteinerMatching/) | — | — |
