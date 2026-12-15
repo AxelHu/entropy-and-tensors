@@ -36,6 +36,14 @@ formalization.
   theorem from [Methawisal](https://arxiv.org/abs/2609.14340) is
   needed as an input. The sharper signed pencil correction and
   the two Poisson comparisons are derived in the manuscript.
+- [49](factorial-threshold/) reuses finite linear algebra from
+  [47](exterior-sieve/), not its total variation bound.
+  The two exterior family bounds, the ambient-dimension-free
+  rank-layer estimate, compression and the scalar inequality are
+  formalized. The probability, asymptotics and global tuple counts
+  are manuscript arguments. For divergence beyond the transition
+  the paper recalls the construction of
+  [Methawisal, Proposition 6.11](https://arxiv.org/abs/2609.14340).
 - [62](padic-overlap/) uses a finite prediction-error estimate for
   p-adic digits. Its proof does not assume a real exact-overlap theorem.
   For general stationary ergodic sources the manuscript requires a

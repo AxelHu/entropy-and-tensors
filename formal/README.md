@@ -56,6 +56,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [46](../papers/nilpotent-systems/) | [`NilpotentSystems`](NilpotentSystems.lean) | [39 modules](NilpotentSystems/) | [BiasSpectrum](BiasSpectrum.lean), [PolynomialSpectrum](PolynomialSpectrum.lean), [WordSpectrum](WordSpectrum.lean) | [42](../papers/word-spectrum/), [44](../papers/polynomial-spectrum/) |
 | [47](../papers/exterior-sieve/) | [`ExteriorSieve`](ExteriorSieve.lean) | [43 modules](ExteriorSieve/) | — | — |
 | [48](../papers/valued-hulls/) | [`ValuedHulls`](ValuedHulls.lean) | [39 modules](ValuedHulls/) | — | — |
+| [49](../papers/factorial-threshold/) | [`FactorialThreshold`](FactorialThreshold.lean) | [43 modules](FactorialThreshold/) | [ExteriorSieve](ExteriorSieve.lean) | [47](../papers/exterior-sieve/) |
 | [50](../papers/tolerance-trees/) | [`ToleranceTrees`](ToleranceTrees.lean) | [12 modules](ToleranceTrees/) | — | — |
 | [52](../papers/leray-colours/) | [`LerayColours`](LerayColours.lean) | [49 modules](LerayColours/) | — | — |
 | [54](../papers/tolerance-pairs/) | [`TolerancePairs`](TolerancePairs.lean) | [18 modules](TolerancePairs/) | [ToleranceTrees](ToleranceTrees.lean) | — |

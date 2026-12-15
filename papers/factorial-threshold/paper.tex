@@ -1,0 +1,1174 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The factorial threshold for random alternating tensors},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\p}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\R}{\mathrm{reg}}
+\newcommand{\non}{\mathrm{other}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\vbar}{\,\big|\,}
+\renewcommand{\emptyset}{\varnothing}
+\title{\vspace{-10mm}The factorial threshold for random alternating tensors}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026\qquad Preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+The critical count of null $r$-spaces for $m$ random alternating
+$k$-forms has Poisson factorial moments up to order
+$((k-1)/k!-\eps)mr^{k-2}$, with exponentially small error
+at fixed $k\ge3$, uniformly in the field and for target dimensions
+up to $q^{c_0 r}$ for some $c_0=c_0(k,\eps)>0$.
+This gives the missing side of the threshold
+in Methawisal's Conjecture 8.2. Rare null $(r+1)$-spaces already
+obstruct higher orders. We count dependent configurations by their
+exterior rank. Two tools are a sharp bound for the number of points of
+a Grassmannian with constrained exterior span, and a low-rank counting
+lemma for spaces of bivectors with no dense strip. Together they
+control both compressed families and large families retaining almost
+the full ambient dimension.
+\end{abstract}
+
+\section{The threshold}
+
+Work over $\F_q$, where $q$ is any prime power. Fix an integer $k\ge3$ and let $m\ge1$ be integral.
+Write
+\[
+ h=k-1,\quad C=\binom rk,\quad H=\binom rh,\quad H_0=\binom{r-1}h=\frac{kC}r,
+ \qquad c=\frac{mC}r,\quad n=c+r.
+\]
+Let $r\to\infty$ with $c$ integral. For uniform
+$\Theta:\Lambda^k V\to\F_q^m$ linear, $V=\F_q^n$, let $X$ count the
+sites $U\in\G=\Gr(r,V)$ with $\Theta(\Lambda^k U)=0$. Put
+$\mu=\E X=|\G|q^{-rc}$. Then $\mu=\prod_{j\ge1}(1-q^{-j})^{-1}+o(1)$.
+
+\begin{thm}\label{main}
+For every $0<\beta<h$ there are $c_0,\delta>0$ such that for all sufficiently
+large $r$, uniformly in $q$, $1\le m\le q^{c_0 r}$ and $1\le t\le\beta c/r$,
+\[
+ \left|\frac{\E(X)_t}{\mu^t}-1\right|\le q^{-\delta n},
+ \qquad (X)_t=X(X-1)\cdots(X-t+1).
+\]
+\end{thm}
+Since $c/r\sim mr^{k-2}/k!$, this answers \cite[Conjecture 8.2]{M}.
+For the opposite side, recall the construction in \cite[Proposition 6.11]{M}.
+Take $c_0<1$. Already within one
+$(r+1)$-space there are $q^{r+O(1)}$ sites. A distinct tuple of at
+least two such sites determines the $(r+1)$-space, so the contribution
+to $\E(X)_t$ from such spaces on which $\Theta$ vanishes is at least
+\[
+ q^{(r+1)(c-1)-m\binom{r+1}k+t(r-O(1))}
+ =q^{-hc+o(c)+t(r-O(1))}
+\]
+for $t$ of the order considered, since $t=o(q^r)$. Thus the normalized moments grow
+exponentially for $t\sim\beta c/r$ with $\beta>h$.
+We do not address the smaller window about the threshold.
+
+For a family or list $\B$ write
+\[
+ A(\B)=\sum_{U\in\B}\Lambda^k U,\qquad D(\B)=\dim A(\B).
+\]
+Each distinct tuple contributes exactly $q^{-mD}$ to the moment.
+The sum over all tuples with replacement at the independent weight
+$q^{-mtC}$ is $\mu^t$; collisions cost at most
+$\mu^t\binom t2/|\G|$. It therefore suffices to show
+\begin{equation}\label{target}
+ \sum_{\substack{\text{distinct ordered tuples}\\D<tC}} q^{-mD}
+ \le q^{-\Omega(n)}.
+\end{equation}
+Small total variation error, even at the sharp exponential rate
+of \cite{S}, cannot control moments of this size.
+
+\paragraph{Outline.}
+The rank $D$ pays for the choices of the sites. Separate sites
+with a substantial private contribution (the backbone) from cheap
+extensions. In the backbone we detect overlaps using \emph{pairs},
+not $k$-sets: first remove the subspace on which too many pairs
+concentrate, then encode the support of each remaining dependence.
+The cost saved pays for its $k$-overlap and even for a fraction of the
+rank lost under a further projection. This handles widely dispersed
+dependencies. At smaller scales we need to know \emph{where} many
+cheap extensions might lie. A projection argument extracts a few
+witnesses to the exterior rank excess of a large family. A separate
+localization argument makes the number of witnesses small compared
+with the rank budget, and a one-coordinate estimate pays for the
+directions escaping localization. Finally, very small defects are
+concentrated near individual sites, where the constants can be read
+off directly. Each regime gives the same threshold $h$.
+
+\paragraph{Conventions.}
+It suffices to rule out any sequence with $r\to\infty$,
+$\log_q m=o(r)$ on which the left side of \eqref{target} is
+at least $q^{-o(n)}$. Indeed, failure of the uniform estimate
+would supply such a sequence by taking $c_0,\delta\to0$ together;
+the collision term is harmless and $\mu\ge1$.
+All logarithms are to base $q$; in cost error terms $O(\log n)$
+and the like, $1+\log_q n$ is understood. The cost of a choice is an upper
+bound on the logarithm of its number of possibilities, conditional
+on choices already made. We use
+$\log\gauss{N}{u}=u(N-u)+O(1)$.
+Here the constant is absolute, since $\prod_{j\ge1}(1-2^{-j})>0$.
+All constants may depend on $k,\beta$; a subscript indicates
+additional dependencies. Asymptotic errors are uniform after
+auxiliary constants are fixed. Recording a bounded number of
+polynomially bounded integers per site, permuting the tuple and
+specifying subsets of its labels costs $O(t\log n)=o(n)$ in total.
+We call these \emph{profile costs}, generally left implicit.
+
+\section{Exterior spans and few witnesses}\label{sec:witness}
+
+For $A\le\Lambda^k V$ and $T\le V$ put
+\[
+ \ex_A(T)=\frac{\dim(A\cap\Lambda^kT)}C-\frac{\dim T}r .
+\]
+A new site increasing ordinary span by $d$ increases exterior rank
+by at least $C-\binom{r-d}k\ge d C/r$: exterior powers preserve
+intersections, by an adapted basis. In particular a family of
+ordinary span $T$ has $D/C\ge\dim T/r$.
+
+Here is a sharp family inequality, of interest independently of
+the random problem. Only the bounded-witness variant below will be
+needed for Theorem~\ref{main}.
+\begin{thm}\label{fano}
+For any nonempty family $\FF$ of $r$-spaces of joint span of
+dimension $w$, with $r\ge k\ge2$,
+\[
+ \log|\FF|\le
+ \log\frac wr+\frac{r+2h}{h C}
+   \left(rD(\FF)-w C\right).
+\]
+The leading coefficient cannot be improved: take all hyperplanes
+of an $(r+1)$-space.
+\end{thm}
+
+\begin{proof}
+While more than one site remains, pick a line contained in a
+minimal positive fraction of sites. The fraction is at most
+$2/3$ (use the union of two sites), and at most $r/w$: the union
+has at least $(w/r)(q^r-1)$ nonzero vectors by adding sites
+successively, counting $q^r-q^{r-d}$ new vectors for a span gain
+of $d$. Keep sites avoiding the line and project along it, merging
+duplicates. Write $D',w'$ for the new ranks,
+$e$ for the logarithm of the largest fibre size, $Y_0$ for a
+site through the line and $d'$ for the dimension of the intersection
+of its image with the new span. Thus $w-w'\ge r-d'$ and $e\le r$.
+
+Lift all new sites and include $Y_0$. Their joint span has
+dimension $w'+r-d'$. Their exterior rank is at least
+$D'+C-\binom{d'}k$ by counting the projected span and the kernel
+on $Y_0$. When $d'<h$, the kernel on a largest fibre contributes
+in addition at least $eH_0/r$: indeed over the same projected
+$r$-space the lifts are graphs of linear functionals, and two
+distinct lifts already add $H_0$ to the kernel by the intersection
+formula. The kernel on $Y_0$ cannot meet it nontrivially, since
+both kernels consist of wedges with the line and the two bases
+intersect in dimension $<h$. Further sites cost at least $C/r$
+per new ordinary dimension as noted above. For $h\le d'\le r-1$,
+the identity
+$k\binom{d'}k=(d'-h)\binom{d'}h$ and $\binom{d'}h\le H_0$
+give $d'/r-\binom{d'}k/C\ge h/r$.
+Hence the drop in $D/C-w/r$ is at least $he/r^2$ in every case,
+and also at least $1/r$ whenever $d'>0$.
+The logarithm lost in each step is at most $e$ plus the
+cost of avoiding the line. For $d'>0$ this additional cost
+is at most $\log3\le2$, hence at most $2r$ times the drop.
+For $d'=0$ it is at most $\log(w/(w-r))\le\log(w/w')$,
+since the ordinary span falls by at least $r$. Summing proves
+the bound, as the last site has width $r$ and zero excess.
+\end{proof}
+
+\begin{lem}[Few witnesses]\label{few}
+Fix $\eps>0$, $L\ge1$, $c_1>0$. Let $M\ge c_1$, $Mr=O(n)$.
+If $\FF$ is a nonempty family inside a space $T$ of dimension
+at most $LMr$, then some nonempty $\FF_0\subseteq\FF$ of size
+$O_{\eps,L,c_1}(M)$ satisfies
+\[
+ \frac{D(\FF_0)}C-\frac{\dim\sum_{Y\in\FF_0}Y}r
+ \ \ge\ \frac h{r^2}\log|\FF|-\eps M.
+\]
+Consequently, if $\dim(\Lambda^kY\bmod A)\le\theta C$
+for all $Y\in\FF$, then
+\begin{equation}\label{local}
+ \frac h{r^2}\log|\FF|\le\max_{S\le T}\ex_A(S)+2\eps M
+\end{equation}
+provided $\theta$ is sufficiently small depending on $\eps,L,c_1$.
+\end{lem}
+\begin{proof}
+Here is a finite estimate with $N=\dim T$, $1\le u\le r$,
+$g\ge1$, $B=\lceil N/u\rceil$, $C'=\binom{r-u}k$.
+Write $P=rD-wC$ for a family's pressure.
+There is a nonempty subfamily of size $\le1+B(2+u/g)$,
+with pressure $P_0$ satisfying
+\begin{align}
+ hC'\log|\FF|&\le rP_0+(2u+4)NhC'\notag\\
+ &\quad+B\left(r^2\binom{ku}k+(4g+4)rhC'\right).
+ \label{finite}
+\end{align}
+Recall $\gauss{r+s}r\le q^{(s+1)r}$, by counting ordered bases.
+Stop and keep one site if $\log|\FF|\le(2u+4)N$. Otherwise,
+for any $Y_0$ in the family at least half the sites meet $Y_0$
+in codimension at least $u$ in $Y_0$. Indeed for smaller
+codimension specify the image modulo $Y_0$ (at most
+$(u+1)q^{Nu}$ choices) and a site in its preimage.
+Pick a $u$-space $U\le Y_0$ one direction at a time, retaining
+at least half the remaining sites at each step, all disjoint from
+the current span: given a retained site, fewer than or equal to
+half the nonzero vectors of $Y_0$ are obstructed. Project these
+sites modulo $U$, merging duplicates.
+
+In each fibre start with one lift, and adjoin any further lift
+adding more than $g$ ordinary dimensions until impossible.
+This selects at most $1+u/g$ lifts spanning $r+b$ dimensions
+for some $0\le b\le u$. Within this fibre each step adding $d$
+ordinary dimensions adds at least $d\binom{r-u}h$ exterior
+dimensions, by the intersection formula and Pascal's identity.
+Thus the kernel of projection on their exterior span has dimension
+at least $b\binom{r-u}h$. The whole fibre costs at most $(b+4g+1)r$:
+specify any lift by its image modulo the selected span, a subspace
+of dimension at most $g$ inside a space of dimension at most $u$,
+and then a site in a space of dimension at most $r+b+g$.
+
+Group the images by $b$ and recurse on a group containing the most
+retained sites. The loss in logarithm is at most
+$(b+4g+4)r$, including $u+1$ for retention and $\log(u+1)$ for
+grouping. Lift the downstream witnesses by taking one representative
+each plus the selected lifts from one of their fibres. Include
+$Y_0$ and let $d'$ be the intersection dimension of its image
+with the projected witness span. Ordinary dimension increases by
+$r-d'$. Exterior rank increases by at least $C-\binom{d'}k$
+by projection and the kernel on $Y_0$. For $hu\le d'\le r-u$,
+\[
+ d'C-r\binom{d'}k\ge huC'
+\]
+by concavity: putting $v=r-u$, use $C-C'\ge u\binom vh$ and,
+at the lower endpoint, $r\binom{hu-1}h\le ku\binom vh$
+since $\binom{hu-1}h/\binom vh\le hu/v$ and $hr\le kv$
+(when $v\ge hu$). For $d'<hu$, first count the exterior
+kernel in the fibre, then add $Y_0$, which meets the other lifts'
+span in at most $d'+u$ dimensions. This gives an increase of
+at least $C+b\binom{r-u}h-\binom{ku}k$ in exterior rank.
+In both cases the pressure thus increases by at least
+$hbC'-r\binom{ku}k$. There are at most $B$ steps, proving
+\eqref{finite}.
+
+Take $u=\lfloor\rho r\rfloor$, $g=\lceil\rho^2r\rceil$ for
+small fixed $\rho>0$. We have $B=O_{L,c_1}(M/\rho)$ and
+$C'/C=1-O_k(\rho)$. Divide \eqref{finite} by $r^2C$;
+the additive errors are $O_{k,L,c_1}(\rho M)$ for sufficiently
+large $r$, as is the error of replacing $C'/C$ by one on the left
+since $\log|\FF|\le Nr$. This proves the first assertion. For the second, intersect the resulting exterior span with $A$;
+the loss is at most $|\FF_0|\theta C$.
+\end{proof}
+
+\section{Pairs without a dense strip}\label{sec:cap}
+
+For a bivector $f\in\Lambda^2 V$ its support is the image of the
+contraction $V^*\to V$; its rank is the dimension of that image.
+Thus $f$ is in the second exterior power of its support. These
+facts work in characteristic two as well, by the usual block
+decomposition for alternating bilinear forms. For a space of
+bivectors take the sum of the supports.
+For $L\le\Lambda^2 V$ define
+\[
+ w_L(S)=\dim(L\cap(S\wedge V)).
+\]
+Here $S\wedge V$ denotes a linear span; it is the kernel of
+projection to $\Lambda^2(V/S)$. First we give a dimension-free
+estimate; its error depends on the dimension of $L$, not of $V$.
+
+\begin{thm}[Capped rank layers]\label{effective}
+Let $A,y$ be positive integers. If $\dim L\le Ay$ and
+$w_L(S)\le 2A\dim S$ for every $S$, then
+\[
+  \#\{f\in L:\rank f=d\}\le q^{(A+128 y)d}.
+\]
+\end{thm}
+Both the coefficient of $A$ and the order of the correction
+$y=\lceil\dim L/A\rceil$ matter. Take $V$ of dimension $2A+1$
+and $L=X_0\wedge V$ for $\dim X_0=l\le A$. The loss condition
+holds even on the whole exterior square. Here $\dim L=l(2A+1)-\binom{l+1}2$.
+A plane meeting $X_0$ in a line contributes $q-1$ nonzero bivectors.
+Choose the line and then a line in the quotient outside the image
+of $X_0$. Thus the log count at rank two is $2A+l+O(1)$; take
+$l\to\infty$ with $l=o(A)$.
+
+\begin{proof}
+Use the dual space notation: $f$ is an alternating form on $E=V^*$,
+and for $I\le E$ write $c(I)=\operatorname{codim}_E I$.
+Projecting bivectors is restricting forms. Let $w(I)$ be the loss
+of dimension on restricting $L$ to $I$; thus $w(I)\le 2A c(I)$.
+Given any $H\le E$, take $I\le H$ maximizing $w(I)-2A c(I)$.
+Then $c(I)\le c(H)+y$, and the restricted space has the same
+loss bound, by transitivity of restriction.
+
+Here is the lifting calculation. Fix $I$ and a restriction $p$
+of rank $t$. For a lift $f$ of rank $d$, put
+\[
+ J=I+\operatorname{rad} f,\quad
+ R=\operatorname{rad}(f|_J)\le J,\quad B=R^{\perp_f}.
+\]
+We have $J\le B$, $\operatorname{rad} f\le R$, and
+$c(R)=c(J)+t$ since adjoining radical vectors does not change
+rank. Consequently
+\begin{equation}\label{polarcost}
+ c(B)\le c(J),\qquad
+ c(B)+t\le d-c(J)=c(I\cap\operatorname{rad} f)-c(I).
+\end{equation}
+Indeed the pairing with $R$ has rank at most $\dim(R/\operatorname{rad} f)$.
+In particular $2c(B)+t\le d$.
+
+If $2A c(B)\le D_0$ throughout a fibre, its cost is at most
+\[
+ D_0+(2c(I)+4+2d)d .
+\]
+Choose $J$ at cost $(c(I)+2)d$, using at most $d$ covectors
+on $E/I$. Choose an extension $E\to I/\operatorname{rad} p$
+of the natural map on $I$ killing $\operatorname{rad} f$, possible
+since $I\cap\operatorname{rad} f\le\operatorname{rad} p$. This
+costs $c(I)t$ and determines $f|_J$, hence $R$. Choose $B$
+over $J$ for at most $(d+2)d$, then $f|_B$, which vanishes on
+$R$ in the first slot, at cost at most $d^2$. Finally the loss
+bound applied to $B$ pays for the remaining ambiguity.
+
+Induct on $\dim E$. Rank zero is immediate, and $d\ge y$ is
+trivial, so take $1\le d<y$. For any nonempty family of rank $d$
+in $L$ and $0<c(H)\le3y$, choose $I$ as above. A subfamily
+with a common restriction rank $t$ contains at least $1/(d+1)$
+of the members. By induction on $I$ and the lifting calculation,
+the cost of the entire family, \emph{plus} $\log 2$, is at most
+\begin{equation}\label{onecost}
+ \max_f\big\{2A c(B)+(A+128y)t\big\}+16yd .
+\end{equation}
+Here $t,B$ are taken for the same $f$; we used $c(I)\le4y$
+and $\log(2(d+1))\le 1+d$. In particular, if
+$c(H\cap\operatorname{rad} f)-c(H)\le u$ throughout the family,
+then by \eqref{polarcost} and $I\le H$ this cost is at most
+\begin{equation}\label{increment}
+ (2A+128y)u+16yd .
+\end{equation}
+
+Let $F$ denote the whole rank layer and choose an integer $N$
+with $2y\le Nd\le3y$. If some space of dimension $\le Nd$ meets
+the supports of more than half of $F$ in dimension $>d/8$, take
+its annihilator as $H$ and apply \eqref{onecost} to this subfamily.
+Indeed $c(J)>d/8$, so $t<7d/8$; $2c(B)+t\le d$ gives the claim.
+
+Otherwise form $N$-tuples from $F$, each support meeting the span
+of the earlier ones in dimension at most $b=\lfloor d/8\rfloor$.
+There are at least $(|F|/2)^N$ choices. Their sum $g$ has rank
+at least $Nd-2Nb$: on the external direct sum of the supports
+the block bivector has rank $Nd$, and the summation map has
+kernel dimension at most $Nb$, costing at most this much on
+each side. Specify $g$ first at cost $Ay$. Starting with
+$H=\operatorname{rad}g$, reveal the rows $f$ in order, updating
+$H$ to $H\cap\operatorname{rad} f$. Always $0<c(H)\le Nd$ since
+the support of the sum is in the joint support span.
+Crucially, the increments $u$ in codimension sum to at most
+$2Nb$, even if a direction hidden in the sum occurs in many rows.
+Recording each increment costs at most $\log(d+1)\le d$; for the
+row itself use \eqref{increment}. Hence
+\[
+ N\log|F|\le N+Ay+(2A+128y)2Nb+17ydN\le(A+128y)dN
+\]
+by $2y\le Nd$ and $8b\le d$.
+\end{proof}
+
+Return to the original asymptotic setting. Say $L$ has cap $a$
+if $w_L(S)\le an\dim S$ for every $S$. We keep the original $n$
+even after taking quotients.
+
+\begin{lem}\label{cap}
+Suppose the ambient dimension is at most $n$, $\dim L=O(nr)$.
+For every $\eta>0$, for sufficiently small cap $a>0$ and all
+sufficiently large $r$, the rank $d$ elements in $L$ cost at most
+$\eta n d$, for every $d$. For any fixed $\sigma>0$, making the
+cap sufficiently small, a uniform linear map to a space of
+dimension $s\ge \sigma n$ is injective on $L$ in exterior degree
+two with probability $1-q^{-\Omega_\sigma(n)}$.
+\end{lem}
+\begin{proof}
+Take $A=\lceil an/2\rceil$ and $y=\lceil\dim L/A\rceil+1=O_a(r)$
+in Theorem~\ref{effective}, noting $r=o(n)$.
+
+For a fixed rank $d>0$, vanishing under projection means that $s$
+uniform covectors are mutually isotropic for a rank $d$ form.
+It costs probability at most $q^{-\Omega(s\min(s,d))}$:
+in the first $\lfloor s/2\rfloor$ covectors, rank below
+$\min(s,d)/8$ modulo the radical already costs this by the
+subspace count. Otherwise all remaining covectors must annihilate
+a space of at least this dimension. Use the first assertion with
+$\eta$ sufficiently small for $d\le s$, and $\dim L=O(nr)$ for
+$d>s$, and sum.
+\end{proof}
+
+It is important not to apply this lemma blindly after adding
+$\Lambda^2 S$ to $L$: cancellation there can expose dense strips.
+We use the following low-rank remainder argument instead.
+
+\begin{lem}\label{lowrank}
+If a linear space of maps $R\to P$ has maximum rank $s$ over
+$\F_q$, there are $R_0\le R$ of codimension $\le2s$ and
+$P_0\le P$ of dimension $\le2s$ such that all the maps send
+$R_0$ into $P_0$.
+\end{lem}
+\begin{proof}
+Take $M$ of rank $s$. If $N$ induces rank $b$ from $\ker M$ to
+$\operatorname{coker} M$, the ranges of $N$ and $M+N$ intersect
+in at least $b$ dimensions (they agree on $\ker M$), and their
+sum has dimension at least $s+b$ (it contains both the range
+of $M$ and $N(\ker M)$). Thus $2b+s\le2s$. Recurse on the
+induced space with maximum rank at most $s/2$; the codimensions
+and dimensions add to at most $2s$ each. In fact the argument
+works over any field.
+\end{proof}
+
+\begin{cor}[Support with a small exceptional set]\label{pairlabel}
+Fix $\tau,\eta>0$. Suppose $L$ satisfies Lemma~\ref{cap} with
+sufficiently small cap. For every $Y$ of dimension at most $r$,
+$J=L\cap\Lambda^2Y$, we can find $S,E\le Y$ with
+\[
+ d=\dim S,\qquad \dim E\le\tau d,\qquad
+ J\subseteq\Lambda^2 S+E\wedge Y,
+\]
+where, given $L$ and $d$, specifying $S$ costs at most $\eta nd$.
+No cost bound is asserted for specifying $E$.
+\end{cor}
+\begin{proof}
+Start with $S=0$. Adjoin the support of any $f\in J$ which would
+increase $\dim S$ by $e>\tau\dim S/4$, as long as possible.
+Then $\rank f\le(1+4/\tau)e$, so the total cost is as stated by
+Lemma~\ref{cap} with smaller error, recording increments and ranks
+at cost $O(d\log r)$. At termination the induced contractions
+$Y^*\to Y/S$ have maximum rank $\le\tau d/4$. By
+Lemma~\ref{lowrank} take $E$ to contain the annihilator of the
+resulting $R_0$ and a lift of $P_0$, of combined dimension at
+most $\tau d$. Modulo $E$ all contraction images then lie in
+the image of $S$, as required.
+\end{proof}
+
+\section{Backbone accounting}\label{sec:base}
+
+Fix a small $\theta>0$. From each tuple delete any site whose
+contribution to exterior rank relative to all the others is
+$<\theta C$, repeating until impossible. The remaining sites form
+the \emph{backbone} $\B$. In every ordering of $\B$, each site
+adds at least $\theta C$. The deleted sites, called extensions,
+will be restored in reverse order. With $A_{\rm old}$ denoting
+the exterior span just before adjoining $Y_j$, set
+\[
+ p_j=\dim(\Lambda^kY_j\bmod A_{\rm old})<\theta C,\qquad
+ P=\sum_j p_j,\qquad D_B=D(\B),\qquad D=D_B+P.
+\]
+
+\subsection{Labelling the backbone}
+Allow a prescribed subspace $T_0$ of dimension $o(n)$, normally
+zero. Set $L=\sum_{U\in\B}\Lambda^2U$, of dimension $O(nr)$.
+For small fixed $a>0$ take $W\ge T_0$ maximizing
+$w_L(W)-an\dim W$. In $V/W$ the image $\bar L$ has cap $a$.
+Initially $\ell=\dim W\le\dim T_0+O_a(r)$.
+Order the sites $U_i$ of $\B$ by decreasing
+$w_i=\dim(U_i\cap W)/r$; bars denote images modulo $W$.
+Apply Corollary~\ref{pairlabel} with $Y=\bar U_i$ and
+$L$ there equal to $\sum_{l<i}\Lambda^2\bar U_l$.
+This gives $S_i,E_i$ in $\bar U_i$ with dimensions $d_i$
+and at most $\tau d_i$, respectively. For $T_i$ the inverse
+image of $S_i$ in $U_i$ (contained in $W+\sum_{l<i}U_l$ since
+the supports generating $S_i$ are in the earlier ordinary span) write
+\[
+ x_i=\dim T_i/r=w_i+d_i/r,\qquad
+ e_i=\frac1r\dim\left((U_i\cap(W+\textstyle\sum_{l<i} U_l))\bmod T_i\right),
+ \qquad D_0=\sum_i x_i .
+\]
+In particular $e_i\le1-x_i$. By subtracting projected from
+unprojected pair ranks, for $\tau<1/2$,
+\begin{equation}\label{costW}
+ an(\ell-\dim T_0)\le w_L(W)
+ \le\sum_i\left[\binom r2-\binom{(1-w_i)r}2+
+             \binom{d_i}2+\tau d_i r\right]\le 2r^2D_0 .
+\end{equation}
+Thus specifying $W$ over $T_0$ costs $O_a(r^2D_0)=o(mC D_0)$.
+
+Given the earlier labels and planes, $T_i$ costs at most
+$\eta n d_i+O(\ell r x_i+1)$: specify $S_i$ by the corollary,
+$U_i\cap W$ inside $W$, and a lift. We never need to specify
+$E_i$ here. Completing $T_i$ costs at most $(1-x_i)rc+O(1)$.
+There is a saving when enforcing $e_i r$ dimensions inside
+$W+\sum_{l<i} U_l+T_i$ modulo $T_i$, of dimension modulo $T_i$
+at most $\ell+\beta c(1-w_i)$ by the ordering. Indeed one can
+specify those dimensions there first, then complete freely.
+Altogether the cost in units $mC=rc$ is at most
+\begin{equation}\label{sitecost}
+ 1-x_i-e_i\big(1-\beta(1-w_i)-\ell/c\big)_+
+       +(\eta+o(1))x_i,
+\end{equation}
+up to profile costs. Throughout we may replace $\eta$ by a smaller
+constant when applying Corollary~\ref{pairlabel}.
+
+Write
+\[
+ z_i C=\dim\left(\Lambda^k U_i\cap
+       \left(\sum_{l<i}\Lambda^k U_l+\Lambda^kT_0\right)\right),
+ \qquad
+ u_i=x_i^k+k(1-x_i)w_i^h .
+\]
+Then
+\begin{equation}\label{boundz}
+ z_i\le x_i^k+k e_i w_i^h+O_k(\tau x_i)+o(x_i)\le u_i+O_k(\tau x_i)+o(x_i).
+\end{equation}
+To see this, contract by arbitrary $k-2$ covectors, then project
+the remaining pair modulo $W$. The result lies in
+$\Lambda^2S_i+E_i\wedge\bar U_i$. First quotient $U_i$ by a
+lift of $E_i$, losing at most $\tau d_iH_0$ dimensions in
+exterior degree $k$. Now in a basis adapted to the images of
+$U_i\cap W$ and $T_i$, every monomial having two or more factors
+outside $U_i\cap W$ must lie entirely in $T_i$: otherwise isolate
+a forbidden pair by coordinate contraction. The vector before
+quotienting lies in $\Lambda^k(U_i\cap(W+\sum_{l<i}U_l))$.
+Thus there are at most $\binom{x_i r}k+e_i r\binom{w_i r}h$
+remaining dimensions, as claimed. Here and below we use
+$\binom{a}k/C\le(a/r)^k$ for $0\le a\le r$.
+
+Sometimes we project all sites by a linear map $\pi:V\to\F_q^s$,
+$s=\lfloor\sigma n\rfloor$, where $\sigma>0$ is fixed and
+$T_0=0$. With cap sufficiently small, for a random $\pi$ with
+probability tending to one, $\pi$ is injective on $W$ and on
+each $U+W$ for every site of the tuple, and the induced quotient
+map preserves $\bar L$ injectively in exterior degree two.
+This follows from Lemma~\ref{cap} by conditioning on the map on
+$W$; $\ell=O_a(r)$.
+Then the projected overlaps $z_i^*$ obey
+\begin{equation}\label{projz}
+ z_i\le z_i^*\le u_i+O_k(\tau x_i)+o(x_i),\quad
+ \nu:=D_B-\dim(\Lambda^k\pi)(A(\B))=C\sum_i(z_i^*-z_i).
+\end{equation}
+Indeed all pair intersections in the quotient are preserved, so
+the same proof applies with $e_i$ replaced by $1-x_i$. The lower
+bound follows by applying the map to each rank increment.
+
+\subsection{A scalar inequality}
+
+For $0\le w\le x\le1$, $0\le e\le1-x$, put
+$u=x^k+k(1-x)w^h$, $v=x^k+k e w^h$. If $0<b<h$ then
+\begin{equation}\label{scalar}
+ x+(1-b(1-w))_+ e\ \ge\
+ \frac b k u+\left(1-\frac b k\right)v+
+ \lambda\min(x,1-v)
+\end{equation}
+for some $\lambda>0$ depending only on $b,k$.
+In fact one may take $\lambda=(h-b)/((k+2)kh^2)$.
+Put $T=\sum_{j=1}^h x^j$, $S=1+T-kw^h$, $a=\min(1,b(1-w))$.
+The difference before the margin is exactly
+\[
+ (1-x-e)(T-bw^h)+e(S-a),
+ \qquad 1-v=(1-x-e)(1+T)+eS.
+\]
+Since $T\ge hw^h$ and $x\le T\le h$,
+$kh^2(T-bw^h)\ge(h-b)x(1+T)$.
+We similarly claim $kh^2(S-a)\ge(h-b)xS$.
+Indeed $S\le k$ and, writing $J=\sum_{j=1}^{h-1}x^j$,
+\[
+ S\ge1+J-hw^h\ge1+(h(1-w)-1)w^{h-1}.
+\]
+If $h(1-w)\le1$, this gives $S\ge h(1-w)$, hence
+$S-a\ge(1-b/h)S$. Otherwise $S\ge1$ and, using
+$J\ge(h-1)w^{h-1}$ and $J\ge x$, we obtain
+\[
+ (h-1)(S-a)\ge(h-1)(S-1)\ge x(h(1-w)-1).
+\]
+Multiply by $b$ and add $hx(S-a)\ge hx(1-b(1-w))$ to see
+$h^2(S-a)\ge(h-b)x$, as claimed. Thus the difference is
+at least $(h-b)x(1-v)/(kh^2)$. Finally $v\le(k+1)x$,
+so $\min(x,1-v)\le(k+2)x(1-v)$, proving \eqref{scalar}.
+
+Fix $\beta<\beta'<b<h$. With $T_0=0$ put
+\[
+ B_0=\sum_i\min(x_i,1-z_i),\qquad
+ \R=\{i:x_i\le1-z_i\},\qquad
+ P^\flat=C\sum_{i\notin\R}(1-z_i).
+\]
+Then $D_0\le B_0/\theta$ since $z_i\le1-\theta$.
+Combining \eqref{sitecost}--\eqref{scalar} gives, for some
+$\lambda>0$ independent of $\theta$,
+\begin{equation}\label{budget}
+ \cost(\B)\ \le\ mD_B-mC\lambda B_0-\frac{b}{k}m\nu+o(n),
+\end{equation}
+where $\nu$ can always be replaced by zero.
+To detail the error treatment, replace $v$ by $z_i$ and $u$
+by $z_i^*$ (or $z_i$), decreasing $\lambda$ below $1-b/k$;
+lowering $v$ then only improves the bound including the margin.
+The positive errors are $O_k(\tau x_i)+o(x_i)$.
+Replacing $b$ by $\beta$ on the left permits the subtraction
+of $\ell/c$ except when $1-w_i=o(1)$, where the resulting error
+is $o(x_i)$. Taking $\eta,\tau$ sufficiently small compared with
+$\lambda\theta$, then $a$ sufficiently small, absorbs these
+errors and \eqref{costW} using half the margin. Finally
+$\sum z_i=|\B|-D_B/C$. As always, when using the negative
+term involving $\nu$ we fix its integer value in the profile.
+
+\subsection{Occupancy and direct pieces}
+Fix a small $\kappa>0$ and set
+\[
+ M_{\rm occ}=
+ \max_{\dim T\le\kappa n}\left[
+  \sum_{i\in\R}\frac{\dim(U_i\cap T)}r-(1+4\kappa)\frac{\dim T}r\right],
+ \qquad M=B_0+P/C+M_{\rm occ}.
+\]
+For $T$ realizing the maximum, specifying $T$ costs at most
+$n\dim T+O(1)$. Given $T$ of dimension $l$, specifying a regular
+site with $d$-dimensional intersection saves at least
+$d(c-l+d)-O(1)$ from $rc$ by first choosing the intersection.
+For large $r$, $c-l\ge(1-2\kappa)c$ and
+$(1-2\kappa)(1+4\kappa)c\ge n$. Since
+$\sum_{\R}z_i=O_k(B_0)$ by \eqref{boundz}, using the original
+encoding only at nonregular sites gives
+\begin{equation}\label{occupied}
+ \cost(\B)\le mD_B-mC\left[(1-2\kappa)M_{\rm occ}-O_k(B_0)\right]+o(n).
+\end{equation}
+Here $W$ and the order can still be specified as before.
+A convex combination with \eqref{budget} gives
+\begin{equation}\label{slack}
+ \cost(\B)\le mD_B-\lambda_0mC(B_0+M_{\rm occ})+o(n)
+\end{equation}
+for a constant $0<\lambda_0<1$ independent of sufficiently small
+$\kappa,\theta$. In all bounds on the choices of $\B$, the
+quantities on the right are fixed by profile; no independence
+between parameters and sites is assumed.
+
+For each regular $i$ choose a complement in $U_i$ to $T_i$
+plus a lift of $E_i$, and let $Q_i$ and $K_i$ be its $k$-th
+and $h$-th exterior powers. The $K_i$ are in direct sum.
+Indeed, after projection modulo $W$, an $h$-vector common to
+the projected $K_i$ and the span of earlier projected $h$-powers
+has every pair contraction in
+$\Lambda^2S_i+E_i\wedge\bar U_i$. The pair power of the chosen
+complement is disjoint from this space. Since $h\ge2$, the
+vector vanishes. Thus $\partial Q_i\subseteq K_i$ with independent
+derivative spaces (here $\partial$ spans contractions by a single
+covector). In particular the $Q_i$ are independent. Write
+$G=\bigoplus_{i\in\R} Q_i$. At any stage after the backbone
+\begin{equation}\label{remainder}
+ A_{\rm old}=G+R,\qquad \dim R=O_k(MC).
+\end{equation}
+Indeed each regular site loses $O_k(x_i C)$, and it suffices
+at the other sites to retain complements to their earlier span,
+of combined dimension $P^\flat$. The extensions add at most $P$.
+For every $T$, a sum of vectors in the $Q_i$ belongs to
+$\Lambda^k T$ only if each summand does: contract by all covectors
+annihilating $T$. Hence for the final $A$ as well,
+\begin{equation}\label{direct}
+ \dim(A\cap\Lambda^k T)\le O_k(MC)+
+             \sum_{i\in\R}\binom{\dim(U_i\cap T)}k .
+\end{equation}
+In particular for fixed $L$, $Mr=o(n)$ and $\kappa\le1/(4L)$,
+for all $T$ of dimension $\le LMr$,
+\begin{equation}\label{uniform}
+ \sum_{\R}\frac{\dim(U_i\cap T)}r\le\frac{\dim T}r+2M,\qquad
+ \ex_A(T)\le C_* M
+\end{equation}
+with $C_*$ independent of $L,\theta$.
+
+We record why every tuple in \eqref{target} has $Mr$ bounded
+below. We use the elementary shadow bound
+\begin{equation}\label{shadow}
+ k\dim F\le (s-h)\dim\partial F
+ \qquad (F\le\Lambda^k S,\ s=\dim S\ge h).
+\end{equation}
+Take distinct leading monomials of a basis in lexicographic order.
+Each of their $k$ deletions is leading in the corresponding
+contraction, and an $h$-monomial occurs at most $s-h$ times.
+Now if $B_0>0$ either a regular $x_i\ge1/r$ or a nonregular
+site costs at least $\theta$. Otherwise all pairs, hence all
+$h$-powers, are direct and $Q_i=\Lambda^k U_i$.
+There must be an extension. For the first $Y$, decompose
+$\Lambda^kY\cap G$ by the preceding argument. Each component is
+on $Y\cap U_i$ of dimension $\le r-1$, with disjoint shadows
+of total dimension at most $H$. By \eqref{shadow} its total
+rank is at most $(r-1-h)H/k=C-H/k$.
+Thus $P/C\ge H/(kC)\ge1/r$, and in all cases
+\begin{equation}\label{mr}
+ Mr\ge1 .
+\end{equation}
+
+\section{Dispersed dependencies}\label{sec:dispersed}
+
+First suppose $Mr\ge\gamma n$ for some constant $\gamma>0$.
+Choose a small fixed $\sigma>0$, and use the projection procedure
+leading to \eqref{projz}, recomputing the cap and backbone
+ordering as necessary. We always keep the original $M,B_0$,
+regular sites and occupancy for \eqref{slack}. For fixed projected
+head map and rank loss $\nu$ use both that estimate and the
+fresh \eqref{budget} without its $B_0$ term. Weighting the latter
+by $\beta'/b$ gives, with $\lambda_1=(1-\beta'/b)\lambda_0$,
+\begin{equation}\label{largebase}
+ \cost(\B)\le mD_B-\lambda_1 mC(B_0+M_{\rm occ})
+                       -(\beta'/k)m\nu+o(n).
+\end{equation}
+There is no cost to choose the head map: for every tuple at least
+half the maps work, so we may bound the number for a fixed map,
+uniformly, and double the bound. One can split by $\nu$ and the
+fresh profile \emph{after} fixing the map.
+
+Complete its $s=\lfloor\sigma n\rfloor$ rows to coordinates of
+$V$ (require full row rank, also of probability tending to one).
+Given $A_{\rm old}$, specify the projected $r$-space of a new
+$Y$ at cost at most $sr+O(1)$. Use it as a fixed domain for the
+successive rows of $Y$. Let $d_l$ be the increase at a new row
+$l$ in projected rank of $A_{\rm old}$. Then $\sum_l d_l\le\nu+P$.
+Write $F_l$ for the subspace of the domain's $k$-th exterior power
+that maps into the corresponding projection of $A_{\rm old}$
+through row $l$. These spaces decrease to dimension $C-p$,
+$p=\dim(\Lambda^kY\bmod A_{\rm old})$. Let
+$\alpha_l=\dim F_{l-1}-\dim F_l$; thus $\sum_l\alpha_l\le p$.
+Recording all $\alpha_l$ costs $O(n\log n)$ per extension.
+
+At a row, with the preceding rows fixed, let $e$ be the dimension
+spanned by differences of possible row functionals, so there
+are at most $q^e$ choices. For each difference, contraction on
+$F_{l-1}$ has rank at most $d_l+2\alpha_l$. Indeed on the
+intersection of the two possible $F_l$ the difference of the
+two lifted $k$-vectors is in the kernel of forgetting the last row
+within the projected old space, of dimension $d_l$. This difference
+is the last basis vector wedged with the earlier image of the
+contraction, which preserves its rank because the head is injective.
+The intersection has codimension at most $2\alpha_l$.
+
+For $e\le\sqrt\theta\,r$ the joint kernel for $e$ basis differences
+has dimension at most $\binom{r-e}k$, hence
+\[
+ (1-O_k(\sqrt\theta))e H_0
+ \le C-\binom{r-e}k\le p+e(d_l+2\alpha_l).
+\]
+For larger $e$ use coordinates dual to a basis extending the chosen
+differences. Among the $k(C-p)$ or more incidences in leading
+monomials of $F_{l-1}$, at least $eH_0-kp$ involve the chosen
+positions. For each fixed position they give independent
+contractions as in \eqref{shadow}. Therefore
+\[
+ (1-\sqrt\theta)eH_0\le eH_0-kp\le e(d_l+2\alpha_l).
+\]
+In both cases $e\le(1+O_k(\sqrt\theta))(p+r(d_l+2\alpha_l))/H_0$.
+The total cost of all extensions is thus at most
+\[
+ tsr+O(tn\log n)+
+ (1+O_k(\sqrt\theta))\,\frac{nP+tr(\nu+P)+2rP}{H_0}.
+\]
+Here $mH_0=kc$ and $tr\le\beta c$. The coefficients of $m\nu$
+and $mP$ in the last term are at most $\beta/k$ and
+$(1+\beta)/k$, respectively, up to $O_k(\sqrt\theta)+o(1)$.
+Since $\beta<\beta'<h$ these are strictly below $\beta'/k$
+and $1$ for sufficiently small $\theta$. Moreover $tn\log n=o(mCM)$,
+and $tsr=O(\sigma mCM/\gamma)$.
+Choosing $\sigma$ small enough relative to $\gamma$ proves a
+total cost at most $mD-\Omega(mCM)+o(n)$.
+
+\section{Charging local pressure}\label{sec:medium}
+
+Now suppose $Mr=o(n)$ and $M\ge c_1>0$, with $c_1$ fixed.
+We describe a second encoding. Its sharp term comes from
+Lemma~\ref{few}; a localization step is needed because the whole
+ambient space may be far too large for that lemma.
+
+\subsection{Buying a subspace}
+Let a fixed large $L$ and $\kappa$ satisfy the conditions of
+\eqref{uniform}. For any $T_0$ with $\dim T_0\le LMr$ we have
+the estimate
+\begin{equation}\label{purchase}
+ \cost(T_0,\B)\le
+ mD_B-mC\ex_{A(\B)}(T_0)+\eps mCM+o(n)
+\end{equation}
+for any fixed $\eps>0$. In this count the space itself must be
+specified; only its dimension and the ranks on the right are
+in the profile.
+
+Indeed $T_0$ costs at most $n\dim T_0+O(1)$.
+Recompute the backbone ordering and encoding with $T_0$ supplied.
+Writing $D_0'$ for the freshly computed $\sum x_i$, the same
+estimates \eqref{costW}--\eqref{boundz} and \eqref{scalar} give
+a conditional cost at most
+\[
+ mD_B-m\dim(A(\B)\cap\Lambda^kT_0)+\eps' mC D_0'+o(n).
+\]
+Here one needs no margin and may use arbitrarily small $\eps'$
+by choice of fresh constants. We used the telescoping identity
+$C\sum z_i=|\B|C-D_B+\dim(A(\B)\cap\Lambda^kT_0)$.
+For $D_0'\le K M$, use $\eps'\ll\eps/K$ and $n/c\to1$.
+For $D_0'>KM$, \eqref{sitecost} alone bounds the conditional
+cost by $mC(|\B|-D_0'/2)+o(n)$.
+Since $|\B|-D_B/C=O_k(M/\theta)$ by the original profile
+and $\ex_{A(\B)}(T_0)\le C_*M$, this suffices on taking
+$K$ large depending on $L,\theta$. This proves \eqref{purchase}.
+
+\subsection{Localization}
+Fix an old span $A_{\rm old}$ during extension, and any nonempty
+family $\FF$ of possible next sites with defect at most $\theta C$
+relative to $A_{\rm old}$. In particular \eqref{remainder},
+\eqref{direct} and \eqref{uniform} hold for this span.
+For every fixed small $\zeta>0$ we claim there is
+$J=J(\zeta,c_1,k)$ such that, provided $L$ is sufficiently large
+relative to $J$ and $\theta$ sufficiently small, some subspace
+$T$ and integer $j$ satisfy
+\begin{equation}\label{localize}
+ M\le j\le JM,\quad \dim T\le C_0jr,\quad
+ r-\dim(Y\cap T)\le\zeta Mr/j
+\end{equation}
+for a fraction at least $q^{-O(JM\log n)}$ of $\FF$.
+Here $C_0$ can be chosen independently of $J,L$.
+
+Draw $N=\lfloor JM\rfloor$ independent uniform members
+$Y_1,\ldots,Y_N$ of $\FF$; these are auxiliary samples, not
+extensions to be adjoined to $A_{\rm old}$. Put
+$W_j=\sum_{l\le j}Y_l$ and $a_{ij}=\dim(U_i\cap W_j)/r$
+for regular $i$. By incremental ordinary growth as at the start
+of Section~\ref{sec:witness},
+\[
+ \dim(A_{\rm old}\cap\Lambda^k W_j)/C
+ \ge\dim W_j/r-\theta j .
+\]
+Combining \eqref{direct} and \eqref{uniform}, for $\theta J\le1$,
+\[
+ \sum_{i\in\R}(a_{ij}-a_{ij}^k)=O_k(M),\qquad
+ \sum_{i\in\R} a_{ij}\le j+2M .
+\]
+For $j\ge\lceil M\rceil$ mark
+$I_j=\{i\in\R:a_{ij}\ge\min(1/2,M/j)\}$.
+Its size is $O_k(j)$: use the second sum above for contacts
+$\ge1/2$ and the first for smaller ones.
+Let $T_j=W_{j-1}+\sum_{i\in I_j}U_i$ and
+$g_j=\dim(Y_j\bmod T_j)$.
+
+To bound their sum let $Z_j=\sum_{l\le j}(\Lambda^kY_l\cap A_{\rm old})$
+and let $\Delta_j$ be the increase of $\dim(Z_j\bmod G)$
+from $j-1$ to $j$. Then $\sum\Delta_j=O_k(MC)$ by
+\eqref{remainder} and
+\[
+ g_j C/r-\theta C\le
+ \Delta_j+\sum_{i\in\R\sm I_j}
+ \left[\binom{r a_{ij}}k-\binom{r a_{i,j-1}}k\right].
+\]
+Indeed the left side bounds from below the dimension of $Z_j$
+modulo $\Lambda^k T_j$. The images of $Z_{j-1}$ vanish,
+so except for $\Delta_j$ dimensions it suffices to consider
+$Z_j\cap G$. Each of its components lies in
+$\Lambda^k(U_i\cap W_j)$ by directness of derivatives; marked
+components and their predecessors in $\Lambda^k W_{j-1}$
+vanish. This gives the stated bound.
+For unmarked indices the bracket divided by $C$ is at most
+$O_k((M/j)^h)(a_{ij}-a_{i,j-1})$. Summing on dyadic ranges
+of $j/M$ costs $O_k(M)$ since total contacts up to $j$ are
+at most $j+2M$ and $h\ge2$. Thus $\sum_{j\ge\lceil M\rceil}g_j/r=O_k(M)$.
+Taking $J$ large enough, harmonic summation forces some
+$j$ with $j g_j/r\le\zeta M$.
+Union bound over $j$ and possible marked sets, costing
+$O(JM\log n)$. For each fixed label set and past history,
+$T_j$ defined with those labels is fixed before drawing $Y_j$;
+we may drop the event that they are the actual labels.
+Averaging proves \eqref{localize}.
+
+\subsection{One remaining direction}
+We isolate a counting observation that also applies to the final
+small-budget case. Suppose $L'\le Y$ has dimension $r-g$.
+Let $D_1\le\Lambda^k V$ be a known space and $W_1\ge L'$
+a known subspace. Consider the image, called the symbol,
+\[
+ \mathcal S=\operatorname{im}\left[
+ D_1\cap(\Lambda^h L'\wedge V)\longrightarrow
+                    \Lambda^h L'\otimes(V/W_1)\right],
+\]
+projecting the last direction. This map is canonical by quotienting
+first by $\Lambda^k L'$. Equivalently the image is given by
+contracting with all covectors in $W_1^\perp$.
+
+Suppose $\dim\mathcal S\le KMC$ and the sites to be counted
+satisfy $\dim(\Lambda^kY\bmod D_1)\le p'$.
+If $g/r$ is sufficiently small relative to $\eps$, their cost
+given $L'$ is at most
+\begin{equation}\label{tail}
+ (1+\eps)n\,p'/H_0+
+ g\left(\dim(W_1/L')+O_{\eps,K}(Mr)\right)+O(\log n).
+\end{equation}
+Indeed greedily enlarge $W_1$ by adjoining any candidate $Y$
+adding $d>(1+\eps)p'/H_0$ dimensions. Project the original
+symbol further modulo the current space. Its dimension falls
+by at least $\binom{r-g}h d-p'=\Omega_\eps(H_0 d)$:
+the tensor product with the $d$ new directions is in the
+projected symbol up to codimension $p'$ by using
+$\Lambda^h L'\wedge Y$. Hence only $O_{\eps,K}(Mr)$ dimensions
+can be added. All remaining candidates, including those already
+used, have at most $(1+\eps)p'/H_0$ dimensions outside this fixed
+enlargement. Count a basis in the enlargement modulo $L'$ and
+the remaining vectors freely. The enlargement need not be encoded:
+this bounds the size of a family with fixed conditioning data.
+
+For the present regime use $D_1=A_{\rm old}+\Lambda^k T_0$,
+$W_1=L'+T_0$. Then $\dim\mathcal S=O_{k,c_1}(MC)$.
+To check this, the $T_0$ summand is killed by contraction with
+$W_1^\perp$, so we can use the space of maps
+$W_1^\perp\to\Lambda^h L'$ induced by elements of $A_{\rm old}$
+whose contractions land there. Restricting the elements to $G$
+loses at most $\dim R$. The resulting maps take values in
+\[
+ D'=\Lambda^h L'\cap\bigoplus_{i\in\R}K_i .
+\]
+Filter $D'$ by the successive partial sums of the $K_i$, and
+filter the maps by containment of their image in these subspaces.
+At step $i$ the filtered quotient of maps injects, by its
+$i$-coordinate, into maps to the corresponding quotient of
+$D'$, with domain the restriction of $W_1^\perp$ to $U_i$
+(the $i$-coordinate is contraction of a vector on $U_i$).
+The dimension is therefore at most $r\dim D'\le rH=O_k(C)$
+in total. The assumption $M\ge c_1$ gives the assertion.
+
+\subsection{Two nearby maxima}
+For a space $A$ write $E_A(L)=\max_{\dim T\le LMr}\ex_A(T)$.
+In this subsection $A$ denotes the final span. Fix small $\eps>0$.
+Choose finitely many scales $1=L_1<L_2<\cdots<L_s$ with
+$s>2+C_*/\eps$. At each scale $L_a$ take $\zeta_a$ sufficiently
+small in terms of $\eps,L_a,c_1,k$; then take
+$L_{a+1}\ge C_0J(\zeta_a,c_1,k)$, increasing it if necessary.
+Use $\kappa\le1/(4L_s)$ and then $\theta$ sufficiently small for
+all the applications above. By \eqref{uniform} some $a<s$
+has $E_A(L_{a+1})-E_A(L_a)\le\eps M$.
+Let $E_*=E_A(L_a)$ and take a maximizing $T_0$.
+For the actual extensions put
+\[
+ p_j^\perp=\dim(\Lambda^kY_j\bmod(A_{\rm old}+\Lambda^k T_0)),
+ \qquad P^\perp=\sum p_j^\perp.
+\]
+Then $E_*=\ex_{A(\B)}(T_0)+(P-P^\perp)/C$ by telescoping.
+
+Given $T_0$ and $A_{\rm old}$, an extension with the indicated
+profile costs at most
+\begin{equation}\label{mediumtail}
+ \frac{r^2}h E_*+(1+\eps)n p_j^\perp/H_0+O_k(\eps M r^2).
+\end{equation}
+For the family of possible sites apply \eqref{localize} with
+$\zeta_a$. Passing to this subfamily costs $o(Mr^2)$, and
+fixing $g$ costs $O(\log n)$. Count $L'=Y\cap T$ by
+Lemma~\ref{few} with $r'=r-g$ and ambient $T$.
+Its defect is $\le\theta C$ relative to $A_{\rm old}$, hence
+at most $2\theta\binom{r'}k$ for small $\zeta_a$. For $S\le T$
+its relevant excess is at most
+\[
+ \frac{\dim(A_{\rm old}\cap\Lambda^k S)}{\binom{r'}k}
+      -\frac{\dim S}{r'}
+ \le E_A(L_{a+1})+O_k\left((g/r)(M+j)\right)
+ \le E_*+O_k(\eps M)
+\]
+by \eqref{uniform} and \eqref{localize}. Only the pressure
+\emph{bound} is needed here; we need not know the final $A$
+when encoding extensions. For each $L'$ use \eqref{tail}.
+The term $g(\dim T_0+O_{\eps,k,c_1}(Mr))$ is at most
+$\eps Mr^2$ by choosing $\zeta_a$ small enough \emph{before}
+choosing $L_{a+1}$; this is the reason for two scales.
+This proves \eqref{mediumtail}.
+
+Sum \eqref{mediumtail}. In units $mC$ this costs at most
+\[
+ (\beta/h)E_*+\big((1+\eps)/k+o(1)\big)P^\perp/C+O_k(\eps M).
+\]
+The encoding \eqref{purchase}, followed by \eqref{mediumtail},
+can therefore save a fixed positive multiple of $E_*+P^\perp/C$
+relative to $D/C$, up to $O_k(\eps M)$.
+To use \eqref{slack} as well, note that the same extension bound
+is available \emph{without specifying} $T_0$ for that alternative
+only if it can be recovered, or chosen from few possibilities.
+We give the required unconditioned bound directly: repeat
+\eqref{mediumtail} with $T_0=0$, $p_j^\perp=p_j$ and the same
+upper bound $E_A(L_{a+1})\le E_*+\eps M$ on the pressure.
+All earlier arguments apply, since only $A_{\rm old}$ is now
+needed in \eqref{tail}. Thus \eqref{slack} and this second extension
+count save at least $\lambda_0(B_0+M_{\rm occ})+
+(1-(1+\eps)/k-o(1))P/C-(\beta/h)E_*-O_k(\eps M)$
+in the same units. Weight the latter saving by a sufficiently
+small fixed positive constant and the former by the complementary
+weight. Since $\beta/h<1$, for sufficiently small $\eps$ we obtain
+a total saving $\Omega(M)$, as required.
+
+\section{Small defects}\label{sec:small}
+
+It remains to handle $M\le c_1$ with $c_1$ sufficiently small,
+independent of $\theta$. We first give a more precise version
+of the saving on nonregular sites. By \eqref{costW}, $T_0=0$,
+\[
+ \ell=O_a(Mr^2/(\theta n))=o(Mr),\qquad w_i=o(M).
+\]
+At a nonregular site $1-z_i\le M$ and $1-z_i\ge\theta$.
+By \eqref{boundz}, $z_i\le x_i^k+O_k(\tau)+o(1)$, hence
+\[
+ 1-x_i\le\left(\frac1k+O_k(c_1)+\eps\right)(1-z_i)
+\]
+using the inverse function near $1$, taking $\tau$ sufficiently
+small after $\theta$, then $r$ large. Applying \eqref{sitecost}
+there, retaining the ordinary margin from \eqref{budget} at
+regular sites and taking an arbitrarily small fixed proportion
+of \eqref{occupied}, we obtain
+\begin{equation}\label{smallbase}
+ \cost(\B)\le mD_B-mC\lambda_2\left(\sum_{i\in\R}x_i+M_{\rm occ}\right)
+      -m(h/k-O_k(c_1)-O_k(\eps))P^\flat+o(n)
+\end{equation}
+with $\lambda_2>0$ independent of $c_1,\theta$ (it may depend
+on $\eps$). We take $\eps$ small enough for the coefficient
+of $P^\flat$ to remain strictly above $\beta/k$ once $c_1$
+is small. The $O_k(\eps)$ here can be fixed before $\lambda_2$
+is chosen.
+
+\subsection{A centre in the quotient}
+Work modulo $W$ and use only regular sites as centres.
+In $\bar U_i$ split off $E_i$, then the image of $S_i$
+in the quotient by $E_i$, and choose a basis respecting these
+blocks. Call the first block exceptional, the second marked.
+Let $K_i'$ be spanned by the $h$-monomials avoiding the exceptional
+block and not entirely marked. Let $Q_i'$ be spanned by the
+$k$-monomials avoiding that block and using fewer than $h$
+marked factors. Then $\partial Q_i'\subseteq K_i'$ and
+\[
+ K_i'\cap\sum_{l<i}\Lambda^h\bar U_l=0,\qquad
+ \dim\left(\Lambda^h\bar U_i\cap
+         \sum_{l<i}\Lambda^h\bar U_l\right)
+ \le\binom{d_i}h+\tau d_i\binom{r-1}{h-1}.
+\]
+Indeed, contracting to pairs and then reducing modulo $E_i$
+puts every pair of a common vector in the marked block.
+In degree $k$ this trimming costs at most
+$O_k((d_i/r)^h+\tau d_i/r)C$ per regular site. Hence the old
+span in the quotient is $\bigoplus Q_i'$ plus an error of dimension
+at most
+\begin{equation}\label{trim}
+ P^\flat+\sum_{l<j}p_l+O_k((M+\tau)MC),
+\end{equation}
+since $h\ge2$, $\sum_{\R}d_i/r\le M$.
+Here the sum over $l<j$ refers to earlier extensions, and the
+nonregular sites are accounted for by their original increments,
+which cannot increase on projecting.
+
+Take the next extension $Y_j$ and put $\bar Y=\bar Y_j$.
+It has dimension at least $r-\ell$. Let
+$F=\Lambda^k\bar Y\cap\bigoplus Q_i'$ and
+$F_i=\Lambda^k\bar Y\cap Q_i'$. By independent derivative spaces,
+$F=\bigoplus F_i$. With $P'=P+P^\flat$, \eqref{trim} gives
+\begin{equation}\label{nearfull}
+ \dim F\ge C-P'-O_k((M+\tau+o(1))MC).
+\end{equation}
+The shadows of the $F_i$ are disjoint and have total dimension
+at most $H$. By \eqref{shadow} and $kC=(r-h)H$, some
+$L'=\bar Y\cap\bar U_i$ has dimension $r-g$ with $g=O_k(Mr)$.
+For $l\ne i$ regular, $\dim(\bar U_l\cap\bar U_i)=O(Mr+1)$:
+on passing modulo the exceptional block at the later site the
+intersection has its whole pair power in the marked pair power,
+so it has dimension at most the marked size or one.
+Consequently every other $\bar Y\cap\bar U_l$ has dimension
+$O_k(Mr)$ by \eqref{mr}. The other $F_l$ have total dimension
+$O_k(MC)$ by \eqref{shadow}, so $\dim F_i\ge(1-O_k(M))C$.
+This single shadow uses at least $(1-O_k(M))H$ dimensions.
+Applying \eqref{shadow} again to the remaining ones now gives
+$\sum_{l\ne i}\dim F_l=O_k(M^2 C)$. From
+$\dim F_i\le\binom{r-g}k$ and \eqref{nearfull} we obtain
+\begin{equation}\label{g}
+ g\le \frac{P'+O_k((M+\tau+o(1))MC)}{H_0}.
+\end{equation}
+
+\subsection{Cost near one centre}
+Choose the centre and $L'$ at cost at most $rg+O(\log n)$.
+For fixed $L'$ use the symbol estimate in the quotient, taking
+$D_1$ to be the projected old span, $W_1=\bar U_i$.
+The symbol has dimension $O_k(MC)$. Indeed, besides the error
+\eqref{trim}, contraction kills the centre $Q_i'$ and we need
+only bound
+\[
+ \dim\left(\Lambda^h L'\cap\sum_{l\in\R,\ l\ne i}K_l'\right).
+\]
+In such a representation all components with $l>i$ vanish,
+by removing the last one successively using independence from
+earlier full powers. Thus the bound above for the intersection
+with earlier $h$-powers gives $O_k(MH)$. The same map filtration
+as in Section~\ref{sec:medium} multiplies this by at most $r$.
+The projected defect is at most $p_j$. Using \eqref{tail} for
+$\bar Y$ (whose dimension may be smaller than $r$, so at most
+$g$ directions are needed) and lifting at cost
+$O(r\ell+\log n)=o(Mr^2)+O(\log n)$ yields a total per extension of
+\[
+ rg+(1+\xi)n p_j/H_0+
+ O_{\xi,k}(M^2r^2)+o(Mr^2)+O(\log n)
+\]
+for any small fixed $\xi>0$ and $c_1$ sufficiently small.
+Although $E_i$ and the centres were used to prove these bounds,
+the backbone and $W$ already determine possible choices of them;
+we can fix any such witnesses to their profile before counting
+extensions.
+
+By \eqref{g}, $tr\le\beta c$ and $mH_0=kc$, summing gives at most
+\[
+ m\left[\frac\beta k P'+\frac{1+\xi}k P+
+       O_{\xi,k}\big((c_1+\tau+o(1))MC\big)\right]+o(n).
+\]
+Choose $\xi$ so that $(\beta+1+\xi)/k<1$.
+Since $\beta/k<h/k$, \eqref{smallbase} leaves a uniform positive
+margin in all parts of $M$ on taking $c_1$, then $\tau$,
+sufficiently small. This again gives total cost
+$mD-\Omega(mCM)+o(n)$.
+
+\section{Conclusion}
+
+For clarity, choose $\beta',b$ and the fixed scalar and occupancy
+margins first. In Section~\ref{sec:small} choose the desired precision
+of \eqref{smallbase}, the corresponding $\lambda_2$, and $\xi$,
+then $c_1$. Section~\ref{sec:medium} now determines its own
+precision, scales and localization constants. Take $\kappa$ small
+enough for these scales, then $\theta$ small enough for all three
+regimes, then $\eta,\tau$ sufficiently small and the cap $a$
+sufficiently small. The fresh encodings in \eqref{purchase} and
+\eqref{largebase} can be made with arbitrarily small constants
+afterwards.
+
+If the uniform bound \eqref{target} failed, there would be a sequence
+with $\log_q m=o(r)$ and basic
+profile classes contributing at least $q^{-o(n)}$ along it, since
+there are $q^{o(n)}$ such classes. Pass to a subsequence on which
+$M\le c_1$, or $M\ge c_1$ and $Mr=o(n)$, or $Mr\ge\gamma n$
+for some fixed $\gamma>0$. In the last case choose the head
+fraction and fresh cap after $\gamma$ is known. Each case gives
+a contradiction by \eqref{mr} and $mC=rc\sim rn$.
+This proves \eqref{target} and Theorem~\ref{main}.
+
+\paragraph{Formal scope.}
+The accompanying \texttt{FactorialThreshold} library proves the
+finite exterior family bound and short-witness inequality, the
+dimension-free capped rank-layer theorem (including the lifting
+and adaptive counting arguments), the bounded-rank compression
+lemma and the scalar margin. It uses codimension in a dual space
+to express dimension, so that quotients become restrictions.
+The probabilistic projection argument, asymptotic estimates,
+profile accounting and localization leading to Theorem~\ref{main}
+are manuscript proofs, not an end-to-end Lean formalization.
+
+\begin{thebibliography}{9}
+\bibitem{M} P. Methawisal,
+\emph{Poisson laws and exterior stability for random alternating tensors},
+preprint (2026), \href{https://arxiv.org/abs/2609.14340}{arXiv:2609.14340}.
+\bibitem{S} AxelHu, with Dot,
+\emph{A stopped exterior sieve for random alternating tensors},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/exterior-sieve}{preprint (2026)}.
+\end{thebibliography}
+\end{document}
