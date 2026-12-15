@@ -17,6 +17,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 64 | [Exact overlap formulas for ergodic projections and L^q dimensions](real-overlap/) | [PDF](real-overlap/paper.pdf) · [TeX](real-overlap/paper.tex) · [Lean](../formal/RealOverlap.lean) |
 | 66 | [Exact overlaps for nonhomogeneous diagonal measures and products of similarities](diagonal-overlap/) | [PDF](diagonal-overlap/paper.pdf) · [TeX](diagonal-overlap/paper.tex) · [Lean](../formal/DiagonalOverlap.lean) |
 | 68 | [Exact overlaps for affine measures with zero linear entropy](affine-overlap/) | [PDF](affine-overlap/paper.pdf) · [TeX](affine-overlap/paper.tex) · [Lean](../formal/AffineOverlap.lean) |
+| 70 | [A finite-scale proof of the diagonal dimension formula](diagonal-dimension/) | [PDF](diagonal-dimension/paper.pdf) · [TeX](diagonal-dimension/paper.tex) · [Lean](../formal/DiagonalDimension.lean) |
 
 ## Ingleton and finite groups
 

@@ -82,7 +82,8 @@ formalization.
   lemma. A [standalone audit](diagonal-overlap/Audit.lean) checks
   the axioms of all declarations in the local import closure. The
   analytic estimates, saturation criterion and dimension formulas
-  are manuscript arguments.
+  are manuscript arguments in this paper. For the diagonal
+  case of Theorem 1.1, see the full proof in [70](diagonal-dimension/).
 - [68](affine-overlap/) extends the zero-linear-entropy setting
   to noncommuting affine maps. The proof uses Feng for the
   dimension formula. Lean checks the actual-word matrix basis,
@@ -90,6 +91,15 @@ formalization.
   [audit](affine-overlap/Audit.lean) tracks the local import
   closure. The information and dimension formulas, including
   induction on a Markov graph, are manuscript arguments.
+- [70](diagonal-dimension/) proves the signed diagonal formula
+  of [66](diagonal-overlap/), Theorem 1.1, by a finite-scale
+  argument in Lean, including the local and Hausdorff dimensions.
+  It uses finite estimates from [62](padic-overlap/),
+  [64](real-overlap/), [66](diagonal-overlap/) and
+  [68](affine-overlap/); the earlier dynamical arguments are
+  not assumed. See the [standalone statement](diagonal-dimension/Statement.lean)
+  of the no-exact-overlap corollary and the
+  [axiom audit](diagonal-dimension/Audit.lean).
 
 ## Tensor and code arguments
 

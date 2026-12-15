@@ -48,9 +48,18 @@ from our [p-adic](../padic-overlap/) and [real](../real-overlap/) arguments.
 
 ## What Lean proves
 
-**The dimension theorems are manuscript proofs, not end-to-end Lean
-theorems.** No theorem in these modules assumes either dimension
-formula as an axiom. Here is the boundary between the two arguments.
+**Theorem 1.1 now has an end-to-end Lean proof** in the companion
+[finite-scale paper](../diagonal-dimension/), using a different
+argument. See its [standalone statement](../diagonal-dimension/Statement.lean)
+for the nonhomogeneous measure corollary, or
+[Diagonal.lean](../../formal/DiagonalDimension/Diagonal.lean)
+for the formula allowing exact overlaps. The more general
+**Theorem 1.2 remains a manuscript result**.
+
+The list below describes this paper's original
+`DiagonalOverlap` library, not the later `DiagonalDimension`
+library. No theorem here assumes either dimension formula as an
+axiom.
 
 - In §1, [Diagonal](../../formal/DiagonalOverlap/Diagonal.lean)
   proves the invariant-coordinate lemma for separated lists over any
@@ -86,8 +95,9 @@ coordinates. Its score $0\le Z_{ij}\le d$ may use all coordinates
 before the window's end. For **each** history, sum the expected scores
 computed by refreshing each candidate's own window independently,
 one at a time. Assume that sum is in $[cn_i/2,Cn_i]$ in each band,
-where $c,C>0$. These input bounds are supplied by the variance
-argument, not by Lean.
+where $c,C>0$. These bounds are premises of the original sampler. The companion
+[variance argument](../../formal/DiagonalDimension/Credit.lean)
+discharges them in the signed diagonal setting.
 
 The code proves that choosing one random parity of chunks and one
 uniform offset in each retained chunk gives a score of mean at least

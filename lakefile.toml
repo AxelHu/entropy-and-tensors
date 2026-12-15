@@ -1,7 +1,7 @@
 name = "EntropyAndTensors"
 version = "0.1.0"
 srcDir = "formal"
-defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree", "OddCyclic", "LocalTriple", "QuadraticTPP", "DigitTPP", "PowerCover", "NeumannGap", "FlagPacking", "MatchTPP", "PriceDigits", "CharacterProfile", "SpectralFlags", "CatalyticCodes", "ReplicaBounds", "PolarSigns", "FourCopies", "WireMoments", "DyadicLift", "GroupCompression", "CyclicCovers", "SliceDescent", "BiasCompression", "LayerCriterion", "CountableCorner", "QuotientBaer", "LayerPacking", "SlidingPencil", "MixedSubstitution", "TwinFiltration", "BiasSpectrum", "PrimitiveInverse", "LocalDecoder", "BiasRigidity", "ArityCost", "CommutingGraph", "LayerTree", "WordSpectrum", "BlockDescent", "PolynomialSpectrum", "NilpotentSystems", "ValuedHulls", "ToleranceTrees", "LerayColours", "TolerancePairs", "ToleranceClocks", "ExtremeBalls", "ExactTuza", "PricedCover", "PadicOverlap", "ExteriorSieve", "RealOverlap", "DiagonalOverlap", "FactorialThreshold", "NullWindow", "AffineOverlap", "ExteriorEntropy", "SecondTransition"]
+defaultTargets = ["RankGap", "NormalCodes", "NetworkKernels", "SecretForcing", "GuardedDuality", "ClassThree", "OddCyclic", "LocalTriple", "QuadraticTPP", "DigitTPP", "PowerCover", "NeumannGap", "FlagPacking", "MatchTPP", "PriceDigits", "CharacterProfile", "SpectralFlags", "CatalyticCodes", "ReplicaBounds", "PolarSigns", "FourCopies", "WireMoments", "DyadicLift", "GroupCompression", "CyclicCovers", "SliceDescent", "BiasCompression", "LayerCriterion", "CountableCorner", "QuotientBaer", "LayerPacking", "SlidingPencil", "MixedSubstitution", "TwinFiltration", "BiasSpectrum", "PrimitiveInverse", "LocalDecoder", "BiasRigidity", "ArityCost", "CommutingGraph", "LayerTree", "WordSpectrum", "BlockDescent", "PolynomialSpectrum", "NilpotentSystems", "ValuedHulls", "ToleranceTrees", "LerayColours", "TolerancePairs", "ToleranceClocks", "ExtremeBalls", "ExactTuza", "PricedCover", "PadicOverlap", "ExteriorSieve", "RealOverlap", "DiagonalOverlap", "FactorialThreshold", "NullWindow", "AffineOverlap", "ExteriorEntropy", "SecondTransition", "DiagonalDimension"]
 
 [[require]]
 name = "mathlib"
@@ -193,3 +193,6 @@ name = "ExteriorEntropy"
 
 [[lean_lib]]
 name = "SecondTransition"
+
+[[lean_lib]]
+name = "DiagonalDimension"

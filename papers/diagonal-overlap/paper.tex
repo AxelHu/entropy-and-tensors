@@ -1059,16 +1059,14 @@ They do not settle the case of positive entropy rate of the
 linear parts, or the general noncommuting nonconformal problem.
 
 \paragraph{Formal scope.}
-The accompanying Lean development proves the finite sampling
-and second moment argument in \S\ref{old}, starting from the
-pathwise test bounds. It also proves the invariant-coordinate
-lemma and an abstract lattice version of the saturation
-reduction: a largest minimizer is invariant and admits no
-strictly larger minimizing extension. The calculation with
-a real threshold is also available in the earlier
-\texttt{RealOverlap.TestArea} library. The dimension theorems,
-the passage to rectangular grids, and the probabilistic limit
-arguments here are manuscript proofs, not formalizations.
+The original Lean library proves the sampling estimate in
+\S\ref{old} from the pathwise bounds, the invariant-coordinate lemma,
+and the lattice reduction to a largest minimizer. The scalar test
+is in \texttt{RealOverlap.TestArea}.
+Theorem~\ref{diagonal} now has a complete Lean proof by a different
+argument in
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/diagonal-dimension}{\emph{A finite-scale proof of the diagonal dimension formula}}.
+Theorem~\ref{main} remains a manuscript result.
 
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{1pt}\raggedright
