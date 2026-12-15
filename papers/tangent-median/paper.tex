@@ -1,0 +1,378 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=.9in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Odd formats and heights over a spectral segment},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rk}{\widetilde{\mathrm R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\lean}[1]{\href{\base/blob/main/formal/TangentMedian/#1.lean}{\texttt{#1}}}
+\newcommand{\view}[1]{\href{\base/blob/main/papers/tangent-median/#1.lean}{\texttt{#1.lean}}}
+\title{\vspace{-10mm}Odd formats and heights over a spectral segment}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over every field, the worst asymptotic rank exponent of order $2m+1$
+is $m+\Theta(1/m)$. This answers the asymptotic-order part of
+Zhou's Problem 8.3. More generally the loss above the largest
+format flattening, normalized by total log dimension, is at most
+quadratic in the distance of a subset sum from one half. For a fixed
+tensor stabilized by an external rank-$q$ matrix, the logarithmic
+error is $O(1/\log q)$, sharp in order. The key is a height estimate
+along an arbitrary wire of length $1-\eta$. In a comparison triangle
+one might pay $\eta^{1/4}$; the actual projection distance is
+$O(\sqrt\eta)$. We use planar tangent triangles at regular points
+on the wire, not necessarily at the projection.
+\end{abstract}
+
+\section{Results}
+
+All logarithms have base two. Over an arbitrary field $F$, let
+$\rk(T)=\lim_{N\to\infty}\mathrm R(T^{\boxtimes N})^{1/N}$ be the
+asymptotic rank, where the powers group corresponding factors.
+For a format $n_1,\dots,n_k$ of positive integers, $k\ge2$, write
+$U_F(n_1,\dots,n_k)$ for the supremum of $\rk(T)$ over this format.
+We use Zhou's notation \cite[Definition 3.26]{Z}
+\[
+  \sigma_k(F)=\sup_{n\ge2}\log_n U_F(\underbrace{n,\dots,n}_{k}).
+\]
+The graph-tensor version at order $2m+1$ is exactly
+$m+1/[8(2m-1)]$, whereas the known general bounds were
+$m+\Omega(1/m)$ and $m+O(m^{-1/3})$
+\cite[Theorem 5.26]{Z}, \cite[Theorem 4.1]{L}.
+
+\begin{thm}\label{odd}
+Uniformly over fields, for $m\ge1$,
+\[
+ m+\frac{1}{8m}<\frac{m^2}{\sqrt{m^2-1/4}}
+ \ \le\ \sigma_{2m+1}(F)\ \le\ m+\frac{9}{2(2m+1)} .
+\]
+In fact $\limsup_{m\to\infty} m(\sigma_{2m+1}(F)-m)\le 5/16$,
+also uniformly in $F$.
+\end{thm}
+The lower bound is Zhou's. We do not determine the best leading
+constant or the separate sharp order-three exponent asked for in
+\cite[Problem 8.3]{Z}. For small orders one should retain the
+better existing numerical bounds.
+
+For $W=\sum_i\log n_i>0$ set
+\[
+ a_i=\frac{\log n_i}{W},\qquad
+ \delta=\min_{I\subseteq[k]}\left|\tfrac12-\sum_{i\in I}a_i\right|,
+ \qquad K=\tfrac12-\delta .
+\]
+The largest flattening attainable in the format has rank $2^{KW}$.
+The next result improves the power $4/3$ in \cite[Theorem 4.1]{L}.
+\begin{thm}\label{weighted}
+For every such format,
+\[
+ K\le\frac{\log U_F(n_1,\dots,n_k)}{W}\le K+18\delta^2 .
+\]
+As $\delta\to0$ the right hand side may be replaced by
+$K+(5/2+o(1))\delta^2$, uniformly in the format and field.
+No bound $K+o(\delta^2)$ is possible.
+\end{thm}
+
+For a nonzero tensor $T$ let $M$ denote its largest bipartition
+flattening rank and $r_i$ its one-site flattening ranks. Let $E_q$
+be a matrix of rank $q$ on two \emph{new} sites. The following
+improves the logarithmic error $O_T((\log q)^{-1/3})$ in Liu's
+matrix stabilization theorem \cite[Theorem 5.1]{L}.
+\begin{thm}\label{matrix}
+If $q\ge2$ and $B=\sum_i\log r_i$, then
+\[
+ 0\le\log\frac{\rk(T\otimes E_q)}{qM}
+      \le \frac{B^2}{2\log(qM)}.
+\]
+For the fixed $2\times2$ matrix multiplication tensor
+the left-hand expression is at least $1/[4(1+\log q)]$.
+\end{thm}
+
+\section{Spectral inputs and a planar tangent test}\label{spectral}
+
+We specify the inputs from the literature. Logarithmic prices are
+normalized by giving the full two-term diagonal on the original
+sites price one. By spectral duality, $\log\rk(T)$ is the maximum of
+the log prices of $T$ over ordinary spectral points
+\cite[Theorem 2.15]{Z}. Identify sites of wire distance zero.
+The exact extension theorem gives a complete CAT(0) spectral space
+with jointly geodesically convex log prices \cite{O},
+\cite[Theorem 3.3]{AMW}. A wire (matrix) of rank $r$ from $x$ to $y$
+has log price $d(x,y)\log r$. Prices add on tensor products and
+do not increase under restriction. Thus any point $z$ gives the
+bound
+\begin{equation}\label{star}
+ \text{log price of }T \ \le\ \sum_i d(x_i,z)\log n_i:
+\end{equation}
+contract the common ends at $z$ of wires to the original sites
+with the coefficient array of $T$. We only need this direction
+of the geometric-median formula \cite[Theorem 3.23]{Z}.
+
+For nonnegative $c_i$ on original sites, the complete-graph bound
+gives \cite[Lemma 3.2]{Z}, \cite[(8)]{L}
+\begin{equation}\label{graph}
+ \sum_{i<j}c_i c_j d(x_i,x_j)\le \tfrac14\Big(\sum_i c_i\Big)^2.
+\end{equation}
+In particular all original distances are at most one.
+For any two original sites $A,B$ let $D=d(A,B)=1-\eta$.
+For another site $x$ (repetitions allowed), put
+$p=d(A,x)$ and $q'=d(B,x)$. Taking weights $1-\theta,1,\theta$
+and interchanging endpoints gives
+\begin{equation}\label{across}
+ \theta(p+q'-D)\le\eta+\theta^2\min(p,q')\quad(0\le\theta\le1).
+\end{equation}
+Consequently $p+q'-D\le2\sqrt\eta$ by taking
+$\theta=(p+q'-D)/2$. For the asymptotic constants we will also use
+\begin{equation}\label{across2}
+ p+q'-D\le\sqrt\eta+\eta ,
+\end{equation}
+which follows from weights $1,1,2v$ at $v=\sqrt\eta$
+(or $v\downarrow0$ if $\eta=0$); see \cite[(9)]{L}.
+
+Parameterize the segment from $A$ to $B$ by arclength as $z_t$,
+$0\le t\le D$, and set $f(t)=d(z_t,x)$. This function is
+nonnegative and 1-Lipschitz. The following use of planar tangents
+is related to the regular-link comparison of
+\cite[Lemma 7.4]{AMW}; we make the comparison on the segment
+itself, without a Fermat-point hypothesis.
+\begin{lem}\label{view}
+If $D>0$, on a dense set of $0<t<D$ there are numbers $u,a,b$
+with $a,b\ge0$, $u^2\le f(t)^2$,
+\begin{align}
+ a^2&=f(t)^2+t^2-2tu,&
+ b^2&=f(t)^2+(D-t)^2+2(D-t)u, \label{ab}\\
+ D+a+b&\le 2, \label{semi}\\
+ f(z)^2&\ge f(t)^2+(z-t)^2+2(z-t)u
+                         &&(0\le z\le D).\label{support}
+\end{align}
+\end{lem}
+\begin{proof}
+Take $t$ where $f$ is differentiable and positive; the zero set
+has at most one point. In the tangent cone at $z_t$, the two
+directions along the segment are antipodal. By first variation
+their angles to the direction of $x$ have cosines $f'(t)$ on the
+left and $-f'(t)$ on the right. The angles sum to $\pi$.
+If both are positive, the two arcs in the CAT(1) link concatenate
+to a shortest arc of length $\pi$ between the antipodes, since each
+angle is less than $\pi$. Its cone is a Euclidean half-plane.
+In these coordinates the tangent images of $A,B,x$ are
+\[
+  (-t,0),\qquad (D-t,0),\qquad
+  (-u,\sqrt{f(t)^2-u^2}),\qquad u=f(t)f'(t).
+\]
+This also describes the collinear case if one angle vanishes.
+The distances from the third image to the first two are $a,b$.
+The tangent map is nonexpanding by CAT(0) comparison, proving
+\eqref{support} as well as $a\le p$ and $b\le q'$.
+
+The diagonal price of the three sites is at most one, by restriction.
+Contract all three towards $z_t$ by the same factor $\lambda$.
+Joint convexity and zero price at a single site bound the new
+price by $\lambda$. The tangent log prices of
+\cite[Lemma 5.2]{AMW} are the limits after division by $\lambda$;
+the construction applies at any base point. Thus the tangent
+diagonal price is at most one. On an isometrically embedded
+Euclidean half-plane the price is at least normalized mean width
+\cite[Lemma 7.2]{AMW}: translate inward to infinity, using convexity
+and boundedness along the ray, then use the full Euclidean value
+theorem of \cite{O}. For a triangle this width is half its perimeter.
+In the collinear case the distance between the extreme images is
+itself a wire lower bound. This proves \eqref{semi}.
+\end{proof}
+
+\section{Height and one-sided control}\label{height}
+
+Fix a nearest point $z_s$ to $x$ and write $h=f(s)$. Its
+existence follows from compactness. The next estimate concerns
+the actual height, even in the presence of a corner at $s$.
+
+\begin{lem}\label{heightlemma}
+For any original $A,B,x$,
+\[
+ p\ge s,\qquad q'\ge D-s,\qquad
+ h^2\le\eta+\min\{(p-s)^2,(q'-D+s)^2\}.
+\]
+In particular
+\begin{equation}\label{heightbound}
+ h^2\le2\eta,\qquad h^2\le\eta+\tfrac14(\sqrt\eta+\eta)^2 .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+At regular $t>s$ as in Lemma~\ref{view}, \eqref{support} with
+$z=s$ and $f(s)\le f(t)$ give $u\ge0$. In the planar model put
+$y=f(t)^2-u^2$ and $v=t-u$. Thus
+$a^2=v^2+y$, $b^2=(D-v)^2+y$. By the triangle inequality
+for $(v,\sqrt y)$ and $(D-v,\sqrt y)$,
+\[
+ D^2+4y\le(a+b)^2\le(2-D)^2,\quad\text{so } y\le\eta .
+\]
+Moreover $D-t+u\le b\le q'$, so
+$h^2\le f(t)^2\le(q'-D+t)^2+\eta$. Let $t\downarrow s$ along
+regular points. If $s=D$ the same two assertions on the right
+are immediate. Reverse the segment to get the other side, also
+covering $D=0$. The smaller of the two nonnegative offsets is at
+most half their sum. Apply \eqref{across} and \eqref{across2}.
+\end{proof}
+
+\begin{lem}\label{one}
+Suppose $q'\le D$. If $s\le t\le D$ and $t\ge4\eta$, then
+\[
+        f(t)^2\le t^2+4\eta^2.
+\]
+In particular $f(t)\le t+e$ whenever $e\ge0$ and $te\ge2\eta^2$.
+The reversed assertion holds for $p\le D$.
+\end{lem}
+\begin{proof}
+At a regular $t>s$ we now have $0\le u\le t$ since
+$D-t+u\le b\le D$. Hence $v=t-u\in[0,t]$ and
+$a\le2-D-b\le v+2\eta$. It follows from \eqref{ab} that
+\[
+ f(t)^2-t^2=a^2-2tv
+ \le v(v+4\eta-2t)+4\eta^2\le4\eta^2.
+\]
+Use continuity from the right, or $f(D)=q'\le D$ at the endpoint.
+\end{proof}
+
+\section{A weighted median on the segment}
+
+We prove Theorem~\ref{weighted}. At a fixed spectral point let $H$
+be the log price of a nonzero tensor in the format, divided by $W$.
+Now take $A,B$ realizing the diameter of the original sites. Use
+$f_i,s_i,h_i$ for the distance functions, feet and heights of $x_i$.
+By \eqref{star}, $H\le\sum_i a_i f_i(t)$ for every $t\in[0,D]$.
+
+First, as in \cite[Section 4]{L}, one has
+\begin{equation}\label{bary}
+             H\le\tfrac12-\eta/4.
+\end{equation}
+Indeed the CAT(0) barycenter $z$ minimizes
+$\sum_i a_i d(z,x_i)^2$; existence follows by the midpoint
+inequality applied to a minimizing sequence and completeness.
+Writing $\rho_i=d(z,x_i)$ and $V=\sum_i a_i\rho_i^2$, comparison
+on the segment from $z$ towards $x_i$ gives
+$\rho_i^2+V\le\sum_j a_j d(x_i,x_j)^2$ by dividing by the
+fraction moved and letting it decrease to zero. Average with
+weights $a_i$. Since $d^2\le Dd$ for pairs of original sites,
+\eqref{graph} gives $2V\le D/2$. Now use \eqref{star} at $z$
+and $\rho_i\le\rho_i^2+1/4$.
+
+Let $u$ be a weighted median of the feet $s_i$, for instance the
+first one at which the cumulative weight is at least $1/2$. The
+weights strictly to each side are at most $K$ by the definition
+of $\delta$. We shall test \eqref{star} at
+\[
+    t=\max(c,\min(u,D-c)),\qquad 4\eta\le c\le D/2.
+\]
+Fix $e\ge0$ with $ce\ge2\eta^2$. For $s_i\le u$ we claim that
+$f_i(t)\le t+e$. This follows from Lemma~\ref{one} if $s_i\le t$.
+Otherwise $t=D-c$ and its reverse gives
+$f_i(t)\le D-t+e\le t+e$. Similarly $s_i\ge u$ implies
+$f_i(t)\le D-t+e$. At a tie $s_i=u$, we also have the bound
+\[
+ f_i(t)\le Z:=\max\left\{c+e,\sqrt{\eta+\tfrac14(\sqrt\eta+\eta)^2}\right\}.
+\]
+Indeed if $u$ was not moved use the height estimate, while if it
+was moved use the cheaper side at the boundary. The same assertion
+holds with $\sqrt{2\eta}$ in place of the second entry in the maximum.
+Split the tie mass so as to give each side total weight $K$ and
+retain mass $2\delta$ of ties. Then
+\begin{equation}\label{median}
+ H\le K(D+2e)+2\delta Z .
+\end{equation}
+
+For an explicit bound we can assume $\delta\le1/18$; otherwise
+\eqref{bary} suffices. If $\eta\ge1/18$, then
+$\delta-\eta/4\le18\delta^2$ by completing the square.
+In the remaining case take $c=6\eta$ and $e=\eta/3$.
+Since $(19/3)\sqrt\eta\le3/2$, take $Z\le(3/2)\sqrt\eta$.
+Equation~\eqref{median} yields
+\[
+ H\le K-\tfrac18\eta+3\delta\sqrt\eta\le K+18\delta^2.
+\]
+For the sharper asymptotic bound, only $\eta<4\delta$ matters by
+\eqref{bary}. As $\eta\downarrow0$ take $c=\eta^{3/4}$ and
+$e=2\eta^{5/4}$. These meet the constraints for all sufficiently
+small $\eta$, including zero. Thus uniformly for $\delta\to0$,
+\[
+ H-K\le-(\tfrac12-o(1))\eta+(\sqrt5+o(1))\delta\sqrt\eta
+       \le(5/2+o(1))\delta^2 .
+\]
+Maximize over the spectrum and then over the format.
+A matrix flattening of full possible rank gives the lower bound.
+For $2m+1$ equal dimensions, $\delta=1/[2(2m+1)]$. Multiplying
+by $2m+1$ proves both upper bounds in Theorem~\ref{odd}.
+Zhou's lower bound \cite[Theorem 5.26]{Z} now also excludes
+$o(\delta^2)$ in Theorem~\ref{weighted}.
+
+\section{An external matrix}
+
+To prove Theorem~\ref{matrix} fix a spectral point for the enlarged
+set of sites, and this time take the two matrix sites as $A,B$;
+they need not realize the diameter. For each old site $x_i$ choose a
+point $z_{s_i}$ of their segment. We claim
+\begin{equation}\label{train}
+ \text{log price of }T\otimes E_q
+ \ \le\ D\log(qM)+\sum_i f_i(s_i)\log r_i .
+\end{equation}
+Order the old indices by increasing $s_i$. Use a tensor train for $T$
+in this order with bond ranks at most $M$, as in \cite[Section 5]{L}.
+Indeed the column space of the flattening onto the first $j$
+indices is contained in the previous column space tensored with
+the $j$th local support. Expand bases along these inclusions, starting
+with scalars and ending with $T$. Contract these arrays at the
+segment points, sending each local index to its original site by
+a wire of rank $r_i$. The sum of the distances between consecutive
+segment points is at most $D$, including ties. The matrix itself
+costs $D\log q$. This proves \eqref{train} by restriction.
+
+Use the feet and Lemma~\ref{heightlemma} in \eqref{train}.
+With $L=\log(qM)>0$, the excess above $L$ is at most
+$B\sqrt{2\eta}-L\eta\le B^2/(2L)$. The cut attaining $M$,
+with the matrix sites on opposite sides, gives the lower bound.
+For sharpness take the triangle of three rank-two wires, so $M=4$.
+Group each matrix site with one of two distinct triangle vertices.
+This cannot increase asymptotic rank. The resulting triangle has
+logarithmic edge dimensions $1,1+\log q,1$. Its log asymptotic
+rank is
+\[
+       2+\log q+\frac1{4(1+\log q)}
+\]
+by the rectangular formula \cite[(22), Lemma 4.17]{Z}, as required.
+
+\paragraph{Verification scope.}
+The Lean library \texttt{TangentMedian} takes the real-variable test
+of Lemma~\ref{view} and the stated price inequalities as hypotheses.
+\lean{Rail}, \lean{Ellipse} and \lean{Height} give existence of feet,
+the dense-to-all-points estimates and the first height bound in
+\eqref{heightbound}; \lean{Median}, \lean{Window}, \lean{Format} and
+\lean{Odd} give the finite quadratic, barycentric and odd bounds,
+and \lean{Accessory} the upper estimate from \eqref{train}.
+\view{Statement} expands the odd upper bound's hypotheses;
+\view{Audit} checks the library declarations. The spectral geometry,
+the passage to tensor prices, the sharper asymptotic constants and
+the tensor lower bounds are manuscript arguments or cited results,
+not formalized by this library.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{AMW} J. Alman, M. Micha\l ek and V. Vassilevska Williams,
+\emph{Upper and lower bounds for the universal asymptotic rank exponent},
+\href{https://hexagonmath.org/pdf/2611.01211v1}{hexagon:2611.01211v1}.
+\bibitem{L} Y. Liu, \emph{A uniform exponent bound for asymptotic tensor rank},
+\href{https://hexagonmath.org/pdf/2611.00972v1}{hexagon:2611.00972v1}.
+\bibitem{O} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum
+of tensors}, \href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{November 24, 2026 edition}.
+\bibitem{Z} H. Zhou, \emph{Asymptotic spectral geometry and the complexity
+of tensors}, \href{https://arxiv.org/abs/2611.38525v3}{arXiv:2611.38525v3}.
+\end{thebibliography}
+\end{document}

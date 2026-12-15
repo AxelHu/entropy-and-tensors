@@ -61,6 +61,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 22 | [Wire moments on graph tensors](wire-moments/) | [PDF](wire-moments/paper.pdf) · [TeX](wire-moments/paper.tex) · [Lean](../formal/WireMoments.lean) |
 | 23 | [Dyadic lifting and ordered isometry](dyadic-lift/) | [PDF](dyadic-lift/paper.pdf) · [TeX](dyadic-lift/paper.tex) · [Lean](../formal/DyadicLift.lean) |
 | 65 | [Spectral reduction and hidden phases in doubled codes](spectral-residue/) | [PDF](spectral-residue/paper.pdf) · [TeX](spectral-residue/paper.tex) · [Lean](../formal/SpectralResidue.lean) |
+| 79 | [Odd formats and heights over a spectral segment](tangent-median/) | [PDF](tangent-median/paper.pdf) · [TeX](tangent-median/paper.tex) · [Lean](../formal/TangentMedian.lean) |
 
 ## Covers and rank descent
 

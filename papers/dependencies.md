@@ -199,6 +199,17 @@ formalization.
   Corollary 3.5, Remark 2.18 and the first dichotomy of Theorem 3.8.
   No marked-form tensor independence criterion is used. The ten-party
   Lean amplitude bound uses neither spectral nor regularity inputs.
+- [79](tangent-median/) uses spectral duality, the complete-graph
+  bound, the rectangular formula and the three-leg lower bound from
+  [Zhou](https://arxiv.org/abs/2611.38525v3), Theorem 2.15, Lemma 3.2,
+  Lemma 4.17 and Theorem 5.26. The regular tangent test uses the
+  [Euclidean value theorem](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf)
+  and [Alman–Michałek–Vassilevska Williams](https://hexagonmath.org/pdf/2611.01211v1),
+  Theorem 3.3 and Lemmas 5.1, 5.2 and 7.2. The barycentric and train
+  arguments adapt [Liu](https://hexagonmath.org/pdf/2611.00972v1),
+  Sections 4–5. The real-variable Lean estimates start after the
+  spectral inputs; the explicit assumptions are visible in the
+  [odd bound](tangent-median/Statement.lean).
 
 ## Groups, covers and descent
 
