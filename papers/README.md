@@ -120,3 +120,4 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 60 | [Exact ground sets for intersecting set-pair systems with a short side](exact-tuza/) | [PDF](exact-tuza/paper.pdf) · [TeX](exact-tuza/paper.tex) · [Lean](../formal/ExactTuza.lean) |
 | 83 | [Minimum Steiner stars versus maximum matchings in Euclidean space](steiner-matching/) | [PDF](steiner-matching/paper.pdf) · [TeX](steiner-matching/paper.tex) · [Lean](../formal/SteinerMatching.lean) |
 | 85 | [The star Steiner ratio in dimensions three and higher](star-ratio/) | [PDF](star-ratio/paper.pdf) · [TeX](star-ratio/paper.tex) · [Lean](../formal/StarRatio.lean) |
+| 87 | [The planar star Steiner ratio is $4/\pi$](planar-star/) | [PDF](planar-star/paper.pdf) · [TeX](planar-star/paper.tex) · [Lean](../formal/PlanarStar.lean) |

@@ -23,8 +23,9 @@ $$
 $$
 
 The deficit has the right order $n^{-1-1/(d-1)}$, even for distinct
-unweighted points. The planar argument gives the interval
-$4/\pi\le\rho_2<1.28612$, not equality.
+unweighted points. The planar estimate in this paper has since been
+superseded by the [exact planar proof](../planar-star/), giving
+$\rho_2=4/\pi$.
 
 ## Why the selector works
 

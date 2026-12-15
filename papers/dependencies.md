@@ -432,3 +432,9 @@ formalization.
   [audit](star-ratio/Audit.lean) covers 21 local modules independent
   of [83](steiner-matching/). Spherical designs for sharp deficit
   order, the gamma formula and the planar estimate are paper proofs.
+- [87](planar-star/) proves the sharp planar ratio, its explicit
+  weighted deficit and the exact polygon sums. It imports
+  [85](star-ratio/) for the combined all-dimensions result.
+  Its [audit](planar-star/Audit.lean) covers 78 local modules. The
+  determinant is checked by kernel reduction. The asymptotic expansion
+  of the polygon ratio is a paper calculation.

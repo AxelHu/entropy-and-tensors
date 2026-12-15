@@ -1,0 +1,583 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hmargin=.9in,vmargin=.78in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The planar star Steiner ratio},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\lean}[1]{\href{\base/blob/main/formal/PlanarStar/#1.lean}{\texttt{#1}}}
+\newcommand{\view}[1]{\href{\base/blob/main/papers/planar-star/#1.lean}{\texttt{#1.lean}}}
+\title{\vspace{-10mm}The planar star Steiner ratio}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Source and checks: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\begin{abstract}
+For a finite weighted set in the Euclidean plane, requiring the hub
+of a star to be an input site increases the minimum length by a sharp
+factor of $4/\pi$. This proves a conjecture of Fekete and Meijer.
+We obtain a strict improvement of order $n^{-2}$ for $n$ sites.
+The proof converts the extremal problem into a two-measure inequality
+on the circle. A radial test depending on both measures reduces it to
+a quadratic inequality for a balanced triangle and an observer. Its
+determinant certificate is checked by exact integer arithmetic.
+The theorem, including the certificate and sharpness, is formalized in Lean.
+\end{abstract}
+
+\section{Result}
+For points $x_1,\ldots,x_n$ in Euclidean space and positive masses
+$\mu_i$ with $\sum_i\mu_i=1$, write
+\[
+ T(y)=\sum_i\mu_i\abs{x_i-y},\qquad S=\min_j T(x_j),\qquad
+ Q=\sum_i\mu_i^2 .
+\]
+The star Steiner ratio in dimension $d$ is the supremum of
+$S/\min_yT(y)$ over sets of at least two distinct points in $\R^d$
+with equal masses. The comparison is between two \emph{stars}; no
+arbitrary spanning or Steiner tree enters the definition.
+
+\begin{thm}\label{main}
+In the plane, for every $y$,
+\begin{equation}\label{gain}
+ S\le \left(\frac4\pi-\frac{Q^2}{20000}\right)T(y).
+\end{equation}
+Repeated sites are allowed. The planar star Steiner ratio is $4/\pi$.
+\end{thm}
+
+This proves Conjecture~1 of Fekete and Meijer~\cite{FM}. Together
+with the result in dimensions $d\ge3$ in~\cite{high}, it proves
+Conjecture~2 of Dumitrescu, T\'oth and Xu~\cite{DTX}: in each
+dimension $d\ge2$ the sharp factor is the mean distance between
+independent uniform points on the unit sphere.
+
+Since $Q\ge1/n$, the gap below $4/\pi$ is at least $1/(20000n^2)$.
+On a regular $n$-gon of circumradius one with equal weights, $n\ge2$,
+the center minimizes $T$ by convexity and rotation averaging. Summing
+the chords from any vertex gives
+\begin{equation}\label{ngon}
+ \frac{S}{T(0)}=\frac2n\sum_{j=1}^{n-1}\sin\frac{j\pi}{n}
+ =\frac2n\cot\frac{\pi}{2n}
+ =\frac4\pi-\frac{\pi}{3n^2}+O(n^{-4}).
+\end{equation}
+This proves sharpness and shows that the order of the finite gap is
+correct. We do not prove that \eqref{ngon} is extremal at each
+fixed $n$ (Conjecture~1 of~\cite{DTX}).
+
+\paragraph{Approach.}
+Using inverse radii to select a center works in higher dimensions
+but the corresponding radial bound does not close in the plane
+\cite{high}. Instead, we optimize the whole
+configuration at fixed masses. Separation gives a second probability
+measure and a test inequality valid for \emph{every} displacement of
+the sites. The unit radial displacement alone is not enough. We
+correct its lengths using the discrepancy between the two angular
+measures, treating the first harmonic separately. We first give the
+argument assuming one local inequality and then verify that inequality
+over the full chamber of ordered angles.
+
+\section{Separation at an extremum}\label{sep}
+Put
+\[
+ C=4/\pi,\qquad L=14/11,\qquad H=51/40,\qquad
+ \Delta=Q^2/20000.
+\]
+We use $L+1/2000<C<H$, in particular $C-\Delta>L>1$.
+Suppose \eqref{gain} fails. By translation, scaling and compactness,
+there is a maximizer $x=(x_i)$ of $S$ subject to
+$\sum_i\mu_i\abs{x_i}\le1$ with value $c>C-\Delta$. Each $\mu_i$
+is positive, so the feasible set is bounded. At the maximizer no
+$x_i$ is zero, since otherwise $S\le1$. Write $u_i=x_i/\abs{x_i}$.
+
+\begin{lem}\label{stress}
+There is a probability vector $\nu$ such that for all planar
+displacements $(h_i)$,
+\begin{equation}\label{test}
+ c\sum_i\mu_i\,u_i\cdot h_i
+ \ \le\ \sum_{i,j}\mu_i\nu_j\abs{h_i-h_j}.
+\end{equation}
+In particular $\sum_i\mu_i u_i=0$, and, writing
+$\ell_{ij}=\abs{u_i-u_j}$,
+\begin{equation}\label{M}
+ M:=\sum_{i,j}\mu_i\nu_j\ell_{ij}\ \ge\ c.
+\end{equation}
+\end{lem}
+\begin{proof}
+Set $r_j(h)=\sum_i\mu_i\abs{h_i-h_j}$ and
+$b(h)=\sum_i\mu_i\,u_i\cdot h_i$.
+Maximality and homogeneity give
+$\min_j r_j(v)\le c\sum_i\mu_i\abs{v_i}$ for every configuration $v$.
+For $t>0$, by the triangle inequality,
+\[
+ c-t\max_j r_j(h)\le\min_j r_j(x-th)
+ \le c\sum_i\mu_i\abs{x_i-th_i}
+ \le c(1-t b(h)+O_h(t^2)).
+\]
+Thus $\max_j r_j(h)\ge c b(h)$. The convex set of vectors $a$ with
+$a_j\ge r_j(h)-c b(h)$ for some common $h$ misses the open negative
+orthant. A separating functional is nonzero and nonnegative on the
+positive orthant; normalize its coefficients to sum to one. This
+gives \eqref{test}. Use both signs of constant displacements for
+balance, and $h_i=u_i$ for \eqref{M}. No intersite distance was
+differentiated.
+\end{proof}
+
+\section{Two angular measures}
+For unit vectors $u,v$ let $\ell=\ell(u,v)=\abs{u-v}$ and put
+\begin{equation}\label{KG}
+ K(u,v)=C-\ell-\frac{2C}{3}\,u\cdot v,\qquad
+ G(u,v)=H-\ell-\frac{28}{33}\,u\cdot v .
+\end{equation}
+
+\begin{lem}\label{pd}
+$K$ and $G-K$ are positive semidefinite kernels on the circle,
+and $G$ is strictly positive definite on distinct points.
+\end{lem}
+\begin{proof}
+We give an elementary proof without invoking a Fourier expansion. Put $b=1-\ell/2=1-\sqrt{1-p}$ with
+$p=(1+u\cdot v)/2$. Both $p$ and $b$ are positive semidefinite:
+use the binomial expansion with nonnegative coefficients for $b$,
+and the Schur product theorem. Moreover $2b-b^2=p$ entrywise.
+If a real vector has zero quadratic form under $b$, then it does
+under every positive entrywise power of $b$, since
+$2b^{k+1}-b^{k+2}=p b^k$ is positive semidefinite. On distinct
+points the powers converge to the identity, so the vector is zero.
+
+To subtract the constant and linear modes from $2b=2-\ell$, let
+$\sigma$ be uniform measure on the circle. Elementary integration of
+$2\abs{\sin(\theta/2)}$ gives
+\[
+ \int 2b(u,v)\,d\sigma(v)=2-C,\qquad
+ \int 2b(u,v)v\,d\sigma(v)=\tfrac C3 u.
+\]
+For a signed atomic measure $\eta$ of mass $m$ and first moment $w$,
+apply positivity to $\eta-(m+2w\cdot v)\,d\sigma(v)$, by continuity
+from atomic measures. Expanding gives exactly
+$\iint K\,d\eta\,d\eta\ge0$.
+
+The difference $G-K$ is a nonnegative combination of the constant
+and inner product kernels. Finally with $\lambda=7\pi/22$,
+\[
+ G=\lambda K+2(1-\lambda)b+
+ \big(H-L-2(1-\lambda)\big)\mathbf 1 ,
+\]
+where $\mathbf 1$ is the kernel identically one. The last coefficient
+is positive and $0<\lambda<1$.
+\end{proof}
+
+Write $\phi(u)$ for Gram vectors of $K$, using only finite
+linear combinations. We may enlarge them to Gram vectors $\psi(u)$
+of $G$ by appending orthogonal coordinates. Define
+\[
+ g=\sum_i(\nu_i-\mu_i)\phi(u_i),\quad
+ p=-\sum_i(\nu_i+\mu_i)\phi(u_i),\quad
+ z=-\frac{2C}{3}\sum_i\nu_i u_i.
+\]
+Set $D=\norm{g}^2$, $U=\norm{p}^2$, $Z=\abs{z}^2$.
+Use subscripts $g_i=\ip{g}{\phi(u_i)}$, $p_i=\ip{p}{\phi(u_i)}$,
+$z_i=z\cdot u_i$ and set $f_i=g_i-\tfrac23 z_i$. By balance,
+\begin{align}
+ \sum_j\mu_j\ell_{ij}&=C+(p_i+g_i)/2,\qquad
+ \sum_j\nu_j\ell_{ij}=C+(p_i-g_i)/2+z_i,\label{rows}\\
+ 4(M-C)&=D-U,\qquad
+ C\sum_i(\nu_i-\mu_i)f_i=CD+Z.\label{mass}
+\end{align}
+
+\begin{lem}\label{quant}
+One has
+\begin{equation}\label{rot}
+ Q^2\le C\big(D-2(M-C)\big).
+\end{equation}
+\end{lem}
+\begin{proof}
+Put $E_\mu=\norm{\sum_i\mu_i\phi(u_i)}^2$.
+Compare $\mu$ with its rotation through $2t$, for $0<t<\pi/2$.
+The mean chord between the two is at most $C+E_\mu$ by balance,
+rotation invariance of $K$ and Cauchy--Schwarz. Its unrotated
+value is $C-E_\mu$. Average over both signs of $t$. Off the diagonal,
+$\abs{\sin(a+t)}+\abs{\sin(a-t)}\ge2\abs{\sin a}\cos t$;
+the diagonal contributes $2Q\sin t$. Hence
+\[
+ C+E_\mu\ge(C-E_\mu)\cos t+2Q\sin t .
+\]
+Taking $\tan(t/2)=Q/C$ gives $Q^2\le C E_\mu$.
+The parallelogram identity gives $E_\mu\le(D+U)/2=D-2(M-C)$.
+\end{proof}
+
+\section{A radial test}
+The following is the local inequality used in the proof. Its main
+feature is linearity in the balanced distribution for \emph{fixed}
+$g,z$ and observer $v$.
+\begin{lem}[Observer inequality]\label{observer}
+Let $u_i$ have any balanced finite probability distribution $\mu$
+on the unit circle. Fix another unit vector $v$. Let $g$ be any
+finite linear combination of the $K$-vectors, and $z\in\R^2$.
+Write $f(u)=\ip{g}{\phi(u)}-\frac23 z\cdot u$,
+$D=\norm g^2$, $Z=\abs z^2$. With
+$\ell_i=\ell(u_i,v)$, $f_i=f(u_i)$, $f_0=f(v)$, $z_i=z\cdot u_i$,
+$z_0=z\cdot v$, put
+\begin{align}
+ B_i={}&\frac45\left(\frac{(f_i-f_0)^2}{\ell_i}
+             +\frac{\ell_i f_i f_0}2-\frac L2 f_i^2\right)
+       +\frac{f_i^2-f_0^2}2
+       -2\left(\frac{f_i z_i}3+\frac{f_0 z_0}6\right) \notag\\
+     &\qquad+\frac1{10}\norm{f_i\psi(u_i)+f_0\psi(v)}^2 .
+       \label{bill}
+\end{align}
+Put $0/0=0$ here and below. If $m=\sum_i\mu_i\ell_i$, then
+\begin{equation}\label{local}
+ \sum_i\mu_i B_i
+ \le \left(L-\tfrac58-\tfrac23(m-L)\right)D+
+      \left(1-\tfrac12(m-L)\right)Z.
+\end{equation}
+\end{lem}
+
+We prove the lemma in Sections~\ref{chamber}--\ref{certificate}.
+Here we derive the theorem. For $g,z$ associated with $\mu,\nu$ as
+in Section~3, use in \eqref{test} the displacements
+\[
+ a_i=1-\tfrac25 f_i,\qquad h_i=a_i^2 u_i.
+\]
+For any real $a,b$ and $\ell=\abs{u-v}>0$ one has
+\[
+ \abs{a^2u-b^2v}\le ab\ell+\frac{2(a-b)^2}{\ell}.
+\]
+The right side is nonnegative since $\ell\le2$, and the difference
+of the squared sides, right minus left, is
+$(a-b)^4(4/\ell^2-1)$. At equal directions our $a_i$ agree. With
+$\E$ denoting $i\sim\mu,\ j\sim\nu$ independently, set
+\[
+ R_{ij}=\ell_{ij}a_i a_j+2(a_i-a_j)^2/\ell_{ij},
+ \qquad W=\sum_i\mu_i a_i^2.
+\]
+In particular $c W\le \E R_{ij}$.
+
+Expanding gives
+\begin{align*}
+ \frac52(R_{ij}-Ca_i^2)
+ &=\frac52(\ell_{ij}-C)+2Cf_i-\ell_{ij}(f_i+f_j)\\
+ &\quad+\frac45\left(\frac{(f_i-f_j)^2}{\ell_{ij}}
+ +\frac{\ell_{ij} f_i f_j}2-\frac C2 f_i^2\right).
+\end{align*}
+By \eqref{rows} and \eqref{mass}, the expectation of the two
+linear terms $2Cf_i-\ell_{ij}(f_i+f_j)$ is
+\[
+ -CD-Z+\E\left[\frac{f_i^2-f_j^2}2
+ -2\left(\frac{f_i z_i}3+\frac{f_j z_j}6\right)
+ -\frac{f_i p_i+f_j p_j}2\right].
+\]
+Completing the square gives
+\[
+ -\frac{f_i p_i+f_j p_j}2\le
+ \frac58 U+\frac1{10}\norm{f_i\psi(u_i)+f_j\psi(u_j)}^2 .
+\]
+In the remaining quadratic term replace $-C$ by $-L$.
+The resulting expression has precisely the form \eqref{bill}
+with observer $v=u_j$. Applying \eqref{local} and averaging in $j$
+gives, since $\frac52(M-C)=\frac58(D-U)$,
+\begin{equation}\label{summary}
+ \frac52(\E R_{ij}-CW)
+ \le -(C-L)D-(M-L)\left(\tfrac23 D+\tfrac12 Z\right).
+\end{equation}
+In particular the local estimate has slack in the macroscopic
+quantity $D$, even when $M$ is slightly less than $C$.
+
+For the numerical margin, $\abs{K}\le1/2$ follows by maximizing and
+minimizing $C/3-\ell+C\ell^2/3$ on $[0,2]$. Thus
+$\abs{g_i}\le1$, $\abs{z_i}\le1$, $\abs{a_i}\le5/3$, and $W\le3$.
+By \eqref{rot} and $M\ge c>C-\Delta$,
+\[
+ D>\left(\frac{39}{50}-\frac2{20000}\right)Q^2.
+\]
+But \eqref{summary}, $M>L$ and $cW\le\E R_{ij}$ imply
+\[
+ \frac D{2000}\le(C-L)D
+ \le\frac52(C-c)W\le\frac{15}2\Delta.
+\]
+These inequalities are inconsistent. This proves Theorem~\ref{main}
+subject to Lemma~\ref{observer}.
+
+\section{The chamber of triangles}\label{chamber}
+To prove Lemma~\ref{observer}, hold $g,z,v$ fixed. The set of
+balanced probability distributions on the given list of sites is a
+polytope. An extreme distribution is supported on at most three
+sites: there are only three scalar equations including normalization.
+A two-point distribution consists of equal weights at antipodal
+points. It is a limit of strictly balanced triangles, for example
+by splitting one endpoint symmetrically and adjusting the masses.
+A three-point extreme distribution gives a triangle containing the
+origin in its interior. The field $f$ is Lipschitz in chordal distance
+by \eqref{KG} and the finite-span assumption. Thus
+$(f_i-f_0)^2/\ell_i$ tends to zero at coincident points, and we may
+perturb the observer away from all vertices and antipodes.
+
+Rotate the gap containing $v$ so that its first vertex has angle zero.
+The gap has length less than $\pi$ and contains the antipode of the
+third vertex. By reflecting and relabeling the gap endpoints if needed,
+the observer precedes this antipode. So, in order of labels
+$0,1,2,3$, the angles are
+\[
+ 2\alpha,\quad 0,\quad 2\gamma,\quad\pi+2\beta,\qquad
+ 0<\alpha<\beta<\gamma<\pi/2 .
+\]
+Here $0$ is the observer. The unique balanced masses $w_i$ at $i>0$
+are
+\begin{equation}\label{masses}
+ w_1=\frac{\sin(\gamma-\beta)}{2\sin\gamma\cos\beta},
+ \quad w_2=\frac{\sin\beta}{2\sin\gamma\cos(\gamma-\beta)},
+ \quad w_3=\frac{\cos\gamma}{2\cos\beta\cos(\gamma-\beta)}.
+\end{equation}
+Indeed they are proportional to the sines of the three opposite
+cyclic gaps, and their sum is one.
+
+Write $X$ for the $4\times2$ matrix with rows the four directions,
+and $G$ also for their Gram matrix under the kernel $G$.
+Let $m=\sum_{i>0}w_i\ell_i$, and
+\[
+ A=395/264-2m/3,\qquad B=18/11-m/2,\qquad
+ N=\operatorname{diag}(1/6,w_1/3,w_2/3,w_3/3).
+\]
+These $A,B$ are the two coefficients in \eqref{local}; both are
+positive for $0\le m\le2$. With $f=(f_0,f_1,f_2,f_3)^\top$ the
+left side of \eqref{local} becomes $f^\top Rf-2f^\top NXz$, where
+$R$ is the symmetric arrowhead matrix
+\begin{align}
+ R_{00}&=-6037/13200+\tfrac45\sum_{i>0}w_i/\ell_i,\notag\\
+ R_{ii}&=w_i\left(443/13200+4/(5\ell_i)\right),\qquad i>0,\notag\\
+ R_{0i}&=w_i\left(-4/(5\ell_i)+\ell_i/5+G_{0i}/10\right),\qquad i>0 .
+ \label{arrow}
+\end{align}
+Project $(g,0)$ orthogonally onto the span of the four $\psi$ vectors.
+This preserves all evaluations and cannot increase $D$.
+Writing $a\in\R^4$ for the coefficients of this projection, it
+therefore suffices to prove positivity of the form
+\begin{equation}\label{form}
+ \mathcal F(a,z)=A a^\top Ga+B z^\top z-f^\top Rf+2f^\top NXz,
+ \qquad f=Ga-\tfrac23 Xz .
+\end{equation}
+
+\begin{lem}\label{stationary}
+Throughout the open chamber $\mathcal F$ is positive definite if
+the following linear system in $f,z,q$ is nonsingular throughout it:
+\begin{equation}\label{system}
+ A(f+\tfrac23 Xz)-Gq=0,\quad
+ Bz+\tfrac23 X^\top q+X^\top Nf=0,\quad
+ q-Rf+NXz=0.
+\end{equation}
+\end{lem}
+\begin{proof}
+At a stationary point of \eqref{form} set $q=Rf-NXz$.
+Differentiating in $a,z$ gives the first two equations.
+If $f=z=q=0$, then $Ga=0$, so $a=0$ by Lemma~\ref{pd}.
+Nonsingularity thus prevents a zero eigenvalue of the form.
+The chamber is connected and the form varies continuously.
+It remains to check a single point.
+
+Take the point
+\[
+ (\tan(\alpha/2),\tan(\beta/2),\tan(\gamma/2))=(1/4,1/2,3/4).
+\]
+The matrix of \eqref{form} is strictly diagonally dominant with
+positive diagonal. Order the variables as the four entries of $a$
+followed by the two entries of $z$.
+Here are lower bounds for the diagonal minus the sum of the absolute
+off-diagonal entries in each row, in units of $10^{-3}$:
+\[
+ 2,\quad5,\quad1,\quad43,\quad54,\quad264 .
+\]
+These are rational calculations: for $r=\tan(\theta/2)$ substitute
+$(\cos\theta,\sin\theta)=(1-r^2,2r)/(1+r^2)$ in
+\eqref{masses}--\eqref{form}. Full fractions and the resulting
+decomposition into six squares and fifteen signed pair squares are
+given in \lean{AnchorPos}.
+\end{proof}
+
+\section{A positive determinant certificate}\label{certificate}
+
+Here are explicit instructions to reconstruct the integer check for
+\eqref{system}. This part does not require trigonometric estimates.
+The angles only determine a point in the positive octant.
+
+\subsection{Polynomial matrix}
+Write $x=\tan(\alpha/2), y=\tan(\beta/2), z_*=\tan(\gamma/2)$.
+The substitutions
+\[
+ x=\frac{tu}{(1+t)(1+u)},\qquad y=\frac{t}{1+t},\qquad
+ z_*=\frac{1+t+tv}{(1+t)(1+v)}
+\]
+parametrize $0<x<y<z_*<1$ by $u,v,t>0$:
+$x/y=u/(1+u)$ and $(1-z_*)/(1-y)=v/(1+v)$.
+For each displayed fraction $n/d$ use
+$(r,c,s)=(d^2+n^2,d^2-n^2,2nd)$, with subscripts
+$x,y,z_*$ (abbreviated to $x,y,z$ in this paragraph).
+Define row data $(r_i,C_i,S_i)$ for $i=0,1,2,3$ by
+\[
+ (r_x,c_x,s_x),\quad(1,1,0),\quad
+ (r_z,c_z,s_z),\quad(r_y,-s_y,c_y).
+\]
+The row of $X$ is $(C_i^2-S_i^2,2C_i S_i)/r_i^2$, and the chord
+between rows $i$ and $j$ is
+\[
+ \ell_{ij}=\frac{2\abs{C_i S_j-S_i C_j}}{r_i r_j}.
+\]
+Use a positive determinant in the order $1,0,2,3$, a negative
+one in the reverse order, and zero on the diagonal. Set
+\begin{align*}
+ e_i&=r_0 r_i\ell_i\quad(i>0),&
+ \mathcal H&=2s_z c_y(c_z c_y+s_z s_y),\\
+ \omega_0&=1,&\omega_1&=(s_z c_y-c_z s_y)(c_z c_y+s_z s_y),\\
+ \omega_2&=s_y c_y,&\omega_3&=s_z c_z .
+\end{align*}
+Then $w_i=\omega_i r_i^2/\mathcal H$ for $i>0$.
+In \eqref{system} make the invertible change
+\[
+ f_i=f_0+e_i d_i\quad(i>0),\qquad
+ q_i=(\omega_i r_i^2/\mathcal H)\,h_i\quad(0\le i\le3).
+\]
+Order columns as $f_0,d_1,d_2,d_3$, the two components of $z$,
+then $h_0,h_1,h_2,h_3$. In the order of equations in
+\eqref{system}, scale the rows by the following positive factors:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+equation & multiplier\\ \midrule
+first, row $i$ & $3960\,\mathcal H r_0 r_i^2$\\
+second, each component & $66\,\mathcal H r_0^2$\\
+third, row $0$ & $13200\,\mathcal H r_0^2$\\
+third, row $i>0$ & $13200\,r_0^2r_i^2/w_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is an integer polynomial matrix $P$ in $u,v,t$.
+In particular $(f_i-f_0)/\ell_i=r_0r_i d_i$ removes the only
+potential chord denominator. For a direct straight-line definition of
+every entry, see \lean{Polynomial}. The identities with the scaled
+linear system are verified in \lean{Panel}, \lean{Equations}
+and \lean{Scaling}.
+
+\subsection{Packing and sign check}
+We claim that $F=\det P$ has only nonnegative coefficients and is
+not identically zero. We include the arithmetic certificate in a
+form that can also be checked without a multivariate polynomial
+library.
+
+For a polynomial expression, bound the sum of absolute coefficients
+by replacing subtraction by addition and variables by $1$; bound
+the three degrees by componentwise maximum at sums and differences,
+and addition at products, ignoring identically zero expressions of
+size zero. For each nonzero entry of \lean{Polynomial}, the sum of
+the corresponding row and column in the following table gives the
+bounds $(m,a,b,c)$, meaning size at most $2^m$ and degree at most
+$(a,b,c)$ in $(u,v,t)$. A negative entry of a potential is allowed;
+only the sum for a nonzero cell matters.
+\begin{center}
+\begin{tabular}{r@{\quad}rrrr@{\qquad}rrrr}
+\toprule
+ &\multicolumn{4}{c}{row}&\multicolumn{4}{c}{column}\\
+$i$&$m$&$a$&$b$&$c$&$m$&$a$&$b$&$c$\\\midrule
+0&35&6&0&10&7&0&4&4\\
+1&27&2&0&6&11&2&4&6\\
+2&38&2&4&10&15&2&6&8\\
+3&33&2&0&10&13&2&4&8\\
+4&25&4&0&8&7&0&4&4\\
+5&26&4&0&8&6&0&4&4\\
+6&32&4&0&8&0&4&0&0\\
+7&15&4&-4&0&7&0&4&4\\
+8&26&4&0&4&6&0&4&4\\
+9&21&4&-4&4&6&0&4&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Adding all potentials gives $(356,46,34,114)$, so
+\[
+ \deg F\le(46,34,114),\qquad
+ \norm F_1\le10!\,2^{356}<2^{383}.
+\]
+Take $b=2^{384}$, $N=47\cdot35\cdot115$. Then
+\[
+ W=F(b,b^{47},b^{1645})=\sum_{k=0}^{N-1}a_k b^k
+\]
+uses separate slots for all monomials, with $\abs{a_k}<b/2$.
+The two integer checks in \lean{Exact} are
+\begin{equation}\label{mask}
+ W>0,\qquad
+ W\ \mathbin{\mathrm{AND}}\
+ \left(\frac b2\frac{b^N-1}{b-1}\right)=0.
+\end{equation}
+Indeed, if there were a first negative coefficient, the digit in
+that slot would be $b+a_k>b/2$, since no earlier coefficient can
+produce a carry or borrow. This contradicts the second check.
+The first excludes a zero polynomial.
+
+For reproducibility, the determinant in \eqref{mask} is computed
+by simultaneously permuting rows and columns to the order
+$(7,8,9,6,1,2,3,0,4,5)$, then using the following recursion on
+the resulting integer matrix $J$, starting with $p=1$:
+\begin{quote}
+If the matrix is $1\times1$, return its entry. Otherwise require
+$pJ_{00}\ne0$ and form the smaller matrix with entries
+$(J_{00}J_{ij}-J_{i0}J_{0j})/p$ for $i,j>0$, requiring exact
+division. Recurse with $p$ replaced by $J_{00}$. Return zero on
+any failed check.
+\end{quote}
+The determinant identity for one step follows by clearing the
+first column below the pivot: at size $m$ the new determinant is
+$J_{00}^{m-2}\det J/p^{m-1}$. The factors telescope. The trusted
+integer reduction checks the nonzero result together with all
+division tests, not a supplied value of $W$.
+
+This proves $F>0$ for positive $u,v,t$. Thus \eqref{system} is
+nonsingular on the full open chamber. Lemma~\ref{stationary}
+proves \eqref{form} positive definite, completing the proof of
+Lemma~\ref{observer} and hence Theorem~\ref{main}.
+
+\section{Formal verification}
+The \href{\base/tree/main/formal/PlanarStar}{Lean library} proves the
+weighted inequality, its cardinality consequence, the exact polygon
+sums and the sharp threshold for distinct sets. The joint theorem
+with~\cite{high} uses the normalized spherical integral. The external
+\view{Statement} states these results with mathlib notation;
+\view{Audit} checks every local declaration in the import closure.
+Neither is an input to the proofs.
+
+The formal proof uses a few equivalent elementary variations.
+For instance, \lean{Projector} removes the constant and first
+harmonic by a continuation argument using integration of single
+columns; \lean{Cone} reduces a nonnegative relation in three
+coordinates (the two directions and the test value) to three terms.
+The exact polynomial bounds, kernel computation, elimination
+identity and passage back to positive real arguments are in
+\lean{Budget}, \lean{Exact}, \lean{Elimination} and
+\lean{Certificate}. The integer computation uses
+\texttt{decide +kernel}, not a native-code decision procedure.
+The asymptotic expansion in \eqref{ngon} is not needed for the
+verified threshold. The \href{\base/tree/main/papers/planar-star}{project page}
+lists reproduction commands.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{high} AxelHu, with Dot,
+\href{\base/tree/main/papers/star-ratio}{\emph{The star Steiner
+ratio in dimensions three and higher}}, companion preprint, 2026.
+\bibitem{DTX} A. Dumitrescu, C. D. T\'oth and G. Xu,
+\emph{On stars and Steiner stars. II},
+\href{https://arxiv.org/abs/0806.4858}{arXiv:0806.4858},
+especially Conjectures~1 and~2 on pp.~6 and~9.
+\bibitem{FM} S. P. Fekete and H. Meijer,
+\emph{On minimum stars and maximum matchings},
+\href{https://doi.org/10.1007/s004540010007}{Discrete Comput. Geom.
+23 (2000), 389--407}.
+\end{thebibliography}
+\end{document}
