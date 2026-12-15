@@ -1,0 +1,694 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Bilinear null planes: the first exploding moment},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\p}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\R}{\mathrm{reg}}
+\newcommand{\non}{\mathrm{other}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\vbar}{\,\big|\,}
+\renewcommand{\emptyset}{\varnothing}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rel}{\operatorname{Rel}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\im}{\operatorname{im}}
+\title{\vspace{-10mm}Bilinear null planes: the first exploding moment}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026\qquad Preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+At the first-moment resonance for $m\ge3$ independent random alternating
+bilinear forms over a finite field, write $X$ for the number of common
+totally isotropic $r$-spaces. The first unbounded integer moment
+has order $t=\lfloor1+m/2\rfloor+1$. We compute it to exponentially
+small relative error, uniformly in the field. In the corresponding
+tilted law, all but exponentially few of the null $r$-spaces lie in
+one larger null space. Its excess dimension follows a discrete
+Gaussian centered at a positive fraction of $r$. We obtain sharp
+upper-tail probabilities across a window of order $\sqrt r$ in the
+excess dimension. The proof uses one scalar rank witness and a
+dual simultaneous witness in the first alternating prolongation of
+a filtered space of linear maps.
+\end{abstract}
+
+\section{The first unbounded moment}
+Let $q$ be a prime power, $m\ge3$ fixed, and put
+\[
+ a=m/2,\quad \alpha=a+1,\quad t=\lfloor\alpha\rfloor+1,\quad
+ \beta=t-\alpha\in\{1/2,1\},\quad l=t-1 .
+\]
+Take $r\to\infty$ with $c=a(r-1)$ integral, $n=r+c$.
+On $V=\F_q^n$ choose $m$ independent uniform alternating bilinear
+forms (zero diagonal, also in characteristic two). A subspace is
+\emph{null} if all the forms vanish on it. Let $X$ count the null
+$r$-spaces, called sites. Write $(X)_t=X(X-1)\cdots(X-t+1)$.
+Throughout, constants in $O$, $\asymp$ and $\Omega$ can depend on
+$m$ but not $q$.
+
+The mean $\gauss nr q^{-m\binom r2}$ is bounded and tends, for fixed
+$q$, to $C_q=\prod_{i\ge1}(1-q^{-i})^{-1}$. Methawisal
+\cite[Corollary~7.3]{M} obtained divergence above $\alpha$.
+Our earlier paper \cite{B} calculated the bounded moments up to
+$\alpha$. Here we move past this endpoint. For $0\le j\le c$ put
+\[
+ Y_j=\gauss{r+j}j,\quad
+ A_j=\gauss n{r+j}q^{-m\binom{r+j}2},\quad L_j=A_jY_j^t .
+\]
+Thus $Y_j$ is the population inside a null $(r+j)$-space and $A_j$
+is the expected number of such spaces. The exponent in $L_j$ is
+particularly simple:
+\begin{equation}\label{saddle}
+ L_j\asymp q^{\beta r j-\alpha j^2}
+       =q^{Mr^2-\alpha(j-j_*)^2},\quad
+ j_*=\frac{\beta r}{2\alpha},\quad M=\frac{\beta^2}{4\alpha}.
+\end{equation}
+We use the Gaussian binomial bounds $1\le\gauss uv q^{-v(u-v)}\le C_q<4$.
+
+\begin{thm}\label{moment}
+For some $\eps>0$,
+\begin{align*}
+ \E(X)_t,\ \E X^t
+   &=(1+O(q^{-\eps r}))\sum_{j=1}^c L_j\\
+   &=(1+O(q^{-\eps r}))C_q^{\,t+1}q^{Mr^2}
+                \sum_{j\in\mathbb Z} q^{-\alpha(j-j_*)^2}.
+\end{align*}
+In particular the field and the position of $j_*$ on the integer
+lattice both enter the leading term.
+\end{thm}
+Here and below a repeated left side means that the formula holds
+for each quantity. The following tail statement records the
+mechanism rather than just a moment estimate.
+
+\begin{thm}\label{tail}
+For any fixed $0<\eta\le1$ there is $\eps>0$ such that for all integers
+$|j-j_*|\le\eps\sqrt r$,
+\[
+        \p\{X\ge\eta Y_j\}=(1+O_\eta(q^{-\eps r})) A_j .
+\]
+Conditionally on this event, except with probability
+$O_\eta(q^{-\eps r})$, there is a unique null $(r+j)$-space
+and at most $q^{-\eps r}Y_j$ null sites outside it.
+\end{thm}
+
+\begin{cor}\label{tilt}
+Give each outcome weight $X^t/\E X^t$ relative to its original
+probability. Under this law let $J$ be the maximum excess of the
+dimension of a null space over $r$. The law of $J$ differs in total
+variation by $O(q^{-\eps r})$ from the law on $\mathbb Z$ proportional
+to $q^{-\alpha(j-j_*)^2}$. With probability $1-O(q^{-\eps r})$
+the maximum is unique and $X/Y_J\in[1,1+q^{-\eps r}]$.
+\end{cor}
+
+This is a large-count result. It does not determine a distributional
+limit on the original scale or settle \cite[Conjecture~8.1]{M}.
+The obstacle in proving Theorem~\ref{moment} is to exclude tuples
+supported on a space which is \emph{not} null. There are two
+different useful witnesses. One is a scalar form on the span;
+the other is a relation between the exterior squares of the sites.
+Neither estimate is used throughout the full range of span dimensions.
+
+\section{One witness in many components}
+We work over $\F_q$. Rank is matrix rank. We recall a weak
+consequence of the sharp alternating-matrix bounds in
+\cite{P,Mesh}, with an elementary proof for use over small fields.
+
+\begin{lem}\label{affine}
+An affine space of alternating forms in $N$ variables of upper
+rank $k$ has dimension at most $Nk/2$.
+\end{lem}
+\begin{proof}
+Induct on $N$, taking $k$ attained by $B$. If $k\ge N-1$ count
+all entries above the diagonal. Otherwise write the space as
+$B+S$. Choose two coordinate vectors in the radical of $B$, with
+dual coordinates $p_1,p_2$. The kernel of restriction of $S$
+to the $i$th coordinate hyperplane consists of forms $p_i\wedge z$
+with $z$ normalized to vanish on the $i$th coordinate vector.
+Such $z$ must vanish on the entire radical: otherwise the rank
+of $B+p_i\wedge z$ increases by two, by eliminating the
+nonsingular block of $B$. For $z_1,z_2$ in the respective kernels
+(in this row notation), the inverse pairing on the row space of
+$B$ between $z_1,z_2$ is zero. Indeed it is, up to sign,
+the off-diagonal entry of the residual two-by-two block on
+the two radical coordinates after the same elimination on
+$B+p_1\wedge z_1+p_2\wedge z_2$.
+The two kernel dimensions therefore sum to at most $k$. Restrict
+using the smaller kernel and apply induction.
+\end{proof}
+
+For finite-dimensional $Y,E$ with $\dim E=l$, take
+$\A\le\operatorname{Hom}(Y,E)$ and let $\B$ be a linear space
+of alternating $E$-valued forms on $Y$ whose contractions lie
+in $\A$. Write
+\[
+ s_P=\dim(\A\cap\operatorname{Hom}(Y,P))\qquad(P\le E).
+\]
+The upper concave polygon on $(\dim P,s_P)$ has slopes
+$\Lambda_1\ge\cdots\ge\Lambda_l$, repeated with horizontal
+multiplicity. A flag of subspaces realizes its corners:
+indeed $s_P$ is supermodular, and the maximizers of
+$s_P-u\dim P$ are nested as $u$ strictly decreases, by applying
+supermodularity to the sum and intersection.
+Suppose a collection of functionals on $E$ spans $E^*$.
+
+\begin{thm}\label{probe}
+One can select $l$ distinct functionals $L_i$ from this collection
+and a single $B\in\B$ such that, with $n_i=\lceil\Lambda_i\rceil+C_l$,
+\[
+      2\dim\B\le\sum_{i=1}^l n_i\min\{n_i,\rank L_i B\}.
+\]
+Here $C_l$ depends only on $l$.
+\end{thm}
+\begin{proof}
+Choose $L_1,\ldots,L_l$ so that the first $\dim E_h$ give
+a basis on each member $E_h$ of the corner flag, by successive
+extension. For $P\le E$ scan these coordinates in order, recording
+the pivot indices $I(P)$ where the rank on $P$ increases. Then
+\begin{equation}\label{pivot}
+                  s_P\le\sum_{i\in I(P)}\Lambda_i.
+\end{equation}
+In fact for successive corners $E_{h-1}<E_h$, the increase from
+$s_{P\cap E_{h-1}}$ to $s_{P\cap E_h}$ is bounded by
+$s_{E_{h-1}+(P\cap E_h)}-s_{E_{h-1}}$.
+The latter is at most the current slope times the increase in
+$\dim(P\cap E_h)$. Prefix pivot counts at the corners are at
+least these intersection dimensions. Summation by parts gives
+\eqref{pivot}.
+
+Take $n_1$ independent uniform probes in $Y$, and let $D_i$ be the
+span of the first $n_i$. For fixed $0\ne u\in\A$ with image $P$,
+the probability that $L_i u$ vanishes on $D_i$ for every $i$
+is at most $q^{-\sum_{i\in I(P)}n_i}$. Indeed on each individual
+probe the active pivot functionals are independent. There are
+at most $q^{s_P}$ maps with image $P$, and at most $q^{l^2}$
+subspaces of $E$, by spanning with $l$ vectors. With $C_l=l^2+1$,
+we can thus choose probes detecting all nonzero $u$.
+
+The map
+\[
+     \B\longrightarrow\bigoplus_i\Lambda^2D_i^*,
+           \qquad B\longmapsto((L_i B)|_{D_i\times D_i})_i
+\]
+is injective. For a form in its kernel, show in probe order that
+every row at a probe vanishes. For the current probe, each row
+test either belongs to the recorded square or uses an earlier
+probe with zero row, by alternation. Thus the row is zero by
+detection. Finally apply the same tests to any row.
+This is a joint injection, not an injection on each component.
+
+Expose the recorded squares one at a time. In the affine fiber
+remaining at each step choose a value of maximal rank for the
+next square. The drop in dimension is the affine dimension of
+the image at this step, at most half its width times this rank
+by Lemma~\ref{affine}. The final fiber has dimension zero. Summing
+and bounding each selected rank by the corresponding full rank
+proves the assertion.
+\end{proof}
+
+\begin{lem}\label{density}
+In a finite linear family of tuples of matrices, if some tuple
+has component ranks $k_i$, the proportion with ranks at least
+$k_i$ in every component is at least $2^{-\sum k_i}$.
+\end{lem}
+\begin{proof}
+Multiply one witnessing minor per component. A polynomial function
+of degree at most $k$ that is not identically zero has support of
+density at least $2^{-k}$. For a nonconstant function take a
+nonzero first difference: its degree drops and its support has
+at most twice the original size. This induction works without
+any field-size condition.
+\end{proof}
+
+\section{Three estimates on tuples}\label{estimates}
+Take an ordered tuple of $t$ sites $U_i$ (repetitions allowed);
+let $W$ be their span. Put
+\[
+ E=\ker(\F_q^t\xrightarrow{\rm sum}\F_q),\qquad
+ \A=\ker(\bigoplus_i U_i\xrightarrow{\rm sum} W)
+       \ \le E\otimes W=\operatorname{Hom}(W^*,E).
+\]
+Write $\B$ for the kernel of the summation map from
+$\bigoplus_i\Lambda^2U_i$ to $\Lambda^2 W$. This is a space of
+alternating forms on $W^*$ with rows in $\A$.
+Let $\FF$ be the space of scalar alternating forms on $W$
+vanishing on each site. Thus the tuple is null with probability
+$q^{-m(\binom{\dim W}2-\dim\FF)}$.
+
+We normalize dimensions and ranks by $r$, and dimensions of
+form spaces by $r^2$. Use the notation
+\[
+ w=\dim W/r=1+d,\quad 0\le d\le a,\quad
+ s=\dim\A/r=l-d,\qquad b=\dim\B/r^2,\quad F=\dim\FF/r^2.
+\]
+The slopes of $\A$ from Section~2 give
+\[
+ \lambda_i=\Lambda_i/r,\quad v_i=1-\lambda_i,\qquad
+ V_2=\sum_i(v_i-d/l)^2,\qquad J=\sum_i v_i(1-v_i).
+\]
+Here $0\le v_1\le\cdots\le v_l\le1$ and $\sum_i v_i=d$:
+indeed $s_P\le r\dim P$ by choosing separating site coordinates.
+By duality and \cite[Section~2]{B},
+\begin{align}
+ 2F&=w^2-t+2b+s/r,\label{fb}\\
+ 2b&\le\sum_i\lambda_i^2-s/r+O(r^{-2}),&
+ 2F&\le(t/l)d^2+V_2+O(r^{-2}).\label{caps}
+\end{align}
+The second bound on $F$ uses \eqref{fb}.
+
+Group the tuples by all these dimensions and slopes and by the
+ranks specified below. There are only polynomially many profiles,
+since the slope denominators before normalization are at most $l$.
+For any nonempty group write $\Phi$ for the base-$q$ logarithm
+of its expected number of null tuples, divided by $r^2$.
+
+\paragraph{Filtration estimate.}
+The profile count in \cite[Section~2]{B}, with $\alpha-t=-\beta$,
+gives
+\begin{equation}\label{HN}
+ \Phi\le\beta J-Q+O(1/r),\qquad
+ Q=\sum_{i<j:\ v_i<v_j}
+       [v_i(1-v_i)+(1-v_j)(v_j-v_i)] .
+\end{equation}
+For clarity, this use does not require $\alpha-t\ge0$.
+Project simultaneously injectively on all sites into a fixed
+$(r+O_t(1))$-space (a random projection works with probability
+bounded below by a union bound). Given projected sites, count
+their relation flag in the direct sum. At a corner of dimension
+$h$, the allowed coordinate space has dimension at most $hr$.
+For a prescribed final relation subspace the independent graph
+lifts must kill it, at cost $(c-O_t(1))sr$ in the logarithm.
+Thus with consecutive slope blocks of multiplicities $e_i$
+and values $\theta_i$ in strictly decreasing order, the normalized
+log probability of the profile for uniform sites is at most
+\[
+ \sum_i e_i\theta_i\sum_{j\le i}e_j(1-\theta_j)-as+O(1/r).
+\]
+The null weight adds $mb$ (the unrestricted first moment costs
+only $O(r^{-2})$). Insert \eqref{caps} and expand to get \eqref{HN}.
+
+\paragraph{Scalar witness.}
+Write $kr$ for the maximum rank on $\FF$. Then
+\begin{equation}\label{primalcap}
+             2F\le(d+v_l+O(1/r))k.
+\end{equation}
+In fact there exists $Z\le W$ of dimension at most
+$(d+v_l)r+O(1)$ such that $U_i+Z=W$ for every $i$ and
+$\sum_i(U_i\cap Z)=Z$. To see this project $W$ randomly to
+a space $T$ of dimension $\max(0,\lfloor\Lambda_l\rfloor-C)$
+and take $Z$ to be the kernel. Each $U_i$ maps onto $T$ except
+with probability $O(q^{-C})$. Also $\A$ maps onto $E\otimes T$
+with high probability. For a fixed nonzero testing functional
+$\theta:E\to T^*$ of rank $h$ with kernel $P$, the probability it
+annihilates the projected space is
+\[
+                 q^{-(sr-s_P)}\le q^{-h\Lambda_l}.
+\]
+Indeed the conditions on the projection are the image of $\A$
+under $\theta\otimes\operatorname{id}_W$, and the inequality uses the last
+slope. There are at most $q^{h\dim T+O_t(1)}$ tests of this rank.
+Take $C$ sufficiently large. If a vector in $Z$ is written as a
+sum from the sites, its projected summands form a relation;
+subtracting a lift of that relation gives the desired decomposition.
+
+Restriction of $\FF$ to $Z$ is injective. A form in its kernel
+pairs $U_i\cap Z$ trivially with both $U_i$ and $Z$, thus with
+$W$. Consequently $Z$ is in its radical, and the quotient is
+covered by any one site. Lemma~\ref{affine} on $Z$ now proves
+\eqref{primalcap}.
+
+With $u=\min(k/2,1)$ define
+\[
+  f(d)=\beta d-\alpha d^2,\qquad
+  P(k)=k(1+d-k/2)-tu(1-u/2).
+\]
+We claim
+\begin{equation}\label{primal}
+       \Phi\le f(d)+(m-1)F+P(k)+O((1+kr)/r^2).
+\end{equation}
+Choosing $W$ and the sites freely gives
+$f(d)+mF+O(r^{-2})$, directly by \eqref{saddle}. Instead
+double count one rank-$kr$ form in $\FF$. The number of rank-$kr$
+forms on $W$ is at most $q^{k(w-k/2)r^2+O(1+kr)}$ by choosing
+a radical and an alternating form on its quotient. A uniform
+site in $W$ is null for a fixed such form with probability at most
+$q^{-u(1-u/2)r^2+O(1+kr)}$. Indeed a projected dimension $hr$
+in the symplectic quotient costs
+\[
+              (1-h)(k-h)+h^2/2
+\]
+in normalized exponent: the first term is the intersection count
+with the radical, the second follows by choosing successive
+orthogonal independent vectors. The minimum for $0\le h\le u$
+is at $u$; there are at most $kr+1$ terms. Divide the pair count
+by at least $q^{Fr^2}2^{-kr}$ witnesses per tuple, by
+Lemma~\ref{density}. This gives \eqref{primal}.
+
+\paragraph{Simultaneous dual witness.}
+Choose in $\B$ a tuple of maximum total rank $Kr$.
+Then $K\le t$. By Theorem~\ref{probe} applied to the site
+coordinates on $E$, there exist
+\begin{equation}\label{dualcap}
+ 0\le\kappa_i\le\lambda_i,\qquad \sum_i\kappa_i\le K,\qquad
+                    2b\le\sum_i\lambda_i\kappa_i+O(1/r).
+\end{equation}
+Indeed truncate the normalized component ranks of the witness
+in that theorem at $\lambda_i$. Its total rank is bounded by
+the maximum; it need not itself maximize the total.
+
+With
+\[
+                P^*(K)=K(1-d)/2+K^2(t-4)/(8t)
+\]
+we claim
+\begin{equation}\label{dual}
+ \Phi\le-s(s-\beta)+(m-1)b+P^*(K)+O(1/r).
+\end{equation}
+The free choice of $W$ and sites gives
+$-s(s-\beta)+mb+O(1/r)$ by \eqref{fb}. To double count
+a maximum witness, fix its ranks $k_i r$, $\sum_i k_i=K$.
+Represent the $i$th bivector by an injective matrix of $k_i r$
+columns pushing forward a standard nondegenerate alternating
+bivector. Divide by the order of the corresponding symplectic
+group, $q^{k_i^2r^2/2+O(r)}$ by symplectic basis counting.
+The concatenation has isotropic row space in a symplectic
+$Kr$-space because the bivectors sum to zero. Write its rank
+as $yr$, $y\le\min(K/2,w)$. Choose that row space then the
+rows, using $q^{[y(K-3y/2)+wy]r^2+O(r)}$ possibilities.
+Each site must contain its column space, costing $dk_i$.
+Using $\sum_i k_i^2\ge K^2/t$ gives a normalized pair-count
+adjustment of at most
+\[
+       y(w+K-3y/2)-K^2/(2t)-dK+O(1/r).
+\]
+The quadratic is maximized at the allowed upper endpoint.
+This gives $P^*(K)$ if $K\le2w$, and
+$P^*(K)-(K-2w)^2/8$ otherwise. Finally there are at least
+$q^{br^2}2^{-Kr}$ maximum witnesses per tuple by
+Lemma~\ref{density}. Summing over the polynomially many
+rank choices proves \eqref{dual}.
+
+\section{A strict variational bound}\label{max}
+We prove the following assertion, including the strict equality
+information needed to use the refined error in \eqref{primal}.
+
+\begin{lem}\label{peak}
+On any convergent sequence of profiles with limiting exponent
+$\Phi\ge M$,
+\[
+         d=\frac{\beta}{2\alpha},\qquad
+         v_i=d/l\ \text{for all }i,\qquad F=k=0
+\]
+at the limit.
+\end{lem}
+
+\begin{proof}
+All variables below denote limits. The inequalities of Section~3
+hold without error terms; for \eqref{HN} discard cross terms if
+two levels coalesce. Recall $s=l-d\ge\beta$.
+
+\paragraph{The only possible slope patterns.}
+A summand of $Q$ dominates both $v_i(1-v_i)$ and $v_j(1-v_j)$.
+Thus if the largest multiplicity is $m_0$, then
+$Q\ge(l-m_0)J/2$. For $\beta=1/2$ this forces equality of all
+slopes. For $\beta=1$ the only further possibility has one outlier
+and $l-1$ equal entries. Call this the split case.
+Write $g$ for the positive gap in that case, and take $g=0$
+otherwise. Then $V_2=(l-1)g^2/l$. For the split case let $z$ be
+the exceptional $v$ if it is smaller, or one minus that $v$
+if it is larger. Direct substitution into \eqref{HN} gives
+\begin{equation}\label{split}
+ \frac1{4l}\le R:=z(1-z-(l-1)g),\qquad
+ g\le\frac1{l+\sqrt l},\quad (l-1)g\le d,\quad v_l\le\frac d{l-1}.
+\end{equation}
+The bound on $g$ follows by completing the square.
+For a larger exceptional value $y$ use $y>(l-1)g$ and
+$d=ly-(l-1)g>(l-1)^2g$; for a smaller one use
+$d=lz+(l-1)g$. In both cases $R\le d/l$.
+In particular the split case is impossible at
+$d=\beta/(2\alpha)=1/(2l)$ ($l\ge3$ for the even case).
+
+\paragraph{Three sites.}
+Here $m=3$, $l=2$, $\beta=1/2$ and the slopes agree.
+For $d\le1/2$, $k\le2d$ by isotropy. Thus
+$P(k)=k(d-1/2)-k^2/8$. By \eqref{primalcap},
+$2F\le3dk/2$, and $F\le3d^2/4$ by \eqref{caps}.
+When $d>0$, replacing $k$ in its linear term by $4F/(3d)$
+in \eqref{primal} gives an affine function of $F$ with endpoint
+values $f(d)$ and zero. Since $f(d)\le M$ with equality only at
+$\beta/(2\alpha)$, the claimed conclusion follows. At $d=0$
+the exponent is nonpositive.
+For $d\ge1/2$ we have $1/2\le s\le3/2$.
+If $K\le s$, \eqref{dualcap} gives $2b\le sK/2$, so
+dropping $-K^2/24$ in \eqref{dual} gives
+$\Phi\le(s-1/2)(K-s)\le0$.
+For $K\ge s$ use $2b\le s^2/2$ and obtain
+\[
+                 \Phi\le (s-1)(K-s)/2-K^2/24 .
+\]
+This is nonpositive when $s\le1$, and otherwise at most
+$(s-1)(s-3/2)\le0$ by completing the square.
+
+\paragraph{Four or more sites: scalar side.}
+From now on $l\ge3$. Define
+\[
+ D=t/4,\quad H=\sqrt{t}-1\le D,\quad C=(l-3/2)V_2,\quad
+ 2F_+=(t/l)d^2+V_2,\qquad \nu=d+v_l .
+\]
+When comparing nonzero endpoints in the scalar bound we can
+replace $\beta$ by $1$, hence $m$ by $2l-2$, without decreasing
+the bound: the change is $(1-\beta)(d+d^2-2F)\ge0$
+since $d+d^2-2F_+=J$. We do \emph{not} replace $\beta$ at the
+zero endpoint.
+
+For $0\le d\le H$ we have $P(k)\le-(H-d)k$.
+For $k\le2$ this follows by bounding
+$P(k)/k=1+d-t/2+(t-4)k/8$ by $d-D$ when $k>0$;
+for $k\ge2$ use $(k+t/k)/2\ge\sqrt t$.
+At $d=0$ we have $F=0$ and $\Phi\le0$. Otherwise insert
+$k\ge2F/\nu$ into this linear bound. The resulting upper bound
+in \eqref{primal} is affine for $0\le F\le F_+$ with first
+endpoint $f(d)$. Since $\nu\le dl/(l-1)$, the other endpoint
+is at most
+\begin{equation}\label{small}
+ d\left[1-H+\frac{l-3}{2l}d+\frac{H-d}{l^2}\right]+C.
+\end{equation}
+For $l=3$ this is at most $1/36+g^2<1/12$ in the even case.
+In the odd case the slopes are balanced, so $2F_+/\nu=d$
+exactly; the fraction $(H-d)/l^2$ in \eqref{small} can then
+be omitted, giving zero at $l=3$.
+For $l=4$ the bracket is nonpositive (evaluate at $d=H$),
+and $C\le(5/2)(3/4)/36<1/16$, with $C=0$ in the odd case.
+For $l\ge5$ the bracket is at most
+\[
+  1-H(l+3)/(2l)<-1/7 .
+\]
+Indeed $l=H(H+2)$ and $H\ge\sqrt6-1>10/7$.
+Also $C\le dg\le d/7$. Thus in all cases the second endpoint
+is strictly below $M$. At the only possible maximizing $d$,
+the slope of the bound on $P(k)$ is strictly negative, so $k=0$
+as well as $F=0$.
+
+For $H\le d\le D$, $P(k)\le((1+d)^2-t)/2$:
+use the previous ratio bound $d-D$ for $k\le2$ and maximize
+the quadratic for $k\ge2$. Thus \eqref{primal} gives
+\[
+ \Phi\le-\frac{(l-d)(l-3d)}{2l}+C
+          \le-\frac{(3l-1)(l-3)}{32l}+C .
+\]
+This is below $M$ for $l=3,4$ by the preceding bounds, and
+for $l\ge5$ by $C\le (l-3/2)(l-1)/(l(l+2)^2)\le1/(l+2)$.
+
+\paragraph{Dual side.}
+Suppose $d\ge D$. Since $K\le t$, $P^*(K)\le-(d-D)K/2$.
+Equations \eqref{dual} and \eqref{dualcap} give
+\begin{equation}\label{dualactive}
+ \Phi\le -s(s-\beta)+
+       \frac12\sum_{i=1}^l \lambda_i
+                [(2l-2\beta-1)\lambda_i-(d-D)]_+ .
+\end{equation}
+The all-inactive case is nonpositive. If every bracket before
+taking the positive part is nonnegative, replace $\beta$ by $1$
+(the change is $(1-\beta)(s-\sum\lambda_i^2)\ge0$). Then
+\begin{equation}\label{all}
+     \Phi\le -As/2+C,\qquad
+             A=\frac{(l-3)(d-l/4)}l\ge\frac{l-3}{4l}.
+\end{equation}
+This is nonpositive if balanced. For a split, $s\ge1$ and
+$8l-12<(l+\sqrt l)^2$ implies $C<(l-1)/(8l)$, again giving
+$\Phi<M$.
+
+In the remaining case $\beta=1$. Write $x>y$ for the larger and
+smaller $\lambda$, and $h\in\{1,l-1\}$ for the multiplicity of
+$x$, so $s=h x+(l-h)y$, $x-y=g$. Since the bracket at $y$
+is nonpositive, the bracket at $x$ is at most $(2l-3)g$.
+Positivity of the right side of \eqref{dualactive} forces
+$s<1+(2l-3)g/2$. Rewriting the same expression gives
+\begin{equation}\label{mixed}
+ \Phi\le \frac{h x}2\left[\frac{(2l-3)(l-h)}l g-A\right]
+                -(l-h)y(s-1).
+\end{equation}
+For $l\ge5$ the bracket is negative: substitute the upper
+bound for $s$ into $d=l-s$ and use $g\le1/(l+2)$ and
+\[
+       (l-3)(3l-4)(l+2)>2(2l-3)(3l-5).
+\]
+For $l=4$, $g\le1/6$, $s\le17/12$ and $A\ge19/48$.
+The bracket is negative at $h=3$; at $h=1$ it is at most
+$11/48$ and $x\le23/48$, giving $\Phi<1/16$.
+
+Finally let $l=3$. If $h=1$, \eqref{split} reads
+$(1-x)(x-2g)\ge1/12$, giving $g\le s/4-3/32$
+since $x\ge1/3$. If $h=2$, it reads
+$(s-2g)(3-s-4g)/9\ge1/12$, giving $g\le1/5+(s-1)/4$:
+at that proposed bound the left hand side is at most $2/25$
+for $s\ge1$, and both factors are positive at the actual $g$.
+The right side of \eqref{mixed} is now
+$x g-(3-h)y(s-1)$. At fixed $s$ this increases with $g$.
+Substitution of the respective upper bounds gives at most
+$35/512$ and $2/25$, respectively (both quadratics decrease
+for $s\ge1$). These are below $1/12$. This finishes the proof.
+\end{proof}
+
+\section{From tuples to upper tails}
+By Lemma~\ref{peak}, outside any fixed neighborhood of its
+maximizers the exponent is at most $M-\delta$ for some
+$\delta>0$ and all large $r$. Otherwise pass to a convergent
+subsequence of the finitely many bounded real parameters,
+including the $\kappa_i$; the exponents of nonempty profiles
+are bounded below as well. In a sufficiently small neighborhood,
+$k<2$ and by \eqref{primalcap} and \eqref{primal},
+\[
+ \Phi\le f(d)+k\left[
+   \frac{m-1}2(d+v_l)+d-\frac{t-2}2
+                    +\frac{t-4}8 k+O(1/r)\right]+O(1/r^2).
+\]
+The bracket is strictly negative at $d=\beta/(2\alpha)$,
+$v_l=d/l$, $k=0$. This follows immediately for $l=2$ and
+for $l\ge3$ use $d\le1/(2l)$ and $m-1\le2l-2$.
+If $\FF\ne0$ then $kr\ge2$. Thus, including polynomially many
+profiles, the expected number of ordered null tuples with
+$\FF\ne0$ is
+\begin{equation}\label{bad}
+       O(q^{Mr^2-\delta' r})
+           =O(q^{-\delta' r/2})\sum_{j=1}^c L_j
+\end{equation}
+for some $\delta'>0$. This use of the unnormalized error in
+\eqref{primal} is important at bounded positive witness rank.
+
+If $\FF=0$ then any null tuple forces its span to be null.
+Counting by the exact span gives an upper bound $\sum_{j=0}^c L_j$.
+Conversely, inside a fixed $(r+j)$-space with
+$|j-j_*|\le\delta'' r$ for sufficiently small $\delta''>0$,
+a proportion $1-O(q^{-\Omega(r)})$ of independent sites
+have annihilators in direct sum: the annihilators have dimension
+$j$ and $tj\le r+j-\Omega(r)$. This follows from a union bound
+over the nonzero vectors of each next subspace. The sites are
+then distinct, span the ambient space, and $\FF=0$. Indeed in
+a dual basis respecting these annihilators every term of a form
+vanishing on all the sites would have to meet all $t$ blocks,
+which is impossible for a pair of coordinates. Counting just these
+tuples inside null spaces gives the matching lower bound.
+Outside this linear window use \eqref{saddle}. Inside it all
+Gaussian binomial correction factors are
+$C_q(1+O(q^{-\Omega(r)}))$ by the product formula.
+The nearest integer to $j_*$ contributes at least
+$q^{Mr^2-\alpha/4}$, so extending the Gaussian sum to the whole
+lattice is harmless. This proves Theorem~\ref{moment}.
+
+Fix a particular $(r+j)$-space $W$. Conditional on its being
+null, write $X_{\rm out}(W)$ for the number of null sites not
+contained in it. Classifying by intersection dimension $u<r$ gives
+\begin{equation}\label{outside}
+  \E[X_{\rm out}(W)\mid W\text{ null}]
+       \le16\sum_{u=0}^{r-1} q^{u[j-(a-1)(r-u)]}
+       \le16r q^{(r-1)j}.
+\end{equation}
+Indeed the count at $u$ before testing is
+$\gauss{r+j}u\gauss{n-r-j}{r-u}q^{(r-u)(r+j-u)}$
+and the rank discount is exactly $\binom u2$ per form.
+In particular for $j\asymp r$ the conditional expectation is
+exponentially small relative to $Y_j$.
+
+For such a $j$ call $W$ good if null and
+$X_{\rm out}(W)\le q^{-\delta r}Y_j$, with $\delta$ sufficiently
+small. Two good spaces of that dimension cannot coexist, since a
+distinct null space of the same dimension supplies at least
+$Y_j-\gauss{r+j-1}r$ sites outside the first. This rules out even a second null space
+of that dimension, and any larger one would contain two. A good space
+therefore realizes the unique maximum and has $X/Y_j=1+O(q^{-\delta r})$.
+The probability of a good space is
+$(1-O(q^{-\Omega(r)})) A_j$ uniformly on the linear window above,
+by \eqref{outside} and Markov. The events for different $j$ are
+disjoint. Weighting them by $X^t$ and using Theorem~\ref{moment}
+proves Corollary~\ref{tilt}.
+
+For Theorem~\ref{tail}, take $|j-j_*|\le\eps\sqrt r$.
+The chance of a null $(r+j)$-space which is not good is
+$O(q^{-\Omega(r)}) A_j$. Suppose instead that $X\ge\eta Y_j$
+and there is no null $(r+j)$-space. Every tuple either belongs
+to \eqref{bad}, or its span is null of dimension $r+i$, $i<j$.
+For any specified such span $W$, $Y_i\le4q^{-r}Y_j$ and by
+\eqref{outside}
+\[
+   \p(X\ge\eta Y_j\mid W\text{ null})\le O_\eta(r q^{-r}).
+\]
+Thus the expectation of $X^t$ on the event in question is at most
+$O_\eta(q^{-\delta_0 r})\sum_{i=0}^c L_i$ for some $\delta_0>0$.
+Divide by $(\eta Y_j)^t$ and use
+$\sum_i L_i/L_j=O(q^{\alpha\eps^2 r})$.
+Choosing $\eps$ sufficiently small proves the theorem.
+
+\paragraph{Formal scope.}
+The companion
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/formal/BilinearExplosion}{Lean library}
+proves the affine rank bound, the joint rank estimate from nested
+row detection budgets, the scalar restriction bound given a
+transverse space, and the finite rank-density assertion.
+It also proves the normalized variational bound of
+Section~\ref{max} directly from the three estimates and rank
+constraints, including equality and the strictly negative local
+coefficient (at most $-1/4$).
+Passing from flag slopes to probe budgets, constructing the
+transverse space and deriving the normalized estimates are
+in the text.
+The counting, asymptotic and probabilistic statements are
+manuscript arguments.
+
+\begin{thebibliography}{9}
+\bibitem{M} P. Methawisal, \emph{Poisson laws and exterior stability
+for random alternating tensors}, preprint (2026),
+\href{https://arxiv.org/abs/2609.14340}{arXiv:2609.14340}.
+\bibitem{B} AxelHu, with Dot, \emph{Bilinear null planes:
+the last bounded moment},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/bilinear-moments}{preprint (2026)}.
+\bibitem{P} C. de Seguins Pazzis, \emph{Affine spaces of symmetric
+or alternating matrices with bounded rank},
+\href{https://arxiv.org/abs/1507.06213}{arXiv:1507.06213}.
+\bibitem{Mesh} R. Meshulam, \emph{Maximal rank in matrix spaces
+via graph matchings},
+\href{https://arxiv.org/abs/1703.05551}{arXiv:1703.05551}.
+\end{thebibliography}
+\end{document}

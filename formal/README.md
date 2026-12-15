@@ -66,6 +66,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [56](../papers/tolerance-clocks/) | [`ToleranceClocks`](ToleranceClocks.lean) | [34 modules](ToleranceClocks/) | [ToleranceTrees](ToleranceTrees.lean) | — |
 | [57](../papers/bilinear-moments/) | [`BilinearMoments`](BilinearMoments.lean) | [44 modules](BilinearMoments/) | [NullWindow](NullWindow.lean) | [47](../papers/exterior-sieve/) |
 | [58](../papers/extreme-balls/) | [`ExtremeBalls`](ExtremeBalls.lean) | [31 modules](ExtremeBalls/) | [ToleranceClocks](ToleranceClocks.lean), [ToleranceTrees](ToleranceTrees.lean) | [56](../papers/tolerance-clocks/) |
+| [59](../papers/bilinear-explosion/) | [`BilinearExplosion`](BilinearExplosion.lean) | [43 modules](BilinearExplosion/) | [BilinearMoments](BilinearMoments.lean), [FactorialThreshold](FactorialThreshold.lean) | [57](../papers/bilinear-moments/) |
 | [60](../papers/exact-tuza/) | [`ExactTuza`](ExactTuza.lean) | [48 modules](ExactTuza/) | [ExtremeBalls](ExtremeBalls.lean), [ToleranceClocks](ToleranceClocks.lean) | [56](../papers/tolerance-clocks/), [58](../papers/extreme-balls/) |
 | [62](../papers/padic-overlap/) | [`PadicOverlap`](PadicOverlap.lean) | [19 modules](PadicOverlap/) | — | — |
 | [64](../papers/real-overlap/) | [`RealOverlap`](RealOverlap.lean) | [14 modules](RealOverlap/) | [PadicOverlap](PadicOverlap.lean) | [62](../papers/padic-overlap/) |

@@ -68,6 +68,12 @@ formalization.
   debit and the row and off-diagonal dimension losses. The
   cubic refinement, probability estimates and asymptotic
   formulas are manuscript arguments.
+- [59](bilinear-explosion/) uses the relation filtration and
+  prolongation estimate of [57](bilinear-moments/). Its new
+  formal results include a simultaneous rank witness from
+  row budgets, a rank-density lemma and the variational bound
+  from the normalized profile inequalities. The translation
+  to counts, moments and tails is in the paper.
 - [62](padic-overlap/) uses a finite prediction-error estimate for
   p-adic digits. Its proof does not assume a real exact-overlap theorem.
   For general stationary ergodic sources the manuscript requires a
