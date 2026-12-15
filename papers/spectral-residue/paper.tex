@@ -1,0 +1,553 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Spectral reduction and hidden phases in doubled codes},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\p}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\R}{\mathrm{reg}}
+\newcommand{\non}{\mathrm{other}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\vbar}{\,\big|\,}
+\renewcommand{\emptyset}{\varnothing}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rel}{\operatorname{Rel}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\im}{\operatorname{im}}
+\title{\vspace{-10mm}Spectral reduction and hidden phases in doubled codes}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026\qquad Preprint}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HHh}{\mathsf H}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\soft}{\operatorname{soft}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ket}[1]{|#1\rangle}
+\begin{document}
+\maketitle
+\begin{abstract}
+A nonarchimedean placed-tensor functional induces two ordinary geometric
+functionals, on the original field and on its residue field. We compute
+the resulting two-sided bounds for every finite abelian code with
+quadratic phase. In particular, all local prices at all positive
+scales can be blind to a phase. We exhibit examples where the largest
+amplitude against the unphased state under local contractions is
+nevertheless at most $p^{-k/4}$ on $k$ copies, with a direct ten-party
+example over the alphabet of size five. More generally, on a prime
+linear code with each readout stored at two separate parties, we
+characterize exact catalytic invertible removal of a quadratic phase:
+one must already be able to remove it by single-copy diagonal unitaries.
+The criterion uses circle-valued local functions, not just local
+quadratic polynomials. Its necessity follows from the
+regularity and near-orthogonality machinery of higher-order Fourier
+analysis, without a marked-form tensor-independence assertion.
+\end{abstract}
+
+\section{Two fibres of a placed-tensor functional}
+Use natural logarithms. Recall the setup of \cite[\S1.1]{SAC}. Place
+the legs of a finite tensor $T$ at points $\mathbf x$ of the Euclidean
+plane, with independent coordinates in each leg. Group at coincident
+points. One-dimensional factors may be inserted or suppressed.
+Let $(K,\nu)$ be a field with real nonarchimedean additive valuation,
+$\mathcal O$ its valuation ring and $\kappa$ the residue field.
+A functional $P$ is finite on nonzero tensors, $-\infty$ on zero,
+additive under tensor products retaining placements, is $-\nu$ on
+nonzero scalars and is nonincreasing under linear maps at a point
+with entries in $\mathcal O$. A direct sum indexed in common at
+every point of a nonempty set $S$ containing the nontrivial legs has
+value
+\[
+ \soft_w(a_1,\ldots,a_m)=w\log\sum_j e^{a_j/w},
+ \qquad w=W(S),
+\]
+on input values $a_j$. Here $W$ is half the perimeter of the convex
+hull (distance on a pair) and $\soft_0=\max$. Ordinary geometric
+means trivial valuation and homogeneity of degree one in the
+placements for positive dilations.
+
+Put $P_s(T;\mathbf x)=sP(T;\mathbf x/s)$ for $s>0$.
+A tensor is \emph{primitive} if its entries belong to $\mathcal O$ and
+one is a unit. A bar denotes reduction. The local functionals of
+\cite[Theorem 1.3]{SAC} are an important source of $P$, but
+we do not need their law, number fields or a polarizing choice.
+
+\begin{thm}[Two fibres]\label{t:fibres}
+There are ordinary geometric functionals $P_{0}$ over $K$ and
+$P_{\infty}$ over $\kappa$ given by
+\[
+ P_0(T)=\lim_{s\downarrow0}P_s(T),\qquad
+ P_\infty(U)=\lim_{s\to\infty}P_s(T)\quad(\bar T=U\ne0,\ T\text{ primitive}).
+\]
+For every primitive $T$ the price is nonincreasing and satisfies
+\[
+       P_\infty(\bar T)\le P_s(T)\le P_0(T).
+\]
+Equality on the right at even one positive scale is equivalent to
+equality of the endpoints. For primitive lifts $T,T'$ of the same
+tensor in a format with $N$ entries and $w>0$,
+\begin{equation}\label{e:fold}
+ |P_s(T)-P_s(T')|\le wN e^{-sc/w}
+\end{equation}
+if the entrywise differences have valuation at least $c>0$.
+\end{thm}
+
+\begin{proof}
+Write $a$ for the smallest valuation of any entry. Projection to
+that coefficient and expansion as a sum of elementary tensors give
+\[
+ -sa\le P_s(T)\le w\log N-sa.
+\]
+For the latter use a common direct sum and fold locally. In particular
+for a primitive tensor $f(t)=P(T;t\mathbf x)$ satisfies
+$f(0)=0$ and $0\le f(t)\le tw\log N$ for $t>0$. The joint convexity
+lemma of \cite[Lemma 2.1]{SAC} applies to any such functional.
+Thus $f(t)/t$ is nondecreasing, giving both limits and the squeeze.
+If it attains its supremum at $u>0$, the graph touches its linear
+upper bound there. The midpoint inequality at $v,2u-v$ forces
+equality also at each $0<v<u$. For a nonprimitive nonzero $T$,
+divide by an entry of minimum valuation; the correction $-sa$ tends
+to zero at zero scale.
+
+For equal reductions, write $T=T'+(T-T')$ and use a common direct sum
+followed by a fold. The estimate above gives
+\[
+   e^{P_s(T)/w}\le e^{P_s(T')/w}+Ne^{-sc/w}.
+\]
+Interchange the lifts and use their nonnegative prices to get
+\eqref{e:fold}. At zero width both prices vanish.
+
+Products and block sums pass to the limits. On the residue side
+lift all maps integrally and use them on the chosen lifts. If the
+reduced output is nonzero the result is a primitive lift; if zero
+the desired inequality is automatic. For the generic side clear any
+negative valuations in a fixed family of maps by scalar factors;
+the price correction is $O(s)$. Unit lifts and the scalar formula
+give trivial valuations at both ends. Finally
+$P_s(T;a\mathbf x)=aP_{s/a}(T;\mathbf x)$ for $a>0$.
+\end{proof}
+
+The theorem is not an existence or uniqueness claim about the
+simultaneous adelic law. For example its generic endpoint was obtained
+separately for each $P$. To identify that endpoint with any specified
+geometric value below, we use independence of the ordinary functional
+on the tensors in question.
+
+\section{Computing the entire loss test}
+For a real function $b$ of cuts of a finite register set $J$, vanishing
+on trivial cuts, write
+\[
+ \mathcal I_{\mathbf x}(b)=\sqrt{\pi/2}\,
+    \E_{g\sim N(0,I_2)}\int_{\mathbb R}
+       b(\{j:g\cdot x_j>t\})\,dt .
+\]
+Let $H\le\prod_{j\in J} A_j$ for finite abelian groups $A_j$.
+Take $q:H\to\overline{\mathbb Q}^{\times}$ with $q(0)=1$ and
+$\beta(x,y)=q(x+y)/(q(x)q(y))$ a bicharacter. All values are roots
+of unity. Set
+\[
+ T_q=\sum_{h\in H}q(h)\bigotimes_{j\in J}\ket{h_j},
+ \qquad H_S=\{h\in H:\supp h\subseteq S\}.
+\]
+Use unnormalized tensors for prices. Define
+\[
+ a_S=\frac{|H|}{|H_S||H_{S^c}|},
+ \qquad b_S=|\im(H_S\longrightarrow\widehat{H_{S^c}},
+                  \ h\longmapsto\beta(h,-))|.
+\]
+\begin{thm}\label{t:gap}
+At any place over $p$, for any functional as above on
+$\overline{\mathbb Q}$,
+\[
+  P_0(T_q)=\mathcal I_{\mathbf x}\bigl(\log(a_S b_S)\bigr),
+ \qquad
+ P_0(T_q)-P_\infty(\overline{T_q})
+   =(\log p)\,\mathcal I_{\mathbf x}\bigl(v_p(b_S)\bigr).
+\]
+In particular, for a fixed placement, a positive right-hand side is
+equivalent to a strict loss from the ordinary geometric value
+at \emph{every} positive scale. Convergence at infinity is exponentially
+fast for a fixed format and placement. Equality with the unphased
+price at all placements, all primes and all positive scales holds
+exactly when $\beta(x,y)=1$ for every disjointly supported pair in $H$.
+\end{thm}
+\begin{proof}
+In a flattening the cosets of $H_S+H_{S^c}$ give $a_S$ blocks on
+pairwise disjoint row and column sets. On each block, after diagonal
+row and column rescaling, the entries are $\beta(u,v)$ for
+$u\in H_S$, $v\in H_{S^c}$. The distinct character rows are
+independent by character independence, so its rank is $b_S$.
+In the residue field reduction of roots of unity kills exactly the
+$p$-primary part. Thus the block rank becomes $b_S/p^{v_p(b_S)}$.
+Apply the ordinary quadratic-code cut formula of \cite[Theorem 3.1]{CC}
+in both fields, with logarithms converted to nats, and
+Theorem~\ref{t:fibres}. The cited formula follows from the abelian
+code theorem \cite[Appendix A]{ATG} by local Fourier conversion,
+splitting off the coefficient-characteristic primary part first.
+
+Replace $q$ by its prime-to-$p$ component $q'$. The reduction is
+unchanged, while the generic price for $T_{q'}$ already equals that
+residue price. Thus \eqref{e:fold} gives the convergence claim.
+Finally if $\beta$ is trivial across disjoint supports then every
+$b_S=1$. Conversely place any cut with $b_S>1$ at two points
+distance one. Its generic excess over the unphased value is
+$\log b_S$ and persists for small positive scales.
+\end{proof}
+In particular all unweighted abelian codes have zero loss. The same
+squeeze applies to unweighted finite group codes, even nonabelian,
+by the characteristic-independent formula in \cite{GC}.
+
+\section{Doubled coordinates and catalytic conversion}
+
+Let $p$ be any prime. Let $L_1,\ldots,L_n$ be nonzero linear forms
+spanning the dual of $V=\F_p^d$. A quadratic phase $q:V\to\C^\times$
+has $q(0)=1$ and bicharacter polarization as before. Normalize
+\[
+ \psi_q=p^{-d/2}\sum_{x\in V}q(x)
+       \bigotimes_{j=1}^n \bigl(\ket{L_jx}\otimes\ket{L_jx}\bigr).
+\]
+The $2n$ registers are \emph{separate} parties. For powers and
+auxiliary states, group by party. Let $\alpha_k(q)$ be the maximum
+of $|\langle\psi_1^{\otimes k},(\bigotimes_i A_i)
+\psi_q^{\otimes k}\rangle|$ over arbitrary local contractions in
+operator norm. The same upper bounds below allow just column norms at
+most one. A catalyst is a nonzero finite pure state $D$ returned
+unchanged, and an exact restriction means nonzero product-linear
+conversion, up to scalar.
+
+\begin{thm}\label{t:class}
+The following are equivalent.
+\begin{enumerate}
+\item $q(x)=\prod_j h_j(L_jx)$ for circle-valued functions $h_j$.
+\item Single-copy local diagonal unitaries remove the phase.
+\item Some positive tensor power admits an exact catalytic restriction
+to the corresponding unphased power, or in the reverse direction.
+\item $\alpha_k(q)$ does not tend to zero.
+\end{enumerate}
+The criterion is decidable by integer linear algebra.
+\end{thm}
+The circle in (1) is essential. In particular a test using only local
+Clifford phases would run into the quadratic-form phase phenomenon
+in \cite{LU}. Section~\ref{s:mds} gives an explicit exponential rate
+on a family with no disjointly supported nonzero words. In contrast
+to \cite{CC}, no girth condition or intrinsic vertex-axis
+classification is used.
+
+\subsection{An exact norm reduction}
+
+Write $X=(x^{(1)},\ldots,x^{(k)})\in V^k$, $q^{[k]}(X)=
+\prod_a q(x^{(a)})$ and evaluate forms coordinatewise.
+\begin{lem}\label{l:game}
+With $\|f_j\|_\infty\le1$ on $\F_p^k$ one has
+\[
+ \alpha_k(q)=\max_{(f_j)}
+       \left|\E_X q^{[k]}(X)\prod_j f_j(L_jX)\right|.
+\]
+This also holds under the weaker column condition.
+\end{lem}
+\begin{proof}
+Local diagonal entries give the lower bound. For the reverse direction
+let $M_j(a,b)$ be the entrywise product of the two matrices at readout
+$j$. Each column has $\ell^1$ norm at most one by Cauchy--Schwarz.
+The overlap is
+\[
+   \E_X q^{[k]}(X)\sum_{y\in C^k}\prod_j M_j(y_j,L_jX),
+ \qquad C=\{(L_j x)_j:x\in V\}.
+\]
+Replace the code indicator in the ambient sum by the average of
+characters trivial on the code. For each character the sum factors
+as claimed with $f_j(b)=\sum_a\chi_j(a)M_j(a,b)$ of modulus at most
+one. Taking absolute values gives the bound.
+\end{proof}
+The norms in this lemma are unchanged on conjugating $q$.
+With unit input and output auxiliaries, not necessarily equal, having
+respectively $D_{\rm in}$ and $D_{\rm out}$ product basis strings,
+the amplitude is at most
+\begin{equation}\label{e:aux}
+       \sqrt{D_{\rm in}D_{\rm out}}\,\alpha_k(q).
+\end{equation}
+Indeed fix both strings, so the local submatrices still satisfy
+the column bound, then use the two $\ell^1$ bounds on the auxiliary
+coefficient vectors.
+
+\begin{lem}[Removing the noncompact part]\label{l:flow}
+If unit vectors $v,w$ on the same parties have one-site states
+$I/b$ at each site, with the \emph{same} $b$ at all sites, and
+$v\otimes D$ and $w\otimes D$ are projectively equivalent by local
+invertibles, there is a finite unit auxiliary $D_*$ for which
+$v\otimes D_*$ and $w\otimes D_*$ are projectively equivalent by
+local unitaries.
+\end{lem}
+\begin{proof}
+Use projective space, the product of local special unitary groups
+and the trace metric on each Lie algebra. Its complexified orbits
+are precisely projective local-invertible orbits. Up to a common
+normalization the squared moment map is the sum of the squared
+Hilbert--Schmidt norms of $\rho_i-I/b_i$ for local dimensions $b_i$.
+Its negative gradient is projectively generated by the sum of the
+one-site operators $-\rho_i$ acting at their own sites: differentiation
+of $\tr(\rho_i^2)$ on the unit sphere gives
+$4\operatorname{Re}\langle\dot z,(\rho_i\otimes I_{\ne i})z\rangle$,
+and radial scalars disappear. At $v\otimes D$ the reduced states are
+$(I/b)\otimes\rho_i(D)$. Thus the flow keeps $v$ fixed and evolves
+$D$ by its own flow with time divided by $b$. Likewise for $w$, with
+the same auxiliary trajectory. The moment limit and uniqueness
+theorems \cite[Theorems 6.4 and 6.5]{Ness} imply convergence to a
+single compact orbit for the two starting points. Using a unit
+representative of the auxiliary limit proves the lemma; stability of
+$D$ is unnecessary.
+\end{proof}
+
+Every one-site marginal of $\psi_q$ is $I/p$: the twin readout
+removes off-diagonal terms, and each form is onto. An exact
+catalytic restriction is invertible after compression to the local
+supports of the catalyst. Indeed each local rank is unchanged, hence
+the local map on the input support surjects onto the equal-dimensional
+output support. Apply Lemma~\ref{l:flow} with $b=p^k$. Iterating
+the resulting unitary conversion on fresh blocks would give amplitude
+one for arbitrarily large powers with the same fixed auxiliary.
+By \eqref{e:aux} this implies (4). Clearly (1) gives (2), (2)
+gives (3), and (2) directly gives (1) by comparing coefficients.
+It remains to pass from (4) to (1).
+
+\section{From correlation to a local circle factorization}\label{s:cor}
+Write $\T=\mathbb R/\Z$ additively and $e(t)=\exp(2\pi i t)$,
+$q=e(Q)$. The polarization of $Q$ is $B/p$ with $B$ a symmetric
+bilinear form over $\F_p$. Up to linear phases (already products
+on the readouts), $Q$ is a sum
+\[
+                 \sum_{h=1}^a \theta_h(M_h x),
+\]
+where $M_h$ are linear forms and $\theta_h:\F_p\to\T$ have additive
+degree at most two and vanish at zero. Indeed the squares $M\otimes M$
+span symmetric matrices, in characteristic two as well: subtract the
+diagonal squares from $(u+v)\otimes(u+v)$. To obtain a prescribed
+diagonal coefficient use a multiple of $z^2/p$ at odd $p$ or of
+$|z|/4$ at $p=2$, with $|z|$ the $0,1$ representative. A difference
+of zero polarization is additive. Combine proportional forms and
+absorb multiples of original readouts into their tests. We can also
+merge proportional original readouts.
+
+Suppose the average in Lemma~\ref{l:game} has magnitude at least
+$\delta>0$ for arbitrarily large $k$. Thus we have this correlation
+on a fixed system of $b$ pairwise nonproportional forms, with
+arbitrary bounded tests on the original forms and prescribed phases
+$e(\theta_h^{[k]})$ on the extra forms, where the bracket on
+additive phases denotes a sum. If no extra forms remain we are done.
+
+\paragraph{The decomposition input.}
+Here and below we use the \emph{published} version of
+Hatami--Hatami--Lovett \cite{HHL}. Take $D\ge\max(2,b)$.
+By their Corollary 3.5 and Remark 2.18, decompose all $b$ functions
+using the same homogeneous polynomial factor $\mathcal B$ of degree
+at most $D$, complexity $C$ bounded independently of $k$ and
+uniformity $\eta(C)$ as small as prescribed. The conditional
+expectations approximate the inputs to $\delta/(4b)$ in $U^{D+1}$.
+Replacing the inputs by these conditional expectations changes the
+average by at most $\delta/4$: telescope and use generalized von
+Neumann, since singletons suffice in the Cauchy--Schwarz partition.
+This use also follows by applying their Lemma 3.14 to the error
+divided by two and rescaling. For a factor character
+$e(P)$ with $P=\sum_i \lambda_i P_i$ and at least one effective
+coefficient, put $d_*=\max_i\deg(\lambda_i P_i)$. Uniformity gives
+$\|e(P)\|_{U^{d_*}}<\eta(C)$. For characters evaluated on our
+linear forms the only part of their Theorem 3.8 we use is:
+the sum of the phases is identically zero, or its exponential
+average has modulus below $\eta(C)$.
+
+\paragraph{Extracting one identity.}
+Extend each conditional expectation by zero on empty atoms of
+the ambient group of factor values. Write $M$ for the order of that
+group, at most $p^{(D+1)C}$. Ordinary Fourier coefficients there
+have modulus at most one. Each differs by at most $M\eta(C)$ from
+the actual correlation of the corresponding input with the
+factor character: for every atom the probability differs from
+$1/M$ by at most $\eta(C)$ by Fourier inversion and uniformity
+of nontrivial characters. Take for example
+$\eta(C)=\delta/(100p^{(D+1)C(b+2)})$.
+Expanding, the total contribution from nonidentities has modulus
+at most $M^b\eta(C)$. Hence there is an identity
+\begin{equation}\label{e:id}
+       \sum_j P_j'(L_jX)+\sum_h R_h(M_hX)=0
+\end{equation}
+whose product of coefficient moduli is at least $\delta/(2M^b)$.
+Each $R_h$ is a factor phase and satisfies
+\[
+       |\E_z e(\theta_h^{[k]}(z)-R_h(z))|\ge\delta/(4M^b).
+\]
+If the character has $d_*>2$, the left side is bounded by
+$\|e(R_h)\|_{U^{d_*}}$ by differencing, a contradiction.
+Thus every difference in this display has degree at most two.
+
+\paragraph{Removing the bounded-rank error.}
+For any additive quadratic phase $Z$ on $\F_p^k$ with polar rank $r$,
+$|\E_z e(Z(z))|^2\le p^{-r}$ by averaging first differences.
+Hence the common radical of all those differences has bounded
+codimension, independent of $k$. For large enough $k$ it contains
+$v,w$ with $v\cdot w=1$, since a totally isotropic subspace for
+the ordinary nonsingular dot product has dimension at most $k/2$.
+Polarize \eqref{e:id} at the two assignments
+$X=(x_i v)_i$ and $X'=(y_i w)_i$. At every extra form the error
+has zero polarization there, while the repeated original phase
+gives the single-copy polarization by $v\cdot w=1$.
+Consequently
+\begin{equation}\label{e:polar}
+           B(x,y)/p=\sum_j H_j(L_j x,L_j y)
+                    \quad\text{in }\T ,
+\end{equation}
+where each $H_j$ vanishes on both axes: use the four-term
+second difference of $-P_j'$ at zero.
+
+For odd $p$ put $y=x$ and multiply by an integer inverse to two
+modulo $p$. This represents the quadratic part of $Q$; the
+remaining additive character is already local. For $p=2$ each
+$H_j(u,v)=c_j|u||v|$. Its primitive under polarization is
+$-c_j|u|/2$, choosing either half in $\T$. Again the difference
+is additive. This proves (1). Finally, (1) is the solvability of an
+integer incidence matrix on circles, with one column for each
+readout-value pair. Smith reduction gives the test: in transformed
+coordinates only the zero rows of the matrix impose conditions,
+since every nonzero integer acts surjectively on $\T$.
+This proves Theorem~\ref{t:class}.
+
+The argument uses no assertion that independence of the tensor
+square of a \emph{single} distinguished readout suffices for $U^2$
+control. In particular a low-characteristic carry in a circle
+identity is not discarded.
+
+\section{MDS readouts: an elementary exponential gap}\label{s:mds}
+
+Let $p$ be odd, $d\ge3$ and $n=2d-1$. Suppose every $d$ readouts
+form a basis. Every nonzero word then has support of size at least
+$d$, so no two nonzero words have disjoint support. By
+Theorem~\ref{t:gap} all quadratic phases are invisible to all
+these prices, with or without doubling the readouts. For doubled
+readouts the following sharp alternative between exact removal and
+exponential decay needs neither regularity nor near-orthogonality.
+
+\begin{thm}\label{t:mds}
+Let $q=e(Q/p)$ with $Q$ a homogeneous quadratic over $\F_p$.
+If $Q\in\spn\{L_j^2\}$, diagonal quadratic unitaries remove $q$.
+Otherwise $\alpha_k(q)\le p^{-k/4}$.
+\end{thm}
+\begin{proof}
+The first claim is immediate. Label one form $L_0$ and let $I$ index
+the rest. For $A\subset I$ of size $d-1$ let $x_A$ be the unique
+solution of $L_0x_A=1$ and $L_jx_A=0$ for $j\in A$. Write
+$B_Q$ for the polarization of $Q$. We claim that if
+\[
+   B_Q(x_A,x_{I\sm A})
+\]
+is constant in $A$, then $Q\in\spn\{L_j^2\}$.
+
+Indeed fix a partition $I=A\sqcup B$ into equal halves. In the
+basis dual to $L_0,(L_a)_{a\in A}$ write $e_0=x_A,e_a$. Subtract
+a combination of $L_b\otimes L_b$, $b\in B$, from $B_Q$ to set
+all $(e_0,e_a)$ entries to zero. This is possible since each
+$L_b e_0\ne0$ and the $L_b$ restrict to a basis on $\ker L_0$.
+Subtract multiples of $L_j\otimes L_j$ for $j\in A\cup\{0\}$
+to clear all diagonal entries. For the remaining symmetric form $R$
+the complementary values are still constant (only $j=0$ affects
+them), now zero since $R(e_0,-)=0$.
+Swap $a\in A$ with $b\in B$ to get $A',B'$. Then
+$x_{A'}=e_0+c e_a$ with $c\ne0$ and $x_{B'}\in\ker L_a$, so
+$R(e_a,x_{B'})=0$. As $b$ varies these $x_{B'}$ form a basis of
+$\ker L_a$: the evaluations at $L_B$ are diagonal and nonzero.
+Together with the diagonal entry this gives $R(e_a,-)=0$ for
+each $a$, proving the claim.
+
+Thus in the second case we have partitions $A,B$ and $A',B'$
+with distinct values. In Lemma~\ref{l:game} apply Cauchy--Schwarz
+after conditioning on $L_0 X$. The squared correlation is at most
+the modulus of
+\[
+ \E_{(X,Y)\in W}
+ q^{[k]}(X)\overline{q^{[k]}(Y)}
+ \prod_{j\in I}f_j(L_jX)\overline{f_j(L_jY)},\qquad
+ W=\{(X,Y):L_0X=L_0Y\}.
+\]
+Translate inside $W$ by
+$(x_A,x_{A'})s+(x_B,x_{B'})t$ for independent uniform
+$s,t\in\F_p^k$ (the product denotes the list of scalar multiples).
+For fixed $(X,Y)$ each test depends on only one of $s,t$,
+and the only mixed term of the phase is $e(c\,s\cdot t/p)$
+with $c$ the nonzero difference of the complementary values.
+The average over $s,t$ has modulus at most $p^{-k/2}$ by
+Cauchy--Schwarz and character orthogonality. Taking square roots
+finishes.
+\end{proof}
+
+\paragraph{Ten separate parties.}
+For $p=5$ take $x=(x_0,x_1,x_2)$ and
+$L_r x=x_0+rx_1+r^2x_2$ for $r\in\F_5$. Take $Q=x_1^2$.
+The coefficient of $x_0x_2$ is twice that of $x_1^2$ in every
+$L_r^2$, not in $Q$. Explicit shifts for the proof are
+\[
+   ((1,1,-2),(1,2,2)),\qquad ((1,-1,-2),(1,-2,2)).
+\]
+The mixed coefficient is $6=1$ in the field.
+Even allowing a normalized auxiliary on each side with at most
+$D_k$ product basis strings, the amplitude is at most
+$D_k 5^{-k/4}$. This rules out high overlap for
+$\log D_k=o(k)$ under local contractions. The argument does not
+claim a quantitative bound for unrestricted ill-conditioned
+invertibles after renormalization.
+
+\paragraph{Formal scope.}
+The accompanying Lean library \texttt{SpectralResidue} proves the
+scalar ray limits, finite-scale detection and equality of limits
+for lifts from the stated scalar convexity and fold inequalities.
+Independently it proves the ten-party fourth-power bound for all
+block lengths, including the code support, injectivity, absence of
+disjoint nonzero words and auxiliary coefficient estimate. The
+placed-tensor inputs, spectral formulas, general catalytic
+classification, moment-map and higher-order Fourier arguments and
+the arbitrary-MDS generalization are manuscript proofs, not
+consequences of the machine-checked example.
+
+\small
+\begin{thebibliography}{9}
+\setlength\itemsep{1pt}
+\bibitem{SAC} OpenAI,
+\emph{Simultaneous adelic comparison and arithmetic tensor geometry},
+\href{https://github.com/openai/math/blob/d8a83e95f2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{December 14, 2026 edition}.
+\bibitem{ATG} OpenAI, \emph{Arithmetic tensor geometry},
+\href{https://github.com/openai/math/blob/d8a83e95f2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{December 11, 2026 edition}.
+\bibitem{GC} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/group-codes}{\emph{Sylow coordinates for finite groups, secret sharing and the geometry of code tensors}}, preprint.
+\bibitem{CC} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/catalytic-codes}{\emph{Catalytic CSS reduction and the signs of graph tensors}}, preprint.
+\bibitem{Ness} V. Georgoulas, J.\ W. Robbin and D.\ A. Salamon,
+\emph{The moment-weight inequality and the Hilbert--Mumford criterion},
+\href{https://arxiv.org/abs/1311.0410v2}{arXiv:1311.0410v2}.
+\bibitem{LU} Z. Ji, J. Chen, Z. Wei and M. Ying,
+\emph{The LU-LC conjecture is false},
+\href{https://arxiv.org/abs/0709.1266}{arXiv:0709.1266}.
+\bibitem{HHL} H. Hatami, P. Hatami and S. Lovett,
+\emph{General systems of linear forms: Equidistribution and true complexity},
+\href{https://doi.org/10.1016/j.aim.2016.01.019}{Adv.\ Math.\ \textbf{292} (2016), 446--477}.
+\end{thebibliography}
+\end{document}

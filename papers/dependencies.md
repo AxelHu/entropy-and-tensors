@@ -162,6 +162,15 @@ formalization.
   algebras at fixed characteristic. Its use does not require an
   odd-characteristic involution algorithm. The lift from characteristic
   two to higher powers of two is not an external field theorem.
+- [65](spectral-residue/) uses joint convexity from
+  [Simultaneous adelic comparison and arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf),
+  Lemma 2.1, then [18](catalytic-codes/) for ordinary values. Its
+  conversion theorem uses the [moment-flow limits](https://arxiv.org/abs/1311.0410v2),
+  Theorems 6.4–6.5, and the **published**
+  [Hatami–Hatami–Lovett](https://doi.org/10.1016/j.aim.2016.01.019),
+  Corollary 3.5, Remark 2.18 and the first dichotomy of Theorem 3.8.
+  No marked-form tensor independence criterion is used. The ten-party
+  Lean amplitude bound uses neither spectral nor regularity inputs.
 
 ## Groups, covers and descent
 
