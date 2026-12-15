@@ -1,0 +1,429 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A slit that increases the rendezvous value},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\dd}{\,dt}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dS}{\,ds}
+\newcommand{\K}{\mathcal K}
+\title{\vspace{-10mm}A slit that increases the rendezvous value}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant,
+in the research, writing and verification.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The boundary of the Reuleaux triangle does not maximize rendezvous
+value among plane continua of diameter one. Removing a single open arc,
+of length as small as desired, can strictly increase the value. The two
+players in the distance game have different optimal measures. At each end
+of each circular arc, a point between $10^{-10}$ and $5\cdot10^{-9}$ from the
+corner is dispensable for one player and compulsory for the other.
+We prove this by solving two coupled contact equations, with a short
+reproducible integer calculation to certify signs. A separate contraction
+argument rules out asymmetric alternatives after the cut.
+\end{abstract}
+
+\section{The result}
+For a compact connected metric space $X$, Gross's rendezvous value $r(X)$
+is the number such that for every nonempty finite list of points in $X$
+some point in $X$ has average distance exactly $r(X)$ from the list.
+Equivalently, writing $U_\mu(x)=\int |x-y|\,d\mu(y)$ in Euclidean space,
+\begin{equation}\label{val}
+ r(X)=\max_\mu\min_X U_\mu=\min_\nu\max_X U_\nu,
+\end{equation}
+with Borel probabilities on $X$. Indeed the minimax equality follows from
+finite games on arbitrarily fine nets; weak compactness gives attainment.
+The image of each potential is an interval and uniform empirical measures
+approximate arbitrary probabilities, giving the equivalence.
+
+Gross asked how large $r$ can be in the plane for diameter one. The
+longstanding candidate is the boundary $R$ of the Reuleaux triangle;
+see \cite{CMY,NY}, \cite[Example 3]{W} and \cite[\S1.4 and Appendix B]{F}. This candidate is
+remarkably close, but not optimal.
+\begin{thm}\label{slit}
+On any of the three circular arcs measure $s$ from either endpoint.
+Let $X$ be obtained from $R$ by removing the open subarc
+\[
+                   0<s<10^{-5}.
+\]
+Then $r(X)>r(R)$. In fact there is $10^{-10}<b<5\cdot10^{-9}$ such that
+removing \emph{any} open subinterval of $(0,10^{-5})$ containing $b$
+works as well.
+\end{thm}
+In both cases $X$ remains a compact connected set containing the three
+vertices. No comparison of two nearly equal floating point answers is needed.
+
+The role of connectedness is worth noting. The maximum expected distance
+$M^+(X)=\max_\mu\int U_\mu\,d\mu$ need not decrease under sufficiently
+small cuts near a corner of $R$, as shown by the six gaps in \cite{G}.
+It cannot increase under removal. The minimax value behaves differently.
+We will also deduce
+\[
+  r(R)<\max_{X}r(X)<M^+(R),
+\]
+where the middle maximum is over plane continua of diameter one. Our
+proof does not determine that maximum.
+
+\section{The distance equation}
+We use the chord equation of \cite{G}; we recall the details needed here.
+Put $L=\pi/3$, $h=L/2$, $d(t)=2\sin(t/2)$, $u(t)=d(L-t)$ and
+$H(t)=1+d(t)+u(t)$. On neighbouring arcs at parameters $s,t$ from
+their shared vertex the distance $D$ satisfies
+\[
+ D^2=1+u(t)^2-2u(t)\cos(s+t/2)
+     =d(t)^2+4u(t)\sin(s/2)\sin((s+t)/2).
+\]
+On a single arc the chord is $d(|s-t|)$. Applying
+$\partial_s^2+1/4$ gives $2\delta_t$ for the latter, and for $D$ gives
+\[
+ K(s,t)=\frac{(1-u(t)^2)^2}{4D^3}
+        =\frac{d(t)^2\sin^2(L-t/2)}{D^3}.
+\]
+We use central intervals $[c,L-c]$ on each arc. Set
+\[
+ B(s,t)=\frac12\sum_{x\in\{s,L-s\}}\sum_{y\in\{t,L-t\}}K(x,y),
+ \quad T_cf(s)=\int_c^h B(s,t)f(t)\dd
+\]
+with repetitions retained at $h$. Since
+$\int_0^L K(s,t)\dS=D_s(L,t)-D_s(0,t)+\int_0^L D/4
+\le (\sqrt3-1)/2+L/4<2/3$, the column integrals of $B$ on $[0,h]$
+are below $2/3$. Thus $(I+T_c)^{-1}$ on $L^1[c,h]$ has norm at most
+three. Extend each solution of $g+T_cg=f$ to $[0,h]$ by the same
+formula (the integral always starts at $c$). Use the notation
+\[
+ G=(I+T_c)^{-1}1,\quad R_c=(I+T_c)^{-1}B(\cdot,c),\quad
+ V=(I+T_c)^{-1}(B(\cdot,b)-1/4).
+\]
+The use of $R_c$ for a function will not be confused with the curve $R$.
+
+Consider a symmetric, unnormalized measure with mass $m$ at each of
+the three vertices, density $g$ on $[c,h]$ on each of six half-arcs,
+and an atom of mass $p$ at distance $a\in(0,c]$ on each half-arc. Its
+total mass is $Z=3m+6(\int_c^h g+p)$. With $U$ its unnormalized
+potential, $Q=(m+8-U)/2$ satisfies
+\begin{align}
+ Q''+Q/4&=1-T_cg-pB(\cdot,a)-g\mathbf1_{[c,h]}-p\delta_a,
+     &Q'(h)&=0,\label{qeq}\\
+ Q(0)&=\tfrac12(8-m)-\int_c^h H g-pH(a).\label{q0}
+\end{align}
+Indeed the opposite vertex gives a constant distance one and the two
+vertices of the arc give homogeneous solutions. The vertex value counts
+the three distances $1,d(t),u(t)$ in $H$. We always solve
+$g=1-T_cg-pB(\cdot,a)$. To have $Q=0$ on the central interval the
+required solution on the gap is then
+\begin{equation}\label{back}
+ Q(s)=2\int_s^c \sin((t-s)/2)g(t)\dd-2p\sin((a-s)_+/2).
+\end{equation}
+It suffices to match \eqref{q0} at zero: the difference solves the
+homogeneous mixed boundary problem, with only the zero solution.
+
+\section{Two free boundaries}
+We seek $b,c$ in the rectangle
+\begin{equation}\label{box}
+ 10^{-10}\le b\le 5\cdot10^{-9},\qquad l=0.0008168\le c\le
+ 0.0008171=u .
+\end{equation}
+Write $J(f),A(f)$ for the integrals of $f(t)$ over $[b,c]$ against
+$\cos((c-t)/2),\sin((c-t)/2)$ respectively, and put
+$\Phi(f)=\int_0^c\sin(t/2)f(t)\dd$.
+
+\paragraph{Maximizing player.}
+Choose $a=c$ and
+\[
+ p=\frac{J(G)}{1+J(R_c)},\quad g_+=G-pR_c,\qquad
+                     A(g_+)=0.                                    \tag{I}
+\]
+The last condition and $J(g_+)=p$ mean exactly that the solution
+\eqref{back} has a double zero at $b$, by the sine and cosine addition
+formulas. We choose $m$ to match \eqref{q0}, not to force vertex contact.
+
+\paragraph{Minimizing player.}
+Choose $m=0$, $a=b$, write $q$ for the atom in place of $p$, and put
+\[
+ m_c=8-2\int_c^h H G,\qquad
+ q=\frac{m_c}{m_c/4+2H(b)-2-2\int_c^h H V},\quad
+ g_-=(1-q/4)G-qV .
+\]
+Then \eqref{q0} gives $Q(0)=0$, and matching \eqref{back} requires
+\[
+                   \Phi(g_-)-q\sin(b/2)=0.                         \tag{II}
+\]
+The estimates below prove the following lemma.
+\begin{lemma}\label{rect}
+Throughout \eqref{box}, $0<p<10^{-5}$ and $1.78<q<1.81$.
+Both functions $g_\pm$ are positive on $[c,h]$ and strictly increasing
+on $[0,c]$, with $g_-(b)<0$.
+The left side of (I) is negative at $c=l$ and positive at $c=u$;
+that of (II) is positive on the lower $b$ face and negative on the upper.
+\end{lemma}
+Dependence is continuous, for instance by rescaling $[c,h]$ linearly
+to a fixed interval and using the uniform inverse bound. There is a
+simultaneous solution in the interior by the rectangle intermediate value
+theorem (or project a small step in the inward field $(\mathrm{II},-\mathrm{I})$
+back onto the rectangle and use Brouwer).
+
+For the maximizing player the function $g_+$ must change sign once in
+$(b,c)$ by (I). For $s<b$ formula \eqref{back} may be run backwards
+from $b$ with zero data, hence $Q(s)<0$. For $b<s<c$ it gives
+$2\int_b^s\sin((s-t)/2)g_+(t)\dd<0$: divided by the weight in (I),
+the new weight, extended by zero, is nonincreasing, strictly decreasing
+up to $s$. Thus $Q\le0$ with zeros exactly at $b$ and on $[c,h]$.
+The mass $m$ obtained from \eqref{q0} is positive since $Q(0)<0$,
+$0<g_+\le1$ on the central interval and $H\le2.04$; the upper bound
+on $g_+$ follows from its equation and positivity.
+
+For the minimizing player let $z\in(b,c)$ be the zero of $g_-$.
+For $0<s<c$ the quotient $w(t)=\sin((t-s)_+/2)/\sin(t/2)$ is
+nondecreasing on $(0,c]$ and is strictly increasing beyond $s$.
+Multiplying $w(t)-w(z)$ by $\sin(t/2)g_-(t)$ and integrating gives
+\[
+ \int_0^c\sin((t-s)_+/2)g_-(t)\dd
+   > w(z)\Phi(g_-)\ge w(b)q\sin(b/2)
+   = q\sin((b-s)_+/2).
+\]
+Thus $Q\ge0$ with zeros exactly at the vertices and on the central
+intervals.
+
+Normalize the two measures to probabilities $\mu,\nu$. Their potentials
+satisfy $U_\mu\ge r_+$ and $U_\nu\le r_-$ for the respective constants
+$(m+8)/Z$. Each attains equality on the support of the other, so
+$r_+=\int U_\mu\,d\nu=\int U_\nu\,d\mu=r_-$. By \eqref{val} this is $r(R)$.
+
+\section{Why one missing point suffices}
+We prove that every optimal minimizing measure on $R$ must charge
+\emph{each} of the six points at distance $b$. The argument will work
+directly on the slit set as well. Merely averaging under the symmetry
+group would not be enough.
+
+Suppose $X$ is as in Theorem~\ref{slit}. The probability $\mu$ is still
+available on $X$ and has potential at least $r(R)$, so $r(X)\ge r(R)$.
+If there were equality, let $\nu'$ minimize on $X$. Then $U_{\nu'}\le r(R)$
+there. Integration in both orders shows that $U_{\nu'}=r(R)$ on the
+support of $\mu$ and that $\nu'$ is supported on $\{U_\mu=r(R)\}$.
+Thus it is carried by the three central intervals and the remaining
+$b$ points. Its potential has zero derivative at both ends of every
+central interval: these ends are interior maxima on the circular arcs,
+and atoms there would force upward derivative jumps. In fact there are
+no atoms anywhere on the central intervals by the same argument.
+
+Let $\sigma=\nu'-\nu$, let $\gamma$ be its restriction to the central
+intervals, and let $q_i$ be its masses at the six $b$ points $x_i$.
+Write $W=\sum|q_i|$, $P=\|\gamma\|_{\rm TV}$. Move the six masses
+temporarily to their nearest vertices $z_i$, giving a vector $v$ of
+three vertex masses. The residual is
+$\sum_i q_i(\delta_{x_i}-\delta_{z_i})$. The potential of $\sigma$
+at the vertices vanishes. Therefore
+\begin{equation}\label{v}
+ \|v\|_1\le 1.02P+3bW.
+\end{equation}
+Indeed the vertex matrix has zeros on the diagonal and ones elsewhere.
+Its inverse sends a distance triple $(d_1,d_2,d_3)$ to
+$((d_j+d_k-d_i)/2)_i$, nonnegative here and of sum at most $2.04/2$.
+The inverse has column norm $3/2$, and only two distances change on
+moving $x_i$ to $z_i$, each by at most $b$.
+
+Apply $(\partial^2+1/4)/2$ to the potential on all three open arcs.
+Beyond the direct terms $\gamma+\sum q_i\delta_{x_i}$ the result has a
+density $P_0+P_1$. Here $P_0$ comprises the effects of $\gamma$ on the
+neighbouring arcs, the opposite-vertex constants $v_j/8$ and the smooth
+part of the residual. Each residual contributes on the arc opposite
+$z_i$ a multiple of $(K(s,L-b)-1/4)/2$, whose magnitude without the
+coefficient is at most $b$ since $1-b\le D(s,L-b)\le1$.
+The remaining part $P_1$ consists for each $i$ of
+$q_i K(s,b)/2$ on the other arc issuing from $z_i$, with $s$ measured
+from that vertex. Thus, integrating over all arcs,
+\begin{equation}\label{P}
+ \|P_0\|_1\le (2/3)P+(L/8)\|v\|_1+LbW .
+\end{equation}
+The formula for $D$ yields
+\[
+ \tfrac12 K(s,b)\le
+ \frac{0.41 b^2}{(s^2+b^2)^{3/2}}\quad(0\le s\le h),\qquad
+ \tfrac12 K(s,b)\le4b^2\quad(h\le s\le L).
+\]
+For the first inequality use $d(s)\ge0.98s$ on the half-arc,
+$u(b)\ge 1-b$ and $\sin((s+b)/2)\ge\sin(s/2)$.
+Consequently $\|P_1\|_1$ on the central intervals is at most
+$0.21 b^2W/c^2$. Since $U_\sigma=0$ there and the endpoints carry no
+mass, $P\le \|P_0\|_1+0.21 b^2W/c^2$. From \eqref{v}--\eqref{P}
+and \eqref{box} we obtain
+\[
+                   P\le9bW,\qquad \|P_0\|_1\le10bW .
+\]
+
+Now $U_\sigma$ is zero at the vertices and has zero Cauchy data at
+the central ends. Solving backwards on each gap as in \eqref{back} gives
+\[
+ q_i\sin(b/2)=-\int_0^c\sin(s/2)(P_0+P_1)(s)\dS .
+\]
+No data on the \emph{interior} of the removed interval were needed.
+Summing absolute values, the smooth part costs at most $5cbW$;
+each singular term, integrated on the two gaps of its arc with the
+corresponding weights, costs at most
+\[
+ |q_i|\left(0.205 b^2\int_0^h
+     \frac{s\dS}{(s^2+b^2)^{3/2}}+4b^2h\right)\le0.21 b|q_i|.
+\]
+Hence $\sin(b/2)W\le(5c+0.21)bW$, forcing $W=0$.
+This is impossible since $\nu$ charges the missing point. This proves
+Theorem~\ref{slit}; the same argument without a slit also proves
+uniqueness of $\nu$.
+
+\paragraph{The strict upper bound.}
+After translating one point to the origin, plane continua of diameter
+one form a compact family in Hausdorff distance; $r$ is continuous by
+\eqref{val} (a net approximation gives the Lipschitz constant two).
+For any such continuum $X$, a maximin measure $\lambda$ gives
+$r(X)\le\int U_\lambda\,d\lambda\le M^+(X)\le M^+(R)$ by \cite{D}.
+Equality would force $X$ into the solid Reuleaux triangle, $\lambda$
+its unique energy maximizer and $X$ containing its support. But its
+potential is strictly below $M^+(R)$ in the interior by strict convexity
+and on all six boundary gaps by \cite{G}. Hence $X$ would have to be the
+disconnected support itself, a contradiction.
+
+\section{Certifying the signs}
+\begin{proof}[Proof of Lemma~\ref{rect}]
+Only two fixed-end computations are needed. A subscript 0 on $A,J$
+means that the integral starts at zero instead of $b$.
+Here are the data, with absolute errors less than one unit in the
+last displayed digit:
+\[
+\begin{array}{c|cc}
+  &l&u\\\hline
+ \int_c^h G&0.368891&0.368891\\
+ m_c&6.50572&6.50572\\
+ G(0)&-0.016924&-0.016919\\
+ 10^{10}A_0(G)&3.400058&3.418109\\
+ 10^6 J_0(G)&8.799329&8.811842\\
+ 10^9\Phi(G)&3.253640&3.258267\\
+ 10^5 A_0(R_c)&4.546996&4.548666\\
+ J_0(R_c)&0.1750769&0.1750769
+\end{array}
+\]
+At either endpoint $G>0.035$ on $[c,h]$. The check uses the half-arc
+quadrature of \cite[Appendix]{G}, with the integer scripts
+\texttt{cuts.py} and \texttt{ren.py}. For clarity, the only extra moment
+needed is $\int_0^c\cos(t/2)B(t,y)\dd$, obtained by integrating
+$D''+D/4$ against the cosine: take the endpoint differences of
+$\cos(t/2)D'+\tfrac12\sin(t/2)D$ and likewise for reflected distances.
+Integrating $G=1-T_cG$ and $R_c=B(\cdot,c)-T_cR_c$ this way gives the
+sine and cosine moments; rotation through $c/2$ gives the table.
+The same quadrature bounds apply: the $L^1$ norm of $R_c$ is at most
+two, its added analytic term $B(z,c)$ is bounded on each panel ellipse
+by $2^{11}$ divided by the panel's left endpoint, and all computed
+nodal values have magnitude below 2000. Even a $10^{-20}$ error
+allowance before display rounding suffices here.
+
+For all $t\ge l$ in the half-arc,
+$B(s,t)\le0.4/t+3\le500$ by monotonicity of $K$ in its first argument,
+$K(0,t)\le0.75/d(t)$, and $D(x,y)\ge\max(d(x),d(y))$.
+Consequently $\|R_c\|_\infty\le1500$ including the extension.
+At $c=l$ we have $G\le1$ everywhere and $G$ positive on the central
+interval. On raising $c$ by at most $3\cdot10^{-7}$ the omitted strip
+has $G$ mass at most $3\cdot10^{-7}$. The resulting difference of
+solutions on $[c,h]$ has $L^1$ norm at most twice this by the resolvent
+bound. Substitution into the equation gives
+$\|G_c-G_l\|_\infty\le0.00045$, writing $G_c$ for $G$ when necessary.
+In particular $G_c>0.034$ on $[c,h]$ and $G_c\le1$.
+For $t\ge l$ the first derivatives of the kernel obey
+\[
+ |B_s(s,t)|\le4000 B(s,t),\qquad |B_t(s,t)|\le7000 B(s,t).
+\]
+These follow by logarithmic differentiation, using $|D_s|,|D_t|\le1$
+and $D\ge0.98l$; for the numerator use
+$|\cot(t/2)-\cot(L-t/2)|\le2/l+2$ and the reflected version.
+Thus at $c=l,u$ and $0\le s\le b$, $|G(s)|<0.03$ by comparison of
+$T_cG(s)$ to $T_cG(0)$ within a factor $e^{4000b}$.
+The monotonicity
+estimate below gives $G_l(s)\ge G_l(0)$ up to $u$.
+
+For $R_c$ the same strip argument costs at most $1500\cdot0.00045$ in
+supremum norm; the change of forcing has supremum norm at most
+$10^7(u-l)$ and $L^1$ norm at most $10^4(u-l)$. Applying the resolvent
+in $L^1$ and substituting back gives $\|R_c-R_l\|_\infty<9$.
+Hence throughout the rectangle
+\[
+  8.0\cdot10^{-6}<J(G)<9.6\cdot10^{-6},\quad
+  0.166<J(R_c)<0.185,\quad
+  3.0\cdot10^{-9}<\Phi(G)<3.5\cdot10^{-9}.
+\]
+For example the change of $J_0(G)$ is bounded by
+$0.00045u+(u-l)+u(u-l)$, apart from truncation at $b$ costing
+$0.031b$; the change of $\Phi$ is at most
+$0.00045u^2/4+u(u-l)/2$. This proves the asserted bounds on $p$
+and $g_+\ge0.034-0.015>0$ centrally.
+
+At the two $c$ endpoints, replacing the lower integration limit zero
+by $b$ changes $J(G),J(R_c)$ by at most $0.03b,1500b$ respectively,
+and $A(G),A(R_c)$ by these amounts times $c/2$. In particular
+$p$ changes from $J_0(G)/(1+J_0(R_c))$ by at most $3\cdot10^{-10}$,
+and the change in the left side of (I) is below $2\cdot10^{-13}$.
+The untruncated expressions at $l,u$ are respectively less than
+$-4.8\cdot10^{-13}$ and greater than $7.0\cdot10^{-13}$ by the table.
+This proves the needed signs.
+
+For (II), $|K(s,L-b)-1/4|\le b$ by $D(s,L-b)\ge1-b$ and
+$u(L-b)\le b$. With $K(L-s,b)/2\le4b^2$ on a half-arc this gives
+\[
+ \left|B(s,b)-1/4-K(s,b)/2\right|\le2b,\quad
+ \int_c^h |B(s,b)-1/4|\dS\le 2bh+0.21 b^2/c^2 .
+\]
+Thus $\int_c^h |V|\le4b$ and
+$\|V-K(\cdot,b)/2\|_\infty\le2002b$. In particular
+\[
+                  -0.001b\le\Phi(V)\le0.21 b .
+\]
+Indeed the smooth error costs at most $2002bc^2/4$ and the singular
+term costs at most $0.205b$. We have $6.50<m_c<6.51$ by the strip
+estimate, so $1.78<q<1.81$. Substituting into (II) proves the signs
+at $b=10^{-10},5\cdot10^{-9}$. On $[c,h]$,
+$|V|\le2002b+0.41b^2/c^3<0.000011$, so $g_->0$ there; at $s=b$
+the negative value of $G$ and $V(b)\ge-2002b$ give $g_-(b)<0$.
+
+It remains to justify monotonicity. For any nonnegative half-arc
+density $f$ extended by zero to $[0,c)$, \cite[Lemma on monotonicity]{G}
+gives, when $0\le s\le0.09$,
+\[
+           -2(T_cf)'(s)\ge0.24\int_c^h f-0.79\int_c^{0.05} f .
+\]
+This proves the estimate for $G_l$ used above directly from the table.
+For $g_+$ its central integral is at least $0.36$ by $\|R_c\|_1\le2$
+and $g_+\le1$ centrally. The atom contributes at worst $-0.55p$
+to $2g_+'$, by $-K_s(L-s,t)<0.275$.
+For $g_-$ apply the same estimate after division by $1-q/4$;
+the resulting density has integral at least $0.36$ and is at most
+$1.001$ on $[c,h]$. The adverse reflected terms for its atom cost
+at most $10bq/(1-q/4)$ since
+$-K_s(L-s,b)\le5b^2$ and $-K_s(L-s,L-b)\le 2b$
+for $s\le u$, by the distance formula. This proves strict increase
+for both functions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CMY} J. Cleary, S. A. Morris and D. Yost,
+\emph{Numerical geometry: numbers for shapes}, Amer. Math. Monthly
+\textbf{93} (1986), 260--275.
+\bibitem{F} S. Finch, \emph{When Positivity Matters II: Reuleaux Triangle},
+\href{https://arxiv.org/abs/2612.01755}{arXiv:2612.01755}, 2026.
+\bibitem{D} A. Hu, \emph{The largest mean distance in the plane},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/plane-diameter}{companion paper}, 2026.
+\bibitem{G} A. Hu, \emph{Six gaps and infinitely many sign changes on the Reuleaux triangle},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/reuleaux-gaps}{companion paper}, 2026.
+\bibitem{NY} P. Nickolas and D. Yost,
+\emph{The average distance property for subsets of Euclidean space},
+Arch. Math. \textbf{50} (1988), 380--384.
+\bibitem{W} R. Wolf, \emph{On the average distance property and certain energy integrals},
+Ark. Mat. \textbf{35} (1997), 387--400.
+\end{thebibliography}
+\end{document}
