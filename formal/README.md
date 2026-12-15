@@ -58,6 +58,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [48](../papers/valued-hulls/) | [`ValuedHulls`](ValuedHulls.lean) | [39 modules](ValuedHulls/) | — | — |
 | [49](../papers/factorial-threshold/) | [`FactorialThreshold`](FactorialThreshold.lean) | [43 modules](FactorialThreshold/) | [ExteriorSieve](ExteriorSieve.lean) | [47](../papers/exterior-sieve/) |
 | [50](../papers/tolerance-trees/) | [`ToleranceTrees`](ToleranceTrees.lean) | [12 modules](ToleranceTrees/) | — | — |
+| [51](../papers/factorial-window/) | [`NullWindow`](NullWindow.lean) | [34 modules](NullWindow/) | [FactorialThreshold](FactorialThreshold.lean) | [49](../papers/factorial-threshold/) |
 | [52](../papers/leray-colours/) | [`LerayColours`](LerayColours.lean) | [49 modules](LerayColours/) | — | — |
 | [54](../papers/tolerance-pairs/) | [`TolerancePairs`](TolerancePairs.lean) | [18 modules](TolerancePairs/) | [ToleranceTrees](ToleranceTrees.lean) | — |
 | [56](../papers/tolerance-clocks/) | [`ToleranceClocks`](ToleranceClocks.lean) | [34 modules](ToleranceClocks/) | [ToleranceTrees](ToleranceTrees.lean) | — |

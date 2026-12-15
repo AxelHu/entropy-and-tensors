@@ -84,6 +84,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 44 | [Exact finite models for polynomial laws and systems of equations](polynomial-spectrum/) | [PDF](polynomial-spectrum/paper.pdf) · [TeX](polynomial-spectrum/paper.tex) · [Lean](../formal/PolynomialSpectrum.lean) |
 | 47 | [A stopped exterior sieve for random alternating tensors](exterior-sieve/) | [PDF](exterior-sieve/paper.pdf) · [TeX](exterior-sieve/paper.tex) · [Lean](../formal/ExteriorSieve.lean) |
 | 49 | [The factorial threshold for random alternating tensors](factorial-threshold/) | [PDF](factorial-threshold/paper.pdf) · [TeX](factorial-threshold/paper.tex) · [Lean](../formal/FactorialThreshold.lean) |
+| 51 | [The factorial window for random alternating tensors](factorial-window/) | [PDF](factorial-window/paper.pdf) · [TeX](factorial-window/paper.tex) · [Lean](../formal/NullWindow.lean) |
 
 ## Convexity, tolerance and set systems
 

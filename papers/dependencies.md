@@ -44,6 +44,11 @@ formalization.
   are manuscript arguments. For divergence beyond the transition
   the paper recalls the construction of
   [Methawisal, Proposition 6.11](https://arxiv.org/abs/2609.14340).
+- [51](factorial-window/) strengthens the threshold estimate at
+  the endpoint. It uses the backbone analysis and weak witness
+  lemma of [49](factorial-threshold/). The finite rank gains,
+  packet estimates and two-width bound have Lean proofs;
+  the global enumeration and asymptotics are on paper.
 - [62](padic-overlap/) uses a finite prediction-error estimate for
   p-adic digits. Its proof does not assume a real exact-overlap theorem.
   For general stationary ergodic sources the manuscript requires a

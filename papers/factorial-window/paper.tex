@@ -1,0 +1,796 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The factorial window for random alternating tensors},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\p}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\R}{\mathrm{reg}}
+\newcommand{\non}{\mathrm{other}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\vbar}{\,\big|\,}
+\renewcommand{\emptyset}{\varnothing}
+\title{\vspace{-10mm}The factorial window for random alternating tensors}
+\author{AxelHu, with Dot\thanks{Research and formalization with Dot, an AI assistant.
+Paper and Lean proofs: \url{https://github.com/AxelHu/entropy-and-tensors}.}}
+\date{December 2026\qquad Preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $X$ count the null $r$-planes of a uniform alternating $k$-tensor
+at first-moment resonance, $k\ge3$. In the entire transition range
+$t\sim (k-1) m\binom rk/r^2$, we give a relative asymptotic for
+the $t$-th falling factorial moment. Besides the Poisson term, it
+suffices to count tuples in a single null $(r+a)$-space. Only two
+consecutive positive values of $a$ can matter at once. We locate
+the first crossover on its natural $1/(r\ln q)$ scale in real
+moment order. The proof separates the large-rank regime by a
+prefix estimate and proves a strict exterior pressure gain at
+positive entropy. Within a narrow cluster, every short sample
+of the normal spaces bounds the possible exterior rank defect
+of the whole cluster.
+\end{abstract}
+
+\section{The window}
+
+Fix $k\ge3$. Set
+\[
+ h=k-1,\qquad C=\binom rk,\qquad c=\frac{mC}r,\qquad n=r+c,
+ \qquad H_0=\binom{r-1}h .
+\]
+Let $q$ be a prime power, $m\ge1$ an integer, $c$ integral.
+Throughout $r\to\infty$, $\log_q m=o(r)$, and
+$t\sim h c/r$ is a positive integer. For a uniform linear map
+$\Theta:\Lambda^kV\to\F_q^m$, $V=\F_q^n$, a space $U\le V$
+is null if $\Theta(\Lambda^kU)=0$. Sites are $r$-dimensional
+subspaces of $V$; let $X$ count the null sites and
+$\mu=\E X=\gauss nr q^{-mC}$. Write
+$(X)_t=X(X-1)\cdots(X-t+1)$.
+
+\begin{thm}\label{main}
+In this regime,
+\[
+ \E(X)_t=(1+o(1))\left(\mu^t+\sum_{a=1}^c B_a\right),\qquad
+ B_a=\gauss n{r+a}q^{-m\binom{r+a}k}
+          \left(\gauss{r+a}a\right)^t .
+\]
+\end{thm}
+
+Here $B_a$ counts an ambient null $(r+a)$-space and then $t$ ordered
+sites in it. The formula even describes which configurations
+carry the moment: except for an asymptotically negligible part
+of this weight, a distinct tuple either has its $k$-th exterior
+powers in direct sum, or those powers fill the \emph{entire}
+$k$-th exterior power of its ordinary span, of dimension $r+o(r)$
+in degree one.
+
+Methawisal \cite[Proposition 6.11]{M} exhibited the obstruction
+from $a=1$ and asked whether it gives the sharp transition. The
+subcritical theorem in \cite{F} establishes that threshold to
+leading order. Neither that result nor a sharp estimate on the
+probability of dependence controls the window. For instance,
+at $k=3$ and fixed $q,m$ the first crossover here is at
+\[
+  mr/3+1+(m/3)\log_q\prod_{j\ge2}(1-q^{-j})^{-1}+O(1/r).
+\]
+The real-valued location is used to compare terms at integer $t$.
+We make no assertion of a continuous interpolation of the moments.
+
+\paragraph{Notation.} All logarithms are to base $q$; in cost
+errors $\log n$ can mean $1+\log_q n$. A cost bounds the logarithm
+of a number of choices, possibly after conditioning on earlier
+choices. We use $\log\gauss{b}d=d(b-d)+O(1)$, with an absolute
+constant. Integers of polynomial size in $n$, a bounded number
+per site, and permutations of the labels cost altogether
+$O(t\log n)=o(c)$. Such profile costs will generally be implicit.
+For a tuple or family $\FF$ write
+\[
+ W(\FF)=\sum_{Y\in\FF}Y,\quad w=\dim W(\FF),\quad
+ A(\FF)=\sum_{Y\in\FF}\Lambda^kY,\quad D=\dim A(\FF),\quad
+ E=\frac D C-\frac wr.
+\]
+The weight of a distinct tuple is $q^{-mD}$. At a step adjoining
+a site with ordinary increment $d$, the exterior increment $p$
+satisfies
+\begin{equation}\label{inc}
+ \frac pC\ge 1-\frac{\binom{r-d}k}C\ge1-(1-d/r)^k
+ \ge d/r .
+\end{equation}
+Indeed exterior powers preserve intersections. Thus $E$, called
+pressure, does not decrease. More generally for $T\le W(\FF)$,
+\begin{equation}\label{any}
+ \frac{\dim(A(\FF)\cap\Lambda^k T)}C-\frac{\dim T}r\le E,
+\end{equation}
+by starting with $T$ and its indicated exterior subspace and
+then adding all the sites.
+
+The proof has four parts. First, tuples with $D$ a positive
+fraction of $tC$ can be dealt with at the endpoint by refining
+the backbone argument of \cite{F}. Second, we strengthen an
+exterior inequality to extract a strict pressure gain. Third,
+when $D=o(tC)$ this gain rules out positive pressure. Finally,
+small pressure gives a collection of narrow clusters, each
+controlled by its normals. We use \cite{F} for the large-rank
+argument and the weak form of the exterior inequality. All constants may be
+chosen uniformly for $q\ge2$: the normalized Gaussian coefficients
+are bounded by $\prod_{j\ge1}(1-2^{-j})^{-1}$, and the cap and
+counting estimates of \cite{F} used below are themselves uniform
+in $q$.
+
+\section{The endpoint with a large backbone}\label{large}
+
+\begin{lem}\label{positive}
+For every fixed $0<\gamma<1$, distinct tuples with
+$\gamma t C\le D<tC$ have total weight $q^{-\Omega_\gamma(c)}$.
+\end{lem}
+
+\begin{proof}
+We give the changes to \cite[Sections 4--7]{F} explicitly.
+In that argument the same number $\beta<h$ bounds two quantities:
+the scaled length of the prefix used to charge a backbone site
+and the scaled number of extensions. Here the first bound is
+$h+o(1)$ but the second has fixed slack.
+
+Indeed, delete any site contributing less than $\theta C$
+relative to the others, until no such site is left. Restore the
+deleted sites as extensions, in reverse order. For any fixed
+$0<\theta<\gamma/2$ the backbone size is at least
+$(\gamma-\theta)t$. Thus the number $t_e$ of extensions satisfies
+$t_e r\le \beta c$ for some fixed $\beta<h$ depending only on
+$\gamma$. Fix $\beta<\beta'<b<h$.
+
+\paragraph{Price of the prefix.}
+Use the notation and encoding of \cite[Section 4.1]{F}.
+In particular $W$ is its exceptional space of dimension
+$\ell=o(c)$, the planes $U_i$ of the backbone are ordered by
+decreasing $w_i=\dim(U_i\cap W)/r$, and
+\[
+ 0\le w_i\le x_i\le 1,\quad
+ 0\le e_i\le 1-x_i,\quad
+ r(x_i+e_i)=\dim\left(U_i\cap(W+\textstyle\sum_{j<i} U_j)\right).
+\]
+Thus, putting $y_i=1-x_i-e_i$, the dimension of the previous
+ordinary span together with $W$ is \emph{exactly}
+$\ell+r\sum_{j<i}y_j$. In (8) there, use this dimension before
+the estimate by $\ell+\beta c(1-w_i)$. Up to the same errors
+$(\eta+o(1))x_i$ and profile costs, the cost in units $mC$
+is at most
+\[
+  1-x_i-e_i(1-a_i),\qquad
+  a_i=\min\left(1,\frac{\ell+r\sum_{j<i}y_j}c\right).
+\]
+The exterior overlap $z_i$ and its projected version $z_i^*$
+still satisfy (9)--(10) there. Namely, omitting the index,
+\[
+ z\le v+O_k(\tau x)+o(x),\qquad
+ z^*\le u+O_k(\tau x)+o(x),\quad
+ v=x^k+k e w^h,\quad u=x^k+k(1-x)w^h .
+\]
+Without a projection use $z^*=z$. The constants in the pair
+estimates there only require $tr=O(c)$.
+
+Set $T=\sum_{j=1}^h x^j$ and $S=1+T-kw^h$. The difference
+\[
+ x+e(1-a_i)-\frac b k u-(1-b/k)v
+   =y(T-bw^h)+e(S-a_i)
+\]
+is to pay a margin against $\min(x,1-v)$, summed over the sites.
+The first bracket is at least $(1-b/h)x$. Put $w_*=1-1/h$.
+Since the earlier $w_j$ are at least $w_i$,
+$a_i\le\min(1,h(1-w_i))+o(1)$, and the error vanishes
+for $w_i\le w_*/2$ in this upper bound. We have
+\[
+ S\ge 1+(h(1-w)-1)w^{h-1}\ge\min(1,h(1-w)).
+\]
+For $w\le w_*/2$,
+$S-1\ge x(h(1-w)-1)/(h-1)$, by
+$\sum_{j=1}^{h-1}x^j\ge(h-1)w^{h-1}$ and $\sum_{j=1}^{h-1}x^j\ge x$.
+For $w\ge w_*/2$, if $\ell+r\sum_{j<i}y_j\le c/2$,
+the bracket $S-a_i$ is at least a constant times $S$
+up to $o(x)$: use $a_i\le1/2$ when $S\ge 3/4$; if $S<3/4$
+then $h(1-w)<3/4$ and
+\[
+  S-h(1-w)\ge(1-h(1-w))(1-w^{h-1})
+       \ge (1-w)/4,\qquad S\le k(1-w^h).
+\]
+Thus if no index with $w_i\ge w_*/2$ has prefix dimension
+above $c/2$, the difference is at least a constant times
+$x(1-v)$ up to $o(x)$, since $1-v=y(1+T)+e S$.
+This suffices since $\min(x,1-v)\le(k+2)x(1-v)$.
+If such an index does exist, the preceding terms alone have
+$\sum_{j<i} x_j y_j\ge (w_*/2)(c/2-\ell)/r\gg t$.
+All second brackets are bounded below by $-o(x_i)$.
+This proves in both cases the summed margin with a positive
+constant independent of $\theta$.
+
+\paragraph{Applying the estimates.}
+Decreasing the margin below $1-b/k$ permits replacing $v,u$
+by $z,z^*$ as in \cite[Section 4.2]{F}. In the ordinary and
+projected backbone estimates, $z_i\le1-\theta$, so the errors
+$O_k((\eta+\tau)x_i)+o(x_i)$ are absorbed by the margin
+on taking $\eta,\tau$ sufficiently small after $\theta$.
+This proves (12) of \cite{F} with the same $b$ as above.
+For its (21), with an additional supplied $T_0$ of dimension
+$o(n)$, the same calculation needs no margin, so does not
+require $z_i\le1-\theta$.
+
+For clarity, the rest of the estimates there apply as follows.
+The occupancy bound (13), hence (14), and the lower bound $Mr\ge1$
+for the defect parameter of \cite[Section 4.3]{F} are unchanged.
+In the dispersed case of Section 5 use (20) and, in the row cost
+of the extensions, $t_e$ in place of $t$. The coefficients of
+$m\nu$ and $mP$ for projected loss $\nu$ and extension rank $P$
+are therefore at most $\beta/k$ and $(1+\beta)/k$ up to
+$O_k(\sqrt\theta)+o(1)$. The term $O(t n\log n)$ and the
+head-map term are handled there using only $t=O(c/r)$.
+In Section 6 use (21) and sum (24) over $t_e$ sites, giving
+$\beta/h<1$ as required. In Section 7, (25) follows from the
+same backbone estimate for regular sites (the first bracket
+argument on small $x$, or (12) with regular $x$ bounded away
+from $1$); on nonregular sites the proof of (25) simply
+discards the $e_i$ saving, since all $w_i=o(1)$ in that regime.
+The final count of extensions again has $t_e r\le\beta c$.
+All other length estimates only require $t=O(c/r)$ or
+$t\log n=o(n)$. With the choices in \cite[Section 8]{F},
+the cost is at most $mD-\Omega_\gamma(mCM)+o(n)$, as claimed.
+\end{proof}
+
+
+\section{Strict exterior pressure}\label{strictsection}
+
+The weak bound in \cite[Lemma 2.2, few witnesses]{F} has slope
+$h$ and an arbitrarily small additive loss. At positive entropy
+density we need a \emph{strictly} larger slope. This is not
+uniform down to zero density, as the family of all sites in
+dimension $r+1$ shows.
+
+\begin{lem}\label{strict}
+Fix $L,c_0,c_1>0$. Suppose $M\ge c_1$, the nonempty family $\FF$
+is in ambient dimension $N\le LMr$, and
+$\log|\FF|\ge c_0 M r^2$. There is $\delta>0$ depending only
+on these constants and $k$ such that for sufficiently large $r$
+some subfamily of $O_{L,c_0,c_1,k}(M)$ sites has pressure at least
+\[
+ (h+\delta)\frac{\log|\FF|}{r^2}.
+\]
+\end{lem}
+\begin{proof}
+Set $u=\lfloor\rho r\rfloor$ for a small fixed $\rho>0$ and
+$g=\lfloor\xi r\rfloor$, with $\xi>0$ chosen after $\rho$.
+While the logarithm of the current family size exceeds
+$(2u+4)N$, choose a site $Y_0$ and project along a $u$-space
+$U\le Y_0$. As in the proof of the few-witness lemma of \cite{F},
+we can retain at least a $2^{-u-1}$ fraction disjoint from $U$.
+Group the projected sites, of dimension $r$, by
+\[
+ e=\left\lfloor r^{-1}\log(\text{number of retained lifts})\right\rfloor,
+ \qquad 0\le e\le u.
+\]
+Keep the group accounting for the most retained lifts and recurse
+on its distinct images. The logarithmic loss at the step is at
+most $(e+4)r$. There are at most $N/u=O_{L,c_1}(M/\rho)$ steps.
+
+At the terminal family, of logarithmic size at most
+$(2u+4)N\le c_0 M r^2/2$, use the weak lemma with loss $\eps M$.
+Its proof uses only $N\le LMr$, also at this last step.
+In reverse, lift one representative per downstream witness,
+include $Y_0$, and possibly include more lifts in the fibre of
+one downstream witness $Z$. We will use at most $O(1+u/g)$
+extra sites per step. Write $R=Y_0/U$ and let $j$ be the
+dimension of the intersection of $R$ with the downstream ordinary
+span. The ordinary gain is exactly $r-j$, since we include $U$.
+In degree $k$, projection and the kernel on $Y_0$ give a gain
+at least $C-\binom jk$. Thus the pressure increment is at least
+\[
+ f(j)=j/r-\binom jk/C.
+\]
+One may add to this any further kernel dimension modulo
+$\Lambda^k Y_0$, divided by $C$.
+
+\paragraph{Small intersection.}
+Suppose $j<2hu$. In the fibre over $Z$, start with its representative
+and keep adjoining lifts increasing ordinary dimension by more
+than $g$, until impossible. At most $1+u/g$ lifts are selected.
+Write $r+b$ for their span dimension. As in \cite{F},
+$b\ge e-4g-1$ and the projection kernel in their exterior span
+has dimension at least $b\binom{r-u}h$. Indeed a remaining lift
+costs at most $(b+4g+1)r$ by first recording its image modulo
+the span, and each new ordinary dimension when selecting lifts
+gives at least $\binom{r-u}h$ exterior dimensions.
+The selected span meets $U$ in dimension $b$ and projects onto
+$Z$. Hence its intersection with $Y_0$ projects into $Z\cap R$
+of dimension at most $j$, with kernel of dimension $b$.
+At most $\binom{j+b}k-\binom jk\le b\binom{j+u}h$ of the
+kernel dimensions may already be accounted for on $Y_0$.
+So the pressure gain is at least
+\[
+ f(j)+b\left(\binom{r-u}h-\binom{j+u}h\right)/C
+ \ \ge\ (k-O_k(\rho))b/r .
+\]
+
+\paragraph{Large intersection.}
+For $2hu\le j\le r-u$, concavity gives
+\[
+ f(j)\ge\min(f(2hu),f(r-u))
+ \ge h u/r-\tfrac12kh (u/r)^2-O_k(\rho^3)-o_r(1).
+\]
+Here the first endpoint is at least $2h u/r-(2hu/r)^k$.
+This suffices if $e\le0.95u$. In the remaining case the fibre
+is dense enough to force additional kernel directions.
+
+Choose $S\le Z$ of dimension $r-u$ containing $Z\cap R$.
+Relative to one lift, the lifts are graphs of maps $F:Z\to U$.
+At most $q^{0.8ur+O(u^2)}$ such maps have rank $\le0.8u$
+on $S$. In fact the finite bound at rank $\le b\le r-u$
+is $q^{(r-u-b)b+b+u(b+u)}$: specify a $b$-space in $S^*$
+containing the row space of the restriction, then the map
+using those rows and the map on a complement of $S$. As there are at least $q^{0.95ur}$
+lifts, take a second with $b'=\rank(F|_S)\ge0.8u$.
+
+Subtract the two lifts of each $k$-vector on $Z$. These are
+kernel vectors. In the ambient projection kernel take the quotient
+by wedges with at least two $U$ factors. The result is the
+one-$U$ component, in $U\otimes\Lambda^h(\text{ambient}/U)$.
+Our differences map into $U\otimes\Lambda^h Z$. On this subspace
+keep the terms with exactly one factor outside $S$ in the second
+tensorand, using a fixed complement. This latter projection kills the intersection with
+the kernel from $Y_0$: the one-factor component there lies in
+$U\otimes\Lambda^h R$, and $\Lambda^h Z\cap\Lambda^h R
+=\Lambda^h(Z\cap R)$. The dimension detected is at least
+\[
+ u b'\binom{r-u-b'}{h-1}.
+\]
+Indeed wedge one basis vector of the complement of $S$, one
+preimage in $S$ of a basis vector of $F(S)$, and $h-1$ basis
+vectors of $\ker(F|_S)$. The term applying $F$ to the first
+vector is discarded, and the surviving terms are independent.
+Dividing by $C$ gives at least
+$(0.8kh-O_k(\rho))(u/r)^2$, overcoming the quadratic loss above.
+
+In all cases, for small enough fixed $\rho$, the pressure gain is
+at least
+\[
+  (h+c_k\rho)(e+4)/r-O_k((g+1)/r)
+\]
+for a constant $c_k>0$ and sufficiently large $r$. Summing,
+at least half the initial logarithm receives this strengthened
+coefficient. The total error is at most
+$\eps M+O_{k,L,c_1}((\xi+1/r)M/\rho)$. Choose $\xi$, then
+$\eps$, sufficiently small. The witness count is $O(M)$
+as required.
+\end{proof}
+
+
+\section{Localization at small rank}
+
+We work with $D=o(tC)$, hence $w=o(c)$. Adjoin sites in any
+order. At step $i$, put $x_i=d_i/r$ for the ordinary increment
+$d_i$ and let $p_i$ be the exterior increment. By \eqref{inc}
+\[
+ E=\sum_i(p_i/C-x_i),\qquad p_i/C-x_i\ge x_i(1-x_i).
+\]
+Call $d_i\ge r/2$ regular. For each regular step choose
+$V_i\le Y_i$ complementary to the preceding ordinary span
+inside $Y_i$, that is, complementary to its intersection with
+$Y_i$. The $V_i$ are in direct sum. We have
+\begin{equation}\label{budget}
+ \sum_{\R}(r-d_i)\le2Er,\quad
+ \sum_{\non}p_i/C\le3E,\quad
+ G=\bigoplus_{\R}\Lambda^k V_i,\qquad
+ \dim A-\dim G=O_k(EC).
+\end{equation}
+Indeed for other steps $p_i/C\ge 3x_i/2$ and at regular steps
+$C-\binom{d_i}k\le(r-d_i)H_0$.
+
+We use repeatedly the identity, for any $J$ and $l\ge2$,
+\begin{equation}\label{split}
+ \Lambda^l J\cap\bigoplus_i\Lambda^l V_i
+       =\bigoplus_i\Lambda^l(J\cap V_i).
+\end{equation}
+Contract with any covector annihilating $J$. Images from the
+different summands are in direct sum since $l-1\ge1$. Thus
+each summand is killed by all such contractions, which is
+equivalent to membership in $\Lambda^l J$ by a basis adapted to $J$.
+
+\begin{lem}\label{medium}
+For fixed $\eps>0$, tuples with $D=o(tC)$ and $E\ge\eps$
+have total weight $q^{-\Omega_\eps(rc)}$.
+Here and below a restriction $D=o(tC)$ may use any prescribed
+bound $D\le\gamma_r tC$ with $\gamma_r\to0$.
+\end{lem}
+\begin{proof}
+Fix $\theta>0$ small, to be chosen last. First adjoin any site
+adding $\ge\theta C$ exterior dimensions until impossible,
+calling these steps the backbone. Then add all remaining sites,
+the extensions, with $p_i<\theta C$. All regular steps are on
+the backbone. A backbone site costs at most
+\[
+ d_i c+(r-d_i)w+O(1)
+\]
+by choosing the intersection with the previous span and then
+a site containing it. By \eqref{budget} the overhead over $d_i c$
+sums to $O_{k,\theta}(Erw+t)=o(Erc)$ since the number of other
+backbone steps is at most $3E/\theta$.
+
+At an extension write $A_0,W_0$ for the current exterior and
+ordinary spans and put $d=d_i$, $p=p_i$. Given
+$L=Y_i\cap W_0$, completing the site costs at most $dc+O(1)$.
+Candidate spaces $L\le W_0$ have dimension $r-d$ and
+$\dim(\Lambda^k L\bmod A_0)\le p$. We will bound their cost by
+\begin{equation}\label{costL}
+ (1-\delta)E r^2/h+O_{k,\eps}\big((p/C)r w+\log n\big),
+\end{equation}
+with $\delta>0$ fixed independently of $\theta$ when $\theta$
+is sufficiently small. Indeed $G\le A_0$ is already available,
+and $\dim(A_0/G)=O_k(EC)$. Once \eqref{costL} holds,
+\eqref{budget} and $t\sim h c/r$ give total cost at most
+\[
+ wc+(1-\delta+o(1))Erc+O_{k,\eps}(Erw)
+     \le mD-\Omega_\eps(Erc).
+\]
+
+\paragraph{Near a regular piece.}
+Let $\eta>0$ be small depending on $k,\eps$.
+If $J=L\cap V_i$ has dimension at least $(1-\eta)r$ for some
+regular piece, specify that piece and $J$ at cost at most
+$\eta r^2+O(\log n)$. With them fixed, start with $T=V_i$,
+and greedily adjoin candidates $L$ adding $g>Bpr/C$
+ordinary dimensions, where $B$ is a large constant. The subspace
+$\Lambda^hJ\wedge L$ adds at least $g\binom{\dim J}h$
+dimensions modulo $G+\Lambda^kT$. To see this, contract by $h$
+basis covectors dual to $J$ that vanish on the other pieces, and
+project to $W_0/T$. These tests vanish on $G+\Lambda^kT$
+and read off each wedge coordinate on $J$ independently.
+Hence at least $g\binom{\dim J}h-p\gg_k g C/r$ dimensions of
+$A_0/G$ are used at this step, for large enough $B$.
+Thus at termination $\dim T=O_k((1+E)r)$. A candidate adds at
+most $Bpr/C$ dimensions to this fixed $T$. Specify its intersection
+with $T$ containing $J$, then the remaining vectors, for cost
+\[
+ O_k(\eta(1+E)r^2)+Bprw/C+O(\log n).
+\]
+This suffices for \eqref{costL} by choosing $\eta$ small. The
+greedy space may always be chosen deterministically from the
+candidate family, common to all choices conditional on the data.
+
+\paragraph{Far from every regular piece.}
+Now $\dim(L\cap V_i)<(1-\eta)r$ for every $i$. Start the same
+greedy procedure with $T=0$. If $g=\dim((L+T)/T)>0$, we claim
+\begin{equation}\label{far}
+ \dim(\Lambda^kL\bmod G+\Lambda^kT)\gg_{k,\eta} g C/r .
+\end{equation}
+Choose $e=\min(g,\lfloor\eta r/(8h)\rfloor)$ covectors killing
+$T$ and independent on $L$. Let $L_0$ be their common kernel
+in $L$. Joint contraction kills $\Lambda^kT$, takes $G$ into
+$(\bigoplus_i\Lambda^h V_i)^e$, and the image from $\Lambda^k L$
+contains $(\Lambda^h L_0)^e$, by wedging with preimages of the
+unit vectors. By \eqref{split} the loss per copy is at most
+\[
+ \sum_i\binom{\dim(L_0\cap V_i)}h
+       \le (1-\eta)^{h-1}\binom rh
+\]
+since intersection dimensions sum to at most $r$. But
+$\binom{r-d-e}h\ge(1-\eta/2)\binom rh$ for $\theta$
+sufficiently small, since $d\le pr/C$. This proves \eqref{far}.
+Increasing $B$ in terms of $k,\eta$ absorbs $p$ as before and
+gives $\dim T\le L_* E r$ for some $L_*$ depending only on
+$k,\eps$.
+
+Put $L'=L\cap T$, $r'=\dim L'$. We have
+$r-r'\le (1+B)pr/C$. Given $L'$, the remaining cost is at
+most $Bprw/C+O(\log n)$. At each fixed $r'$ consider the family
+of distinct $L'$; if its logarithmic size is below
+$Er'^2/(2h)$ we are done. Otherwise apply Lemma~\ref{strict}
+in rank $r'$, with $M=E$, ambient bound $2L_*Er'$,
+$c_0=1/(2h)$ and $c_1=\eps$. Its gain and witness constants
+are independent of $\theta$. The selected $O_{k,\eps}(E)$
+witnesses have ordinary span $S\le T$ of dimension $O_{k,\eps}(Er)$
+and exterior rank at most
+\[
+ \dim(A_0\cap\Lambda^kS)+O_{k,\eps}(\theta EC).
+\]
+By \eqref{any} for the actual prefix, and
+$\binom{r'}k/C=1-O_{k,\eps}(\theta)$, their pressure in rank $r'$
+is at most $E+O_{k,\eps}(\theta E)$. This proves \eqref{costL}
+by taking $\theta$ sufficiently small.
+\end{proof}
+
+
+\section{Narrow clusters}\label{clusters}
+
+By Lemma~\ref{positive}, we may take $\gamma_r\downarrow0$
+sufficiently slowly that the weight for $\gamma_r tC\le D<tC$
+is $o(1)$. Then by Lemma~\ref{medium}, choosing
+$\eps_r\downarrow0$ sufficiently slowly, it remains to bound
+the weight with $D=o(tC)$ and $E=o(1)$, in addition to
+$D=tC$. We now work uniformly in these two small parameters.
+
+\paragraph{Finding the clusters.}
+Use \eqref{budget} for any order. For each site $Y$,
+\[
+ (1-O_k(E))C\le\dim(\Lambda^kY\cap G)
+  =\sum_i\binom{\dim(Y\cap V_i)}k
+  \le C\left(\max_i\dim(Y\cap V_i)/r\right)^h
+\]
+by \eqref{split}. Thus $Y$ belongs to a unique cluster $i$ with
+$\dim(Y\cap V_i)\ge r-O_k(Er)$. Each regular site belongs to its
+own cluster. Write $T_i$ for the span of the sites in cluster $i$,
+of dimension $r+a_i$. We claim
+\begin{equation}\label{smallwidth}
+ \sum_i a_i=O_k(Er),\qquad
+ \Delta=\sum_i(r+a_i)-w=O_k(Er).
+\end{equation}
+In each cluster start from $V_i$ and adjoin its sites. At an
+ordinary increment $g$ the wedges $\Lambda^h(Y\cap V_i)\wedge Y$
+supply at least $g\binom{r-O_k(Er)}h$ independent dimensions
+modulo $G$ and the preceding such wedges. Indeed use a basis
+adapted to the direct pieces and keep just the component with $h$
+factors in $V_i$ and one outside, identified with
+$\Lambda^h V_i\otimes(V/V_i)$. Previous sites in the cluster
+use only their preceding ordinary span in the last factor;
+other clusters give zero in this component since $h\ge2$.
+By \eqref{budget}, $\sum_i(r+a_i-\dim V_i)=O_k(Er)$,
+which proves both claims.
+
+\paragraph{Separating clusters.}
+For given cluster sizes and widths, summing over the possible
+spans and the sites in them costs at most $1+o(1)$ times the
+product of the individual weighted counts. Indeed when adjoining
+$T_i$ meeting the preceding span in dimension $j_i$, the
+relative count compared with unrestricted choice is at most
+$q^{-(1-o(1))cj_i+O(1)}$ if $j_i>0$, by first choosing the
+intersection and then a space containing it. Here the total
+dimensions are $w+\Delta=o(c)$. For $j_i=0$ use the exact
+upper bound $1$. The exterior rank loss from such intersections
+is at most $\sum_i\binom{j_i}k\le\binom{\Delta}k$, which after
+multiplication by $m$ is $o(\Delta c)$ by \eqref{smallwidth}.
+Even summing over all nonzero overlap profiles, costing
+$O(t\log n)=o(c)$, gives a negligible fraction. The estimate is
+uniform and the $1+o(1)$ factor is for the \emph{whole} partition.
+Here the individual counts require that each cluster span its
+designated $T_i$, but we may forget how it arose.
+
+\paragraph{One cluster.}
+For width $a=o(r)$ and $\ell$ labels, count a space of
+dimension $r+a$ and a spanning tuple of distinct sites in it,
+weighted by its own exterior rank. At $a=0$ one must have
+$\ell=1$, giving $\mu$. For $a>0$ and $\ell\le t/2$ the rank
+is at least $C+a\binom{r-a}h$: start at a site and note that
+each new ordinary direction adds at least $\binom{r-a}h$ by
+\eqref{inc} and Pascal's identity. Thus the count divided by
+$\mu^\ell$ has logarithm at most
+\[
+ (r+a)(c-a)+\ell ar-mC-ma\binom{r-a}h+O(1+\ell)
+ \le -\Omega_k(ca).
+\]
+For $\ell>t/2$ we obtain the sharper upper bound
+\begin{equation}\label{big}
+ (1+o(1))B_a(\ell),\qquad
+ B_a(\ell)=\gauss n{r+a}q^{-m\binom{r+a}k}
+             \left(\gauss{r+a}a\right)^\ell,
+\end{equation}
+with a negligible contribution from exterior rank below
+$\binom{r+a}k$.
+
+To prove this, sample $\ell$ independent uniform sites in
+$T$ of dimension $r+a$, allowing repeats for the probability
+bounds. Form $\lfloor\ell/(k+1)\rfloor$ disjoint packets of
+$k+1$ sites. For each packet let $H_i\le T^*$ be their
+annihilators and
+\[
+ f_{\rm pkt}=(k+1)a-\dim\sum_i H_i,\qquad f=\min_{\rm pkt} f_{\rm pkt}.
+\]
+A single packet has
+$\p(f_{\rm pkt}\ge b)\le q^{-b(r-O_k(a))+O_k(1)}$ for $b\ge1$:
+choose $(k+1)a$ independent uniform columns and union bound
+over $b$-planes in their relation space (that is, in the
+coefficient domain, asking that each be killed). Conditioning
+on independence within each group of $a$ columns costs a
+bounded factor. Therefore $\p(f\ge b)\le q^{-\Omega_k(b c)}$.
+
+We claim that, whenever the sites span $T$, their exterior
+rank defect in $T$ is at most
+\begin{equation}\label{defect}
+ O_k(f a r^{k-2}).
+\end{equation}
+Use a packet attaining $f$. Let $S\le T^*$ be the sum of the
+coordinate images in the $H_i$ of the kernel of
+$\bigoplus_i H_i\to T^*$. Then $d=\dim S\le(k+1)f$ and
+the $H_i$ are in direct sum modulo $S$: if a sum lies in $S$,
+subtract a decomposition of it in the coordinate images to
+obtain an actual relation. In $S^\perp$ the restricted sites
+thus have independent normal spaces. A basis adapted in the
+dual shows that their $k$-th powers span $\Lambda^k(S^\perp)$:
+each primal basis monomial of degree $k$ avoids at least one
+of the $k+1$ blocks of normals. Now adjoin sites until spanning
+$T$. Each new ordinary direction adds at least
+$\binom{r-d}h$ exterior dimensions, since each site meets
+$S^\perp$ in dimension at least $r-d$. Thus the defect is at
+most
+\[
+ \binom{r+a}k-\binom{r+a-d}k-d\binom{r-d}h
+ \le d(a+d)\binom{r+a}{k-2}.
+\]
+This proves \eqref{defect}. Multiplying by $m$ gives $o(fc)$,
+which is absorbed by the probability bound for $f\ge1$.
+The $f=0$ term needs no error. This proves \eqref{big}.
+
+Here is an explicit finite version of the same argument used in
+the Lean proof. Write $j=k+1$, $N=r+a$, $l=\lfloor\ell/j\rfloor$,
+and assume $ja\le N$. If
+\[
+ m j(a+j^2a)\binom N{k-2}+2jal+D_*\le (N-ja)l ,
+\]
+then even weighted by $q^{m\cdot\mathrm{defect}}$, the probability
+mass of spanning, rank-deficient samples is at most
+$ja\,q^{-D_*}$. Indeed $f_{\rm pkt}\ge b$ means all normals are
+in a space of dimension $d=ja-b$. For $d\ge a$ its probability is
+at most
+\[
+ \gauss Nd\left(\gauss da/\gauss Na\right)^j
+ \le q^{-b(N-d)+2ja}
+\]
+by the elementary Grassmannian bounds
+$q^{a(N-a)}\le\gauss Na\le q^{a(N-a)+a}$. For $d<a$ it is
+zero. Raise to the $l$-th power and sum over the possible
+minima $b\ge1$, charging exponent at most
+$mbj(a+j^2a)\binom N{k-2}$ by \eqref{defect} and the preceding
+finite bound. This permits an arbitrary choice of additional
+sites after observing the packets, as long as the whole family
+spans. In the regime of \eqref{big} one may take $D_*\gg_k c$.
+
+\paragraph{Summing and matching.}
+The all-singleton partition gives at most $(1+o(1))\mu^t$.
+If no cluster uses more than half the labels, any other partition
+has the saving $q^{-\Omega_k(c)}$ against the product $\mu^t$,
+which dominates the $q^{O(t\log n)}$ choices of partitions
+and widths. If one cluster uses $t-s>t/2$ labels, fix its width
+$a>0$. For $s\ge1$ the number of choices of remaining labels,
+partition and remaining widths is $q^{O(s\log n)}$, whereas
+\[
+ \frac{B_a(t-s)}{\mu^{t-s}}
+ \le \frac{B_a(t)}{\mu^t}\, q^{-(r-O(1))s}.
+\]
+Since $\log n=o(r)$, summing these costs gives $o(B_a(t))$.
+For $D=tC$, the weight is bounded simply by $\mu^t$;
+by $w=o(c)$ the all-singleton case in the small-pressure
+regime cannot actually occur, since it would require
+$w=tr-o(r)$. This gives the upper bound of Theorem~\ref{main}.
+
+For the lower bound, assigning baseline weight $q^{-mtC}$
+to every distinct tuple gives $(1-o(1))\mu^t$.
+For each $a=o(r)$, $a>0$, the first $k+1$ sampled sites have
+normals in direct sum with probability $1-o(1)$, and the
+probability of any repeat is $O(t^2 q^{-ar})=o(1)$.
+These tuples already span their unique $T$ and have full
+exterior rank in it. Their baseline weight is negligible
+compared with their true weight since $\binom{r+a}k\sim C$.
+This adds $(1-o(1))B_a(t)$ for each such $a$ with no double
+counting. The remaining range can be discarded: for every fixed
+$\eta>0$, $a\ge\eta r$ gives
+\[
+ \log(B_a/\mu^t)
+ \le (r+a)(c-a)+tar-mC(1+a/r)^k+O(1+t)
+ \le-\Omega_{k,\eta}(ac).
+\]
+Take the cutoff tending to zero slowly. These estimates also
+show that tuples outside the two configurations in Section~1
+have negligible weight. \hfill$\square$
+
+
+\section{The discrete cascade}
+
+First, there is an exact finite estimate. Write $Q(j)=q^j-1$.
+By the ratios of Gaussian coefficients,
+\[
+ \frac{B_{a+1}}{B_a}=
+ \frac{Q(c-a)}{Q(r+a+1)}
+ \left(\frac{Q(r+a+1)}{Q(a+1)}\right)^t
+ q^{-m\binom{r+a}{k-1}}\qquad (1\le a<c).
+\]
+Increasing $a$ by one multiplies the first factor by less than
+$q^{-2}$; the ratio in parentheses is decreasing. Hence
+\[
+ q^{2+m\binom{r+a}{k-2}} B_{a+2} B_a \le B_{a+1}^2
+ \qquad(1\le a\le c-2).
+\]
+In particular, when $c\ge2$, choose $j$ maximizing $B_jB_{j+1}$ on
+$1\le j<c$. With $L_*=1+\lfloor m\binom{r}{k-2}/2\rfloor$,
+\begin{equation}\label{twowidths}
+  \sum_{\substack{1\le a\le c\\a\ne j,j+1}} B_a
+  \ \le\ c q^{-L_*}(B_j+B_{j+1}).
+\end{equation}
+Indeed $B_{j-1}\le B_{j+1}$ if the former exists, so
+$q^{L_*}B_{j-1}\le B_j$. Successive ratios only improve as
+we move left; the right side is symmetric. This estimate does
+not need resonance or any asymptotic hypothesis.
+
+Now write $\Gamma_a=\prod_{j=1}^a(1-q^{-j})^{-1}$,
+$\Gamma=\Gamma_\infty$ and $\delta_a=\log(\Gamma/\Gamma_a)$.
+For $1\le a=o(r)$ we have
+\begin{align}
+ \frac{B_a}{\mu^t}&=(1+o(1))q^{L(a)},\notag\\
+ L(a)&=\log\Gamma +t(ar-\delta_a)-hca-a(r+a)
+ -m\sum_{j=2}^k\binom{a+1}j\binom{r-1}{k-j}. \label{phase}
+\end{align}
+Indeed the normalized Gaussian coefficients in $\mu,B_a$
+are respectively $\Gamma,\Gamma,\Gamma_a$ up to relative
+errors $O(q^{-r})$, so the multiplicative error remains
+$1+o(1)$ even after taking powers. The identity follows from
+Vandermonde at $r-1$. The sequence $\delta_a$ is decreasing
+and convex. Consequently
+\[
+ L(a+2)-2L(a+1)+L(a)
+ \le -2-m\binom{r+a}{k-2}\le -\Omega_k(c/r).
+\]
+Thus one may retain just a maximizer and its better neighbor
+in \eqref{phase}: the remaining terms are bounded relative to
+the largest by a geometric tail $q^{-\Omega_k(c/r)}$.
+The maximizer lies at $a=o(r)$ by the same growth estimate as
+at the end of Section~\ref{clusters}, since $L(1)=o(c)$.
+Consecutive cluster crossovers are given simply by
+$L(a+1)=L(a)$.
+
+\begin{cor}\label{first}
+Let
+\[
+ t_1=\frac{hc+r+1+m\binom{r-1}{k-2}-\log\Gamma}{r-\delta_1}.
+\]
+If $t\sim hc/r$ and $t\le t_1+o(c/r^2)$, then
+\[
+ \frac{\E(X)_t}{\mu^t}
+  =(1+o(1))\left(1+q^{(r-\delta_1)(t-t_1)}\right).
+\]
+\end{cor}
+\begin{proof}
+At $t=t_1$ one has $L(1)=0$ and
+\[
+ L(2)-L(1)\le -m\binom{r-1}{k-2}+2t_1\delta_1
+   \le -(k-2-o(1))hc/r .
+\]
+Here $\delta_1\le1$ follows from
+$\prod_{j\ge2}(1-q^{-j})\ge1-\sum_{j\ge2}q^{-j}\ge1/q$,
+and $m\binom{r-1}{k-2}=khc/(r-h)$. The gap persists throughout
+the indicated range by monotonicity and linearity in $t$.
+Apply Theorem~\ref{main} and \eqref{phase}.
+\end{proof}
+
+In particular, when $q$ varies, the real transition width for a
+constant factor in the ratio of terms is $1/((r-\delta_1)\ln q)$.
+Only the integer samples correspond to falling factorial moments.
+
+\paragraph{Formal verification.}
+The accompanying Lean library proves finite estimates used here:
+the sparse and dense fibre gains, localization and mixed-width
+bounds, the packet rank and weighted defect estimates, and
+\eqref{twowidths} with the Gaussian counts. The passage from
+these inequalities to the factorial moment asymptotics, including
+the endpoint argument in Section~2, is on paper.
+
+\begin{thebibliography}{9}
+\bibitem{M} P. Methawisal, \emph{Poisson laws and exterior stability
+for random alternating tensors}, preprint (2026),
+\href{https://arxiv.org/abs/2609.14340}{arXiv:2609.14340}.
+\bibitem{F} AxelHu, with Dot, \emph{The factorial threshold for
+random alternating tensors}, \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/factorial-threshold}{preprint (2026)}.
+\end{thebibliography}
+\end{document}

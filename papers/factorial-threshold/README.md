@@ -18,8 +18,8 @@ with $c_0>0$ sufficiently small in terms of $k,\beta$.
 In the opposite direction a single null $(r+1)$-space
 already forces exponential growth of the normalized moments
 above the threshold, as in Proposition 6.11 of the same preprint.
-This leaves the finer window at $\beta=k-1$ and the bilinear
-case $k=2$ open.
+The [follow-up](../factorial-window/) analyzes the finer window
+at $\beta=k-1$. Both papers exclude the bilinear case $k=2$.
 
 The moment problem is different from the
 [total variation problem](../exterior-sieve/): whole families of
