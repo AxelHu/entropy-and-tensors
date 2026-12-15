@@ -443,3 +443,9 @@ formalization.
   Its [audit](planar-star/Audit.lean) covers 78 local modules. The
   determinant is checked by kernel reduction. The asymptotic expansion
   of the polygon ratio is a paper calculation.
+- [89](polygon-star/) proves the exact fixed-cardinality planar result
+  for equal masses and its equality case. It reuses the radial inequality
+  and circle kernels of [87](planar-star/), adding a signed chord theorem
+  and a stronger contact inequality. The [audit](polygon-star/Audit.lean)
+  covers 121 local modules, including the packed polynomial checks.
+  The coefficient counts and asymptotic expansion are not proof inputs.

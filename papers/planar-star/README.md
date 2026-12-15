@@ -22,9 +22,9 @@ $$
 $$
 
 In particular the deficit is at least $1/(20000n^2)$, of the correct
-order. This does **not** prove the proposed exact bound
-$\frac2n\cot(\pi/(2n))$ for each fixed $n$
-([Dumitrescu–Tóth–Xu, Conjecture 1](https://arxiv.org/pdf/0806.4858#page=6)).
+order. For equal masses, [the subsequent paper](../polygon-star/) proves
+the exact fixed-$n$ bound $\frac2n\cot(\pi/(2n))$ and characterizes
+the equality cases for $n\ge3$.
 
 ## Where the difficulty enters
 

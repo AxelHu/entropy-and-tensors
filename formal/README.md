@@ -92,3 +92,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [84](../papers/clock-projections/) | [`ClockProjections`](ClockProjections.lean) | [12 modules](ClockProjections/) | — | — |
 | [85](../papers/star-ratio/) | [`StarRatio`](StarRatio.lean) | [20 modules](StarRatio/) | — | — |
 | [87](../papers/planar-star/) | [`PlanarStar`](PlanarStar.lean) | [56 modules](PlanarStar/) | [StarRatio](StarRatio.lean) | — |
+| [89](../papers/polygon-star/) | [`PolygonStar`](PolygonStar.lean) | [42 modules](PolygonStar/) | [PlanarStar](PlanarStar.lean) | — |
