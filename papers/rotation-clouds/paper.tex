@@ -1,0 +1,494 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Self-similar sets with small box dimension and full quasi-Assouad dimension},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\di}{\operatorname{diag}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\bP}{\mathbf P}
+\newcommand{\SL}{\mathrm{SL}_2(\R)}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\wh}{\widehat}
+\newcommand{\law}{\mathcal L}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\tail}{h_{\rm tail}}
+\newcommand{\rw}{h_{\rm RW}}
+\newcommand{\mn}{\underline}
+\newcommand{\sig}{\sigma}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\len}{\ell}
+\newcommand{\Lya}{\mathcal D}
+\newcommand{\dimb}{\overline{\dim}_{\mathrm B}}
+\newcommand{\dimh}{\dim_{\mathrm H}}
+\newcommand{\mb}{\mathbf b}
+\newcommand{\boxdim}{\dim_{\rm B}}
+\newcommand{\qa}{\dim_{\rm qA}}
+\newcommand{\asa}{\dim_{\rm A}^{\theta}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\title{\vspace{-10mm}Self-similar sets with small box dimension\\[2pt] and full quasi-Assouad dimension}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three similarities of Euclidean three-space with rational
+coefficients and a common contraction ratio generate a free
+semigroup, yet their attractor has quasi-Assouad dimension
+strictly greater than its box dimension. A short proof by
+reduction modulo five answers Fraser's Question 17.5.3 in
+the negative.
+
+In fact the same examples have full quasi-Assouad dimension
+and arbitrarily small box dimension. Two successive groups
+of rotations supply, respectively, the direction and the radius
+of points in a thin spherical shell. Using the spectral gap
+theorem of Benoist and de Saxc\'e we obtain examples with three
+maps in every dimension at least three. For every fixed
+$0<\theta<1$, the ratio of the Assouad spectrum to the box
+dimension can approach $1/(1-\theta)$ even for rational free
+systems in three-space.
+\end{abstract}
+\section{Three rational maps}\label{example}
+
+Fraser asks whether the quasi-Assouad dimension of every
+self-similar subset of Euclidean space equals its box
+dimension \cite[Question~17.5.3]{Fr}. See also the discussion
+before \cite[Corollary~4.26]{Flat}. We give a counterexample.
+Here and below a self-similar set is the nonempty compact
+attractor of a finite system of contracting similarities.
+There is no condensation set.
+
+Let $v=(0,1,0)^{\mathsf T}$ and
+\[
+ U_0=\frac15\begin{pmatrix}3&-4&0\\4&3&0\\0&0&5\end{pmatrix},
+ \qquad
+ U_1=\frac15\begin{pmatrix}5&0&0\\0&3&-4\\0&4&3\end{pmatrix}.
+\]
+Fix $0<t\le 1/25$, for instance $t=1/25$. Define
+\begin{equation}\label{maps}
+        S_i x=t U_i x\quad(i=0,1),\qquad T x=t x+(1-t)v,
+        \qquad K=S_0 K\cup S_1 K\cup TK.
+\end{equation}
+
+\begin{thm}\label{elementary}
+No two different finite words in \eqref{maps} define the same
+map. The attractor satisfies
+\[
+   \boxdim K\le \frac{\log 3}{-\log t}
+        <\frac{\log 2}{\log 5}\le\qa K.
+\]
+In particular the gap persists as the box dimension tends
+to zero through a family of rational examples.
+\end{thm}
+
+We give an elementary proof before stating the stronger results.
+Write $N_r(E)$ for the least number of closed balls of radius
+$r$ covering $E$, with no restriction on their centres. For
+$\delta>0$ let $h_K(\delta)$ be the infimum of $s\ge0$ for which
+some $C>0$, $0<\rho\le1$ give
+\begin{equation}\label{local}
+       N_r(K\cap B(x,R))\le C(R/r)^s
+       \qquad (x\in K,\ 0<r\le R^{1+\delta},\ 0<R<\rho).
+\end{equation}
+Here $B$ is closed, and $\qa K=\lim_{\delta\downarrow0} h_K(\delta)$.
+The Assouad spectrum $\asa K$ at $0<\theta<1$ uses just $r=R^{1/\theta}$
+in the local estimate. We use the usual limit of
+$\log N_r(K)/(-\log r)$ for $\boxdim K$; existence in the
+common-ratio setting follows from the short argument below.
+
+\begin{proof}[Proof of Theorem~\ref{elementary}]
+Put $A_i=5U_i$. Modulo five the two integer matrices have
+rank one, with images spanned respectively by
+\[
+                 (3,4,0)^{\mathsf T},\qquad(0,3,4)^{\mathsf T}.
+\]
+Neither matrix kills either of these lines or $v$. Thus for
+every word $w$ of length $n$ on $\{0,1\}$, the integer vector
+$5^n U_w v=A_w v$ is nonzero modulo five. In particular its
+reduced denominator before multiplication by $5^n$ determines
+$n$. For $n>0$ its line modulo five gives the first letter.
+Cancelling that letter and iterating recovers $w$.
+
+The set $K$ contains $0,v$ as fixed points. It is contained
+in the closed unit ball, which all three maps preserve.
+Equal maps must have the same length by their ratios.
+Their linear parts now give the same rotation word after
+erasing all occurrences of $T$. If the original words differ,
+cancel their common prefix. One remaining word begins with
+$T$, the other with an $S_i$. This is impossible since
+the two images of $K$ lie in radius-$t$ balls whose centres
+are $1-t>2t$ apart.
+
+The $3^n$ cylinders give a cover by radius-$t^n$ balls,
+so the asserted upper box bound follows. For the lower
+bound place the $2^n$ points
+\[
+                    t^n U_w v\in K\cap B(0,t^n)
+\]
+in one ball. Distinct points are at least $t^n 5^{-n}$
+apart by the integer calculation. Set $R=t^n$,
+$r=t^n5^{-n}/3$; then $r\le R^{1+\delta}$
+for every $0<\delta\le\log 5/(-\log t)$.
+Hence $2^n\le C(3\cdot 5^n)^s$ in \eqref{local} at all
+large $n$, proving the lower bound. The strict inequality
+in the middle uses $3<2^2$.
+\end{proof}
+
+For completeness, suppose a common-ratio attractor $E$
+lies in the unit ball. For $0<r<1$ choose $N_r(E)$
+points of $E$ more than $r$ apart by greedy selection.
+Through each point take a cylinder of ratio
+$a=t^j\in(tr/8,r/8]$. These copies of $E$ have pairwise
+distances greater than $r/2>2a$. Repeating the selection
+inside each copy gives $N_{a^n}(E)\ge N_r(E)^n$.
+Interpolation between consecutive powers of $a$ gives
+\[
+   \underline{\dim}_{\rm B} E
+        \ge\frac{\log N_r(E)}{-\log a}
+        \ge\frac{\log N_r(E)}{-\log (tr/8)} .
+\]
+Take the upper limit as $r\downarrow0$ on the right.
+
+\section{Full local dimension}\label{full}
+
+\begin{thm}\label{main}
+For the three maps \eqref{maps}, one has $\qa K=3$.
+More generally, in every $d\ge3$ there are two rational
+orthogonal matrices $U_0,U_1$ and a rational unit vector $v$
+such that the system \eqref{maps}, for every $0<t<1/3$,
+generates a free semigroup and satisfies
+\begin{equation}\label{dim}
+    D:=\boxdim K\le\frac{\log 3}{-\log t}<1,\qquad
+    \qa K=d,\qquad
+    D<\asa K\le d \quad(0<\theta<1).
+\end{equation}
+In fact $\asa K=d$ on an interval $(\theta_0,1)$.
+For every such $t$ one has
+$\dimh K=D=\log 3/(-\log t)$.
+\end{thm}
+
+The use of exponentially many rotations about a single fixed
+point has a precedent in Baker, Fraser and M\'ath\'e
+\cite[Section~3]{BFM}. They use a spherical orbit to obtain
+large box dimension for an \emph{inhomogeneous} attractor.
+In \eqref{maps} the orbit of a fixed point of another generator
+already suffices for a quasi-Assouad gap. To fill an ambient
+ball we will use two rotation words at different depths.
+The inner word varies a radius and the outer word varies the
+direction. Neither the contraction ratio nor the centre of
+the test ball has to be adjusted according to the direction.
+
+\begin{lem}\label{sphere}
+Let a compact connected simple Lie group $G$ act transitively
+on the unit sphere in $\R^d$ by orthogonal maps. Suppose
+$g_0,g_1$ generate a dense subgroup of $G$ and the matrices
+of both adjoint actions, in a common basis, have algebraic
+entries. Write $\cR_n$ for the set of transformations induced
+by \emph{positive} words of length exactly $n$ in the two
+elements. There are $c>0$ and $n_0$ such that for every
+$n\ge n_0$ and every unit $u$, the set $\cR_n u$ is an
+$e^{-cn}$-net in the unit sphere.
+\end{lem}
+
+\begin{proof}
+By \cite[Theorem~1.2]{BdS} the probability measure
+$(\delta_{g_0}+\delta_{g_1})/2$ has spectral radius less
+than one on the mean-zero subspace of $L^2(G)$. This is a
+spectral \emph{radius} assertion, not a one-step norm bound.
+The corresponding averaging operator $P$ on the sphere,
+$Pf(x)=\tfrac12\sum_i f(g_i^{-1}x)$, inherits the bound via
+pullback under $g\mapsto g u_0$ for any fixed unit $u_0$.
+We use probability Haar and surface measures. For some
+$C<\infty$ and $0<\rho<1$,
+$\|P^n f\|_2\le C\rho^n\|f\|_2$ when $f$ has zero mean.
+
+For caps $A,B$ about an arbitrary starting and target point
+of chord radius $e^{-cn}/2$, their common measure $p$ is
+comparable to $e^{-cn(d-1)}$. Take $c$ so small that
+$\rho e^{c(d-1)}<1$. Then
+\[
+           \langle P^n\ind_A,\ind_B\rangle
+           \ge p^2-C\rho^n p>0
+\]
+for all large $n$, uniformly over the caps. Some positive
+word takes a point of $A$ into $B$ and hence its centre
+within $e^{-cn}$ of the target.
+\end{proof}
+
+\begin{lem}\label{shell}
+Suppose the rotations in \eqref{maps} have the net property
+of Lemma~\ref{sphere}, and $0<t<1/3$. Then there are
+$\beta>0$, radii $R_m\downarrow0$ and $x_m\in K$ such that
+\[
+       K\cap B(x_m,R_m)\ \text{is }R_m^{1+\beta}
+       \text{-dense in } B(x_m,R_m/2)
+\]
+for all sufficiently large $m$.
+\end{lem}
+
+\begin{proof}
+Choose a fixed positive integer $L$ with $cL>c-\log t$.
+Put $n=Lm$, $\sigma=t^{m+1}$ and $a=1-t$. For
+$g\in\cR_n$ and $h\in\cR_m$ the point
+\begin{equation}\label{double}
+                          t^n g(a v+\sigma h v)
+\end{equation}
+belongs to $K$: the word is an outer rotation block, the
+single map $T$, and an inner rotation block applied to $v$.
+As $u$ varies on the unit sphere the radii $|av+\sigma u|$
+fill $[a-\sigma,a+\sigma]$. The inner net approximates all
+these radii to within $\sigma e^{-cm}$. With $h$ fixed,
+the outer net approximates every direction to within
+$e^{-cn}\le \sigma e^{-cm}$ for large $m$. All these radii
+are below one. Thus the points \eqref{double} come within
+$2t^n\sigma e^{-cm}$ of every point in the spherical shell
+with radial interval $t^n[a-\sigma,a+\sigma]$.
+
+Fix any $g_*\in\cR_n$. Then $x_m=t^n g_* a v$ belongs to
+$K$ by using $T(0)$ in the outer rotation block. The shell
+contains $B(x_m,R_m)$ with $R_m=t^n\sigma$.
+Choose $0<\beta<c/((L+1)|\log t|)$. Then
+$2e^{-cm}\le R_m^\beta$ for all large $m$.
+Approximating a point of the half ball therefore uses only
+points in the whole ball.
+\end{proof}
+
+\begin{lem}\label{alltheta}
+Let $K$ be a common-ratio self-similar set contained in the
+unit ball, with $\boxdim K=D$, and suppose the conclusion
+of Lemma~\ref{shell} holds. For $\delta=1/\theta-1$ one has
+\begin{equation}\label{boundtheta}
+    \asa K\ge D+(d-D)\min\{1,\beta/\delta\}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Write $R=R_m$ and $s=R^{1+\beta}$. When $\delta\le\beta$,
+a cover at radius $r=R^{1+\delta}$ enlarged to radius $2r$
+covers the half ball, so the assertion follows by volume.
+If $\delta>\beta$, select $\gtrsim(R/s)^d$ points of $K$
+in $B(x_m,3R/4)$ separated by $6s$, using a grid in the
+half ball. Through each point take a cylinder of ratio
+in $(ts/4,s/4]$. They are contained in $B(x_m,R)$,
+and no radius-$r$ ball meets two. Each requires at least
+$(s/r)^{D-o(1)}$ balls by similarity and the definition
+of $D$. Taking logarithms proves \eqref{boundtheta}.
+\end{proof}
+
+In particular $\qa K=d$, since the local estimate at any
+gap $\delta\in(0,\beta)$ includes the scale pair
+$r=R^{1+\delta}$, and a Euclidean ball always has a cover
+of cost $O_d((R/r)^d)$.
+
+\section{Free rational generators in every dimension}\label{gens}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We construct two rational orthogonal maps inducing the
+action in Lemma~\ref{sphere} and generating a free semigroup.
+In all cases take $v=e_2$. As in the proof of
+Theorem~\ref{elementary}, after comparing the ratios and the
+linear parts, disjointness of $TK$ from $S_i K$ gives
+freeness for the three similarities. The three-cylinder
+upper bound, Lemmas~\ref{shell} and \ref{alltheta}, and the
+ambient upper bound now imply \eqref{dim}.
+
+\paragraph{Dimension three and dimensions at least five.}
+Write $R_{ij}(a,b)$ for the rotation with matrix
+$\left(\begin{smallmatrix}a&-b\\b&a\end{smallmatrix}\right)$
+in the $(i,j)$-plane and identity on the other axes.
+Use
+\[
+  U_0=R_{12}(3/5,4/5),\qquad
+  U_1=R_{23}(3/5,4/5)\prod_{j=3}^{d-1}R_{j,j+1}(-12/13,5/13),
+\]
+with factors in increasing order from left to right.
+These are exactly the original two maps in dimension three.
+The extra rotations are the identity modulo five over the
+rationals with denominator prime to five. Thus the reductions
+of $5U_0,5U_1$ act on the first three coordinates as before
+and vanish on the other coordinates. In particular
+$5^n U_w v$ is defined and nonzero modulo five for every
+length-$n$ word, so the same first-letter proof applies.
+
+The closed group generated by the two maps contains the
+whole circle in the $(1,2)$-plane. Indeed a finite order
+rotation would have $2\cos\alpha=6/5$ an algebraic integer.
+The map $U_1$ fixes $e_1$ and
+\[
+                   e_2,U_1 e_2,\ldots,U_1^{d-2}e_2
+\]
+form a basis of $e_1^\perp$: at each step the largest
+index of a nonzero coordinate increases by one. Conjugating
+the circle by powers of $U_1$ therefore gives infinitesimal
+generators spanning $e_1\wedge e_1^\perp$. Their brackets
+supply all the other coordinate planes. The closed subgroup
+has full Lie algebra and hence equals the connected group
+$\SO(d)$. Its Lie algebra is simple for the dimensions in
+this paragraph. The adjoints are rational in the skew
+coordinate basis.
+
+\paragraph{Dimension four.}
+Identify $\R^4$ with the quaternions, and use left multiplication
+by the two unit quaternions
+\[
+                 \frac{3+4\mathbf k}{5},\qquad
+                 \frac{3+4\mathbf i}{5}.
+\]
+They belong to the unit quaternion group $\SU(2)$, which
+acts transitively on the unit sphere. Under conjugation on
+the imaginary quaternions these elements project to the
+squares of the two original rotations in dimension three:
+they are the squares of $(2+\mathbf k)/\sqrt5$ and
+$(2+\mathbf i)/\sqrt5$. Those rotations squared still
+generate a free semigroup and a dense subgroup of $\SO(3)$.
+The closed group generated upstairs maps onto $\SO(3)$;
+the covering has finite kernel, so this group has full Lie
+algebra and equals $\SU(2)$. Its adjoints in the imaginary
+basis are rational, and the left multiplications are faithful.
+This proves all assertions needed for Lemma~\ref{sphere}.
+
+Finally, transitivity implies linear irreducibility, and the
+three similarities have no common fixed point. Take a common
+denominator $Q$ for the two rotations. Two length-$n$ words
+with different rotation subwords (delete every $T$) have
+orthogonal parts at distance at least $Q^{-n}$ by freeness
+and rationality. Otherwise their first discrepancy, if any,
+is $T$ versus some $S_i$. Evaluating at zero and removing
+the common prefix shows that their translations differ by
+at least $t^{n-1}(1-3t)$. This is exponential separation
+in the metric of \cite[(4)]{Ho}, even for transcendental
+$t$. Thus \cite[Corollary~1.6]{Ho} gives
+$\dimh K=\log 3/(-\log t)$. The box bound then gives
+equality for $D$ as well.
+\end{proof}
+
+\section{Sharpness of the box bound for the spectrum}\label{sharp}
+
+For every bounded set, comparison with a global cover gives
+$\asa K\le\dimb K/(1-\theta)$. Fraser
+\cite[Corollary~4.26]{Flat} proves strict inequality for
+self-similar sets of positive Hausdorff dimension given by
+the Hutchinson--Moran formula. There can be no uniform
+multiplicative improvement depending just on $\theta$ and
+the ambient dimension, already in dimension three.
+
+\begin{thm}\label{optimal}
+Fix $0<\theta<1$. Among free finite systems of rational
+similarities of $\R^3$ with a common ratio, dense rotation
+group and $0<\dimh K=\boxdim K$ equal to the similarity
+dimension, one has
+\[
+                     \sup_K\frac{\asa K}{\boxdim K}
+                              =\frac{1}{1-\theta}.
+\]
+The examples can be taken to have $\qa K=3$ and
+$\boxdim K$ arbitrarily small.
+\end{thm}
+
+\begin{proof}
+For an integer $l\ge1$ use all $2^l$ products $U_w$ of length
+$l$ from Section~\ref{example} as the rotations about zero,
+each with ratio $t$. Add the same map $T$. Grouping rotation
+letters into blocks of length $l$ preserves freeness, and
+the powers $U_0^l,U_1^l$ alone generate a dense subgroup.
+For rational $0<t<1/3$ with $-\log t=b$ sufficiently large,
+\[
+            D=\dimh K=\boxdim K=\log(2^l+1)/b
+\]
+by \cite[Corollary~1.7]{Ho}. The net property holds, for
+instance by using the nets of the old system at multiples
+of $l$. Thus $\qa K=3$ by Lemma~\ref{shell}.
+
+Set $R=t^n$, $r=R^{1/\theta}$, $\delta=1/\theta-1$.
+Choose $b$ so large that $\delta b>l\log 5$. Inside
+$B(0,R)$ are $2^{ln}$ points separated by $s=R5^{-ln}$.
+Each is the image of $v$ under $n$ zero-centred similarities.
+By appending a suitable power of $T$ to this word, place
+a cylinder of ratio in $(ts/8,s/8]$ through the point.
+These cylinders remain in $B(0,R)$ and no radius-$r$ ball
+meets two for large $n$. Consequently
+\[
+         N_r(K\cap B(0,R))\ \ge\ 2^{ln}(s/r)^{D-o(1)} .
+\]
+Taking logarithms at fixed $l,t$ gives
+\[
+         \frac{\asa K}{D}\ \ge\
+         1+\frac{1}{\delta}
+              \left(\frac{l\log 2}{\log(2^l+1)}
+                        -\frac{l\log 5}{b}\right).
+\]
+First let $b$ grow, then let $l$ grow.
+\end{proof}
+
+\paragraph{Scope.}
+The examples use noncommuting rotations available in dimension
+three. They do not answer the corresponding equality question
+on the line or in the plane. Freeness of the semigroup does
+not mean separation of the images: both $S_i$ fix the origin.
+Theorem~\ref{optimal} takes a supremum over systems, not a
+limit in $\theta$ for a single system.
+
+\paragraph{Formal verification.}
+The accompanying Lean proof of Theorem~\ref{elementary} uses
+the Euclidean distance throughout. It proves bijectivity and
+the similarity identities for the three maps, unique compact
+attraction in the sense of the invariant-set equation,
+freeness on all finite words, and existence of both dimension
+limits over positive real parameters. The accompanying
+\texttt{Statement.lean} spells out these definitions
+independently. The full-dimensional and spectrum assertions
+of Sections~\ref{full}--\ref{sharp} are paper proofs; in
+particular the spectral gap and the irreducible dimension theorem
+are not inputs to the Lean proof.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}\raggedright
+\bibitem{BFM}
+S.~Baker, J.~M.~Fraser and A.~M\'ath\'e,
+Inhomogeneous self-similar sets with overlaps,
+\arX{1509.03589}.
+\bibitem{BdS}
+Y.~Benoist and N.~de Saxc\'e,
+A spectral gap theorem in simple Lie groups,
+\emph{Invent. Math.} \textbf{205} (2016), 337--361,
+\arX{1405.1808}.
+\bibitem{Fr}
+J.~M.~Fraser, \emph{Assouad Dimension and Fractal Geometry},
+Cambridge University Press, 2020, \href{https://doi.org/10.1017/9781108778459.018}{Chapter~17}.
+\href{https://jonathan-fraser.github.io/homepage/Chapter17.pdf\#page=3}{Author's updated list of questions, Chapter 17}.
+\bibitem{Flat}
+J.~M.~Fraser, Quantitative flatness and obstructions in Fourier
+analysis, \arX{2606.13170}.
+\bibitem{Ho}
+M.~Hochman, On self-similar sets with overlaps and inverse
+theorems for entropy in $\R^d$, \arX{1503.09043}.
+\end{thebibliography}
+\end{document}

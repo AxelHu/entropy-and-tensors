@@ -1,0 +1,501 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A triangle with full quasi-Assouad dimension and terminal amplification},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\di}{\operatorname{diag}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\bP}{\mathbf P}
+\newcommand{\SL}{\mathrm{SL}_2(\R)}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\wh}{\widehat}
+\newcommand{\law}{\mathcal L}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\tail}{h_{\rm tail}}
+\newcommand{\rw}{h_{\rm RW}}
+\newcommand{\mn}{\underline}
+\newcommand{\sig}{\sigma}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\len}{\ell}
+\newcommand{\Lya}{\mathcal D}
+\newcommand{\dimb}{\overline{\dim}_{\mathrm B}}
+\newcommand{\dimh}{\dim_{\mathrm H}}
+\newcommand{\mb}{\mathbf b}
+\newcommand{\boxdim}{\dim_{\rm B}}
+\newcommand{\qa}{\dim_{\rm qA}}
+\newcommand{\asa}{\dim_{\rm A}^{\theta}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\I}{\mathsf I}
+\newcommand{\card}{\#}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{\vspace{-9mm}A triangle with full quasi-Assouad dimension\\[2pt]
+and terminal amplification}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research, formalization and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three positive homotheties of the plane, with common ratio the
+reciprocal of a root of $x^3-2x-2$, generate a free semigroup.
+Their attractor has box dimension less than $1.926$ and
+quasi-Assouad dimension two. The proof uses an integer norm,
+pigeonholing and segments. A second construction, with only rational
+coefficients, works in every dimension $d\ge2$: $d+1$ positive
+homotheties give full quasi-Assouad dimension and box dimension
+arbitrarily close to one. The tool is a finite entropy argument.
+When many words have the same linear part and very close translations
+on a line, we can put successive groups of such words \emph{before}
+a fixed tail. After normalization the translations fill the line
+at the scale of the tail without shortening it.
+\end{abstract}
+
+\section{The triangle}
+Fraser \cite[Question 17.5.3]{Fr} asks whether all Euclidean
+self-similar sets have equal box and quasi-Assouad dimensions.
+The question has also attracted interest specifically on the line;
+see \cite[\S2.3]{FFK}. Here is a planar counterexample.
+No rotation, reflection or exact overlap is needed.
+
+\begin{thm}\label{triangle}
+Let $\beta$ be the root of $\beta^3-2\beta-2=0$ in $(7/4,9/5)$.
+Put $t=1/\beta$ and take the compact nonempty attractor $K$ of
+\[
+               x\longmapsto t x+(1-t)u,\qquad
+                      u\in\{0,(1,0),(0,1)\}.
+\]
+Different finite words give different maps, and
+\[
+       \boxdim K\le\frac{\log 3}{\log\beta}<2=\qa K .
+\]
+In fact, putting $\chi=\log_2\beta$ and $D=\boxdim K$, we have
+\[
+ \asa K\ \ge\ D+(2-D)\min\left(1,
+       \frac{\theta(1-\chi)}{(1-\theta)\chi}\right)
+            \qquad(0<\theta<1).
+\]
+\end{thm}
+
+We take logarithms to base two. For bounded nonempty $E\subset\R^d$
+let $N_r(E)$ count the minimum number of closed Euclidean balls of
+radius $r$, with unrestricted centres, covering $E$.
+Write $h_E(\delta)$ for the infimum of $s\ge0$ admitting constants
+$C>0$, $0<\rho\le1$ with
+\[
+ N_r(E\cap B(x,R))\le C(R/r)^s
+    \quad(x\in E,\quad 0<r\le R^{1+\delta}\le R<\rho).
+\]
+We use $\qa E=\lim_{\delta\downarrow0}h_E(\delta)$, and
+$\asa E$ is defined by requiring just $r=R^{1/\theta}$ in the
+estimate. The box dimension is the limit of $\log N_r(E)/(-\log r)$.
+For a self-similar attractor this limit always exists:
+choose $N_s(E)$ points more than $s$ apart by a greedy packing,
+and at each one stop the construction at a cylinder of diameter
+at most $s/8$ for the first time. These cylinders are mutually
+more than $s/2$ apart and each has contraction factor at least $cs$
+for some fixed $c>0$ (the singleton case is immediate).
+Iterating produces $N_s(E)^n$ points more than $(cs)^{n-1}s/2$
+apart. Interpolation gives lower box dimension at least
+$\log N_s(E)/(-\log(cs))$; let $s\downarrow0$.
+
+\begin{proof}[Proof of Theorem~\ref{triangle}]
+The cubic changes sign on the indicated interval, where it
+is strictly increasing. It is irreducible by the rational root
+test, and its conjugate pair has modulus
+$\varrho=\sqrt{2/\beta}>1$ (the other two roots have sum
+$-\beta$ and product $\beta^2-2$). If $P$ has coefficients
+$0,\pm1$, degree less than $n$ and nonzero constant coefficient,
+the algebraic integer $P(\beta)$ has odd norm: reduce
+multiplication by $P$ modulo two in the basis $1,\beta,\beta^2$,
+where $\beta^3=0$ modulo two. Hence
+\[
+    |P(\beta)|\ge (\varrho-1)^2\varrho^{-2n}.
+\]
+Factoring off any initial power of $\beta$ preserves the bound
+for every nonzero $P$ of this form. This is the familiar norm
+argument for Garsia numbers. Different words at level $n$ differ
+in at least one binary coordinate string. In that coordinate the
+translations therefore differ by at least
+\[
+   (1-t)\beta t^n(\varrho-1)^2\varrho^{-2n}=c\,2^{-n}.
+\]
+Lengths are distinguished by their ratios. The $3^n$ cylinders
+give the box upper bound, and $\beta^2>3$.
+
+The two maps on the vertical axis cover the unit segment there
+since $t>1/2$. Each of the $2^n$ words using only the two
+horizontal maps carries this segment to a vertical segment of length
+$t^n$ in $K$. Their abscissae are $c2^{-n}$-separated in $[0,1]$.
+Some interval of length $t^n$ therefore contains
+$\gtrsim (2t)^n$ abscissae. A ball centred at one of the selected
+bottom endpoints, of radius $R_n=2t^n$, contains
+$\gtrsim(2t)^{2n}$ points separated by $c'2^{-n}$.
+Taking $r_n=c'2^{-n}/4$, with $c'\le1$, gives the lower exponent
+two even at the fixed gap $\delta=1/\chi-1$.
+The reverse bound is Euclidean volume comparison.
+
+For $\theta\ge\chi$, shrink the entire configuration by a cylinder
+of ratio $t^j$, choosing $j\ge0$ so that
+$(t^j R_n)^{1/\theta}\asymp t^j r_n$. This is possible since
+$R_n^{1/\theta}\gtrsim r_n$ and consecutive choices change the
+ratio by a fixed factor. Comparable radii cost only constant factors.
+For $\theta<\chi$, through each separated point take a cylinder of
+diameter comparable to $r_n$ and at most $r_n/2$. Inside the
+slightly enlarged ball of radius $2R_n$ these cylinders require
+at least
+\[
+    (2t)^{2n}\left(\frac{r_n}{(2R_n)^{1/\theta}}\right)^{D-o(1)}
+\]
+balls up to constants at radius $(2R_n)^{1/\theta}$.
+Taking logarithms gives the claimed bound.
+\end{proof}
+
+\section{A criterion using old translations}
+Here and below, in a product of maps the first acts last.
+Write the maps of a finite system and their products as
+$f_v(x)=b_v+\lambda_v x$, $0<|\lambda_v|<1$, with
+duration $T_v=-\log|\lambda_v|$. There is no separation
+assumption on the system. A unit vector $e$ carries
+\emph{terminal variation on a band} $[n_0,n_1]$ with
+parameters $a>0$, $A\ge1$ if for each integer $n$ in that band
+there is a family of words with
+\begin{enumerate}
+\item a common multiplier $\lambda$ of duration $T\in[an,An]$;
+\item at least $2^{an}$ translations on a single affine line
+parallel to $e$, in an interval of length at most $2^{-T}$,
+mutually at distance at least $2^{-An}$.
+\end{enumerate}
+In particular this condition is met if for each such $n$ we
+can find a family on the line with this separation and at
+least $2^{T+2an}$ translations of a common multiplier.
+Indeed the translations are bounded and we can pigeonhole
+in intervals of length $2^{-T}$, for $n$ large enough.
+
+\begin{thm}\label{amplification}
+Suppose $k$ linearly independent directions have terminal variation
+with common parameters on the same bands $[n_i,N_i]$, where
+$n_i\to\infty$ and $N_i/n_i\to\infty$.
+Let $V$ be their span, $\pi$ the orthogonal quotient by $V$ and
+$K$ the attractor. Then
+\[
+      k+\boxdim\pi K\ \le\ \qa K\ \le\ k+\qa(\pi K).
+\]
+In particular $k=d$ gives full quasi-Assouad dimension.
+\end{thm}
+
+The upper bound follows on projecting a ball and covering fibres
+of thickness $r$ in that ball by $O_d((R/r)^k)$ balls each.
+The lower bound is about simultaneous use of scales: the words
+whose translations lie close together must leave room for
+a tail which still ranges over the entire projection.
+We give the proof in Sections~\ref{increment}--\ref{stack}.
+Here are two applications.
+
+\begin{cor}\label{rational}
+For any integer $d\ge2$ and odd integer $B\ge5$, take
+\[
+            f_0(x)=(1-1/B)x,\qquad
+            f_i(x)=(4/B)x+e_i\qquad(1\le i\le d)
+\]
+using the standard basis. All finite words are distinct as maps.
+The attractor $K_B$ satisfies $\qa K_B=d$ and
+$\boxdim K_B\to1$ as $B\to\infty$ with $d$ fixed.
+\end{cor}
+
+\begin{proof}
+For a nonempty product $f_v$, reduce $b_v/(B\lambda_v)$ modulo $B$,
+which makes sense since $4$ and $B-1$ are units modulo $B$.
+All letters except the last contribute zero; the last contributes
+$0$ or $e_i/4$, determining it uniquely. Cancel on the right and
+repeat, noting that a nonempty product is never the identity.
+Along each axis take the $B$ words of length $B$ with exactly
+one letter $i$ and all others $0$. Their common ratio satisfies
+\[
+      \lambda=(4/B)(1-1/B)^{B-1}>1/B
+\]
+since $(1+1/(B-1))^{B-1}<\exp(1)<4$.
+All $B^n$ products of $n$ of these words have distinct translations
+on that axis, separated by at least $B^{-Bn}$ by the common
+denominator. The preceding pigeonhole observation applies for
+every sufficiently large $n$, so Theorem~\ref{amplification}
+gives the claim. On each axis the two maps $f_0,f_i$ cover the
+interval joining their fixed points. Thus $\boxdim K_B\ge1$.
+For every $\eps>0$,
+\[
+             (1-1/B)^{1+\eps}+d(4/B)^{1+\eps}<1
+\]
+for all large $B$. The elementary covering by first cylinders of
+ratio at most $r$ gives $\boxdim K_B\le1+\eps$ in that case:
+the sum of the ratios to power $1+\eps$ is at most one,
+and each ratio exceeds $r$ times a fixed positive constant
+up to equality.
+\end{proof}
+
+For example, the same criterion gives a rational,
+\emph{common-ratio} planar example: use the three vertices
+from Theorem~\ref{triangle} with $t=4/7$. In a coordinate
+where two translation strings differ, a nonzero polynomial in
+$t$ with coefficients $0,\pm1$ cannot vanish by the rational
+root test. The denominators give the requisite exponential
+separation on both edges. Thus $\qa K=2$ while
+$\boxdim K\le\log3/\log(7/4)<2$. This proof gives no explicit
+threshold for the spectrum, unlike the cubic example.
+
+\section{Adding a perturbation}\label{increment}
+For a real random variable $X$ with finite support put
+$[X]_s=\floor{2^sX}$ and $H_s(X)=H([X]_s)$, with Shannon
+entropy in bits. Write $[X]^u_s=[X+u]_s$. Integer levels are
+nested for a fixed $u$; a translation of the grid changes entropy
+by at most one bit. We use elementary finite entropy identities.
+
+\begin{lem}[A finite increment]\label{inc}
+Let $0<c<1$ and $0<\eps<1$. Let $P$ choose one of finitely
+many laws of $Z\in[0,1)$, and let $X$ be independent of
+$(P,Z)$. For each $i=0,\ldots,m$, sample a second $Z'$ independently
+from the conditional law given $P,[Z]_i$. Suppose
+\[
+             \pr\{|Z-Z'|\ge c2^{-i}\}\ge c
+              \qquad(0\le i\le m).
+\]
+If $H_m(X)<(1-\eps)m$ and $m$ is sufficiently large, then
+\[
+        H([X+Z]_m\mid P)\ \ge\ H_m(X)+\gamma m
+\]
+for a $\gamma>0$ depending only on $c,\eps$.
+\end{lem}
+
+\begin{proof}
+Choose a large integer $k$ depending on $c,\eps$. At least
+$\eps m/3$ indices $k\le i\le m$ satisfy
+\begin{equation}\label{deficit}
+         H_i(X)-H_{i-k}(X)\le (1-\eps/2)k
+\end{equation}
+for $m$ large, by summing the differences and using that their
+sum is at most $k H_m(X)$.
+
+For such an $i$ and any $z,z'$ at distance in $[c2^{-i},2^{-i}]$,
+the laws of $[X+z]^u_{i+b},[X+z']^u_{i+b}$ have total variation
+distance at least $\tau=\eps 2^{-k}/8$, for every shift $u$ and
+every positive integer $b$ with $2^{-b}\le c/2$. Indeed, otherwise
+couple two copies $X_0,X_1$ so these labels agree except with
+probability at most $\tau$. This is done by matching the common
+mass at each label and lifting conditionally. Iterate the resulting
+transition for $M=2^k$ terms, each with law $X$.
+Except on an event of probability at most $M\tau$, the path is
+monotone with steps between $(c/2)2^{-i}$ and $2\cdot2^{-i}$
+in absolute value. Choose an independent uniform index $J$ of the
+path. Given a good path, $[X_J]_i$ has maximum atom at most
+$(1+2/c)/M$, while $[X_J]_{i-k}$ has at most four possible
+values. Therefore, conditioning on the path to bound conditional
+entropy from below gives
+\[
+ H([X]_i\mid[X]_{i-k})
+       \ge (1-M\tau)(k-\log(1+2/c)-2),
+\]
+contrary to \eqref{deficit} for large enough $k$.
+
+For a fixed grid shift $u$ write
+\[
+             I_s(u)=I(Z;[X+Z]^u_s\mid P).
+\]
+This is nondecreasing in integer $s$. Generate a pair
+$(Z,Z')$ as in the hypothesis at level $i$, and use an independent
+fair bit to select one, denoted by $\widetilde Z$.
+The individual distributions agree conditionally on $P$.
+In $I_s(u)$ we can replace $Z$ by $\widetilde Z$ and on the
+input side retain the pair and the bit: the output depends only
+on the chosen entry and independent $X$.
+The information increment from $i-b$ to $i+b$ is therefore
+at least the increment about the bit conditional on the pair
+and $P$. These conditional increments are nonnegative for each
+pair by nestedness.
+For pairs with separation at least $c2^{-i}$, at level $i+b$
+the bit contributes at least $\tau^2/2$ bits by the total
+variation bound and Pinsker's inequality applied to the two
+laws against their mixture. At level $i-b$ it contributes
+at most $2^{-b}$ on average over $u$ uniform on $[0,1]$:
+even after additionally giving $X$, the bit is learned only
+when the entries fall in different cells, whose shift probability
+is at most $2^{-b}$ if $i\ge b$. Thus for $b$ fixed large enough
+after $k$, the mean increment is at least $c\tau^2/4$.
+
+Discard indices within $b$ of either endpoint and sum.
+Each single-level increment occurs at most $2b$ times.
+Consequently $\int_0^1 I_m(u)\,du\gtrsim_{c,\eps} m$.
+Since $I_m(u)\le H([X+Z]_m\mid P)-H_m(X)+2$, the result follows.
+\end{proof}
+
+\section{Moving activity into the desired window}\label{stack}
+The next argument uses an integer padding length to adjust the
+age of a perturbation. We include all normalization factors.
+
+\begin{lem}\label{ages}
+Fix $a>0$, $A\ge1$ and $\ell>0$. Let $Y$ be uniform on
+at least $2^{an}$ points of an interval of length one, mutually
+at distance at least $2^{-An}$. Given a duration $T\ge0$ and
+an integer $m\ge1$ with $T+m\le an/4$, let $r$ be uniform on
+$\{0,\ldots,L-1\}$, $L=\lceil (A+2)n/\ell\rceil$,
+independent of $Y$. Put
+\[
+     D=\pm 2^{T+r\ell}Y,\qquad P=(r,\floor D),\qquad
+     Z=D-\floor D ,
+\]
+where the sign may depend on $r$. For sufficiently large $n$,
+these variables satisfy the pair condition of Lemma~\ref{inc}
+for some $c>0$ depending only on $a,A,\ell$.
+\end{lem}
+
+\begin{proof}
+Take a large fixed integer $q$ and put $h=q\ell$. For every
+$i=0,\ldots,m$ the average over $r$ of
+\[
+          H_{T+r\ell+i+h}(Y)-H_{T+r\ell+i}(Y)
+\]
+is at least $qan/(2L)$ for large $n$. Indeed the sum telescopes
+to the last $q$ entropies minus the first $q$: the former each
+are at least $an$ by separation, while the latter are at most
+$T+m+h+2$. Sign changes cost at most one bit at each endpoint.
+Taking $k=\lceil h\rceil$ and passing to this finer level costs
+at most one more bit by bounded cell overlap. Since giving the
+integer part and $[Z]_i$ gives exactly $[D]_i$, for a fixed
+large $q$ we obtain
+\[
+          H([Z]_{i+k}\mid P,[Z]_i)\ge c_0 k
+\]
+with $c_0>0$ independent of $q,n$.
+Given $P,[Z]_i$, the second draw is independent. Given also
+its $k$-level child, the first draw's child can be encoded using
+a flag, at most $\log 3$ bits of entropy if within one index,
+and at most $k$ bits otherwise. Thus the probability of child
+indices differing by at least two is at least $c_0/2$ if $q$
+was chosen sufficiently large. The values then differ by at
+least $2^{-i-k}$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{amplification}]
+Work in any fixed coordinates with the given directions as
+the first $k$ unit vectors, and the remaining coordinates in
+$V^\perp$. This changes metric constants only. Start with no
+letters, and a variable $X=0$ in each of the first $k$
+coordinates. At any stage all current words have a common multiplier
+$\Lambda$ of duration $T$. Their translations divided by
+$\Lambda$ are, up to a common additive constant, a vector of
+independent variables on the first $k$ axes.
+
+Fix $0<\eps<1$. Take $m=n_i$ large. To increase the entropy
+along one axis choose
+$n=\lceil 4(T+m)/a\rceil+m$. Use the family at $n$ on
+that axis, with common multiplier $\lambda$ and duration $T_0$.
+Write its translations as $b+2^{-T_0}Y e$ with $Y$ uniform on
+the distinct positions in an interval of length one.
+Their normalized spacing is at least $2^{-An}$.
+Choose any one fixed letter for padding, of duration $\ell$.
+
+Prepend the chosen word, then $r$ padding letters, to the
+current suffix. The new total multiplier is
+$\lambda\lambda_{\rm pad}^r\Lambda$. After division by it the
+old normalized variables are unchanged, and the new contribution
+along the chosen axis, up to a constant, is
+\[
+       \frac{2^{-T_0}Y}{\lambda\lambda_{\rm pad}^r\Lambda}
+                   =\pm 2^{T+r\ell}Y.
+\]
+In particular the new word's own duration cancels out.
+Apply Lemma~\ref{ages} and then Lemma~\ref{inc} to the current
+variable $X$ on that axis. If $H_m(X)<(1-\eps)m$, one may
+fix a value of $P$, and use its conditional law independently
+of the old variables, to increase $H_m(X)$ by at least
+$\gamma m$, replacing $X$ by $X+Z$. All common additive
+constants, including the integer part, are simply recorded.
+The new suffix duration $T+T_0+r\ell$ is at most $C(T+m)$
+with $C$ independent of $\eps$ and $i$.
+
+Repeat until each axis has entropy at least $(1-\eps)m$.
+At most $k(1+\lceil1/\gamma\rceil)$ steps are needed.
+All chosen $n$ are in $[m,C_\eps m]$ and hence in the band
+for large $i$. At the end the normalized variables stay in
+a bounded box of diameter $O_\eps(1)$ since each increment is
+in $[0,1)$. The final duration satisfies
+$c m\le T\le C'_\eps m$. From the entropy bound and independence,
+at least $2^{k(1-\eps)m}$ grid cells of side $2^{-m}$ meet
+the normalized support. Keeping one class of grid indices
+modulo three in each coordinate gives a
+$\gtrsim 2^{-m}$-separated subset of comparable cardinality.
+
+Now use an unrestricted point of $K$ as the input to each final
+word. The normalized output is the sum of that point, the
+normalized translations just constructed, with the common offset included.
+Take a $2^{-m}$-separated set in $\pi K$ of size at least
+$2^{m(\boxdim\pi K-o(1))}$ and fix one lift for each point.
+For distinct lifts, separation follows from projection; for
+equal lifts it follows from the first $k$ coordinates. Undoing
+the normalization yields a packing inside $K$ in a ball of
+radius $R=C''_\eps 2^{-T}$ centred in $K$, at separation
+$3r=c'2^{-T-m}$. For a sufficiently small fixed $\delta>0$
+depending on $\eps$, we have $r\le R^{1+\delta}$.
+This proves $h_K(\delta)\ge k(1-\eps)+\boxdim\pi K$.
+Let $\eps\downarrow0$.
+\end{proof}
+
+\paragraph{Scope and verification.}
+The two planar examples use only three maps. No two positive
+homotheties can give a noncollinear attractor, since the line
+through their fixed points is invariant. These constructions
+are distinct from the use of noncommuting rotations in
+\cite{Rot}. They do not disprove the one-dimensional version
+of the question.
+The accompanying Lean proof of Theorem~\ref{triangle} covers
+the cubic, the similarity and freeness statements, the compact
+invariant set, the segment and packing argument and the two
+dimension limits over real parameters, including a fixed
+positive gap with local exponent two.
+The explicit spectrum estimate, the amplification theorem and
+the rational examples are manuscript proofs, not part of that
+formalization.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}\raggedright
+\bibitem{FFK}
+K.~J.~Falconer, J.~M.~Fraser and A.~K\"aenm\"aki,
+On the Marstrand projection theorem for the Assouad spectrum,
+\arX{2606.28830}.
+\bibitem{Fr}
+J.~M.~Fraser, \emph{Assouad Dimension and Fractal Geometry},
+Cambridge University Press, 2020, \href{https://doi.org/10.1017/9781108778459.018}{Chapter~17}.
+\href{https://jonathan-fraser.github.io/homepage/Chapter17.pdf\#page=3}{Author's updated list of questions, Chapter 17}.
+\bibitem{Rot}
+A.~Hu, Self-similar sets with small box dimension and full
+quasi-Assouad dimension, companion preprint.
+\end{thebibliography}
+\end{document}

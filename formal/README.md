@@ -91,18 +91,25 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [83](../papers/steiner-matching/) | [`SteinerMatching`](SteinerMatching.lean) | [55 modules](SteinerMatching/) | — | — |
 | [84](../papers/clock-projections/) | [`ClockProjections`](ClockProjections.lean) | [12 modules](ClockProjections/) | — | — |
 | [85](../papers/star-ratio/) | [`StarRatio`](StarRatio.lean) | [20 modules](StarRatio/) | — | — |
+| [86](../papers/parabolic-layers/) | [`ParabolicLayers`](ParabolicLayers.lean) | [21 modules](ParabolicLayers/) | [DiagonalDimension](DiagonalDimension.lean) | — |
 | [87](../papers/planar-star/) | [`PlanarStar`](PlanarStar.lean) | [56 modules](PlanarStar/) | [StarRatio](StarRatio.lean) | — |
+| [88](../papers/triangular-rates/) | [`TriangularRates`](TriangularRates.lean) | [7 modules](TriangularRates/) | — | [68](../papers/affine-overlap/) |
 | [89](../papers/polygon-star/) | [`PolygonStar`](PolygonStar.lean) | [42 modules](PolygonStar/) | [PlanarStar](PlanarStar.lean) | — |
+| [90](../papers/slow-direction/) | [`SlowDirection`](SlowDirection.lean) | [7 modules](SlowDirection/) | — | [68](../papers/affine-overlap/) |
 | [91](../papers/vertex-pairs/) | [`VertexPairs`](VertexPairs.lean) | [10 modules](VertexPairs/) | — | — |
 | [93](../papers/reuleaux-gaps/) | [`ReuleauxGaps`](ReuleauxGaps.lean) | [22 modules](ReuleauxGaps/) | — | — |
 | [95](../papers/plane-diameter/) | [`PlaneDiameter`](PlaneDiameter.lean) | [54 modules](PlaneDiameter/) | [SteinerMatching](SteinerMatching.lean) | — |
+| [96](../papers/oscillating-box/) | [`OscillatingBox`](OscillatingBox.lean) | [27 modules](OscillatingBox/) | — | — |
 | [97](../papers/slit-rendezvous/) | [`SlitRendezvous`](SlitRendezvous.lean) | [20 modules](SlitRendezvous/) | — | [93](../papers/reuleaux-gaps/), [95](../papers/plane-diameter/) |
 | [99](../papers/peak-pressure/) | [`PeakPressure`](PeakPressure.lean) | [48 modules](PeakPressure/) | — | — |
 | [101](../papers/arithmetic-cloud/) | [`ArithmeticCloud`](ArithmeticCloud.lean) | [21 modules](ArithmeticCloud/) | — | — |
 | [103](../papers/anticipation/) | [`Anticipation`](Anticipation.lean) | [17 modules](Anticipation/) | — | — |
+| [104](../papers/rotation-clouds/) | [`RotationClouds`](RotationClouds.lean) | [15 modules](RotationClouds/) | — | — |
 | [105](../papers/pruned-pins/) | [`PrunedPins`](PrunedPins.lean) | [9 modules](PrunedPins/) | — | — |
+| [106](../papers/triangle-clouds/) | [`TriangleClouds`](TriangleClouds.lean) | [21 modules](TriangleClouds/) | — | — |
 | [107](../papers/assigned-gaps/) | [`AssignedGaps`](AssignedGaps.lean) | [17 modules](AssignedGaps/) | — | — |
 | [109](../papers/pruning/) | [`Pruning`](Pruning.lean) | [35 modules](Pruning/) | — | — |
+| [110](../papers/spectrum-projections/) | [`SlopeClouds`](SlopeClouds.lean) | [18 modules](SlopeClouds/) | — | — |
 | [111](../papers/staircase/) | [`Staircase`](Staircase.lean) | [13 modules](Staircase/) | — | — |
 | [113](../papers/analytic-craters/) | [`PowerCrust`](PowerCrust.lean) | [13 modules](PowerCrust/) | — | — |
 | [115](../papers/sparse-markers/) | [`SparseMarkers`](SparseMarkers.lean) | [14 modules](SparseMarkers/) | — | — |

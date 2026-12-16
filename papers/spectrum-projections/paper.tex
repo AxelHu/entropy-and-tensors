@@ -1,0 +1,619 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sharp projection spectra on regular planar sets},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\di}{\operatorname{diag}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\bP}{\mathbf P}
+\newcommand{\SL}{\mathrm{SL}_2(\R)}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\wh}{\widehat}
+\newcommand{\law}{\mathcal L}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\tail}{h_{\rm tail}}
+\newcommand{\rw}{h_{\rm RW}}
+\newcommand{\mn}{\underline}
+\newcommand{\sig}{\sigma}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\len}{\ell}
+\newcommand{\Lya}{\mathcal D}
+\newcommand{\dimb}{\overline{\dim}_{\mathrm B}}
+\newcommand{\dimh}{\dim_{\mathrm H}}
+\newcommand{\mb}{\mathbf b}
+\newcommand{\boxdim}{\dim_{\rm B}}
+\newcommand{\qa}{\dim_{\rm qA}}
+\newcommand{\asa}{\dim_{\rm A}^{\theta}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\I}{\mathsf I}
+\newcommand{\card}{\#}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\PP}{\mathbb P^1}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\logp}{\log^+}
+\title{\vspace{-10mm}Sharp projection spectra on regular planar sets}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}\maketitle
+\vspace{-5mm}
+\begin{abstract}
+There need not be an almost sure value for the Assouad spectrum
+of projections of a bounded planar set. One compact regular
+Cantor graph suffices, simultaneously for every parameter.
+We give sharp upper and exceptional-direction bounds for regular
+sets, with a converse prescribing all directions and parameters
+at once. For example, for $0<s<1$ every function
+$c:\PP\to[0,s^2/(1+s)]$ with every set $\{c\ge a\}$ a $G_\delta$
+occurs in the formula
+$\min\{1,s+c(V)\theta/(1-\theta)\}$ for the spectra of the projections
+of a single Ahlfors $s$-regular compact set. For upper semicontinuous
+prescriptions above this range the exact condition is a Hausdorff
+dimension bound on each level. The directions of strict increase
+in quasi-Assouad dimension can be precisely any countable union of
+$G_\delta$ sets, with a jump all the way to one.
+\end{abstract}
+
+\section{Statements}
+
+Let $P_V$ denote orthogonal projection onto a line
+$V\in\PP=G(2,1)$, with the angular metric on the set of lines.
+For a nonempty bounded set $X$ in Euclidean space write
+$N_r(X)$ for the fewest radius-$r$ balls covering $X$, and put
+\[
+ D_\theta(X)=\asa X=\limsup_{R\downarrow0}
+ \frac{\log\sup_{x\in X}N_{R^{1/\theta}}(X\cap B(x,R))}
+ {\log(R/R^{1/\theta})},\qquad 0<\theta<1 .
+\]
+We use $q(X)=\qa X=\lim_{\theta\uparrow1}D_\theta(X)$, equivalently
+the limit as $\delta\downarrow0$ of the uniform exponents for
+$0<r\le R^{1+\delta}<1$ \cite{FHH}.
+Throughout, changes by fixed positive factors in the radii,
+arbitrary centres in place of centres in the set, packing in place of
+covering, and dyadic outer radii give the same exponents:
+subdivide balls a bounded number of times and recenter nonempty
+balls. In particular scaling and bi-Lipschitz changes preserve
+these dimensions. Finite unions take the maximum.
+An $s$-regular compact set supports a measure with ball masses
+comparable to $r^s$ at every point and all sufficiently small radii.
+
+Falconer, Fraser and K\"aenm\"aki \cite[Question 2.12]{FFK}
+ask for a Marstrand theorem for $D_\theta$ of projections of
+\emph{bounded} planar sets. Their examples without almost sure
+constancy are unbounded, and their Theorems 2.4 and 2.5 impose
+restrictions in the bounded case. Section~\ref{simple} gives a
+negative answer with two open arcs and the same compact set for
+all $\theta$, even for $q$. We then determine sharp restrictions
+and give a family of simultaneous prescriptions. Compare Fraser
+and K\"aenm\"aki \cite{FK} for the classical Assouad dimension.
+
+\begin{thm}[Upper bound]\label{th:upper}
+Let $X$ be bounded in the plane, with $b=\dimb X$ and
+$0<s=q(X)\le 1$. For $0<\alpha\le1$, outside a set null for every
+$\alpha$-Frostman measure on $\PP$, simultaneously for $0<\theta<1$,
+\begin{equation}\label{eq:upper}
+ D_\theta(P_V X)\le
+ \min\left\{1,\ D_\theta(X)+\frac{bs}{s+\alpha}
+                      \frac{\theta}{1-\theta}\right\}.
+\end{equation}
+In particular the exceptional set has Hausdorff dimension at most
+$\alpha$, and at $\alpha=1$ we have an almost everywhere bound.
+For $s$-regular sets of dimension $0<s<1$ this reads
+\[
+ D_\theta(P_V X)\le
+ \min\left\{1,\ s+\frac{s^2}{s+\alpha}\frac{\theta}{1-\theta}\right\}.
+\]
+\end{thm}
+
+Here $\alpha$-Frostman means a finite Borel measure giving each
+interval of length $\ell$ mass $O(\ell^\alpha)$.
+For regular sets the coefficient $s^2/(s+\alpha)$ improves
+$s/(1+\alpha)$ in \cite[Theorems 2.4--2.5]{FFK}.
+We will see that the new coefficient cannot be decreased.
+For general sets one can of course also use those estimates
+and the bound $D_\theta(P_V X)\le b/(1-\theta)$.
+
+\begin{thm}[Prescription]\label{th:construction}
+Fix $0<s<1$. For $c:\PP\to[0,s]$ consider the prescription
+\begin{equation}\label{eq:prescribe}
+ D_\theta(P_V X)=
+ \min\left\{1,\ s+c(V)\frac{\theta}{1-\theta}\right\}
+ \quad(V\in\PP,\ 0<\theta<1).
+\end{equation}
+\begin{enumerate}
+\item If $c$ is upper semicontinuous, there is an $s$-regular
+compact $X\subset\R^2$ satisfying \eqref{eq:prescribe} if and only if
+\begin{equation}\label{eq:cost}
+ \dimh E_t\le s^2/t-s,\qquad E_t=\{V:c(V)\ge t\},\quad 0<t\le s.
+\end{equation}
+\item If $c\le s^2/(1+s)$ then such a set exists if and only if
+every $E_t$ is $G_\delta$.
+\end{enumerate}
+In both cases the set can be taken to be a finite union of
+Lipschitz graphs over regular Cantor sets on lines.
+\end{thm}
+
+For example, take $c=s^2/(s+\alpha)$ on a compact set of
+dimension $\alpha$ and zero elsewhere, $0\le\alpha\le1$.
+The bound in \eqref{eq:upper} is attained there; taking slightly
+larger direction dimension proves optimality of the coefficient
+even with a dimension-$\alpha$ exceptional set allowed
+($\alpha<1$, by choosing a small $\theta$).
+At $\alpha=1$ one may take every direction. At every fixed
+$\theta\ge1-s^2$, \emph{any} function into $[s,1]$ whose
+weak superlevel sets are $G_\delta$ is a projection spectrum at that
+parameter: solve \eqref{eq:prescribe} for $c$ in part~2.
+At smaller $\theta$ the same holds up to the almost sure bound.
+
+\begin{cor}\label{cor:binary}
+For a bounded planar $X$ and any $a$, the set
+$\{V:q(P_V X)>a\}$ is a countable union of $G_\delta$ sets.
+Conversely, for any such union $E$ and any $0<s<1$ there is
+an $s$-regular compact $X$ with $q(P_V X)=1$ on $E$ and
+$q(P_V X)=s$ off $E$.
+\end{cor}
+
+\section{A direct counterexample}\label{simple}
+
+Use $C=\{\sum_{i\ge1}3a_i4^{-i}:a_i=0,1\}$, the middle-half
+Cantor set. Its depth-$k$ intervals have length $4^{-k}$ and mass
+$2^{-k}$ under the fair product measure, with gaps at least twice
+their length. Thus $C$ is $1/2$-regular.
+Write the projection as $\pi_v(x,y)=x+vy$, omitting the harmless
+normalization $(1+v^2)^{-1/2}$.
+
+For $p=1,2,\ldots$, split the shell of addresses beginning with
+$0^{p-1}1$ according to the next $4p$ bits. Label the resulting
+$4^{2p}$ cylinders arbitrarily by $0\le j<4^{2p}$, and put
+\[
+ L=4^{-5p},\qquad R=L4^{-p},\qquad r=R4^{-p}=R^{7/6},
+ \qquad v_j=j4^{-2p}.
+\]
+In cylinder $j$ with left endpoint $a$, order the $4^p$ descendants
+of length $r$ from left to right, starting at $i=0$, with left
+endpoints $y_i$. On the $i$th descendant put
+\[
+ f(y)=-v_j(y-a)+ir+(y-y_i),\qquad f(0)=0
+\]
+where the last prescription is at the unique address outside the
+shells. The function $ir+(y-y_i)$ is nondecreasing and
+$1$-Lipschitz on one $L$-cylinder: at each transition its
+increase across the gap is zero. Across different $L$-cylinders
+use $|f|\le 2L$ and the gap at least twice the larger length.
+Thus $f$ is $2$-Lipschitz on $C$, and
+$X=\{(f(y),y):y\in C\}$ is $1/2$-regular.
+For $|v|>3$ the projection is bi-Lipschitz on $X$.
+
+For $0\le v\le1$ take $j$ with $|v-v_j|\le 4^{-2p}=r/L$.
+Relative to $va$, the projected left endpoints are within $r$
+of the $r$-grid $ir$ in $[0,R]$. Keeping every eighth endpoint
+gives $\gtrsim R/r$ separated points in a ball of radius $O(R)$.
+At resolution $u=R^{1/\theta}\ge r$, coarsening gives
+$\gtrsim R/u$ balls. For $u<r$, each retained point carries
+a projected Cantor copy of diameter comparable to $r$, with
+factor $1+v-v_j$ bounded away from zero, giving in total
+$\gtrsim (R/r)(r/u)^{1/2}$ balls. Consequently
+\[
+ D_\theta(P_V X)\ \ge\
+ \min\left\{1,\frac12+\frac{\theta}{12(1-\theta)}\right\}
+ \quad(0\le v\le 1).
+\]
+This proves the asserted failure of almost sure constancy on
+two open arcs, including $q$, without a probabilistic construction.
+
+\section{Counting rich tubes from both sides}\label{sec:tube}
+
+\begin{proof}[Proof of Theorem~\ref{th:upper}]
+Use dyadic $R\downarrow0$, and let $A$ be a maximal
+$R$-separated subset of $X$. Here and below factors denoted by
+$R^{-o(1)}$ are bounded above by $C_\eps R^{-\eps}$ for every
+$\eps>0$, uniformly in the auxiliary scales and positions.
+For $R\le L\le C_X$, where $C_X$ is a fixed sufficiently large
+constant, we have
+\begin{equation}\label{eq:net}
+ |A|\le R^{-b-o(1)},\qquad |A\cap B(x,L)|\le R^{-o(1)}(L/R)^s.
+\end{equation}
+Indeed for $R\le L^{1+\delta}$ and sufficiently small $L$ use
+the definition of $q$ (changing centres and radii by constants
+if necessary), and for $R>L^{1+\delta}$ use the trivial
+$O((L/R)^2)$, losing at most $O(R^{-2\delta})$.
+Fixed large $L$ are covered by finitely many fixed small balls.
+
+Fix $t>bs/(s+\alpha)$ and $m=\lceil R^{-t}\rceil$.
+Let $E(R)$ consist of directions in which some closed interval
+of radius $10R$ contains the projections of at least $m$ points
+of $A$. This is a closed condition. Let $\mu$ be an
+$\alpha$-Frostman measure. We claim
+\begin{equation}\label{eq:rich}
+ \mu(E(R))\le R^{-b-o(1)}m^{-1-\alpha/s}.
+\end{equation}
+The two elementary incidence counts below agree at $\alpha=s$.
+
+If $\alpha\le s$, for each $V\in E(R)$ choose a subset $A_V$
+of exactly $m$ such points, measurably by taking the first
+qualifying subset in a finite ordering. For angles $\phi>0$
+the intersection of the two tubes has diameter $O(R/\phi)$, so
+\[
+ |A_V\cap A_W|\le
+ R^{-o(1)}\min\{m,\angle(V,W)^{-s}\}.
+\]
+Integration in $W$ costs at most $R^{-o(1)}m^{1-\alpha/s}$:
+use the central interval of radius $m^{-1/s}$ and dyadic annuli
+above it, absorbing a logarithm at equality. Cauchy--Schwarz on
+the point degrees now gives
+\[
+ (m\mu(E(R)))^2\le
+ |A|\int_{E(R)}\int_{E(R)}
+ |A_V\cap A_W|\,d\mu(W)d\mu(V)
+ \le |A|\mu(E(R))R^{-o(1)}m^{1-\alpha/s}.
+\]
+This proves \eqref{eq:rich}.
+
+If $\alpha>s$, write $F=R^{-o(1)}\ge1$ for the loss in
+\eqref{eq:net}. In any rich tube at least $m^2/2$ ordered pairs
+of its chosen points have distance at least
+$L_0=R(m/(2F))^{1/s}$, by \eqref{eq:net}. Here $L_0\ge R$ for
+small $R$ and the event is empty if $L_0>C_X$.
+Two points at distance comparable to $L$ lie in a common tube
+only for a set of directions of $\mu$-measure $O((R/L)^\alpha)$.
+Counting all pairs in dyadic distance ranges gives
+\[
+ m^2\mu(E(R))\lesssim |A| F
+       \sum_{L\ge L_0}(L/R)^{s-\alpha}
+ \lesssim |A| R^{-o(1)}m^{1-\alpha/s},
+\]
+again \eqref{eq:rich}.
+
+Since \eqref{eq:rich} is summable, outside the Borel null set
+$\limsup E(R)$ every interval of radius $R$ sees at most
+$m$ net balls for all small dyadic $R$. Each of these balls
+projects to a set covered by at most
+$(R/R^{1/\theta})^{D_\theta(X)+o(1)}$ fine balls, for
+\emph{each} fixed $\theta$. The exceptional set did not depend
+on $\theta$. Take $t$ down to $bs/(s+\alpha)$ through a sequence.
+This proves \eqref{eq:upper}, with the dimension assertion by
+Frostman's lemma \cite{Mat} applied in angular charts.
+\end{proof}
+
+\section{Necessary conditions}
+
+The upper bound gives \eqref{eq:cost}: if $0<t\le s$ and
+$\dimh E_t>s^2/t-s$, choose $\alpha$ strictly between the two.
+For one small $\theta$ with no clipping, \eqref{eq:prescribe}
+violates the bound outside an exceptional set of dimension
+at most $\alpha$. For the topological restriction, the packing
+version of $D_\theta$ shows that
+\begin{equation}\label{eq:Gdelta}
+ \{V:D_\theta(P_V X)\ge a\}\text{ is }G_\delta
+\end{equation}
+for every bounded $X$. Indeed for each dyadic radius use open
+outer balls and strict pairwise separation, so the existence
+of a finite configuration of a given size is open in $V$.
+Intersect over strict rational lower exponents below $a$ and
+starting scales, taking the union over later dyadic scales.
+Again one unclipped $\theta$ gives the assertion for $c$.
+
+Also $q(X)=\sup_{j\ge1}D_{2^{-1/j}}(X)$: the limit is $q$ by
+\cite{FHH}, and $D_\theta\le D_{\theta^{1/k}}$ follows by
+iterating covers at the $k$ consecutive scale steps (bounded
+recentering costs). In particular \eqref{eq:Gdelta} proves
+the necessity in Corollary~\ref{cor:binary}.
+
+\section{A local construction}\label{sec:packet}
+
+Let $\rho=2^{-1/s}<1/2$, and take the two-map Cantor set $C$
+in $[0,1]$ with similarities $\rho y$ and $1-\rho+\rho y$.
+Distinct incomparable cylinders of lengths $L,L'$ have gap at
+least $c_s\max\{L,L'\}$. The uniform product measure shows
+$s$-regularity as in Section~\ref{simple}; we use the resulting
+two-sided covering estimates in balls throughout.
+
+Consider a cylinder $a+LC$, $L=\rho^n$. Fix $p\ge1$, write
+$h=\rho^p$, $R=Lh$, and let $y_i+RC$, $1\le i\le N=2^p$,
+be its descendants at that scale. For a chosen slope $w\in[-1,1]$,
+baseline parameter $\beta\in[0,1]$ and numbers $z_i\in[0,1]$,
+prescribe a graph on this cylinder by
+\begin{equation}\label{eq:packet}
+ f(y)=-\beta a-w(y-a)+R z_i+(y-y_i)
+       \qquad(y\in y_i+RC).
+\end{equation}
+We call this one block. It is uniformly Lipschitz, by the
+gaps between the descendants. Write $Y_v$ for its projection
+under $\pi_v$, and set
+\[
+ \Delta=N^{-1/(1-s)},\qquad u_*=R\Delta .
+\]
+
+\begin{lem}[Simultaneous lower bound]\label{lem:packet}
+For $O_s(p)$ copies on different cylinders of the same length
+one can choose the shifts in \eqref{eq:packet} so that
+for every $|v-w|\le h$ some copy, contained after projection
+in a ball of radius $O(R)$, satisfies
+\begin{equation}\label{eq:packetlow}
+ N_u(Y_v)\gtrsim_s
+ \min\{R/u,\ N(R/u)^s\}\qquad (0<u\le R).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Subtract $(v-\beta)a$ and divide by $R$.
+The rows are translates of $(1+v-w)C$, with offsets
+$z_i+(v-w)(y_i-a)/R$ bounded by two.
+Take a $\Delta$-separated net of $M\asymp_s\Delta^{-s}$ points
+in $C$ in each row, using independent uniform shifts $z_i$.
+For fixed $v$ the expected number of ordered pairs at distance
+at most $10\Delta$ is
+\[
+ O_s(NM+N^2M^2\Delta)=O_s(\Delta^{-1}).
+\]
+Within each row this uses $1+v-w\ge1/2$, and between rows
+it uses a uniform shift. With probability at least $1/2$, the
+pair count is bounded by twice this upper estimate; Cauchy--Schwarz
+on the cells of a grid of width $10\Delta$ and deletion of alternate
+cells gives $\gtrsim_s\Delta^{-1}$ points separated by $10\Delta$.
+
+Use a mesh of spacing at most $h\Delta$ in $[w-h,w+h]$,
+of size $O(\Delta^{-1})$. Independently repeat on $C_s p$ copies,
+rounding up and taking the constant sufficiently large. A union
+bound gives simultaneous success at all mesh points.
+In relative coordinates each marked point moves by at most
+$\Delta$ from a nearest mesh direction. Thus at every indicated
+$v$ there is a copy with $\gtrsim_s\Delta^{-1}$ points separated
+by $8\Delta$. Coarsening gives \eqref{eq:packetlow} for
+$u\ge u_*$. For $u<u_*$, in the $u_*$-ball around each chosen
+point use regularity of its own row to obtain
+$\gtrsim_s(u_*/u)^s$ balls. These contributions are separated;
+$\Delta^{s-1}=N$ gives the claim.
+\end{proof}
+
+\begin{lem}[Two local upper bounds]\label{lem:local}
+Fix $v\in\R$. Let $0<u<P<1$, $u\le L$, and let $J$ be an
+interval of radius $P$. Put $\gamma=sp/(n+p)$.
+Uniformly in the choices in \eqref{eq:packet},
+\begin{align}
+ N_u(Y_v\cap J)&\lesssim_{s,v}
+   (P/u)^s P^{-\gamma},\label{eq:local}\\
+ N_u(Y_v\cap J)&\lesssim_{s,v}
+   (P/u)^s |v-w|^{-s}\qquad(v\ne w).\label{eq:trans}
+\end{align}
+\end{lem}
+
+\begin{proof}
+The full block costs $O_{s,v}((L/u)^s)$ by Lipschitz continuity.
+Each row separately is a similar copy of $C$ or a point, hence
+costs $O_s((P/u)^s)$ in $J$. Their minimum gives
+\eqref{eq:local}, since
+$\min\{(L/P)^s,2^p\}\le P^{-\gamma}$ by splitting at $P=R$.
+For \eqref{eq:trans}, every point when projected differs from
+$(v-\beta)a+(v-w)(y-a)$ by at most $2R$.
+When $P\ge R$, relevant parameters lie in an interval of length
+$O(P/|v-w|)$; use regularity of $C$ and the uniform Lipschitz
+bound on the projection of the graph. When $P<R$, only
+$O_{s,v}(|v-w|^{-s})$ rows meet $J$, by the same argument at
+scale $R$ and the gaps. Apply the per-row bound.
+\end{proof}
+
+\section{Allocating the directions}\label{sec:allocate}
+
+We prove both sufficiency statements of Theorem~\ref{th:construction}
+at once, slightly more generally. Suppose each $E_t$ is $G_\delta$
+and has a cover by countably many compact sets each of Hausdorff
+dimension at most $s^2/t-s$. The compact sets need not be subsets
+of $E_t$. These conditions hold in part~1 by compactness and in
+part~2 by using the whole projective line.
+
+Use two closed slope charts $|v|\le1$, interchanging $x,y$ in
+the second. On each construct a graph with the required lower
+bound for all directions in its chart and the corresponding
+upper bound for \emph{all} directions. We use $c(v)$ for the
+value in the actual projective direction, also for any finite
+slope outside this chart; $E_t$ in this section means the part
+of its level in $[-1,1]$. Angular and slope distances are
+comparable on that interval.
+
+\subsection{Compact targets with control outside the level}
+We describe a countable list of tasks $(F_j,U_j,t_j)$ with
+$F_j\subset[-1,1]$ compact, $U_j\supset F_j$ open in $\R$,
+$0<t_j<s$ rational and
+\begin{equation}\label{eq:Fdim}
+ \dimh F_j\le s^2/t_j-s.
+\end{equation}
+The list has two properties:
+\begin{enumerate}
+\item[(i)] For every $v\in E_t$, $t\in(0,s)$ rational,
+infinitely many tasks of level $t_j=t$ have $v\in F_j$.
+\item[(ii)] For every real $v$ and $\eps>0$, only finitely
+many tasks with $t_j>c(v)+\eps$ have $v\in U_j$.
+\end{enumerate}
+
+To see this, enumerate the rational levels as $q_1,q_2,\ldots$.
+Write $E_{q_i}=\bigcap_{m}O_{i,m}$ with $O_{i,m}$ decreasing
+bounded open subsets of $\R$, and choose a compact cover
+$K_{i,l}$ as above. At stage $m$, for each $i\le m$ take
+\[
+ O=\bigcap_{\substack{k\le m\\q_k\le q_i}}O_{k,m}.
+\]
+This contains $E_{q_i}$. Cover $O$ by countably many compact
+intervals with slightly enlarged open neighbourhoods still in
+$O$, the enlarged family locally finite in $O$. For instance
+split its component intervals by dyadic distance to their ends.
+Intersect each compact interval with $K_{i,l}$, $l\le m$,
+and $[-1,1]$; use each nonempty intersection as a task, its
+enlargement as $U_j$, and $t_j=q_i$. Enumerate the resulting
+tasks in any order. This gives (i). For (ii) fix a rational
+$q_k$ strictly between $c(v)$ and $c(v)+\eps$ whenever there
+are such higher tasks. The point is outside $O_{k,m}$ for all
+large $m$; within any earlier stage it belongs to only finitely
+many of the open enlargements. This proves (ii).
+The empty list just needs the baseline construction below.
+
+\subsection{Paying for the blocks}
+In $C$ use the shell of prefix $0^{j-1}1$ for task $j$. Let
+$\beta_j=1/j$ and set $f(y)=-\beta_j y$ on the shell except
+where replaced by blocks, and set $f(0)=0$. Use this baseline
+also for any unused shells. Put
+\[
+ t'_j=\frac{j}{j+1}t_j,\qquad
+ a_j=s/t'_j-1,\qquad e_j=s a_j .
+\]
+We cover $F_j$ by a finite collection of slope intervals of
+radii $h=\rho^p$, centred at $w\in F_j$. For each such interval
+choose
+\[
+ n=\lceil a_j p\rceil,\qquad L=\rho^n .
+\]
+We may and do require that $p\ge j^2$, $n\ge j$, and
+\begin{equation}\label{eq:allocation}
+ (w-L^{1/j},w+L^{1/j})\subset U_j,\qquad
+ \sum_{\text{intervals of task }j}\lceil C_s p\rceil\,2^{-n}
+       \le 2^{-j},
+\end{equation}
+where $C_s$ is the replication constant of Lemma~\ref{lem:packet}.
+Indeed $e_j>\dimh F_j$ by \eqref{eq:Fdim} and
+$2^{-n}\le h^{e_j}$. Choose an intermediate Hausdorff exponent,
+use arbitrarily fine covers, recenter at points of $F_j$ and
+round radii up to powers of $\rho$ with bounded enlargement,
+absorbing the factor $O_s(p)$ by the strict slack in the
+exponent. The positive distance to $U_j^c$ allows the first
+condition, and compactness gives a finite subcover.
+
+The binary Kraft inequality now gives disjoint cylinders of
+the required lengths and multiplicities within this shell:
+assign in order of increasing $n$, since each previous assignment
+uses exactly its relative fraction of the current level.
+Install \eqref{eq:packet} with $\beta=\beta_j$ on these cylinders
+and use the shifts of Lemma~\ref{lem:packet}. The resulting $f$
+is uniformly Lipschitz on $C$: the perturbation of the baseline
+on a block is $O(L)$, the gap to any point outside that cylinder
+is at least $c_s L$, and different shells have gap comparable to
+the larger shell. The same estimate at $0$ follows from
+$|f(y)|\lesssim_s y$. Thus the graph is $s$-regular.
+
+\subsection{Lower estimates}
+For $v\in E_t$ take the tasks from (i). In each of them a block
+of depth $n$ has \eqref{eq:packetlow}. At $u=R^{1/\theta}$ this
+gives the lower exponent
+\[
+ \min\left\{1,\ s+\frac{sp}{n+p}\frac{\theta}{1-\theta}\right\}.
+\]
+The outer scale may be a fixed multiple of $R$, as noted in
+Section~1. Now $sp/(n+p)\to t$ along these tasks, so we have
+the required lower estimate whenever $c(v)>0$, by increasing
+rational $t$ to $c(v)$.
+
+\subsection{Upper estimates}
+Vertical projection of this graph gives just $C$. Fix any
+finite $v$, $0<\theta<1$ and $\eps>0$. Write $u=P^{1/\theta}$
+and fix an interval $J$ of radius $P$.
+For individual blocks with $L\ge u$, apart from finitely many
+early shells,
+\begin{equation}\label{eq:uniform}
+ N_u(Y_v\cap J)\lesssim_{s,v}(P/u)^s P^{-c(v)-\eps}.
+\end{equation}
+In fact if $t_j\le c(v)+\eps$, use \eqref{eq:local} and
+$sp/(n+p)\le t'_j$. Otherwise (ii) and \eqref{eq:allocation}
+give $|v-w|\ge L^{1/j}$, so the loss in \eqref{eq:trans} is at
+most $u^{-s/j}\le P^{-\eps}$ for large $j$. Each of the finitely
+many exceptional shells is itself a finite union of subsets of
+similar copies of $C$ and points, and costs $O((P/u)^s)$ locally.
+
+We detail why adding the blocks incurs only logarithmic factors.
+Shells with $\rho^{j-1}\le u$ cost $O_{s,v}(1)$ altogether,
+and there are $O_s(1+\log(1/u))$ other shells. For large $j$
+we have $|v-\beta_j|\gtrsim_v 1/j$, also for $v=0$.
+In shell $j$ the baseline and all blocks of length $L<u$
+lie after projection in the $O(u)$-neighbourhood of
+$(v-\beta_j)C$, costing $O_s((P/u)^s)$ locally.
+Group the remaining blocks by length $L$; there are at most
+$O_s(1+\log(1/u))$ choices.
+Their left endpoints belong to $C$, are mutually $c_sL$-separated,
+and for a block meeting $J$ its image lies within $O_{s,v}(L)$
+of $(v-\beta_j)a$. Thus the number meeting $J$ at each length is
+\[
+ O_{s,v}\left(j^s\max\{1,(P/L)^s\}\right).
+\]
+For $L\le P$ use the crude full-block cost $O_{s,v}((L/u)^s)$,
+and for $L>P$ use \eqref{eq:uniform}. Summing, taking the exponent
+and then letting $\eps\downarrow0$ proves the upper bound in
+\eqref{eq:prescribe}, with the trivial cap one.
+
+Finally take translated copies of both chart graphs together
+with a copy of $C$ on each of two perpendicular lines. At
+least one of the latter projects to a nondegenerate copy in
+each direction, supplying the baseline lower bound $s$.
+The finite union is compact and $s$-regular. This finishes
+Theorem~\ref{th:construction}.
+
+\begin{proof}[Completion of Corollary~\ref{cor:binary}]
+Write $E=\bigcup_{i\ge1}G_i$ with $G_i$ a $G_\delta$ set.
+Take $c(V)=\sup(\{0\}\cup\{s^2/(i(1+s)):V\in G_i\})$.
+Each positive weak superlevel is a finite union of $G_\delta$
+sets, hence $G_\delta$. Use Theorem~\ref{th:construction}(2)
+and let $\theta\uparrow1$.
+\end{proof}
+
+\section*{Scope of the Lean proof}
+The companion Lean library \texttt{SlopeClouds} proves the negative
+answer to Question 2.12 in Section~\ref{simple} end to end.
+It constructs a nonempty compact Lipschitz graph in the Euclidean
+plane and uses the signed coordinate along the unit vector
+$(1,v)/\sqrt{1+v^2}$. The two ranges of slopes work simultaneously
+for every $\theta$; in particular the nonconstancy statements hold for
+any slope measure giving positive mass to $(0,1)$ and $(4,5)$.
+The formalization uses the infimum of admissible uniform exponents
+for the spectrum, and proves convergence of the positive-gap exponents
+for the quasi-Assouad dimension. The regularity assertion, sharp
+upper bounds and prescription theorems are manuscript proofs.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}\raggedright
+\bibitem{FFK}
+K.~J.~Falconer, J.~M.~Fraser and A.~K\"aenm\"aki,
+On the Marstrand projection theorem for the Assouad spectrum,
+\arX{2606.28830}.
+\bibitem{FHH}
+J.~M.~Fraser, K.~E.~Hare, K.~G.~Hare, S.~Troscheit and H.~Yu,
+The Assouad spectrum and the quasi-Assouad dimension:
+a tale of two spectra, \arX{1804.09607}.
+\bibitem{FK}
+J.~M.~Fraser and A.~K\"aenm\"aki,
+Attainable values for the Assouad dimension of projections,
+\arX{1811.00951}.
+\bibitem{Mat}
+P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces},
+Cambridge University Press, 1995.
+\end{thebibliography}
+\end{document}

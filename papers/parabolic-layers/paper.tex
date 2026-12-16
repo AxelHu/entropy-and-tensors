@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Parabolic layers in triangular self-affine systems},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dimh}{\dim_{\rm H}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{\vspace{-10mm}Parabolic layers in triangular self-affine systems}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant,
+in the research, writing and formal verification.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A planar self-affine measure can give zero mass to every quadratic
+curve and still be a product in parabolic coordinates. We give
+eight exponentially separated triangular contractions for which the
+horizontal projection has dimension one and the two Lyapunov exponents
+are distinct. The measure has dimension $3/2$ whereas the Lyapunov
+dimension is $2$. This gives a counterexample to the triangular
+Theorem~1.7 of Hochman and Rapaport as stated. We identify the
+corresponding rank-one case in the proof. Their strongly irreducible
+Theorem~1.1 is not at issue.
+\end{abstract}
+
+\section{The example}
+
+For $d=(i,j,k)\in\{0,1\}^3$ put $u_d=(i+\sqrt2\,j)/10$ and set
+\begin{equation}\label{maps}
+ F_d(x,y)=
+ \left(\frac{x}{2}+u_d,\ \frac{y}{4}+u_dx+u_d^2+\frac{k}{10}\right),
+ \qquad A_d=\begin{pmatrix}1/2&0\\ u_d&1/4\end{pmatrix}.
+\end{equation}
+Let $\mu=\frac18\sum_d(F_d)_*\mu$ be the invariant probability
+and let $\pi_1(x,y)=x$. We use base-two logarithms.
+
+\begin{thm}\label{example}
+The maps \eqref{maps} satisfy all the hypotheses of
+\cite[Theorem~1.7, p.~2374]{HR}. They are invertible affine
+contractions with lower triangular linear parts, not simultaneously
+diagonalizable. They are exponentially separated. The Lyapunov
+exponents are $-1,-2$, with the vertical direction contracting at
+the second rate. No quadratic curve supports $\mu$, and
+\[
+ \dimh(\pi_1\mu)=1=\min\{1,\dimh\mu\}.
+\]
+But
+\[
+ \dimh\mu=\frac32<2=\min\{2,\dim_L\mu\}.
+\]
+Both measures are exact dimensional.
+\end{thm}
+
+The distinction is between remaining on a single parabola and
+mapping the leaves of a parabolic foliation to one another.
+For the former obstruction see Bandt and Kravchenko \cite{BK}
+and the discussion in \cite[p.~2373]{HR}. Here the leaf parameter
+has a non-atomic distribution of positive dimension.
+
+\begin{proof}
+\emph{Conjugacy and dimension.}
+In coordinates $(x,z)=(x,y-x^2)$ the map is simply
+\[
+      (x,z)\longmapsto(x/2+u_d,z/4+k/10).
+\]
+The two coordinates are independent in the invariant law. More
+precisely, with $U,V$ independent uniform on $[0,1]$ and $K_l$
+independent fair bits, also independent of $U,V$, the law is
+\[
+        X=\frac{U+\sqrt2\,V}{5},\qquad
+        Z=\frac1{10}\sum_{l\ge1}4^{1-l}K_l,\qquad
+        (X,Y)=(X,X^2+Z).
+\]
+Indeed, the bits $i,j$ yield the binary expansions of $U,V$.
+The density of $X$ is continuous and positive in the interior
+of its supporting interval. Its local dimension is one almost
+everywhere. At depth $n$ the $Z$ cylinders have diameter
+$(2/15)4^{-n}$, left endpoints separated by at least
+$(2/5)4^{-n}$ and mass $2^{-n}$ each. A ball of radius
+$4^{-n}$ about a support point contains an entire such cylinder and
+meets at most a bounded number. This gives local dimension $1/2$.
+In the maximum metric ball masses multiply for the product;
+the change of coordinates is bi-Lipschitz on bounded regions.
+Thus the stated dimensions follow, also for the Euclidean metric.
+
+In fact, if $P(x,y)$ is any nonzero polynomial, $P(x,x^2+z)$ is
+nonzero as a polynomial in $(x,z)$. Outside a finite set of $z$
+it is not identically zero in $x$. Non-atomicity and independence
+give $\mu\{P=0\}=0$.
+
+\emph{Linear parts.}
+As $0\le u_d<3/10$, the squared Frobenius norm of $A_d$ is
+less than $1/2$. The determinant is $1/8$. Matrices with distinct
+$u_d$ do not commute; their only common eigendirection is vertical.
+If $w=d_1\cdots d_n$ denotes composition in that order,
+write $u_w,v_w$ for the translations in straightened coordinates.
+Then
+\begin{equation}\label{product}
+ F_w(x,y)=\left(2^{-n}x+u_w,\
+   4^{-n}(y-x^2)+(2^{-n}x+u_w)^2+v_w\right),\qquad
+ A_w=\begin{pmatrix}2^{-n}&0\\ 2^{1-n}u_w&4^{-n}\end{pmatrix}.
+\end{equation}
+In particular $\|A_w\|\asymp 2^{-n}$ uniformly, as $u_w$ is bounded.
+The smaller singular value is therefore comparable to $4^{-n}$
+by the determinant, and $A_we_2=4^{-n}e_2$. The entropy is
+$3=1+2$ bits per step, so the Lyapunov dimension is $2$.
+
+\emph{Exponential separation.}
+The translations are
+\[
+ u_w=\frac{I_w+\sqrt2\,J_w}{5\cdot 2^n},\qquad
+ v_w=\frac{4K_w}{10\cdot 4^n},
+\]
+where $I_w,J_w$ are the $n$-digit binary integers from $i,j$
+and $K_w$ is the base-four integer from $k$. If the first two
+strings are not both the same for $w,w'$, let $a,b$ be the
+corresponding integer differences. Then
+\[
+  |a+\sqrt2\,b|\,|a-\sqrt2\,b|=|a^2-2b^2|\ge1,\qquad
+  |a-\sqrt2\,b|\le3\cdot2^n.
+\]
+Consequently $|u_w-u_{w'}|\ge 4^{-n}/15$. If the two horizontal
+strings agree but $w\ne w'$, then $|v_w-v_{w'}|\ge(2/5)4^{-n}$.
+In either case for all $p\in\R^2$ and $n\ge1$,
+\[
+      \|F_w(p)-F_{w'}(p)\|_\infty\ge 4^{-n}/15\ge60^{-n}.
+\]
+In particular this gives separation in the matrix-norm convention
+of \cite[p.~2364]{HR} by taking $p=0$. For the left-invariant
+Riemannian convention, put $G=F_w^{-1}F_{w'}$. Near the identity,
+$\|G(0)\|\le C\dist(G,\mathrm{id})$ by smoothness, while
+$\|G(0)\|\ge\|F_{w'}(0)-F_w(0)\|$ by contraction.
+Outside a fixed such neighbourhood the distance has a positive
+lower bound. This proves separation in either convention.
+\end{proof}
+
+\paragraph{Away from the entropy boundary.}
+If $k$ instead has success probability $p\in(0,1)$ independently
+of $i,j$, the same argument gives dimension $1+h(p)/2$ and
+Lyapunov dimension $1+(1+h(p))/2$, with $h$ binary entropy.
+Indeed, a ball of radius $4^{-n}/5$ at a point of the vertical
+Cantor set sees exactly its level-$n$ cylinder; its logarithmic
+mass is $-nh(p)+o(n)$ almost surely by the law of large numbers.
+Thus the gap is not a consequence of equality at the threshold
+$\dim_L=2$.
+
+\section{The rank-one case}
+
+In the adaptation of Proposition~5.14 in \cite[Section~9.2,
+p.~2439]{HR}, the step at issue concerns an affine vector field
+$\psi(q)=Bq+d$. The identity (5.7) there reads, in terms of
+collinearity,
+\begin{equation}\label{parallel}
+         \psi(F_i q)\ \parallel\ A_i\psi(q)
+           \qquad(q\in\R^2).
+\end{equation}
+When $\operatorname{im} B=\R e_2$ this need not force
+$d\in\R e_2$. In \eqref{maps},
+\[
+ \psi(x,y)=(1,2x),\qquad
+ B=\begin{pmatrix}0&0\\2&0\end{pmatrix},\qquad d=(1,0),
+ \qquad \psi(F_i q)=2A_i\psi(q).
+\]
+This is the actual limiting direction field, not just a formal
+solution: along a coding of $(x,y)$, \eqref{product} gives
+$2^n A_w\to\left(\begin{smallmatrix}1&0\\2x&0\end{smallmatrix}\right)$
+as the prefix length tends to infinity. The field is tangent
+to the leaves $y=x^2+z$.
+
+Here is the exact algebraic alternative. We use $a_i,b_i$ for
+the two diagonal entries and $c_i$ for the lower left entry.
+
+\begin{prop}\label{classify}
+Consider triangular invertible affine contractions
+\[
+ F_i(x,y)=(a_i x+u_i,b_i y+c_i x+v_i)
+\]
+with no common fixed point and no common eigendirection of the
+linear parts other than $\R e_2$. An affine vector field satisfying
+\eqref{parallel} and not everywhere vertical exists if and only if
+there are real $t\ne0,r$ with
+\begin{equation}\label{relations}
+    b_i=a_i^2,\qquad c_i=a_i t u_i+a_i(1-a_i)r
+                     \quad\text{for all }i .
+\end{equation}
+Every such field, up to an overall nonzero factor, has the form
+$(1,tx+r)$ with these relations. Writing $P(x)=tx^2/2+rx$,
+the change $z=y-P(x)$ gives
+\[
+        (x,z)\longmapsto(a_i x+u_i,\ a_i^2z+v_i-P(u_i)).
+\]
+\end{prop}
+
+\begin{proof}
+Write collinearity as vanishing of the determinant. If $B=0$,
+the constant field would give a nonvertical common eigendirection.
+If $B$ is invertible, let $q_0$ be the zero of $\psi$. At
+$q=q_0+\lambda h$, the coefficient of $\lambda$ gives
+$\det(\psi(F_i q_0),A_iBh)=0$ for all $h$. Hence $q_0$ is a
+common fixed point. For $B$ of rank one, the quadratic part gives
+$\det(BA_i h,A_iBh)=0$ for all $h$. Taking $h$ outside the two
+kernels shows that $\operatorname{im}B$ is invariant under every
+$A_i$, hence vertical.
+
+We can therefore normalize $\psi=(1,tx+sy+r)$ with $(t,s)\ne0$.
+Comparing first coordinates in \eqref{parallel} fixes the scalar.
+The other coordinate gives
+\[
+ a_i\big(t(a_i x+u_i)+s(b_i y+c_i x+v_i)+r\big)
+            =c_i+b_i(tx+sy+r).
+\]
+The $y$ coefficient forces $s=0$, since $a_i\ne1$ and $b_i\ne0$.
+Thus $t\ne0$ and the remaining coefficients give exactly
+\eqref{relations}. The converse follows by substitution, as does
+the displayed change of coordinates.
+\end{proof}
+
+The proposition classifies this affine-field obstruction; it is
+not a proof of a dimension formula for all remaining triangular
+systems. No assertion here concerns a failure of the strongly
+irreducible theorem of \cite{HR}.
+
+\paragraph{Verification.}
+The accompanying Lean 4 files prove Theorem~\ref{example} with
+the matrix-norm separation criterion above. They give the mass and
+dimension statements directly, without invoking a dimension formula
+for self-affine measures. For example, at resolution $4^{-m}$,
+reveal the $j$ digits of a $2m$-letter word and the last $m$ digits
+of $k$. For a common tail the remaining $8^m$ choices give points
+at mutual distance at least $4^{-m}/8$. Averaging gives the upper
+mass bound $8^{-m}$ for balls of radius $4^{-m}/16$. Conversely,
+a full-measure set is covered by $8^m$ balls of radius $4\cdot4^{-m}$,
+using the $4^m$ horizontal bins and the $2^m$ vertical cylinders
+in the straightened coordinates. A summable exceptional-mass
+estimate gives the opposite almost-sure bound on the exponent.
+The proof of non-containment tests nine points in a two-step orbit.
+
+The file \texttt{Statement.lean} also checks the field identity,
+the full determinant classification in Proposition~\ref{classify}
+and the change of coordinates. The comparison of matrix and
+Riemannian conventions, zero mass for all algebraic curves and
+the biased variant are arguments in this note, not separate
+formal claims.
+
+\begin{thebibliography}{9}
+\bibitem{BK} C. Bandt and A. Kravchenko,
+\emph{Differentiability of fractal curves},
+Nonlinearity \textbf{24} (2011), 2717--2728.
+\bibitem{HR} M. Hochman and A. Rapaport,
+\emph{Hausdorff dimension of planar self-affine sets and measures
+with overlaps}, J. Eur. Math. Soc. \textbf{24} (2022), 2361--2441.
+\href{https://doi.org/10.4171/JEMS/1127}{doi:10.4171/JEMS/1127}.
+See \href{https://ems.press/content/serial-article-files/32705?nt=1\#page=14}
+{p.~2374} and \href{https://ems.press/content/serial-article-files/32705?nt=1\#page=79}
+{p.~2439} in the published version.
+\end{thebibliography}
+\end{document}

@@ -27,12 +27,19 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 80 | [Delayed choices and affine images of self-similar sets](affine-embeddings/) | [PDF](affine-embeddings/paper.pdf) · [TeX](affine-embeddings/paper.tex) · [Lean](../formal/AffineEmbeddings.lean) |
 | 82 | [Affine images in weakly separated self-similar sets](weak-embeddings/) | [PDF](weak-embeddings/paper.pdf) · [TeX](weak-embeddings/paper.tex) · [Lean](../formal/WeakEmbeddings.lean) |
 | 84 | [Projections of non-homogeneous products](clock-projections/) | [PDF](clock-projections/paper.pdf) · [TeX](clock-projections/paper.tex) · [Lean](../formal/ClockProjections.lean) |
+| 86 | [Parabolic layers in triangular self-affine systems](parabolic-layers/) | [PDF](parabolic-layers/paper.pdf) · [TeX](parabolic-layers/paper.tex) · [Lean](../formal/ParabolicLayers.lean) |
+| 88 | [Triangular self-affine measures and the central coordinate](triangular-rates/) | [PDF](triangular-rates/paper.pdf) · [TeX](triangular-rates/paper.tex) · [Lean](../formal/TriangularRates.lean) |
+| 90 | [Triangular self-affine measures with a slow or neutral invariant direction](slow-direction/) | [PDF](slow-direction/paper.pdf) · [TeX](slow-direction/paper.tex) · [Lean](../formal/SlowDirection.lean) |
+| 96 | [A planar self-affine set without box dimension](oscillating-box/) | [PDF](oscillating-box/paper.pdf) · [TeX](oscillating-box/paper.tex) · [Lean](../formal/OscillatingBox.lean) |
 | 99 | [Box dimension in the plane under the open set condition](peak-pressure/) | [PDF](peak-pressure/paper.pdf) · [TeX](peak-pressure/paper.tex) · [Lean](../formal/PeakPressure.lean) |
 | 101 | [An arithmetic threshold for full Assouad spectrum](arithmetic-cloud/) | [PDF](arithmetic-cloud/paper.pdf) · [TeX](arithmetic-cloud/paper.tex) · [Lean](../formal/ArithmeticCloud.lean) |
 | 103 | [A compact set with no extremal measure for the lower dimension](anticipation/) | [PDF](anticipation/paper.pdf) · [TeX](anticipation/paper.tex) · [Lean](../formal/Anticipation.lean) |
+| 104 | [Self-similar sets with small box dimension and full quasi-Assouad dimension](rotation-clouds/) | [PDF](rotation-clouds/paper.pdf) · [TeX](rotation-clouds/paper.tex) · [Lean](../formal/RotationClouds.lean) |
 | 105 | [Pinned distance sets of small Assouad dimension](pruned-pins/) | [PDF](pruned-pins/paper.pdf) · [TeX](pruned-pins/paper.tex) · [Lean](../formal/PrunedPins.lean) |
+| 106 | [A triangle with full quasi-Assouad dimension and terminal amplification](triangle-clouds/) | [PDF](triangle-clouds/paper.pdf) · [TeX](triangle-clouds/paper.tex) · [Lean](../formal/TriangleClouds.lean) |
 | 107 | [Prescribing the Assouad dimensions of projections and distance sets](assigned-gaps/) | [PDF](assigned-gaps/paper.pdf) · [TeX](assigned-gaps/paper.tex) · [Lean](../formal/AssignedGaps.lean) |
 | 109 | [A sharp simultaneous restriction theorem for Assouad dimension](pruning/) | [PDF](pruning/paper.pdf) · [TeX](pruning/paper.tex) · [Lean](../formal/Pruning.lean) |
+| 110 | [Sharp projection spectra on regular planar sets](spectrum-projections/) | [PDF](spectrum-projections/paper.pdf) · [TeX](spectrum-projections/paper.tex) · [Lean](../formal/SlopeClouds.lean) |
 | 111 | [Attractors of lower dimension zero and a sharp pinching threshold](staircase/) | [PDF](staircase/paper.pdf) · [TeX](staircase/paper.tex) · [Lean](../formal/Staircase.lean) |
 | 113 | [Two rational contractions with lower dimension zero](analytic-craters/) | [PDF](analytic-craters/paper.pdf) · [TeX](analytic-craters/paper.tex) · [Lean](../formal/PowerCrust.lean) |
 | 115 | [A planar real-analytic attractor of lower dimension zero](sparse-markers/) | [PDF](sparse-markers/paper.pdf) · [TeX](sparse-markers/paper.tex) · [Lean](../formal/SparseMarkers.lean) |

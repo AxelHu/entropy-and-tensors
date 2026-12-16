@@ -1,0 +1,1320 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Triangular self-affine measures with a slow or neutral invariant direction},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\G}{\mathbb H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\lin}{\mathrm{lin}}
+\newcommand{\hor}{\mathrm{hor}}
+\newcommand{\va}{\mathcal V}
+\newcommand{\ellw}{L}
+\newcommand{\rat}{\varrho}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\mh}[1]{\mathsf{#1}}
+\newcommand{\di}{\operatorname{diag}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\mn}{\mathsf{m}}
+\newcommand{\pp}{\mathsf{p}}
+\newcommand{\av}{\operatorname{av}}
+\title{\vspace{-10mm}Triangular self-affine measures with a\\
+slow or neutral invariant direction}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the dimension of planar triangular self-affine measures
+when the invariant line contracts more slowly on average or both
+Lyapunov exponents coincide. No separation is needed. Unless the
+linear parts are simultaneously diagonalizable, the only exact
+rates required are those of the full maps and of their actions on
+the horizontal quotient. In the case of two exponents we also
+compute the projection dimension for the stationary dual direction.
+
+The proof uses three kinds of time dependence. A long preceding word
+approximates the dual direction; disjoint old blocks test extra
+precision uniformly in prefix length; and a short intervening word
+chooses which coordinate receives a perturbation. At equal exponents
+we work in sheared coordinates and use escape of the normalized
+shear in time average.
+\end{abstract}
+
+\section{The formula}
+Take a finite family with positive probabilities,
+\[
+  F_i(x,y)=(a_i x+u_i,b_i y+c_i x+v_i),\qquad
+                       0<|a_i|,|b_i|<1 .
+\]
+Let the letters $W_j$ be iid, indexed from zero. For words $w$
+write $F_w$ for the composition with first letter outermost;
+use the same parameter notation for words. A subscript $[n]$
+means the random prefix of length $n$. Write $(X,Y)$ for the
+coding limit and $\mu$ for its law. Existence and boundedness
+follow from uniform exponential contraction of long products:
+the shear of an $n$-letter product is $O(n\theta^{n-1})$ with
+$\theta=\max_i\max(|a_i|,|b_i|)<1$.
+Use logarithms and entropies to base two and assume
+\[
+      \chi=-\E\log|a_{W_0}|\ \ge\
+       \eta=-\E\log|b_{W_0}|>0.
+\]
+Define the exact rates, which exist by subadditivity,
+\[
+      h=\lim_n n^{-1}H(F_{[n]}),\qquad
+      h_X=\lim_n n^{-1}H(a_{[n]},u_{[n]}).
+\]
+Exact coincidences are counted with their combined probabilities.
+
+If $X$ is constant, the problem is scalar on the invariant line.
+If there exists $r$ such that $c_i=(a_i-b_i)r$ for all $i$,
+the change $z=y-rx$ makes the family diagonal, so the
+commuting formula of \cite[Theorem~1.1]{AO} applies.
+In the rest of the paper assume
+\begin{equation}\label{notline}
+ X\text{ is nonconstant, and no such }r\text{ exists.}
+\end{equation}
+
+\begin{thm}\label{main}
+Set
+\[
+  s_*=\min(h,\eta+h_X,\eta+\chi),\qquad p_*=\min(h,\eta).
+\]
+The measure $\mu$ is exact dimensional and
+\begin{equation}\label{answer}
+ \boxed{\displaystyle
+           \dim\mu=\frac{p_*}{\eta}+\frac{s_*-p_*}{\chi}.}
+\end{equation}
+If $\chi>\eta$, for almost every $p$ with respect to the stationary
+law of $p\mapsto(c_i+a_i p)/b_i$, the projection $Y+pX$
+is exact dimensional of dimension $p_*/\eta$.
+\end{thm}
+
+For instance, if the horizontal maps on distinct words of
+the same length are different, $h_X=h=H(W_0)$, and
+\eqref{answer} is the Lyapunov dimension capped at two.
+Words are compared as maps, not just on a base point.
+No lower bound on the distances between different maps
+appears in the theorem.
+
+The case of two exponents here is the case left open in
+\cite[Remark~1.8]{HR} beyond the setting of vanishing
+conditional entropy of the addresses given the point.
+Our result does not require exponential separation and
+includes equal exponents. The opposite strict inequality
+$\chi<\eta$ was treated in \cite{TR}. In that regime even
+systems satisfying \eqref{notline} can be diagonal in
+parabolic coordinates, but the resonance $b_i=a_i^2$
+for all $i$ is impossible here.
+
+\paragraph{Notation and exact dimensionality.}
+Put
+\[
+ d_w=a_w/b_w,\quad r_w=d_w^{-1},\quad
+ t_w=c_w/b_w,\quad C_w=c_w/a_w,\quad \delta_w=(a_w,b_w).
+\]
+The two conventions are adapted to opposite orders:
+\[
+ t_{wz}=t_z+d_z t_w,\qquad C_{wz}=C_w+r_w C_z.
+\]
+Define the informations
+\[
+ s_X=I(W_0;X),\quad s=I(W_0;X,Y).
+\]
+Always $s\le h$ by the chain rule and invertibility:
+$I(W_{[0,n)};X,Y)=ns$ and the conditional law depends
+only on the composed map. The scalar theorem \cite{KK}
+and the one-dimensional information formula \cite{F} give
+$s_X=\min(h_X,\chi)$.
+
+For $\chi>\eta$, let $p$ denote a random starting slope
+independent of the future, with the stationary law $\nu$
+of $p\mapsto t_i+d_i p$. Set
+\[
+ P_p=Y+pX,\qquad s_P=I(W_0;P_p\mid p).
+\]
+The law $\nu$ exists because $\E\log|d_{W_0}|<0$. It is the
+law of the limit from an infinite iid past, and has a finite
+moment of some order $0<\alpha\le1$ since
+$\E|d_{W_0}|^\alpha<1$. The successive slopes
+$p_j=t_{[j]}+d_{[j]}p$ form a stationary ergodic process.
+Feng's formulas \cite[Theorems~1.2--1.4]{F} give
+exact dimensionality and
+\begin{equation}\label{LY}
+ \dim\mu=
+ \begin{cases}
+   s_P/\eta+(s-s_P)/\chi,&\chi>\eta,\\
+   s/\chi,&\chi=\eta.
+ \end{cases}
+\end{equation}
+They also give $\dim P_p=s_P/\eta$ for $\nu$-almost every
+$p$ in the strict case, with exact dimensionality. To
+check the convention, the fast line in the past flag
+is $\{(x,y):y+px=0\}$. Indeed for the length-$n$ past $w$
+in chronological order, $p=t_w+d_w p_{-n}$; its linear
+product carries $(1,-p)$ to $a_w(1,-p_{-n})$, and
+$p_{-n}$ is subexponential a.s.\ by the moment bound.
+The vertical line has exponent $-\eta$. At equal exponents
+there is just a single rate by triangularity.
+
+It suffices to prove
+\begin{equation}\label{goal}
+      s_P=\min(\eta,s)\quad(\chi>\eta),
+                 \qquad s=\min(h,\eta+s_X).
+\end{equation}
+The first identity concerns projections in a random
+direction. The second concerns the point itself; we
+will use the first identity to exclude horizontal noise.
+In the second identity, the upper bound and the case
+$s_X=h_X$ already follow from the relative bound in
+\cite[end of \S8]{TR}, valid without ordering the exponents:
+\[
+     \min(\eta,h-h_X)\le s-s_X\le\min(\eta,h-s_X).
+\]
+Thus for the point it remains to exclude
+\begin{equation}\label{contrary}
+              s_X=\chi,\qquad s<h,\qquad s<\chi+\eta.
+\end{equation}
+
+
+\section{Local estimates}
+
+For a real random variable $V$,
+\begin{equation}\label{moment}
+       H(\lfloor V\rfloor)\le C+C\E\log(1+|V|).
+\end{equation}
+Indeed use reference masses proportional to $(1+|j|)^{-2}$.
+A known translation changes a coordinate grid entropy by at
+most one bit per coordinate. If two observations differ by
+a random error $E$ in grid units, their entropy difference
+is at most a constant plus the entropy of the integer parts
+of $E$, also conditionally. We use the following consequence
+throughout. For fixed $k$, a family of errors tending to zero
+in some positive moment costs at most $O(1)+o(1)$ bits even
+after multiplication by $2^{Ck}$, where the first term
+depends only on dimension. In estimates for $k\to\infty$
+we are free to make the errors small enough first at
+each fixed $k$. For event-restricted estimates the cost
+is multiplied by the event probability; moments need only
+be controlled before restriction.
+
+\paragraph{Two grid entropy rates.}
+Let $(X',Y')$ be the coding of the independent tail after
+a prefix $w=[j]$. We have
+\[
+ (X/a_w,Y/b_w)=(u_w/a_w,v_w/b_w)+(X',Y'+t_w X').
+\]
+Uniformly in $j$,
+\begin{equation}\label{sublinear}
+ \E\log(2+|t_{[j]}|+|d_{[j]}|)=O(1+\sqrt j).
+\end{equation}
+Indeed all suffix products of the $d_i$ have positive
+logarithms bounded above by the maximum absolute centred
+partial sum in reverse order, since the drift is nonpositive.
+Use the $L^2$ maximal inequality and expand $t_{[j]}$ as
+a sum of $j$ terms. Consequently
+\begin{equation}\label{planegrid}
+ H(\lfloor X/a_w\rfloor,\lfloor Y/b_w\rfloor\mid\delta_w)
+              =js+o(j)
+\end{equation}
+and the same holds with $u_w,v_w$ instead of $X,Y$.
+The upper bound follows by giving the prefix with
+information cost at most $js$, then using \eqref{moment}
+and \eqref{sublinear}. For the lower bound, the cells,
+diagonal and first $l<j$ letters recover the point after
+these letters with error tending to zero in probability
+uniformly as $j-l$ grows, except for $o(j)$ terminal
+positions. In detail, the errors in the two coordinates
+are bounded by $\theta^{j-l}$ and
+$(1+|t_{[l]}|)\theta^{j-l}$. For $j-l\ge j^{3/4}$ use
+\eqref{sublinear} and Markov's inequality.
+Approximate $s$ from below by the information using a finite
+continuity partition of the point. The prediction error on
+this partition tends to zero, so the information on the next
+letter given the previous ones is at least this finite quantity
+minus $o(1)$. Sum by the chain rule and subtract
+$H(\delta_w)=O(\log(j+1))$ by the letter counts. The
+prefix version follows by the displayed comparison with
+the tail.
+
+When $\chi>\eta$ write, for fixed $q$,
+\[
+  F_q(j)=H(\lfloor P_q/b_{[j]}\rfloor\mid\delta_{[j]}),\qquad
+  F_P(j)=\int F_q(j)\,d\nu(q).
+\]
+We have
+\begin{equation}\label{projgrid}
+  F_P(j)=js_P+o(j),\qquad
+              \int |F_q(j)-js_P|\,d\nu(q)=o(j).
+\end{equation}
+Indeed, normalized by $b_w$, the fresh observation has the form
+\begin{equation}\label{split}
+        P_p/b_w=D_w(p)+P'_{p_j},\qquad
+        D_w(p)=(v_w+p u_w)/b_w,\qquad p_j=t_w+d_wp .
+\end{equation}
+In particular $D_w(p)$ has the same averaged grid entropy
+rate given $p,\delta_w$, at bounded entropy difference
+by \eqref{moment}. The chain rule gives $js_P$ as the
+information on the prefix given $p$, by stationarity of
+the slope. The upper bound on $F_P$ follows. The lower
+bound works as in \eqref{planegrid}, now with error
+$\theta^{j-l}$ after $l$ steps and finite continuity
+partitions of the scalar for the joint law. For the
+$L^1$ assertion put $f(q)=I(W_0;P_q)$ with fixed $q$.
+The upper estimate, conditionally on $p$, is
+\[
+     F_p(j)\le \E\left[\sum_{l<j} f(p_l)\,\middle|\,p\right]
+                         +O(1)+C\E(\log(1+|p_j|)\mid p).
+\]
+This is the same conditional chain rule; the diagonal is
+a function of the prefix. Apply the ergodic theorem in
+$L^1$ first and then condition. This controls the positive
+part of the error, and the mean controls the negative part.
+
+\paragraph{Variance on moving grids.}
+For a finite random vector $D$ in a bounded box in $\R^d$
+and an invertible matrix $M$, set
+\[
+       V_D(M)=\max_{u\in[0,1)^d}
+          \E\tr\Cov(MD\mid\lfloor MD-u\rfloor).
+\]
+We use the same notation given a report, for the variance
+function of the individual conditional law. The maximum exists
+because the support is finite.
+
+\begin{lem}\label{path}
+Suppose $H(\lfloor2^n D\rfloor\mid U)\ge\eps n$.
+Take a path $M_0,\ldots,M_N$ independent of $(D,U)$,
+where $N\le Cn$, the norm of $M_0$ is bounded by a
+fixed number $K$, and almost surely
+\[
+ \|M_{j+1}M_j^{-1}\|\le C,\qquad
+                 \|M_N^{-1}\|\le 2^{-n}.
+\]
+Then for all sufficiently large $n$ depending also on $K$,
+\[
+                  \sum_{j<N}\E V_{D\mid U}(M_j)\ge c n
+\]
+for $c>0$ depending only on $\eps,C,d$. The same bound,
+with a smaller fixed $c$, holds on deleting any fixed
+initial part if $n$ is sufficiently large.
+\end{lem}
+\begin{proof}
+Condition on a path and the report. Give successive cells
+with independent uniform shifts. The first costs
+$O_{K,d,D}(1)$, using only the fixed box for $D$, and the
+last gives the target up to $O_d(1)$ bits. Given a cell and
+its shift, use another independent conditional sample to
+predict the next cell. Its mean error probability over the
+new shift is at most the mean distance of the samples in
+the next coordinates in the $\ell^1$ norm. After averaging
+over cells this is at most $C'\sqrt{V_{D\mid U}(M_j)}$.
+There are boundedly many possible next cells given a
+current cell and both shifts. The error correction thus
+costs at most $C'' V_{D\mid U}(M_j)^{1/4}$ by the binary
+entropy bound and concavity. Use the chain rule, dropping
+earlier cells, and average. The result follows by
+concavity since each variance is at most $d$.
+\end{proof}
+
+\paragraph{Small independent changes.}
+Whenever a sum of independent centred real variables has
+variance in $[1,2]$ and its summands are bounded by a
+sufficiently small constant depending on $k$, its entropy
+on every translated interval grid with cell size
+$l\in[2^{-Ck},1]$ is at least $-\log l-O(1)$.
+Indeed, uniformly for all these grids, probabilities are
+at most a fixed multiple of $l$. Otherwise fix $k$ and take
+a sequence with bounds tending to zero and converging total
+variances. The central limit theorem gives convergence
+to a normal distribution with bounded density, with uniform
+convergence of distribution functions. This also works on
+each conditional law with the stated bounds.
+
+
+\section{A projection at the past direction}\label{project}
+Assume $\chi>\eta$ throughout this section. We show that
+$s_P=\min(\eta,s)$. The upper bounds follow by data
+processing and \eqref{projgrid}. Suppose to the contrary that
+\begin{equation}\label{pdef}
+                         s_P<\min(\eta,s).
+\end{equation}
+
+\subsection{A finite starting slope}
+
+The stationary law $\nu$ has positive exact dimension.
+Indeed its scalar average contraction is strict, so
+\cite[Theorems~1.2--1.3]{F} give exact dimension equal to
+the first-letter information divided by $\chi-\eta$,
+using the scalar coding with the most recent letter outermost.
+If that information were zero, every individual map
+$p\mapsto t_i+d_i p$ would preserve $\nu$. A strictly
+contracting one would make it a point and the others
+would fix that point, contrary to \eqref{notline}.
+In particular, except on a set of arbitrarily small
+$\nu$-mass, intervals of radius $r$ centred at the
+remaining points have mass at most $r^\beta$ for some
+$\beta>0$ and all uniformly small $r$.
+
+Take a candidate word $w$ of length $n$. First use a
+stationary independent $p$. Given $p,\delta_w$, reading
+$D_w(p)$ to $Ln$ extra bits, for a sufficiently large
+fixed integer $L$, recovers the pair
+\[
+                   (\lfloor u_w/a_w\rfloor,\lfloor v_w/b_w\rfloor)
+\]
+up to entropy $o(n)$. To see this, take
+$C_0$ such that the inverse multipliers are at most
+$2^{C_0 n}$. For any fixed bound $|p|\le M$, a pair
+of candidate words of equal diagonal with
+$\max(|\Delta u|,|\Delta v|)\ge2^{-C_0 n}$
+but $|\Delta v+p\,\Delta u|\le2^{-Ln}$ must have
+$|\Delta u|\ge 2^{-C_0n}/(2+2M)$ for large $n$.
+This places $p$ in an interval of radius
+$(2+2M)2^{-(L-C_0)n}$. A union bound over at most
+$|\A|^{2n}$ pairs, where $\A$ is the alphabet, makes the
+exceptional mass tend to zero on the good part just described
+if $\beta(L-C_0)>2\log|\A|$. For intervals meeting that
+part double their radii to centre them there. The constants
+$M$ and the exceptional part can then be removed. On the
+good event there are boundedly many possible cells; on the
+bad event one can give the whole word. This proves the claim.
+
+Consequently the fine scalar entropy given $p,\delta_w$
+is at least $ns-o(n)$ by \eqref{planegrid}, whereas the
+coarse one is $ns_P+o(n)$ by \eqref{projgrid}.
+The constants are chosen in the order $L$, the age
+bound $C_1$ below, then $K$ for both error estimates;
+only afterwards do we fix the sampling bands.
+Reserve an independent preceding word $l$ of length
+$Kn$. Use
+$\hat p=t_l$ instead of $p$, coupled by writing
+$p=t_l+d_l p^0$ with $p^0$ an independent stationary slope.
+The resulting error on $2^{Ln}D_w$ tends to zero in
+$\alpha$-moment for $K$ large, since
+$\E|d_l|^\alpha=(\E|d_{W_0}|^\alpha)^{Kn}$.
+Both entropies therefore change by $O(1)$, conditioning
+on the coupled slopes and using independence of $w$.
+Set
+\[
+           D=D_w(\hat p),\qquad U=(\delta_w,\lfloor D\rfloor,
+                               \lfloor t_w\rfloor,\hat p).
+\]
+The cost of the integer slope is $O(1)$ by contraction
+in positive moment. Thus the fractional parts
+$D^*=(\{D\},\{t_w\})$ satisfy
+\[
+           H(\lfloor2^{Ln}D^*\rfloor\mid U)\ge \eps n
+\]
+for some $\eps>0$ and all large $n$.
+
+\subsection{Selecting the changes}
+
+Work backwards in a long independent prefix ending at the
+present. Age $j$ means that a suffix $z$ of length $j$
+in chronological order follows the test. Before $z$
+reserve a short guard $g$ of fixed length, before it
+the candidate $w$, and before that the preceding word $l$.
+Choose two possible guards $g$ of that length so that
+the values $u_{gz}$ lie in two bounded sets a fixed
+positive distance apart, uniformly in $z$. Indeed choose
+two distinct points of the horizontal support and long
+enough initial words of codings for them. All the $u_z$
+are bounded.
+
+For a small $\rho>0$ use the matrix
+\[
+            M_j=(\rho |b_z|)^{-1}I .
+\]
+Report $U$ and the cell $\lfloor M_jD^*-u\rfloor$ for
+a shift maximizing the conditional variance given $U$.
+Choose a representative using just the report and cell,
+not the hidden word. Write
+$(\omega,\tau)$ for differences of $(D,t_w)$ from the
+representative. Each is bounded in absolute value by
+$\rho|b_z|$. With conditional variances given the local
+data and cell, consider
+\begin{equation}\label{scalarnoise}
+                       L_g=\frac{\omega+\tau u_{gz}}{b_{gz}} .
+\end{equation}
+For either of the chosen guards $|L_g|\le C\rho$.
+The sum of their variances is bounded below by a constant
+times $\rho^2$ times the trace variance of $M_j D^*$
+in the cell, by the uniform separation of their coefficients.
+This bound also holds with the same constants for any
+subsequent choice of the suffix translations in the two
+respective sets, if the \emph{same} suffix is used for
+both guards. More conveniently, narrow the two sets at
+the outset: use the positive parts
+\[
+   \left[\tfrac12\Var(\omega+x_i\tau)-\eps_0^2\Var(\tau)\right]_+
+                               /(\rho^2 b_z^2)
+\]
+for the two centres $x_i$, with $\eps_0$ larger than
+the radii and small compared with their fixed separation.
+These scores are lower bounds for $\rho^{-2}\Var L_g$
+on the respective guards, by
+$\Var(A+B)\ge\Var(A)/2-\Var(B)$, and their sum still
+dominates the trace up to a fixed factor. Take score zero
+for all other guards.
+
+Choose the age independently and uniformly from
+$[j_0,C_1 n)$ for a sufficiently large fixed integer $C_1$.
+Lemma~\ref{path} applies with target precision $Ln$ and
+these scalar grids, since $|b_z|\le\theta^j$. Thus for
+any fixed $j_0,\rho$ and all sufficiently large $n$ the
+expected score of the actual guard is bounded below by
+a positive constant independent of $j_0,\rho,n$.
+Here $l,w,g,z$ are independent at every fixed age.
+Repeat in successive bands, each new $j_0$ beyond all
+previous tests, including the preceding words of length
+$Kn$. Each new $n$ may be taken arbitrarily large.
+As the scores are uniformly bounded, for sufficiently
+many bands their sum exceeds $\rho^{-2}$ with probability
+at least a fixed $\zeta>0$ independent of $\rho$: compare
+the mean and maximum of the sum. No inter-band independence
+of scores is needed.
+
+Reveal the choices, the starting slope $p$ of the whole
+prefix, the letters outside the sampled words $w$, and
+the reports and cells. This is legitimate since the reports
+fix all suffix multipliers and the preceding words are
+revealed in full. The remaining words are conditionally
+independent with their indicated laws. Use representatives
+as references at the chosen guards, keeping all other words
+unchanged and known. The reference suffix in \eqref{scalarnoise}
+now gives the actual conditional variance used for selection.
+On reaching the threshold keep a sublist up to the first
+crossing of one by the sum of these variances. On failure
+keep none. Reveal unkept words; do not change the references.
+The kept, centred linear terms are independent with sum
+$S$ of variance in $[1,2]$ on success for small enough
+$\rho$, and are each $O(\rho)$. Put $S=0$ on failure.
+
+\subsection{The error and the entropy gain}
+
+Replace the reference words by the actual ones, in
+chronological order. At a replacement the preceding
+slope is the true one and the following suffix is the
+reference suffix. For a prefix of total length $J$,
+\eqref{split} shows that the change to $D_{[J]}(p)$
+is exactly \eqref{scalarnoise} plus
+\begin{equation}\label{frozen}
+             \frac{d_l\,p_{\rm before}\,\Delta u_w}
+                       {b_w b_{gz}},
+\end{equation}
+where $p_{\rm before}$ is the true slope before $l$.
+It has law $\nu$ independently of $l$ at each fixed age.
+The numerator uses bounded $\Delta u_w$; the denominator
+has inverse bounded exponentially in $n$ since $j<C_1 n$.
+Choosing $K$ large at the outset, the expectation of the
+$\alpha$-power of \eqref{frozen} is therefore exponentially
+small in $n$, even on keeping only selected changes since
+we can bound by the absolute-value estimate without any
+selection. Take the first $n$ large and the later ones
+strictly increasing so these errors sum to $o(1)$ in
+$\alpha$-moment as $\rho\downarrow0$. The change to
+the slope at the very end is $d_{gz}\tau$ at each
+replacement, bounded by $C\rho\theta^j$. Hence with
+$\hat t$ the end slope of the reference and with a known
+translation $A$,
+\begin{equation}\label{scalarend}
+        P_p/b_{[J]}= A+S+P'_{\hat t}+E,\qquad
+        |p_J-\hat t|\le C\rho,\qquad \E|E|^\alpha=o(1).
+\end{equation}
+Here we absorbed all known linear terms and conditional
+means into $A$, and the fresh tail is independent of the
+reports and changes.
+
+For completeness we give the telescoping argument.
+Let $Q_j^p=\lfloor P_p/b_{[j]}\rfloor$. For fixed $k$,
+put $\delta'=\delta_{W_{[J,J+k)}}$. Then
+\begin{equation}\label{ptel}
+ H(Q_{J+k}^p\mid Q_J^p,p,\delta_{[J]},\delta')
+       \le F_P(J+k)-F_P(J)+O(\log(k+1)).
+\end{equation}
+Indeed compare the joint entropy in both orders. The
+old cell is known up to two choices from the finer one
+and the multipliers. The fresh diagonal costs at most
+$O(\log(k+1))$. Give the above reports additionally on
+the left. The old cell then costs $O(1)$ by
+\eqref{moment} and \eqref{scalarend}, since $\hat t$ is
+close to a stationary slope. In the fine cell at fixed
+$k$ the error $E$ costs $O(1)$ for sufficiently small
+$\rho$. On failure the remaining fine entropy is at least
+$F_{\hat t}(k)-O(1)$ on averaging over the fresh diagonal.
+On success condition also on the full fresh tail. By
+the small-summand estimate the fine entropy is at least
+$k\eta-O(1)$ after averaging. The estimate \eqref{projgrid}
+holds on average with $\hat t$ in place of $p$, at
+additional cost $O(1)$ by coupling to $p_J$, for $\rho$
+small at fixed $k$. In particular the failure events,
+which can depend on the slope, can use this $L^1$ estimate.
+The left side of \eqref{ptel} is therefore at least
+\[
+                  ks_P+\zeta k(\eta-s_P)-o(k).
+\]
+This holds for every sufficiently large $J$ since the
+finite sampling bands are measured from its end. Sum over
+successive $k$-steps, first letting their number tend to
+infinity, then letting $k$ grow. By \eqref{projgrid}
+this contradicts \eqref{pdef}, proving the first identity
+of \eqref{goal}.
+
+
+\section{An entropy test in the plane}\label{test}
+
+Assume \eqref{contrary} from now on. In the strict case
+we have proved $s_P=\min(\eta,s)$, so
+\begin{equation}\label{gaps}
+      \eta+s_X>s,\qquad
+      \chi+s_P>s\quad\text{if }\chi>\eta .
+\end{equation}
+The first gap excludes independent vertical noise.
+The second excludes noise in the fast direction.
+
+Write $T_w=\lfloor t_w\rfloor$ and define the sheared cell
+\[
+ Q_j=\left(\lfloor X/a_w\rfloor,
+            \lfloor Y/b_w-T_w X/a_w\rfloor\right),
+       \qquad w=[j],\qquad F(j)=H(Q_j\mid\delta_w,T_w).
+\]
+By \eqref{planegrid} and \eqref{sublinear},
+\begin{equation}\label{rate}
+                              F(j)=js+o(j).
+\end{equation}
+Indeed $H(T_w)=o(j)$ and the two grids given $T_w$ specify
+one another up to $O(1+|T_w|)$ choices. Unlike in the raw
+grid, the tail within a known prefix now has bounded size
+in cell units, uniformly in $j$.
+
+For $w=[J]$ and the fresh $k$-word $v$ after $w$, write
+$E_w=(\delta_w,T_w)$. Then
+\begin{equation}\label{tel}
+ H(Q_{J+k}\mid Q_J,E_w,\delta_v,T_{wv})
+                     \le F(J+k)-F(J)+o(k),
+\end{equation}
+uniformly in $J$. Indeed $H(\delta_v)=O(\log(k+1))$
+and, given $\delta_v,T_w$, the integer $T_{wv}$ is
+within $1+|t_v|+|d_v|$ of $d_v T_w$, so has conditional
+entropy $o(k)$ by \eqref{sublinear}. To read the old cell
+from the new one use the inverse transformation on
+unrounded positions,
+\[
+        (x,y)\longmapsto
+        (a_v x,b_v(y+(T_{wv}-d_v T_w)x)).
+\]
+The log cost of the ambiguity is $o(k)$ by the same bound.
+Now use the chain rule as in \eqref{ptel}.
+
+\begin{lem}\label{noise}
+Under \eqref{gaps} the following construction is impossible
+for arbitrarily small $\eps>0$ and every sufficiently
+large $J$ depending on $\eps$. Reveal information $\cH$
+about $w$ and auxiliary independent choices, including
+$\delta_w$, but nothing about the fresh tail. Suppose
+there are known real numbers $A,B,t^*$ with
+\begin{equation}\label{state}
+  (X/a_w,\ Y/b_w-t^*X/a_w)
+      =(A,B)+(X',Y')+S e + E,\qquad |t_w-t^*|\le\eps.
+\end{equation}
+The primed point is the independent fresh coding. The
+error satisfies $\E\|E\|^2\le\eps^2$; a fixed constant
+factor is immaterial. There is an observable success event
+of probability at least a fixed $\zeta>0$, on which the
+known vector $e$ is either
+\[
+             e=(0,1),\qquad\text{or}\qquad
+             e=(1,-t^*)\quad\text{with }\chi>\eta .
+\]
+On success, conditionally on $\cH$, the scalar $S$ is a
+sum of independent centred variables bounded by $\eps$,
+of total variance in $[1,2]$, using no fresh letters.
+On failure take $S=0$ and $e=(0,1)$.
+\end{lem}
+\begin{proof}
+Give $\cH$ on the left of \eqref{tel}. The old cell
+costs $O(1)$ by \eqref{state}, since $|t^*-T_w|\le2$
+and in the second type of success
+$\E\log(2+|t^*|)$ on that event is bounded uniformly
+by the positive moment of $t_w$ in the strict case.
+Given $\cH$ and $\delta_v$, the two integers $T_w,T_{wv}$
+cost $o(k)$, by the preceding estimates. We can therefore
+lower bound the remaining entropy using the ordinary cell
+of the right side of \eqref{state} in units $(a_v,b_v)$,
+given only $\cH,\delta_v$. Indeed the shear relating the
+two fine grids has coefficient $d_v t^*-T_{wv}$ of
+expected log size $o(k)$. Dropping the error costs $O(1)$
+for $\eps$ sufficiently small at fixed $k$.
+
+On failure this gives $ks+o(k)$ on averaging over the
+fresh letters. On vertical success retain the horizontal
+entropy $ks_X+o(k)$ by the scalar form of \eqref{planegrid}
+and, on conditioning further on the fresh tail, gain
+$k\eta-O(1)$ in the other coordinate by the small-summand
+estimate. On the other success use the raw sum of the
+second coordinate and $t^*$ times the first. In units
+of $b_v$ its grid is determined by the two observed
+cells up to $O(1+|d_v t^*|)$ choices. This costs $o(k)$
+in the mean by \eqref{sublinear} and the same log moment
+bound. The sum cancels the noise, leaving the projection
+$P'_{t^*}$ up to known translation. The remaining horizontal
+entropy, even given the full fresh tail, is at least
+$k\chi-O(1)$ on average.
+
+In the latter case one may replace $F_{t^*}(k)$ by $ks_P$
+at averaged cost $o(k)$ even on the success event.
+Couple with $p_J=t_w+d_w p$ for an independent stationary
+$p$. For fixed $k$, the error in replacing $t^*$ by $p_J$
+in the entropy is $O(1)$ in mean, by \eqref{moment},
+boundedness of $X'$ and
+$\E|d_w|^\alpha\to0$, taking $\eps$ small and $J$ large
+depending on $k$. Then apply the $L^1$ part of
+\eqref{projgrid}. Consequently the left side of
+\eqref{tel} is at least $ks+\zeta k\Delta-o(k)$, where
+$\Delta>0$ is the minimum of the applicable gaps in
+\eqref{gaps}. Telescope and use \eqref{rate} as before
+to get a contradiction.
+\end{proof}
+
+\subsection{Changing several blocks}
+
+We record the exact algebra behind \eqref{state}.
+For any word $w$ use the normalized translation and the report
+\[
+  A_w=u_w/a_w,\quad B_w=v_w/b_w-T_w A_w,\qquad
+  R_w=(\delta_w,T_w,\lfloor A_w\rfloor,\lfloor B_w\rfloor).
+\]
+The information in the report is
+\begin{equation}\label{report}
+                H(R_{[n]})=ns+o(n)
+\end{equation}
+by \eqref{planegrid} and \eqref{sublinear}.
+Consider disjoint sampled words, each with a known
+representative $w^0$ giving the same report. Write
+\[
+    \xi=A_w-A_{w^0},\quad\omega=B_w-B_{w^0},
+                 \quad\tau=t_w-t_{w^0},\quad l=\{t_{w^0}\}.
+\]
+The relative change $F_{w^0}^{-1}F_w$ is the map
+\[
+           (x,y)\longmapsto(x+\xi,\ y+\omega-l\xi+\tau x).
+\]
+Transport through a reference suffix $s'$ by conjugating
+by $F_{s'}$ (its inverse on the left). This yields
+$(x,y)\mapsto(x+U,y+V+Qx)$ with
+\begin{equation}\label{transport}
+   U=\frac{\xi}{a_{s'}},\qquad
+   V=\frac{\omega-l\xi+\tau u_{s'}-C_{s'}\xi}{b_{s'}},
+                    \qquad Q=d_{s'}\tau .
+\end{equation}
+If every replacement is made, the change relative to
+the whole reference, with reference slope $t^*$, is
+the ordered composition of these maps in chronological
+order. This follows by inserting each local change after
+its representative and moving the changes to the right
+without interchanging them.
+
+Suppose the age of a site is $j$, the suffix length
+apart from a bounded guard, and
+\begin{equation}\label{tiny}
+                  |U|\le K\rho,\qquad
+                  |Q|\le K\rho\theta^j
+\end{equation}
+at all sampled sites. The ages are distinct and the whole
+windows including guards are disjoint. Consequently the
+sum of $|Q|$ is $O_K(\rho)$ and the sum of the absolute
+cross terms $|QU'|$ with the other site later in
+chronological order is $O_K(\rho^2)$: at age $j$ there
+are at most $j$ such sites. In particular
+$|t_{[J]}-t^*|=O_K(\rho)$. The same comparison of slopes
+holds on every suffix containing whole sampled words
+only. In \eqref{state} we can thus use the sums of $U,V$
+for the two linear perturbations, up to a uniform
+$O_K(\rho)$ error, since $X'$ is bounded. Known parts
+of these sums can be absorbed into $A,B$.
+
+
+\section{Uniformity in the length of the old word}\label{uniform}
+
+For a word $w$ write $D_w^*=(\{A_w\},\{B_w\},\{t_w\})$.
+Under \eqref{contrary}, we claim
+\begin{equation}\label{extra}
+      \sup_{i\ge0}
+        H(\lfloor2^nD_{[i]}^*\rfloor\mid R_{[i]})=o(n).
+\end{equation}
+This is the uniform extra-precision property of \cite[\S6]{TR}
+in a different geometry. Here the shears may no longer
+be tight, or a perturbation may be primarily horizontal.
+We give the details.
+
+Suppose the claim fails. For some $\eps_0>0$ there are
+arbitrarily large $n$ and associated lengths $i=i(n)$
+for which the entropy is larger than $\eps_0 n$.
+A candidate $w$ has length $i$, with no upper bound in
+terms of $n$. As before the following word is $gz$,
+where $z$ has length $j$ and $g$ is a short guard.
+We use a fixed finite list of possible guards (which
+can include the empty word). Their lengths need not
+coincide. To implement this, reserve the maximum length,
+choose a length independently with positive probability
+for every one on the list, and leave unused padding
+immediately before $w$. Every desired guard thus occurs
+with probability bounded below independently of $w,z$.
+
+\subsection{The three grids}
+
+The word $z$ used in the following formulas is the
+\emph{reference} suffix: previously sampled words closer
+to the present have already received their representatives.
+Write $\rho>0$ for a small number, and use a cell of
+$M_jD_w^*$ with the shift maximizing the conditional
+variance given $R_w$, where $M_j$ acts as follows:
+\begin{equation}\label{grids}
+ M_j(\xi,\omega,\tau)=
+ \begin{cases}
+    \rho^{-1}(\xi/a_z,\omega/b_z,\tau/b_z),
+                                            &\chi>\eta,\\[2pt]
+    (\rho b_z)^{-1}(H_z\xi,\omega,\tau),     &\chi=\eta,\ %
+                                      \text{some }r_i\ne1,\\[2pt]
+    (\rho b_z)^{-1}(\xi,\omega-C_z\xi,\tau), &\chi=\eta,\ %
+                                      \text{all }r_i=1,
+ \end{cases}
+ \quad H_z=1+|C_z|+|r_z|.
+\end{equation}
+The inputs displayed are differences from the
+representative, lying in the same cell and hence having
+all transformed components bounded by one. These grids
+do not use the guard. At fixed $z$, let $V_0$ be the
+trace variance in such a cell in transformed coordinates,
+given report and cell, and $V_x$ the first-coordinate
+variance there. Thus $V_0\le3$.
+
+We specify the order of the choices. In a band select
+an age uniformly and independently in $[j_0,C_2 n)$,
+where $C_2$ is a large fixed integer. Use a new
+admissible $n$ as large as needed after fixing the
+previous bands. Put the next lower endpoint beyond all
+possible windows of this band including the guard and
+the whole length $i(n)$. Each time, reveal the letters
+of the suffix not yet treated, the candidate report and
+the chosen cell. Fix a representative in that cell.
+All choices can be made on finite data. The guard itself
+is revealed and kept unchanged.
+
+Here is the essential estimate: conditionally on the history
+of the preceding, more recent bands, the probability of
+\begin{equation}\label{strongcell}
+                              V_0\ge c_0
+\end{equation}
+is at least $c_0>0$ for a fixed $c_0$ independent of
+$\rho$ and of the band. Indeed only a finite terminal part
+of $z$ has been fixed, with representatives there; the
+remaining letters are fresh. In integrating out the
+candidate $w$, the expected variance for each fixed
+$j$ can be computed using one common fresh backwards
+sequence for all prospective suffixes. Extending a suffix
+by one letter on the left gives bounded grid jumps.
+For the middle case use $C_{iz}=C_i+r_i C_z$ and
+$r_{iz}=r_i r_z$, and for the last case $C_{iz}=C_i+C_z$.
+The inverse norms at age $C_2n$ are bounded by
+$C\rho(1+C_2 n)\theta^{C_2 n}$; the factor linear in
+$n$ is needed only for the last case, since there
+$|C_z|=O(|z|)$. Starting at age $j_0$, the initial
+norm has some finite bound depending on $j_0,\rho$.
+Apply Lemma~\ref{path} starting there. This gives
+\eqref{strongcell} by boundedness, since the conditional
+law of each fresh candidate is unchanged.
+
+The representatives selected at an earlier stage must not
+depend on the actual hidden choices. In formal terms one
+can first fix the independent ages and guard lengths,
+then reveal outside letters, reports and cells working
+from the youngest site backwards. At each site the
+chosen grid uses only data already revealed. Consequently,
+given these reports, the sampled words are independent
+with their own restricted laws. For \eqref{strongcell}
+one instead integrates the outside letters as they are
+first needed, preserving the same joint law.
+
+For the comparison of scales and errors in what follows,
+the constant $K$ can depend on a fixed guard list, but
+not on $n,j,\rho$ or on the number of sites. In each
+case \eqref{grids} implies \eqref{tiny}, because
+$|d_{gz}|\rho|b_z|\le K\rho\theta^j$ and in the middle
+case $|r_z|\le H_z$.
+
+
+\section{Choosing the direction of the change}\label{guards}
+
+We give the guard argument in all three cases of
+\eqref{grids}. Fix a small tolerance $\lambda>0$. Constants
+in the guard list and the minimum success probability per
+trial may depend on $\lambda$; take $\rho$ small only after
+fixing them. For a site call $L$ the desired noise and $N$
+the transverse error, with either
+\[
+ (L,N)=(V,U),\qquad\text{or}\qquad
+ (L,N)=(U,V+t^*U)\ \ \text{if }\chi>\eta .
+\]
+We want sites satisfying
+\begin{equation}\label{target}
+    |L|\le K\rho,\qquad
+    \Var L\ge c_\lambda\rho^2,\qquad
+    \Var N\le\lambda^2\Var L ,
+\end{equation}
+where variances are for the restricted law of the
+candidate word. The first bound is on that whole law.
+The reference slope $t^*$ is known after all reports.
+We will indicate explicitly when an additional event
+on the full reports is needed.
+
+\subsection{A slower vertical direction}
+
+Let $\chi>\eta$. For a large fixed $M$ and a sufficiently
+small $\lambda'>0$, work subject to
+\begin{equation}\label{jointgood}
+ |t^*|\le M,\qquad |d_z|\le\lambda',\qquad
+                 |t^*-t_{gz}|\le\lambda'
+                    \quad\text{at every selected site.}
+\end{equation}
+This is an event on the reports. It can have probability
+at least $9/10$, regardless of the number of sites. For
+the actual words the full slope has bounded $\alpha$-moment.
+For any length-$l$ suffix $s'$ of the total word,
+$t_{[J]}-t_{s'}=d_{s'}t_{\rm before}$; the factors are
+independent and the expectation of the $\alpha$-power
+decays exponentially in $l$. Sum over all suffix lengths
+at least the first $j_0$, chosen large. The same holds for
+$|d_z|^\alpha$. Pass to the references using the uniform
+$O_K(\rho)$ change in slopes proved after \eqref{tiny}.
+Here $M$ can be fixed first, and the lower endpoint
+and $\rho$ chosen last.
+
+For a cell write
+\[
+  A=\xi/(\rho a_z),\qquad
+  B=\omega/(\rho b_z),\qquad D=\tau/(\rho b_z).
+\]
+By \eqref{transport},
+\[
+ U=\rho A/a_g,\qquad
+ V+t^*U=\frac{\rho}{b_g}
+           (B+u_{gz}D-l d_z A)+(t^*-t_{gz})U .
+\]
+On \eqref{strongcell}, if $V_x=\Var A$ is less than
+a small fixed $\lambda_1$, choose from two fixed guards
+separating the $u_{gz}$ as in \S\ref{project}. One gives
+$\Var(B+u_{gz}D)$ bounded below by a fixed positive
+constant independent of $\lambda_1<c_0/2$. The standard
+deviation of $U$ is $O(\rho\sqrt{\lambda_1})$ for these
+two guards. Thus, choosing $\lambda_1$ sufficiently small
+given $M,\lambda$, and $\lambda'$ sufficiently small, we
+obtain \eqref{target} with $L=V$.
+If instead $V_x\ge\lambda_1$, choose one guard with
+$|d_g|$ sufficiently small compared with
+$\lambda\sqrt{\lambda_1}$, possible by negative drift.
+Then the standard deviation of the first term in
+$V+t^*U$ divided by that of $U$ is at most
+$C|d_g|/\sqrt{\lambda_1}$, using the uniform bound
+on $u_{gz}$. This proves \eqref{target} for $L=U$
+after taking $\lambda'$ smaller if necessary.
+In both cases the desired guard can be specified from
+the candidate report and cell and the reference suffix,
+without the guard itself and without \eqref{jointgood}.
+Its asserted bounds hold on \eqref{jointgood}.
+
+\subsection{Equal exponents and a changing ratio}
+
+Suppose $\chi=\eta$ and some $r_i\ne1$. We need two facts.
+First, for every fixed terminal suffix $z_0$ and every $M$,
+\begin{equation}\label{escape}
+ \lim_{n\to\infty}\frac1n\sum_{j<n}
+                    \pr(|t_{[j]z_0}|\le M)=0.
+\end{equation}
+Indeed the random walk $p\mapsto t_i+d_i p$ has no stationary
+probability on the line. If $\log|d_i|$ has positive
+variance, use two independent stationary starting points
+and the same future. Their difference is multiplied by the
+product $d_{[j]}$. Unless the points coincide almost surely,
+the central limit theorem at zero drift contradicts tightness
+of the difference. A point mass is ruled out by
+\eqref{notline}. In the other case every $|d_i|=1$.
+Convolving a stationary probability with a centred normal
+density gives a stationary density for these isometries.
+Its $L^2$ norm and strict convexity force invariance under
+each individual isometry. Its unique median would be a
+common fixed point, again impossible. Finally the maps extend
+continuously to the one-point compactification. Every weak
+limit of the averages of the laws of $t_{[j]}$ there is
+stationary and hence concentrated at infinity, since a
+positive restriction to the line could be normalized.
+This gives \eqref{escape} by $t_{[j]z_0}=t_{z_0}+d_{z_0}t_{[j]}$.
+
+Second, there is a finite list of guards such that the pairs
+\begin{equation}\label{frame}
+           \left(u_g+a_g x,\frac{C_g+r_g c}{1+|c|}\right)
+\end{equation}
+have a triangle of area bounded below uniformly in $x,c$.
+In fact \emph{guards of length at most two suffice}. Put
+$y=c/(1+|c|)$ and $z=1/(1+|c|)$. The pairs are the orbit
+of $(x,y)$ under
+$(x,y')\mapsto(u_i+a_i x,z C_i+r_i y')$,
+with $z$ fixed. Write $X_i=u_i+(a_i-1)x$ and
+$Y_i=zC_i+(r_i-1)y$ for the first-step differences.
+There are constants $m,n>0$ such that
+$\max |X_i|\ge m$ and $\max |Y_i|\ge n$ whenever
+$|y|+|z|\ge1$. Indeed both families of rows
+$(a_i-1,u_i)$ and $(r_i-1,C_i)$ have rank two: in
+each case a nonzero first entry exists, and rank one
+would give a common fixed point contrary to \eqref{notline}.
+
+Take $i$ maximizing $|X_i|$, and $k$ maximizing $|Y_k|$.
+If $|Y_i|\le n/2$, the determinant with columns
+$(X_i,Y_i)$ and $(X_k,Y_k)$ has absolute value at least
+$mn/2$. Otherwise choose $j$ with $r_j\ne a_j$, possible
+since $b_j=a_j^2$ cannot hold for all $j$. Replacing
+the point for $j$ by the point for $ji$ changes the
+determinant against $(X_i,Y_i)$ by
+$(r_j-a_j)X_iY_i$. At least one determinant therefore
+has absolute value at least $|r_j-a_j|mn/4$. In each
+case the third vertex is the empty guard.
+
+Use $(A,B,D)=M_j(\xi,\omega,\tau)$ in the middle grid.
+As $C_z=r_z t_z$,
+\[
+          |r_z|/(1+|C_z|)\le1/|t_z|
+\]
+when $t_z\ne0$. Thus, after requiring $|t_z|$ large, the
+second coordinates in \eqref{frame} with $c=C_z$, now
+divided by $H_z/(1+|C_z|)$, retain a uniform area bound.
+The expression for $V$ becomes
+\[
+       V=\frac{\rho}{b_g}\left(
+             B+u_{gz}D-\frac{C_g+r_g C_z+l}{H_z}A\right).
+\]
+The added common shift $l/H_z$ is bounded and independent
+of the guard. By the area bound one of these forms has
+variance at least a fixed multiple of $\rho^2 V_0$.
+Meanwhile $U=\rho r_z A/(H_z a_g)$, so \eqref{target}
+holds with $L=V$ for $|t_z|$ sufficiently large given
+$\lambda$. The extra requirement on $t_z$ discards a
+vanishing fraction of the ages in conditional expectation
+by \eqref{escape}: given earlier bands, the reference
+terminal part is fixed and all newly exposed letters are
+fresh. Each band has only finitely many possible preceding
+histories, so the estimates hold simultaneously by
+choosing $n$ large. In particular \eqref{strongcell}
+and the requirement on $t_z$ hold together with
+conditional probability at least $c_0/2$.
+
+\subsection{A common scalar ratio in the two coordinates}
+
+If $r_i=1$ for all $i$, use $(A,B,D)=M_j(\xi,\omega,\tau)$
+in the last grid. Then
+\[
+   U=\rho A/b_g,\qquad
+   V=\rho(B+u_{gz}D-(C_g+l)A)/b_g .
+\]
+If $V_x$ is sufficiently small use two fixed guards
+separating $u_{gz}$ and \eqref{strongcell}, as in the
+first case. Otherwise choose one guard with $|C_g|$
+sufficiently large since $B,D$ and $u_{gz}$ are bounded.
+Such words exist by repeating a letter with $C_i\ne0$,
+which must exist by \eqref{notline}. In either case
+\eqref{target} holds with $L=V$.
+
+
+\section{Finishing the uniform estimate}
+
+At fixed $\lambda$ call a trial a hit when it satisfies
+\eqref{strongcell}, the extra age requirement in the middle
+grid if applicable, and one of the specified guard choices.
+Do not impose \eqref{jointgood} yet. The conditional
+probability of a hit, given all previous bands, is at
+least a positive constant depending on $\lambda$ but not
+on the band or on $\rho$. In fact, given the age and
+reference suffix, the law of the candidate and its cell
+does not depend on the guard or on the chosen guard length,
+and the guard can be prescribed from those data. In
+particular, to obtain any fixed number of hits with
+probability at least $9/10$, use enough successive bands:
+the probability of no hit in a run of length $m$ is at
+most $(1-p_0)^m$ for a common conditional lower bound
+$p_0$. One may use separate runs for each required hit.
+
+Take $\rho$ small after the list of guards has been fixed.
+In the first case intersect with \eqref{jointgood}.
+We obtain with probability at least $4/5$ an observable
+event on which there are at least
+$2\lceil1/(c_\lambda\rho^2)\rceil+2$ sites satisfying
+\eqref{target}. In particular there are enough of one
+type. Keep only that type and stop at the first crossing
+of one by the sum of the variances of $L$. All choices
+are made after the reports but before the hidden words
+are revealed. On failure retain none. Reveal the unkept
+words without changing the representatives.
+
+The kept words remain conditionally independent.
+Use their sum of centred $L$'s for $S$ in \eqref{state},
+with $e$ corresponding to the retained type. Its variance
+on success lies in $[1,1+K^2\rho^2]$ and its centred
+summands are bounded by $2K\rho$. The sum of the centred
+transverse terms has conditional second moment at most
+$2\lambda^2$ by \eqref{target}. Use \eqref{tiny} and the
+ordered product estimate after it to obtain
+\eqref{state}, absorbing deterministic terms, conditional
+means and all revealed linear terms into the known
+translation. The remaining error in $L^2$ is
+$O(\lambda)+O_K(\rho)$.
+This contradicts Lemma~\ref{noise}, taking $\lambda$
+arbitrarily small and $\rho$ sufficiently small depending
+on it. We have proved \eqref{extra}.
+
+\section{Recovering the exact horizontal label}\label{join}
+
+For consecutive independent $n$-words $w_1,\ldots,w_m$ we
+claim
+\begin{equation}\label{aggregate}
+       H(R_{w_1\cdots w_m}\mid R_{w_1},\ldots,R_{w_m})
+                              \le m\,o(n)
+\end{equation}
+uniformly in $m$. Let $v$ be the previously joined prefix
+and $w$ the next block. Use \eqref{extra} to give the
+fractional parts $D_v^*$ to $C n$ further bits, at cost
+$o(n)$ given $R_v$, with a sufficiently large constant
+$C$ depending only on the alphabet. Give $T_{vw}$ also:
+as in \eqref{tel}, this costs $o(n)$, using $T_v,\delta_w$.
+The exact updates are
+\begin{align*}
+    A_{vw}&=A_v/a_w+A_w,\\
+    B_{vw}&=B_v/b_w+(d_w T_v-T_{vw})A_v/a_w
+                     +B_w+(T_w+d_w t_v-T_{vw})A_w .
+\end{align*}
+The first coefficient difference has absolute value at
+most $1+|d_w|+|t_w|$, and the last one at most two.
+Thus even for arbitrarily long $v$, the required cells
+are specified up to bounded ambiguity. Indeed the
+unresolved parts of $A_w,B_w$ are bounded by one, while
+all factors multiplying errors in $A_v,B_v,t_v$ are
+at most exponential in $n$. Use the chain rule updating
+one block at a time to obtain \eqref{aggregate}.
+
+It follows that
+\begin{equation}\label{horizontal}
+                         H(u_w\mid R_w)=o(n).
+\end{equation}
+For clarity we recall the side information argument
+of \cite[\S7]{TR}. Fix $n$ and write $R^m$ for the report
+list of $m$ blocks. Consider the horizontal IFS at block
+length $n$ with an extra coordinate recording the reports
+by disjoint cylinder intervals. Use a common ratio
+$0<r<\min_w |a_w|$ small enough for disjointness.
+The linear parts of this pair commute; its only proper
+nonzero common invariant spaces are the axes. The exact
+rate on the recording axis is $H(R_w)$, and the full
+exact rate is
+\[
+ H(R_w)+\gamma_n,\qquad
+ \gamma_n=\lim_m m^{-1} H(u_{w_1\cdots w_m}\mid R^m),
+\]
+since the recording map specifies the reports, including
+the multipliers. The limit exists by subadditivity.
+The horizontal exact rate alone is at least $\gamma_n$,
+while $-\log r\ge H(R_w)$. Hence the commuting formula
+\cite[Theorem~1.1]{AO} gives the first-block information
+on the coded pair as
+\[
+                     H(R_w)+\min(n\chi,\gamma_n).
+\]
+The normalized cell entropy per block, given the total
+diagonal, has this same limit \cite[\S2]{AO}.
+The list $R^m$ specifies the recording cell up to bounded
+ambiguity and, by \eqref{aggregate}, the horizontal cell
+up to entropy $m\,o(n)+O(1)$ (the independent fresh tail
+is bounded). Thus $\gamma_n=o(n)$.
+Finally,
+\begin{align*}
+ m H(u_w\mid R_w)-H(u_{w_1\cdots w_m}\mid R^m)
+    &\le m H(a_w,u_w)- H(a_{w_1\cdots w_m},u_{w_1\cdots w_m})\\
+    &\le m(H(a_w,u_w)-nh_X).
+\end{align*}
+The first inequality says that giving the reports can
+only decrease the remaining information in the individual
+maps after the total map is given. Divide by $m$ and let
+$m\to\infty$ at fixed $n$. The right side per block is
+$o(n)$ by definition, proving \eqref{horizontal}.
+
+
+\section{The last vertical variation}\label{last}
+
+To complete the contradiction we use the moving-grid
+inequality in \cite[\S4]{AO}, based on the threshold
+estimate of Kittle and Kogler \cite{KK}. We state
+the parts needed here. For a finite vector $D$ in a
+unit cube, $m$ independent copies, and $\alpha>0$,
+\begin{equation}\label{kk}
+     m H(D)\le H(D_1+\cdots+D_m)+O_d(m)+\alpha H(D)
+                  + C_{d,m,\alpha}\sum_{q\ge0}V_D(2^q I).
+\end{equation}
+Also $\sum_j V_D(\lambda_j I)\le C_d H(D)$ on any
+path of positive scales growing by factors at least four.
+These statements are also recorded in \cite[\S4]{TR}.
+
+Fix a large short length $l$. For $n$ a multiple of $l$,
+report on an $n$-word $w$ its $R_w$ and also the horizontal
+maps and diagonals of all consecutive $l$-blocks. Call
+the result $\mathcal R_w$. For any $\delta>0$, by taking
+$l$ large then $n$ large, we have
+\[
+             H(\mathcal R_w)\le n(s+\delta).
+\]
+In fact the additional report gives the full horizontal
+map. That map costs $o(n)$ given $R_w$ by \eqref{horizontal}.
+The remaining cost is at most
+$(n/l)H(\delta_{[l]},u_{[l]})-n h_X$,
+by subadditivity and the definition of $h_X$.
+Use \eqref{report} and $H(\delta_{[l]})=O(\log(l+1))$.
+
+Conditional on $\mathcal R_w$, the pair
+\[
+                        D=(\{B_w\},\{t_w\})
+\]
+determines the entire map, so $H(D\mid\mathcal R_w)
+\ge n(h-s-\delta)$. Moreover it is a fixed vector
+plus a sum of functions of the individual $l$-blocks.
+Indeed the coefficient of each shear in $t_w$ is
+specified by the diagonals. In $v_w$ the argument of
+each shear is the horizontal translation of the following
+blocks, also specified. All normalizations and integer
+subtractions in $D$ are known. Thus the sum of $m$
+copies drawn independently given the same report is
+specified by the multiplicities of the $l$-words at each
+position. Its conditional entropy is at most
+$C_l n\log(m+1)$. Taking $\delta$ small using $h>s$ and
+then a sufficiently large fixed $m$, \eqref{kk} applied
+conditionally yields
+\begin{equation}\label{mass}
+           \sum_{q\ge0}\E V_{D\mid\mathcal R_w}(2^q I)\ge c n
+\end{equation}
+with $c>0$ independent of $n$.
+
+\subsection{Sampling a long band}
+
+Use the same backward indexing as in \S\ref{uniform}.
+At age $j$ take a length-$n$ candidate followed by
+a fixed guard length and a $j$-suffix $z$.
+Use maximizing cells of $D$ given $\mathcal R_w$
+at the scalar scale $\lambda_j=1/(\rho |b_z|)$.
+Use the two guards separating $u_{gz}$ as before.
+The horizontal labels are fixed, so $\xi=0$ and
+\eqref{transport} reduces to
+\[
+                   U=0,\quad V=(\omega+\tau u_{gz})/b_{gz},
+                   \quad Q=d_{gz}\tau .
+\]
+Take as score $Z_j=\Var(V)/\rho^2$ in the restricted
+cell for either chosen guard and zero for other guards.
+The suffix translations $u_z$ are now unchanged under
+all replacements. The score is bounded by a fixed constant,
+and averaging over the independent guard gives a lower
+bound by a fixed multiple of the trace variance in
+the scaled cell.
+
+For fixed $\rho$, all large admissible $n$ satisfy
+\begin{equation}\label{budget}
+       \sum_{j\ge0}\E Z_j\ge c' n,\qquad
+       \sum_{j\ge u}\E(Z_j\mid\cG_u)\le C n
+                          \quad(u\ge0)
+\end{equation}
+where $\cG_u$ gives the suffix of length $u$.
+Indeed integrate out each fresh candidate. On every path
+of suffixes, $\lambda_j$ grows by factors bounded above
+and bounded below strictly above one. Thus the upper
+bound follows by the upper variance estimate after
+\eqref{kk}, splitting into a bounded number of subsequences
+with fourfold growth. For the lower bound,
+$V_D(a I)\ge 2^{-d}(a/b)^2 V_D(b I)$ for $0<a\le b/2$:
+each small cell is contained in a uniformly shifted
+coarser cell with probability at least $2^{-d}$, so use
+conditional variance on the contained cells.
+Every large enough dyadic scale has such a path scale
+below it at bounded ratio, with bounded reuse. The
+omitted initial scales cost $O(1+|\log\rho|)$ in
+\eqref{mass}. This proves \eqref{budget}.
+
+The sampling argument of \cite[\S5]{TR} now gives a
+finite disjoint selection, with choices independent of
+the letters, whose scores sum to at least $\rho^{-2}$
+with probability bounded below independently of $\rho$.
+To recall the argument, take $n$ large given the latest
+age used and keep a finite subsequent band with expected
+score sum at least $c'n/2$. Divide it, padding as needed,
+into chunks of length $n$ plus the guard length. Choose
+a random parity of chunks and a uniform age independently
+in each chosen chunk. The expected selected sum is bounded
+below by a fixed positive constant and its second moment
+is bounded by a fixed constant: for off-diagonal terms
+use the second inequality of \eqref{budget} conditionally
+on the suffix through the earlier tested window, since
+pair selection probabilities are $O(n^{-2})$ and positive
+only for disjoint windows. Repeat beyond all previous
+windows with new $n$. The sum over $m$ bands has mean at
+least $c''m$ and second moment at most $C'm^2$ by
+Cauchy--Schwarz, giving the assertion for large $m$.
+
+All the sampled cells can be revealed independently given
+the reports and outside letters since the scales and
+horizontal suffixes are fixed. Keep only sites with
+the indicated guards, revealing the others. Stop at
+the first crossing of one by the linear variance sum on
+success. The same ordered replacement as in \S\ref{test}
+has no cross terms since $U=0$, and \eqref{tiny} holds.
+Thus it gives precisely the vertical alternative of
+Lemma~\ref{noise}, with errors and summand bounds $O(\rho)$.
+This final contradiction rules out \eqref{contrary}.
+Together with \S\ref{project} it proves Theorem~\ref{main}.
+
+
+
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}\raggedright
+\bibitem{AO} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/affine-overlap}{Exact overlaps for affine measures with zero linear entropy},
+preprint, 2026.
+\bibitem{TR} A.~Hu, Triangular self-affine measures and the
+central coordinate, companion preprint, 2026.
+\bibitem{F} D.-J. Feng,
+Dimension of invariant measures for affine iterated function systems,
+\arX{1901.01691}.
+\bibitem{HR} M.~Hochman and A.~Rapaport,
+Hausdorff dimension of planar self-affine sets and measures with
+overlaps, \emph{J. Eur. Math. Soc.} \textbf{24} (2022), 2361--2441,
+\href{https://doi.org/10.4171/JEMS/1127}{doi:10.4171/JEMS/1127}.
+\bibitem{KK} S. Kittle and C. Kogler,
+The exact overlaps conjecture for self-similar measures on the real
+line, \arX{2610.10511}.
+\end{thebibliography}
+\end{document}
