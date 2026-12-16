@@ -110,3 +110,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [121](../papers/prefix-colours/) | [`PrefixColours`](PrefixColours.lean) | [12 modules](PrefixColours/) | — | — |
 | [123](../papers/product-flags/) | [`ProductFlags`](ProductFlags.lean) | [14 modules](ProductFlags/) | — | [121](../papers/prefix-colours/) |
 | [125](../papers/channel-flags/) | [`ChannelFlags`](ChannelFlags.lean) | [14 modules](ChannelFlags/) | [ProductFlags](ProductFlags.lean) | [123](../papers/product-flags/) |
+| [127](../papers/binary-hyperplanes/) | [`BinaryHyperplanes`](BinaryHyperplanes.lean) | [16 modules](BinaryHyperplanes/) | — | — |

@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Hyperplane products of binary division tensors},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{\big[#1\big]_+}
+\newcommand{\lnn}{\log 2}
+\newcommand{\M}{\mathcal M}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\spanK}{\operatorname{span}_K}
+\title{\vspace{-8mm}Hyperplane products of binary division tensors}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant, in the research, formalization and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $B$ be a symmetric nonsingular bilinear map between binary
+vector spaces, with both inputs and the output of dimension $N$.
+If $N\ge4$, then \emph{every} output occurs on $U\times U$ for
+\emph{every} hyperplane $U$. For a nonzero output the number of
+ordered representations lies between $(N-2)/2$ and
+$2^{N-1}-(N+1)/2$. We require neither associativity nor a unit,
+and the dimension threshold is sharp. The proof recovers an
+alternating form from second moments of the singular members
+of a symmetric matrix pencil. The same calculation determines the
+distance of its determinant to a high-order Reed--Muller code.
+\end{abstract}
+
+\section{From hyperplane products to compressions}
+
+All vector spaces below are over $\F_2$. Let $V,W$ have dimension $N$.
+A bilinear map $B:V\times V\to W$ is \emph{nonsingular} if
+$B(x,y)=0$ implies $x=0$ or $y=0$. For a subspace $U\le V$
+and $e\in W$ put
+\[
+     m_U(e)=\#\{(x,y)\in U\times U:B(x,y)=e\}.
+\]
+The question is about actual products, not their linear span.
+
+\begin{thm}\label{main}
+Let $B$ be symmetric and nonsingular, $N\ge4$, and $U$ any hyperplane.
+For all $e\ne0$,
+\begin{equation}\label{bound}
+             N-2\ \le\ 2m_U(e)\ \le\ 2^N-N-1 .
+\end{equation}
+In particular $B(U,U)=W$.
+\end{thm}
+
+For field multiplication the corresponding question is one of
+prescribed traces: any hyperplane is a scalar multiple of the
+trace-zero hyperplane. See Sheekey, Van de Voorde and Voloch
+\cite{SVV} for the field problem, including a solution for finite
+fields in extension degree at least five. We instead work with
+arbitrary binary commutative presemifields, or equivalently the
+tensors above after identifying $V$ and $W$. Even that structure
+will be used only to establish two rank conditions for the restriction.
+
+For an immediate application, take any noninjective linear map $p$ on
+the output. Choose $0\ne e\in\ker p$.
+Theorem~\ref{main} implies that $pB$ on $U\times U$ is singular.
+Thus one cannot nest optimal symmetric binary multiplications by
+deleting one input direction in common and projecting away one
+output direction. In particular no infinite table of such bilinear
+products can be nonsingular on every square prefix when only the
+first as many output bits as input bits per side are retained.
+No assertion is made about arbitrary nonsymmetric maps or tables with
+extra output coordinates.
+
+More generally choose a nonzero linear form $\ell$ with $U=\ker\ell$.
+For $e\ne0$, the four counts for $B(x,y)=e$, indexed by
+$(\ell(x),\ell(y))$, are
+\[
+ \begin{pmatrix}m&2^{N-1}-1-m\\
+                 2^{N-1}-1-m&m+1\end{pmatrix},
+        \qquad m=m_U(e).
+\]
+Indeed every nonzero first input has a unique partner and conversely.
+Hence all four prescribed bits are possible. Dimension three fails:
+in $\F_2[t]/(t^3+t+1)$ the products of elements of $\langle1,t\rangle$
+miss $1+t+t^2$. The only possibilities besides zero are
+$1,t,1+t,t^2,t+t^2,1+t^2$.
+
+\section{The two rank conditions}
+
+Write $n=N-1$. We shall prove \eqref{bound} assuming only a symmetric
+map $B:U\times U\to W$ on spaces of dimensions $n$ and $n+1$, satisfying
+\begin{enumerate}
+\item[(i)] $B(x,-)$ is injective for every $0\ne x\in U$;
+\item[(ii)] for every $0\ne c\in W^*$, the form $cB$ has radical of
+dimension at most one.
+\end{enumerate}
+These conditions hold for the restriction in Theorem~\ref{main}.
+Indeed the unreduced scalar form is nondegenerate: for $x\ne0$
+the map $B(x,-)$ before restriction is onto $W$. A nondegenerate
+form restricts to a hyperplane with radical of dimension at most one.
+
+For $0\ne x\in U$ let $g(x)$ be the unique nonzero functional with
+kernel $B(x,U)$. By (ii) this is injective as a function of $x$;
+put $g(0)=0$. Denote its image by $G$. Upon choosing a basis
+$b_1,\ldots,b_n$ of $U$, introduce the symmetric pencil
+\[
+     A(c)_{ij}=c(B(b_i,b_j)),\qquad D(c)=\det A(c)
+                         \qquad(c\in W^*).
+\]
+Thus $G$ is precisely the zero set of $D$ and has size $2^n$.
+
+Symmetry in characteristic two makes $S:x\mapsto B(x,x)$ linear,
+and it is injective by (i). Let $z$ be the unique nonzero
+functional that vanishes on $S(U)$. Then
+\[
+                C(x,y)=z(B(x,y))
+\]
+is alternating with rank at least $n-1$ by (ii). We will see
+that the set $G$ alone, in coordinates dual to the squares $Sx$,
+records the entire form $C$.
+
+\section{A parity identity}
+
+All moment sums below are in the binary field. We will use repeatedly
+that any binary function of fewer than $N$ evaluations $c(w)$ has
+sum zero over $c\in W^*$: translate by any nonzero functional killing
+all these vectors. Thus we can also discard any polynomial of degree
+below $N$ when summing over $W^*$.
+
+\begin{lem}\label{gram}
+For all $x,y\in U$,
+\begin{equation}\label{identity}
+           \sum_{c\in G} c(Sx)c(Sy)=C(x,y).
+\end{equation}
+\end{lem}
+\begin{proof}
+Write $c_i=c(Sb_i)$, the $i$th diagonal entry of $A(c)$.
+We first show
+\begin{equation}\label{zero}
+        \sum_{c\in W^*}(1+c_i)(1+c_j)D(c)=C(b_i,b_j).
+\end{equation}
+Expand the determinant. The terms associated to a permutation and
+its inverse are equal by symmetry, so only involutions remain.
+Each transposition contributes just one entry, because $a^2=a$
+for $a\in\F_2$. Any fixed point at $i$ or $j$ kills the term.
+An involution with $k$ transpositions uses $n-k$ entries.
+
+If $i=j$, at least one transposition is needed; with the single
+factor $1+c_i$ the summand therefore depends on at most $n$ evaluations
+and has zero sum. This agrees with the alternating right side.
+If $i\ne j$, two or more transpositions likewise give zero, now
+allowing both factors. Only the transposition $(ij)$ survives.
+Its sum is
+\[
+ \sum_{\substack{c_i=c_j=0\\c_h=1\ (h\ne i,j)}}
+                 c(B(b_i,b_j)).
+\]
+The $n$ diagonal evaluations are independent because $S$ is injective.
+So there are exactly two terms, at functionals differing by $z$,
+and we obtain \eqref{zero}.
+
+Since $\mathbf1_G=1+D$, the same identity holds when $D$ in
+\eqref{zero} is replaced by $\mathbf1_G$. The case $i=j$ and the even
+size of $G$ give $\sum_{c\in G} c_i=0$. Expanding the two factors now
+gives \eqref{identity} on basis pairs, hence on all pairs by bilinearity.
+\end{proof}
+
+\section{Counting actual representations}
+
+Fix $e\ne0$ and let $m=m_U(e)$. A nonzero $x\in U$ contributes a
+representation precisely when $g(x)(e)=0$, and then contributes
+exactly one. Hence exactly $m+1$ members of $G$ vanish on $e$.
+Consider the disagreement set of $D$ and the linear function $c(e)$:
+\[
+       E=\{c\in W^*:D(c)\ne c(e)\}.
+\]
+Both functions are balanced, and there are $m+1$ zeros in common.
+Consequently
+\[
+                   |E^c|=2(m+1),\qquad 0\in E^c .
+\]
+Both $E$ and $E^c$ can replace $G$ in \eqref{identity}, since their
+indicators differ from $\mathbf1_G$ by affine functions and $3<N$.
+
+Put $r=\rk C$. If a set $A$ gives the Gram identity \eqref{identity},
+then the matrix with rows $c|_{S(U)}$ for $c\in A$ has rank at least $r$.
+These rows sum to zero, by taking $x=y$ in \eqref{identity}, and
+the row $c=0$ can always be dropped. Thus at least $r+1\ge n$ nonzero
+rows are needed (here $r>0$). Applying this to $E^c$ and $E$ gives
+\[
+             2m+1\ge n,\qquad 2^N-2(m+1)\ge n .
+\]
+This proves \eqref{bound} and Theorem~\ref{main}.
+
+\section{The determinant as a Boolean function}
+
+The same parity calculation gives an exact approximation result.
+On the $N$-dimensional space $W^*$ denote by $\mathrm{RM}(a,N)$
+the functions represented by multilinear polynomials of degree at
+most $a$. Distances are Hamming distances. For background on
+the covering radius in the order considered here see \cite{McL}.
+Our interest is which distance the multiplication pencil yields.
+
+\begin{prop}\label{rm}
+Under (i)--(ii), with $N\ge4$,
+\[
+      \operatorname{dist}\big(D,\mathrm{RM}(N-3,N)\big)
+             = 2\left\lfloor\frac{N-1}{2}\right\rfloor+2 .
+\]
+\end{prop}
+\begin{proof}
+Since $C$ is alternating, $r=2\floor{n/2}$. Every disagreement set
+of $D$ with such a polynomial still gives \eqref{identity}, since the
+extra terms have degree at most $N-1$. Its size is even, so the rank
+bound of the preceding section forces size at least $r+2$.
+
+Choose coordinates $(u,t)$ in $W^*$ with $u=(c_i)_{i=1}^n$ and
+$t=c(w)$ for any $w\notin S(U)$. The syndrome of a Boolean function
+will mean the sums of that function against all monomials of degree at
+most two, including the constant. Two functions have the same syndrome
+precisely when their difference has degree at most $N-3$:
+one implication is parity, and the other follows by counting dimensions,
+since distinct multilinear monomials are linearly independent as functions.
+
+The syndrome of $D$ has constant component zero, second moment on $u$
+equal to $C$, and hence first moment on $u$ zero. Its $t$ component
+is one: in the determinant expansion only the identity permutation
+has enough factors to survive summation after multiplying by $t$,
+and $t\prod c_i$ has sum one. Write $p\in\F_2^n$ for the mixed moment
+$\sum D(c)\,t u$.
+
+By the normal form for alternating matrices, there exist independent
+columns $v_1,\ldots,v_r\in\F_2^n$ such that
+\[
+ C=\sum_{i=1}^r v_i v_i^{\mathsf T}+vv^{\mathsf T},
+                  \qquad v=\sum_{i=1}^r v_i.
+\]
+Indeed $I_r+\mathbf1\mathbf1^{\mathsf T}$ is nonsingular alternating
+for even $r$. Use the $r+2$ points
+\[
+          (p,1),\qquad (p+v_i,0)\ (1\le i\le r),\qquad(p+v,0).
+\]
+They are distinct since $r\ge2$. Their indicator has exactly the
+displayed syndrome: the common translate $p$ cancels from the first
+and second moments on $u$, and the unique $t=1$ point supplies $p$
+as mixed moment. This gives the reverse bound.
+\end{proof}
+
+\newpage
+\section{Reconstruction from singularity tests}
+
+Return to the square tensor of Theorem~\ref{main}. The square map
+$S:V\to W$ is now invertible. Identify $W$ with $V$ via $S^{-1}$,
+so that $B(x,x)=x$. In this normalization the singularity data from
+all input hyperplanes have no residual ambiguity.
+
+\begin{prop}\label{recon}
+The normalized $B$ is determined by the following bits: for each hyperplane
+$U\le V$ and each $c\in V^*$, is $cB$ nonsingular on $U$?
+These are precisely the components of a permutation $h:V^*\to V$.
+\end{prop}
+\begin{proof}
+For $c\ne0$ use the nondegenerate form $A_c(x,y)=c(B(x,y))$
+to define $h(c)$ by $A_c(h(c),-)=c$. Put $h(0)=0$.
+For any $x\ne0$ the linear map $y\mapsto B(x,y)+y=B(x+y,y)$
+has kernel $\{0,x\}$ by nonsingularity. Thus there is exactly one
+nonzero $c$ killing its image. This is the unique $c$ with $h(c)=x$.
+
+Given $\ell\ne0$, let $U=\ker\ell$. For $c\ne0$ choose $v$ with
+$A_c(v,-)=\ell$. The orthogonal complement of $U$ is the span of $v$.
+The bit testing nonsingularity on $U$ is therefore
+\[
+        \ell(v)=A_c(v,v)=c(v)=A_c(h(c),v)=\ell(h(c)).
+\]
+It also equals $\ell(h(c))$ at $c=0$.
+
+Suppose $B'$ has the same bits. For each $\ell$ the set $G$ of
+Lemma~\ref{gram} is unchanged, and $z=\ell$ since $S$ is the identity.
+Thus $P=B+B'$ satisfies $\ell(P(x,y))=0$ whenever
+$\ell(x)=\ell(y)=0$. Equivalently $P(x,y)\in\langle x,y\rangle$.
+Being alternating, $P$ then has the form
+\[
+                        P(x,y)=f(x)y+f(y)x
+\]
+for a linear functional $f$. Indeed, for fixed basis vector $e_j$ the
+coefficient of $e_i$ in $P(e_i,e_j)$ is independent of $i\ne j$,
+by testing $P(e_i+e_k,e_j)$ for distinct indices. Use that coefficient
+as $f(e_j)$ and extend linearly.
+
+Finally the bits determine $h$. Hence $c(P(h(c),-))=0$, i.e.
+$f(h(c))c+c(h(c))f=0$. If $f\ne0$, this forces $f(h(c))=0$
+for every $c\ne f$, contrary to bijectivity of $h$.
+\end{proof}
+
+In particular the determinant distance in Proposition~\ref{rm} holds
+for \emph{every} nonzero component of this same permutation.
+
+\paragraph{Verification.}
+The Lean library \texttt{BinaryHyperplanes} proves the two rank conditions
+for restrictions, the parity and rank argument, \eqref{bound} both
+intrinsically and for hyperplanes, surjectivity, the projection obstruction
+and the cubic counterexample. Propositions~\ref{rm} and~\ref{recon} and the four-count
+reformulation are paper arguments.
+
+\begin{thebibliography}{9}
+\bibitem{SVV}
+J. Sheekey, G. Van de Voorde and J. F. Voloch,
+\emph{On the product of elements with prescribed trace},
+\href{https://arxiv.org/abs/1910.09653}{arXiv:1910.09653}.
+\bibitem{McL}
+A. M. McLoughlin,
+\emph{The covering radius of the $(m-3)$rd order Reed Muller codes
+and a lower bound on the $(m-4)$th order Reed Muller codes},
+\href{https://doi.org/10.1137/0137032}{SIAM J. Appl. Math.} (1979).
+\end{thebibliography}
+\end{document}

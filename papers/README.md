@@ -80,6 +80,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 121 | [The sharp prefix cost of colouring a growing clique](prefix-colours/) | [PDF](prefix-colours/paper.pdf) · [TeX](prefix-colours/paper.tex) · [Lean](../formal/PrefixColours.lean) |
 | 123 | [A sharp logarithmic law for growing products](product-flags/) | [PDF](product-flags/paper.pdf) · [TeX](product-flags/paper.tex) · [Lean](../formal/ProductFlags.lean) |
 | 125 | [Prefix rigidity from partial multiplication tests](channel-flags/) | [PDF](channel-flags/paper.pdf) · [TeX](channel-flags/paper.tex) · [Lean](../formal/ChannelFlags.lean) |
+| 127 | [Hyperplane products of binary division tensors](binary-hyperplanes/) | [PDF](binary-hyperplanes/paper.pdf) · [TeX](binary-hyperplanes/paper.tex) · [Lean](../formal/BinaryHyperplanes.lean) |
 
 ## Covers and rank descent
 
