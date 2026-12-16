@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A compact set with no extremal measure for the lower dimension},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\low}{\dim_{\mathrm L}}
+\newcommand{\ass}{\dim_{\mathrm A}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-8mm}A compact set with no extremal measure\\for the lower dimension}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+There is a Cantor set $F$ on the line with lower and Assouad
+dimensions both $1/4$, yet every nonzero finite Borel measure
+supported on $F$, even on a proper subset, has lower regularity
+dimension strictly less than $1/4$. Every measure of full support
+also has upper regularity dimension strictly larger than $1/4$.
+This answers questions of K\"aenm\"aki--Lehrb\"ack and Fraser.
+The mechanism is to move a short string of bits to sparse future
+positions. This hardly affects covering exponents, but forces a
+choice between too much mass on one long prefix and too much
+mass on one of relatively few exits. For an exponent tolerance
+$\eps$ on both sides the best ball comparison constant grows as
+$2^{(1+o(1))/(4\eps)}$.
+\end{abstract}
+
+\section{The two endpoints}
+
+Write $N_r(A)$ for the least number of radius-$r$ balls covering $A$.
+We use closed balls and allow arbitrary centres in the covering.
+For a nonempty compact set $F$ the lower dimension $\low F$ is the
+supremum of exponents $s\ge0$ such that
+\begin{equation}\label{count}
+ (R/r)^s\le C N_r(F\cap B(x,R))\qquad(x\in F,\ 0<r\le R\le1)
+\end{equation}
+for some finite $C>0$. Its Assouad dimension $\ass F$ is the
+infimum for the reversed bound $N_r\le C(R/r)^s$.
+For a nonzero finite Borel measure $\mu$ of compact support, use
+$x\in\supp\mu$ and replace the covering number by
+\[
+                         \frac{\mu(B(x,R))}{\mu(B(x,r))}
+\]
+to define the lower and upper regularity dimensions $\low\mu$
+and $\ass\mu$. The latter is $+\infty$ if there is no finite upper
+exponent. These conventions are insensitive to the choice of a
+fixed positive upper cutoff on $R$: for the measure case use the
+positive minimum bound on masses of fixed-radius balls centred on
+a compact support, by a finite subcover. Open and closed balls
+give the same exponents by changing radii by fixed factors.
+
+\begin{thm}\label{main}
+There is a compact nonempty $F\subset\R$ with
+$\low F=\ass F=1/4$ such that for every nonzero finite Borel
+measure $\mu$ with $\supp\mu\subseteq F$,
+\[
+               \low\mu<1/4,\qquad
+               \text{and if }\ \supp\mu=F,\quad \ass\mu>1/4.
+\]
+\end{thm}
+
+The question of strict nonattainment on the lower side was posed by
+K\"aenm\"aki and Lehrb\"ack \cite[p.~2 of the preprint]{KL},
+and in the fully supported doubling case by Fraser
+\cite[Question 17.2.1]{Fr}. Nonattainment on the upper side
+was already known; see \cite[Theorem 5.1 and the introduction]{KL}.
+Here both occur on the same set with no gap between the two
+set dimensions. This is about the values of the dimensions,
+not merely failure of a uniform estimate at the endpoint.
+Approximation by measures is not at issue: for example,
+Hare, Mendivil and Zuberman \cite[Theorem 4.1]{HMZ} prescribe
+both values strictly outside the set endpoints on the line.
+We quantify approximation for this particular example.
+
+\begin{thm}\label{price}
+For $0<\eps<1/4$, let $C(\eps)$ be the infimum of $C$ for which
+a probability with support $F$ satisfies
+\begin{equation}\label{two}
+ C^{-1}(R/r)^{1/4-\eps}
+ \le\frac{\mu(B(x,R))}{\mu(B(x,r))}
+ \le C(R/r)^{1/4+\eps}
+ \qquad (x\in F,\ 0<r\le R\le 1).
+\end{equation}
+Then
+\[
+                       \lim_{\eps\downarrow0}4\eps\log_2 C(\eps)=1 .
+\]
+The same limit holds if only the left inequality is required
+and arbitrary nonempty supports contained in $F$ are allowed,
+with centres in the actual support.
+\end{thm}
+
+\section{A binary stream with delayed bits}\label{construction}
+
+Use all possible infinite binary input strings. Partition the
+positions, starting at zero, into successive blocks of widths
+$k\in\{1,2,\ldots\}$ and corresponding lengths
+\[
+                          L_k=k+k^2 .
+\]
+There are arbitrarily long runs of every fixed width. We also
+arrange that a width $k$ is followed by $1,k$ or $k+1$; this latter
+convenience is used only for Theorem~\ref{price}. Explicitly,
+list the rows
+\[
+  \underbrace{1,2,\dots,h}_{\text{empty for } h=0},
+  \underbrace{h+1,\dots,h+1}_{h+1\text{ times}}
+                       \qquad(h=0,1,\dots)
+\]
+and repeat entry number $i$, starting at $i=0$, exactly $2i+1$ times.
+
+Each input position gives one output pair of bits $(u,v)$.
+In a block of width $k$ call the first $k$ positions the
+\emph{head}, and mark the $k$ slots
+\[
+                    k,\ 2k,\ldots,\ k^2
+\]
+in zero-based coordinates within the block. Write the input at
+each position in $u$, with $v=0$, except for the following rule:
+if at least one slot input is a one, move the $k$ head bits, in
+order, to the $v$ coordinates of the slots, leaving the head
+entirely zero. Call the block \emph{active} in this case and
+\emph{inactive} otherwise. Slot inputs themselves are unchanged.
+Consequently a complete output block determines its input, and
+has exactly $2^{L_k}$ possible values.
+
+Map the output to the real point
+\[
+                 \sum_{i\ge0}(6u_i+3v_i)16^{-i-1}
+\]
+and let $F$ be the image. The map from input strings is continuous,
+since any finite output prefix is determined by finitely many
+whole input blocks. It is injective: at level $a$, equal output
+prefixes of length $a$ give distance at most $(3/5)16^{-a}$,
+and different prefixes give distance at least $(3-3/5)16^{-a}$.
+Thus $F$ is a Cantor set. The cylinder $Q_a(x)$ of all points
+of $F$ with the same first $a$ output pairs as $x$ is exactly
+$F\cap B(x,16^{-a})$. Even a ball centred outside $F$ of this
+radius meets at most one such cylinder.
+
+\begin{lem}\label{extensions}
+Every level-$a$ cylinder has between
+$2^{n-2\sqrt n-2}$ and $2^{n+2\sqrt n+2}$ descendants at level $a+n$.
+\end{lem}
+\begin{proof}
+In the $n$ positions there are at most two partial blocks;
+whole blocks contribute exactly one bit per position.
+Each partial block contributes at most $1+\sqrt n$ slots:
+there are at most $k$ slots, spaced $k$ apart.
+For the upper bound the only extra bits can occur at slots.
+For the lower bound it suffices to vary the first output bit
+freely at each non-slot of a partial block. When the segment
+enters at or after the end of its head, keep all previous data
+and all slots of that block fixed, using any original continuation.
+When it enters before the end of the head, take all slots zero,
+and copy the already observed head bits literally. The block is
+now inactive regardless of the remaining non-slot inputs.
+These choices are independent across blocks.
+\end{proof}
+
+The lemma counts the covering number exactly up to its stated
+losses at powers of $16$. Rounding $R$ up and $r$ down for the
+upper bound, and $R$ down and $r$ up for the lower bound, changes their ratio
+by a factor at most $16^2$ (use the trivial lower bound one
+when the rounded radii cross). Since $2\sqrt n+2=o(n)$, this
+gives every lower exponent below $1/4$ and every upper exponent
+above $1/4$. The lower dimension never exceeds the upper one,
+so both equal $1/4$.
+
+\section{Why no measure attains the dimension}
+
+Fix a law $\mu$ as in Theorem~\ref{main}. The following uniform
+estimate will be used with a single fixed $k\ge2$:
+\begin{equation}\label{narrow}
+               8\mu(Q_{a+k}(x))\le\mu(Q_a(x))
+                    \qquad(x\in F,\ a\ge0).
+\end{equation}
+If $\low\mu>0$ this holds for all large $k$, using one positive
+lower exponent. Indeed, if the smaller cylinder has positive
+mass it contains a point of the support, at which both cylinders
+are unchanged. If it has zero mass there is nothing to show.
+Also, if the support is $F$ and $\ass\mu<\infty$, we obtain
+\eqref{narrow} directly: every cylinder has at least two descendants
+$16$ levels down by Lemma~\ref{extensions}. A finite upper
+comparison gives each of them at least a fixed positive fraction
+of the parent's mass. Iteration proves \eqref{narrow}.
+
+Suppose now that \eqref{narrow} holds. At the start of a block
+of this width, let $Q$ be any positive-mass cylinder. Its descendants
+with all-zero head lie in one cylinder $k$ levels further down,
+of mass at most $\mu(Q)/8$. There are at least $2^{L_k-1}$
+complete descendants there, since one may simply set the first
+slot input to one. Thus some has mass at most
+$2^{-(L_k+1)}\mu(Q)$. In contrast, the descendants with
+\emph{nonzero} head are inactive, so there are at most
+$2^{L_k-k}$ of them. Some has mass at least
+$2^{-(L_k-k+1)}\mu(Q)$.
+
+Follow the heavy choice along a run of $m$ such blocks, starting
+in any positive-mass cylinder at the run's start. For a lower
+exponent $s$ with constant $C$, centring at a support point in
+the last cylinder gives
+\[
+               2^{4s m L_k}\le C 2^{m(L_k-k+1)} .
+\]
+Runs can be arbitrarily long, so $4s\le 1-(k-1)/L_k$.
+For an upper exponent $s$ and full support, following the light
+choice similarly gives $4s\ge 1+1/L_k$. The same $k$ works for
+all tested exponents on the relevant side. This proves
+Theorem~\ref{main}.
+
+\section{The cost of approaching both endpoints}\label{priceproof}
+
+Write $\delta=4\eps$ and use base-two logarithms.
+For the lower bound suppose just the left side of \eqref{two}
+holds at support points, and set
+$k=\lfloor1/\delta\rfloor-3$ for small $\delta$.
+If $8C\le 2^{(1-\delta)k}$, then \eqref{narrow} holds.
+The heavy choice with $s=1/4-\eps$ would give
+$k-\delta k(k+1)\le1$, whereas
+$k(1-\delta(k+1))\ge 2k\delta>1$ for small $\delta$.
+Hence $\log C\ge 1/\delta-O(1)$.
+
+We give a matching construction. Let $N=\lceil1/\delta\rceil$
+and $\eta=1/N\le\delta$. It suffices to construct a full-support
+probability such that for all $a,n$ and $x\in F$,
+\begin{equation}\label{desired}
+ \left|n+\log\frac{\mu(Q_{a+n}(x))}{\mu(Q_a(x))}\right|
+                    \le \eta n+N+O(\sqrt N).
+\end{equation}
+Indeed the same rounding of radii as before costs $O(1)$ in the
+logarithm. Use independent blocks. For an admissible block prefix
+of length $j$, write
+\[
+        W(j)=j+\log\Pr(\text{that prefix}),\qquad W(0)=0 .
+\]
+The signed quantity inside the absolute value in
+\eqref{desired} is a sum of increments of $W$.
+
+\subsection*{The block laws}
+For $k>N$, choose each next output pair uniformly from those
+allowing a valid completion. At any non-slot position there are
+exactly two choices, including throughout the head (one can
+always finish inactive). At slots there are between one and
+four choices. Thus on any interval of $n$ positions within
+this block,
+\[
+         |\Delta W|\le 1+n/k,\qquad |W(L_k)|\le k .
+\]
+In particular $\eta L_k-|W(L_k)|\ge1$.
+
+For $k\le N$ put $q=\min\{k,N+1-k\}$. Make the block inactive
+with probability $2^{-q}$ and active otherwise, in each case
+uniform within the chosen class. This gives every admissible
+word positive probability. The terminal values are
+\[
+ W(L_k)=
+ \begin{cases}
+ k-q &\text{if inactive},\\
+ \ell=\log((1-2^{-q})/(1-2^{-k}))\in[-1,0]&\text{if active}.
+ \end{cases}
+\]
+When $q=k$ these are both zero. Otherwise $k-q=2k-N-1\ge1$,
+so
+\[
+ \eta L_k-|W(L_k)|\ge
+ (N-k)^2/N+k/N+1 .
+\]
+In particular every complete block has $|W(L_k)|\le\eta L_k$,
+with slack at least one whenever $k\ge m:=\lceil\sqrt N\rceil$.
+
+For every prefix in a block of width $k\le N$ we claim
+\begin{equation}\label{prefix}
+             -q\le W(j)\le k+1 .
+\end{equation}
+Within the head this follows from the inactive contribution
+$2^{-q}$ to $2^{W(j)}$ and the possible active contribution
+$(1-2^{-q})2^j$. After the head, if $u$ slots have been seen,
+the inactive contribution, when possible, is $2^{u-q}$.
+The active contribution, when possible, is
+$2^{\ell+k-u}$ times either $1$ or $1-2^{-(k-u)}$ according
+as a one has occurred among the $u$ slot first bits or a one
+is still required. The latter factor in the second case is
+at least $1/2$ and $k-u\ge1$. This proves \eqref{prefix}.
+In particular $|\Delta W|\le k+q+1\le N+2$ on every internal
+interval.
+
+On a final segment of this block the following sharper
+one-sided estimate holds:
+\begin{equation}\label{suffix}
+       W(L_k)-W(j)-\eta(L_k-j)\le k-k^2/N+1 .
+\end{equation}
+For an active word, throughout the head $W(j)\ge0$,
+and afterwards the active contribution gives
+$W(j)\ge \ell+k-u-1$. Thus the left side is at most one.
+For an inactive word let $u=0$ in the head. Then
+$W(j)\ge u-q$ and $L_k-j\ge k(k-u)$ by the slot spacing.
+The left side is at most $(k-u)(1-k/N)$.
+
+\subsection*{Joining the blocks}
+For a width $k$ define
+\[
+        P(k)=\max\{m,\min(k,N)\},\qquad
+        Q(k)=\max\{m,\min(k,N+1-k)\}.
+\]
+Across the transition to the next width $k'$ either function
+increases by at most one, and cannot increase if $k<m$.
+Thus any increase is covered by the slack just proved
+\emph{in the departing complete block}.
+
+More explicitly, on any $n$ positions starting at the beginning
+of a width-$k$ block, the sum $Z$ of the increments satisfies
+\[
+         Z-\eta n\le P(k)+1,\qquad -Z-\eta n\le Q(k)+1 .
+\]
+For a prefix this is \eqref{prefix} or the large-block bound.
+Prepending any complete block preserves the inequalities,
+by the slack rule, proving them by induction.
+
+An interval not contained in a single block starts with a final
+segment of some width $k$ and continues at a block boundary.
+When $k>N$ the initial segment costs at most one in excess
+of $\eta$ times its length, in either sign. When $k\le N$, add
+\eqref{suffix} to the bound at the next boundary to obtain
+\[
+                 Z-\eta n\le k-k^2/N+P(k)+3\le N+m+3
+\]
+for the whole interval, since $2k-k^2/N\le N$.
+For the other sign the initial segment costs at most $k+2$
+by \eqref{prefix} and $W(L_k)\ge-1$. Hence
+\[
+                -Z-\eta n\le k+Q(k)+4\le N+m+5 .
+\]
+This proves \eqref{desired} and Theorem~\ref{price}.
+
+\section*{Verification}
+The accompanying Lean library \texttt{Anticipation} proves
+Theorem~\ref{main} from the construction through ordinary
+closed-ball comparisons on the real line. The file
+\texttt{Statement.lean} restates the dimension definitions using
+only Mathlib notation. Its upper conclusion is phrased for
+nonempty upper exponent sets; an empty set corresponds to
+infinite upper dimension. The sharp asymptotic for the comparison
+constant in Theorem~\ref{price} is a paper proof.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{Fr} J.~M.~Fraser, \emph{Assouad Dimension and Fractal Geometry},
+Cambridge University Press, 2020.
+\href{https://jonathan-fraser.github.io/homepage/Chapter17.pdf}{Updated Chapter 17}.
+\bibitem{HMZ} K.~E.~Hare, F.~Mendivil and L.~Zuberman,
+Measures with specified support and arbitrary Assouad dimensions,
+\arX{1908.04592}.
+\bibitem{KL} A.~K\"aenm\"aki and J.~Lehrb\"ack,
+Measures with predetermined regularity and inhomogeneous
+self-similar sets, \emph{Ark. Mat.} \textbf{55} (2017), 165--184.
+\arX{1609.03325}.
+\end{thebibliography}
+\end{document}
