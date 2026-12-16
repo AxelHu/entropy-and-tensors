@@ -1,0 +1,588 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Prescribing the Assouad dimensions of projections and distance sets},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\low}{\dim_{\mathrm L}}
+\newcommand{\ass}{\dim_{\mathrm A}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ub}{\overline{\dim}_{\mathrm B}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+\newcommand{\bad}{\mathcal P}
+\newcommand{\spec}{\dim_{\mathrm A}^{\theta}}
+\title{\vspace{-8mm}Prescribing the Assouad dimensions of projections and distance sets}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dir}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix $D\ge2$ and $0<s<D$. Prescribe a countable list of orthogonal
+projections onto lines and distances from points in $\R^D$. Give each
+listed map a positive deficit, with sum below $\min(1,D-s)$.
+We construct a compact Ahlfors $s$-regular set on which the image
+under every listed map has Assouad dimension exactly one minus its
+deficit, while every other map of either type has image of Assouad
+dimension one. In the plane at and above dimension one, this
+realizes every possible pair of exceptional sets. For a single map
+the restriction on the deficit is sharp up to the endpoint.
+\end{abstract}
+
+\section{Prescription}
+Let $\Phi$ denote the disjoint union of the following two families:
+\[
+           x\longmapsto v\cdot x\quad (v\in S^{D-1}/\{\pm1\}),
+           \qquad x\longmapsto |x-p|\quad (p\in\R^D).
+\]
+Either representative of a projection may be used. Write $\ass E$
+for the infimum of the $a$ such that any part of $E$ in a ball of
+radius $R$ is covered by $O((R/r)^a)$ balls of radius $r$, for all
+$0<r<R$. A compact set of positive diameter is \emph{Ahlfors $s$-regular}
+if it carries a measure giving balls of radius $r$ centred on the set
+mass comparable to $r^s$, for $0<r\le\operatorname{diam}E$.
+
+\begin{thm}\label{main}
+Suppose $D\ge2$, $0<s<D$ and $\eps:\Phi\to[0,1)$ has
+\[
+                     \sum_{\phi\in\Phi}\eps(\phi)<\min(1,D-s).
+\]
+There is a compact Ahlfors $s$-regular $E\subset\R^D$ with
+$\ass\phi(E)=1-\eps(\phi)$ simultaneously for every $\phi\in\Phi$.
+\end{thm}
+
+For one projection the upper box dimension of $E$ cannot exceed
+$D-1+\ass\phi(E)$, by covering each slab. The same holds with
+spherical shells for a distance. Thus the strict inequality in the
+theorem reaches the individual obstruction arbitrarily closely.
+We do not assert necessity of the sum condition for several maps.
+
+Fraser and K\"aenm\"aki \cite[Theorem 2.1]{FK} realized arbitrary
+upper semicontinuous projection profiles on compact planar sets of
+Assouad dimension zero. Here the set is regular of a given positive
+dimension, the countable downward changes are not upper
+semicontinuous even for one isolated drop, and distances are
+prescribed at the same time. The countability theorem for projections
+of Wu \cite[Theorem 1.7]{Wu} and that for pins in \cite[Theorem 1.2]{PP}
+now give the following exact statement.
+
+\begin{cor}
+For compact planar Ahlfors $s$-regular sets, $1\le s<2$, the
+possible pairs
+\[
+ \big(\{[v]:\ass(v\cdot E)<1\},\ \{p:\ass\{|x-p|:x\in E\}<1\}\big)
+\]
+are precisely the pairs of at most countable sets.
+\end{cor}
+\begin{proof}
+Necessity follows from the cited results. For sufficiency assign a
+positive summable sequence with sufficiently small sum to the union
+of the two lists, and apply Theorem~\ref{main}.
+\end{proof}
+
+The construction of Theorem~\ref{main} will be elementary and
+does not require either countability theorem. We use three centres
+of accumulation. At a centre, every listed observable has digits
+restricted on a set of levels of specified density. For the matching
+lower bounds we plant small arrays in rotated cubes. A coordinate
+transverse to the desired image does two jobs: it distinguishes the
+points of the array long before their images separate, and it steers
+the images into the prescribed digit sets. The steering times can be
+arbitrarily far from the corresponding test times.
+
+\section{Two schedules on the same clock}
+Index a finite or countable list by $j=1,2,\ldots$; empty lists
+are allowed. For an integer interval $I$ write $|I|$ for its size.
+
+\begin{lem}\label{slots}
+Let $\rho_j>0$, $\sum_j\rho_j<\beta\le1$. For arbitrary integer
+shifts $q_j$ there are schedules $S_j\subset\Z$ with
+\begin{align}
+ &S_i\cap S_j=\varnothing,\qquad
+   |(u-q_i)-(v-q_j)|\ge2
+   &&(u\in S_i,\ v\in S_j,\ i\ne j),\label{sep}\\
+ &\big||S_j\cap I|-\rho_j|I|\big|\le C_j,\qquad
+   \sum_j |S_j\cap I|\le\beta |I|+C
+   &&\text{for all }I.\label{dis}
+\end{align}
+The constants are independent of the shifts.
+\end{lem}
+
+\begin{proof}
+We use the following thinning rule. Suppose the available set
+$E\subset\Z$ has
+\[
+            h\,|E\cap I|\ge \rho |I|-C
+\]
+for every interval, with $0<h\le1$ and $\rho\ge0$. Then it
+contains a set of discrepancy at most $C+1$ at rate $\rho$;
+when $h=1/R$ its points are at least $R$ apart. Indeed set
+\[
+ F(t)=\inf_{x\le t}\{\rho x+h|E\cap[x,t)|\}\qquad (x,t\in\Z).
+\]
+Then $\rho t-C\le F(t)\le\rho t$, and
+$0\le F(t+1)-F(t)\le h\mathbf1_E(t)$. Use the positions
+where $\lfloor F\rfloor$ increases.
+
+Choose an integer $R>8$ with
+$\sum\rho_j<1-4/R$ and $1/R<\beta-\sum\rho_j$.
+Take a finite initial segment $j\le J$ leaving a tail of
+sum less than $1/(20R)$.
+First schedule the tail in order, keeping all its positions
+at distance at least $R$ on \emph{both} clocks. When scheduling
+$j$, forbid $u$ if $u$ or $u-q_j$ is within less than $R$
+of an earlier tail position on the respective clock. The
+number forbidden on $I$ is at most
+\[
+            4R\sum_{J<i<j}(\rho_i|I|+C_i)
+                  \le |I|/5+O_j(1)
+\]
+by summing translated counts. Apply the thinning rule with
+$h=1/R$. This inductively gives uniform discrepancy constants
+for each tail index. The tail contributes at most $|I|/R+1$
+to the second bound in \eqref{dis}.
+
+For $j\le J$ choose disjoint closed intervals $U_j$ in
+$(0,1)$ of lengths strictly greater than
+$\rho_j/(1-4/R)$. Choose an integer $K$ large enough that
+distinct intervals have circular distance greater than
+$(2R+4)/K$. Fix a sufficiently large prime $p$, independently
+of the shifts. There is an integer $a$, $0<a<p/K$, with
+\[
+             \|\alpha q_j\|_{\T}<1/K\quad(j\le J),
+                     \qquad \alpha=a/p .
+\]
+Indeed compare the $K^J+1$ multiples starting at zero of
+$(q_1,\ldots,q_J)/p$ in $K^J$ equal boxes in the torus.
+Call $t$ a seed of type $j$ if $\alpha t\bmod1\in U_j$.
+Each interval of $p$ consecutive integers has at least
+$p|U_j|-1$ such seeds, by uniform spacing.
+
+For each seed allow the $R$ positions $t,\ldots,t+R-1$.
+Different initial indices satisfy \eqref{sep} already on
+their allowed sets: the circular positions of $u$ and
+$u-q_j$ are within $(R+1)/K$ of $U_j$, and one step moves
+by less than $1/K$. From each allowed set delete coincidences
+with the tail on the first clock and positions within one
+of the tail on the second. Each seed still supplies at least
+$R-4$ positions, since the tail is $R$-separated on both
+clocks. A position arises from at most $R$ seeds of its type.
+Consequently the number available to $j$ on $I$ is at least
+\[
+          (1-4/R)\big(|U_j|-1/p\big)|I|-O(p+R),
+\]
+by counting complete periods and discarding end effects.
+This suffices for thinning with $h=1$. Summing over the
+initial segment and using the tail bound proves \eqref{dis}.
+\end{proof}
+
+\section{Regular trees and output digits}\label{trees}
+Write the maps with nonzero deficit as $\phi_j$, and
+$\eps_j=\eps(\phi_j)$. Choose a large integer $B$ and then a
+large integer $M$, and put
+\[
+              A=128,\qquad P=M^{B+1},\qquad
+              \gamma=1-\log_P(AM),\qquad \rho_j=\eps_j/\gamma .
+\]
+Choose $\beta$ with $\sum\rho_j<\beta<\min(1,D-s)$, possible
+since $\gamma$ can be taken as close to one as desired.
+Here and below $M$ may be taken sufficiently large in terms of
+$D,s,B$; in particular $P^s\ge 3$. We work in an orthonormal
+coordinate system on a unit cube, dividing each side into $P$
+equal parts at each level. Children are closed cubes, counted with
+their grid labels. At most one map is tested at a given level.
+A standard test on the normalized scalar value $f$ at level $u$
+has the form
+\begin{equation}\label{test}
+                \|8P^{u-1}(f-H)\|_{\T}\le A/(3M^B).
+\end{equation}
+The map $f$ is a unit linear functional or distance to a point,
+up to an additive constant. Its phase $H$ is fixed across the
+tested levels for that map, with explicitly stated exceptions.
+The base-$P$ digit at level $u$ of $8(f-H)$ is then in the
+first or last $AM/2$ digits. We also use tests on a coordinate
+which simply keep its first $AM$ child columns at that level.
+
+\begin{lem}\label{fill}
+In any parent at a tested level at least $P^{D-1}$ of its
+children are wholly eligible. For the column test eligibility
+refers to labels, so closed boundary points are allowed.
+\end{lem}
+\begin{proof}
+For \eqref{test} rescale the parent to unit side, absorbing constants
+in the phase. From its centre go along the gradient of the functional
+or radially away from the pin (an arbitrary direction at the pin).
+Between lengths $1/8$ and $3/8$ the value increases by $1/4$,
+so somewhere $8(f-H)$ is integral in these coordinates.
+Here the distance to the boundary is at least $1/8$ and, in the
+radial case, distance to the pin is at least $1/8$ too.
+The level surface therefore contains a graph over a
+$(D-1)$-ball of fixed radius, inside the parent with fixed margin:
+use a tangent plane for a sphere of radius at least $1/8$.
+It contains $\gg_D M^{B(D-1)}$ points separated by $M^{-B}$.
+The balls of radius $M^{-B}/4$ about them satisfy the test
+by the Lipschitz bound and each contains $\gg_D M^D$ children.
+The product is $\gg_D M P^{D-1}$, as required. The column
+test is immediate.
+\end{proof}
+
+Take the same number of children in each surviving parent of a
+level. If $s\le D-1$ use the two roundings of $P^s$, always
+rounding up if the product so far is below $P^{s(u-1)}$ and
+down otherwise. If $s>D-1$ take $P^{D-1}$ at tests, and
+at free levels take $P^D$ if below target and $P^{D-1}$ otherwise.
+Provided the number of tested levels on every interval $I$ is
+at most $\beta |I|+O(1)$ with uniform constant, the product
+through level $u$ is
+\begin{equation}\label{AD}
+                              \asymp P^{su}
+\end{equation}
+uniformly. Indeed in the second case the logarithmic discrepancy
+in base $P$ has upper bound one; during a negative run of length
+$l$ following a crossing it gains at least $(D-s-\beta)l-O(1)$.
+The first case is even immediate by crossings. Every parent keeps
+at least two children. The limiting compact set is uniformly
+Ahlfors $s$-regular: split unit mass equally among siblings and
+push to the limit. A ball meets boundedly many cubes of comparable
+side, and contains a full descended cube of comparable side when
+centred on the set.
+
+We record the scalar covering calculation. On an interval of
+levels $i+1,\ldots,i+l$ suppose $j$ has at least
+$\rho_j l-O_j(1)$ tests, with the same phase in \eqref{test}
+or the same column coordinate. Inside an interval of length
+$P^{-i}$ the values are then covered by
+\begin{equation}\label{count}
+           O_j(1)\,P^l(AM/P)^{\rho_j l}=O_j(P^{(1-\eps_j)l})
+\end{equation}
+intervals of length $P^{-i-l}$. Indeed there are boundedly many
+starting cells in the rescaled output and each tested digit
+has at most $AM$ choices. For the column test use closed
+cylinders and their labels. An $O(P^{-i-l})$ perturbation of all
+values costs only a constant, by enlarging both the starting and
+ending intervals. Counts on consecutive intervals of levels
+multiply, so changes in the scalar normalization by a constant
+factor or a phase change at a single seam pose no problem.
+
+\section{Planting a prescribed view}\label{plant}
+Fix unit vectors $v_j$ which are pairwise distinct as directions,
+and a unit vector $e$ with
+$\lambda_j=v_j\cdot e\ne0$ for every $j$. Let $H=10+\sqrt D$. The vectors will be
+gradients at a centre. For a trial direction $v$ choose its sign
+so $\mu=v\cdot e\ge0$. We now work in a unit cube with one axis
+$v$ and corner $He$. The linear observables on this cube are
+$L_j(z)=v_j\cdot z$.
+
+At stage $a\ge1$ impose the first $a$ constraints (or all, if
+fewer) for a finite number $N$ of levels. The trial may be
+one of these directions, say $[v]=[v_i]$, or an unlisted direction
+separated from these directions. More precisely suppose
+\[
+       \sqrt{1-(v_j\cdot v)^2}\ge \tau>0
+       \qquad(j\le a,\ [v_j]\ne[v]).
+\]
+If there is no match put $\eps_*=0$, and otherwise put
+$\eps_*=\eps_i$.
+
+\begin{lem}\label{array}
+Given $a,\tau$ one can choose $J$ and $N=J+a+4$,
+independent of the trial subject to the separation above,
+so that a tree through level $N$ can be built as in
+Section~\ref{trees} with these properties:
+\begin{enumerate}
+\item Every listed $j\le a$ obeys \eqref{count} on all
+intervals of levels up to $N$, for $L_j$. Moreover
+$|L_j|\ge c_j>0$ on the surviving cubes.
+The constants are independent of $a,\tau,v$.
+\item At least $c_* P^{(1-\eps_*)a}$ surviving level-$N$
+cubes have marked points whose $v$-coordinates lie in one
+interval of length $P^{-J}$, mutually separated by $P^{-J-a}$.
+Here $c_*>0$ depends only on the matching index, if any.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Choose a second axis $w\perp v$ such that for every nonmatching
+index in the list under consideration,
+\[
+       |b_j|:=|v_j\cdot w|
+          \ \ge\ \eta_j\sqrt{1-(v_j\cdot v)^2},
+\]
+where $\eta_j>0$ is fixed in advance. This follows by taking a
+random unit vector in $v^\perp$ and choosing $\sum\eta_j$
+sufficiently small: each excluded equatorial band has probability
+$O_D(\eta_j)$ (in dimension two take either perpendicular).
+Write $b_j=v_j\cdot w$ with sign, $a_j=v_j\cdot v$.
+All the marked points have the form
+\[
+       z=He+t v+y w,\qquad
+       L_j(z)=H\lambda_j+a_jt+b_jy,\qquad 0\le t,y<1.
+\]
+
+\paragraph{Tests and controls.}
+For nonmatching $j$ choose the nonnegative integer $d_j$ with
+\begin{equation}\label{Delta}
+                    2/M\le\Delta_j=8|b_j| M^{d_j-1}<2 .
+\end{equation}
+Take $d_i=0$ in the matching case. Use Lemma~\ref{slots}
+with $q_j=\lfloor d_j/(B+1)\rfloor$ (zero shifts may be used
+for indices beyond $a$). Output level $u\in S_j$ starts at
+base-$M$ digit
+\[
+                        m=(B+1)(u-1)+1.
+\]
+For a matching index use the column test in $t$.
+For every other test the associated \emph{control} is the interval
+of $y$-digits
+\[
+                         [k,k+B],\qquad k=m-d_j .
+\]
+All these intervals are disjoint. For the same index they are
+translated blocks of length $B+1$; for different indices each
+meets only macro levels $u-q_j-1,u-q_j$, and \eqref{sep} applies.
+If $k\le0<k+B$ omit the test; this loses at most one level per
+index. Otherwise use \eqref{test} on $L_j$ with phase $H\lambda_j$,
+subject to the next paragraph.
+
+\paragraph{Excluding the central value.}
+For a matching index, $|L_i|\ge10|\lambda_i|$ on the whole cube,
+because $\mu>0$. In general put $p_j=\sqrt{1-a_j^2}$.
+If $p_j<|\lambda_j|/(2\sqrt D)$, then $a_j\mu$ has the sign
+of $\lambda_j$ since $|\lambda_j-a_j\mu|\le p_j$, and the
+transverse coordinates change $L_j$ by at most $\sqrt D\,p_j$.
+Thus $|L_j|\ge9|\lambda_j|$ throughout the cube.
+Otherwise $|b_j|\ge\eta_j|\lambda_j|/(2\sqrt D)$, so $d_j$
+is bounded in terms of $j$ only. At the first positive level
+$u\in S_j$ with $k>0$ replace the test by
+\begin{equation}\label{away}
+                   \|8 P^{u-1} L_j-1/2\|_{\T}\le A/(3M^B).
+\end{equation}
+By \eqref{dis} this level is bounded in terms of $j$ only.
+Take $N$ beyond all such bounds for $j\le a$.
+The changed test gives $|L_j|\ge P^{1-u}/32$.
+All the $O_j(1)$ constants in \eqref{count} are therefore
+uniform, by dropping this one test as well as any omitted test.
+
+\paragraph{A small image and an early address.}
+Put $\ell=P^{-J}$, taking $J$ so large that
+$\ell\le \eta_j\tau$ for all $j\le a$. For $t$ take $J$
+initial zero digits in base $P$, then $a$ digits, with all $P$
+possibilities except at matching tests, where only the first $AM$
+are used. All later digits are zero. These numbers in $[0,\ell)$
+have separation $P^{-J-a}$. Their number is at most $P^a$
+and at least a fixed multiple of $P^{(1-\eps_*)a}$ by \eqref{dis}.
+
+We distinguish them in the transverse address before any of these
+$a$ digits appears. Among the first $J$ macro levels of $y$
+there are at least $(1-\beta)J-O(1)$ levels whose \emph{last}
+base-$M$ digit does not belong to a positive control.
+Indeed each control contains just one digit in the final
+position modulo $B+1$; for
+each fixed $j$ the relevant output indices form a translate
+of $[1,J]$. Summing the first bound in \eqref{dis} over
+$j\le a$ proves the claim with an error depending on $a$,
+which suffices here. Increase $J$, still independently of $v$,
+so that there are at least $\lceil a\log_2 P\rceil$ free last
+digits. Assign distinct binary addresses to the $t$'s using these
+positions; all other digits outside positive controls are zero.
+
+\paragraph{Steering.}
+For each $t$, visit the positive controls in increasing order.
+Digits within a control form an arbitrary integer $h$,
+$0\le h<M^{B+1}$. In the test argument modulo one, their
+contribution is
+\[
+                     \operatorname{sgn}(b_j)\,\Delta_j h/M^B.
+\]
+This arithmetic progression spans more than one with mesh at most
+$2/M^B$. Hence one can bring the argument within $2/M^B$
+of an integer, given $t$ and all earlier $y$-digits.
+The remaining digits change the argument by at most
+$\Delta_j/M^B\le 2/M^B$. This works unchanged for \eqref{away}.
+For controls entirely to the left ($k+B\le0$), the ordinary
+test already has argument of absolute value at most
+\[
+             8M^{m-1}(|t|+|b_j|)\le2\Delta_j M^{m-d_j}
+                               \le4/M^B .
+\]
+All these bounds have ample margin: any point of the same
+level-$u$ cube changes the argument by at most $8\sqrt D/P$.
+Only tests through level $N$ are steered. Use any extra
+$y$-digits they need beyond $N$, then zeros; the resulting
+expansions in $[0,1)$ specify the incident cubes. The marks
+need not themselves lie in the final set: each retained cube
+has descendants at every later level.
+
+\paragraph{Completing the tree.}
+Some controls used before $J$ may themselves depend on $t$.
+The early binary addresses still distinguish the paths by level
+$J$, but we must also bound their branching \emph{before} that
+level. To do this use the following ordering of the construction.
+Take the early binary address in the first $J_0$ levels,
+where $J_0$ suffices by the preceding count.
+Take $J$ even larger, so every control meeting these first
+$J_0$ levels corresponds to a test at or before $J-2$;
+this is uniform since $|b_j|\ge\eta_j\tau$.
+In steering those controls use $t=0$ rather than the true $t$.
+The omitted contribution is at most $8P^{-3}$.
+Make each choice deterministically from the earlier digits.
+At each level up to $J_0$ there are now at most two possible
+children carrying marked points in any parent: only the final
+binary position can branch. After $J_0$ each parent carries at most
+one marked point. Thus all the marked paths can be retained
+under the branching rule, using Lemma~\ref{fill} to fill the
+remaining places. This proves the lemma.
+\end{proof}
+
+\section{From cubes to all observables}
+Choose a centre $c$ distinct from the listed pins such that
+$v_j=\nabla\phi_j(c)$ are pairwise distinct up to sign; we give
+the simultaneous choice of centres below. Take a unit $e$ outside
+the countably many hyperplanes perpendicular to the $v_j$.
+For each stage $a$ choose $\tau_a>0$ tending to zero so that
+any two distinct directions among the first $a+1$ listed at $c$
+are separated by more than $10\tau_a$, and take the $\tau_a$
+decreasing. Use the projective metric
+$\operatorname{dist}([u],[v])=\sqrt{1-(u\cdot v)^2}$ (the operator
+norm distance of orthogonal projectors). In particular,
+\begin{equation}\label{often}
+ [v]\notin\{[v_j]:\text{all }j\}
+ \ \Longrightarrow\
+ \min_{j\le a}\operatorname{dist}([v],[v_j])\ge \tau_a
+                  \quad\text{for infinitely many }a.
+\end{equation}
+Indeed if a direction fails at every sufficiently late stage,
+two successive near indices must coincide. Their common direction
+must be $[v]$. A minimum over the empty list means infinity.
+
+For each $a$ take the parameters $J,N$ of Lemma~\ref{array} at
+$\tau_a$, and use as trials the first $a$ listed directions and a
+finite $P^{-N}$-net \emph{in} the compact set of directions of
+distance at least $\tau_a$ from those listed. Each trial supplies
+a template through level $N$. We can and do take $N$ increasing.
+
+Place copies of the templates at $c+r z$, $z$ in the indicated
+cube, one per shell $r=Q^{-l}$ with $Q>100(10+\sqrt D)$.
+Use the finite stages in order and ensure $r\le P^{-3N}$ for
+every copy: start far enough out and fill any gaps by repeating
+the last template of the preceding stage. In particular every
+stage is finite and no subsequent shells are omitted. In each copy
+continue the tree after level $N$ with the universal schedule
+of Lemma~\ref{slots} (all shifts zero, all indices, using slot
+$u-N$ at level $u$). Use standard tests with phase zero at the actual levels
+$u>N$ on the functions
+\[
+              f_j(z)=\frac{\phi_j(c+r z)-\phi_j(c)}{r}.
+\]
+These are unit linear functionals or distances up to constants.
+The total test bound in \eqref{dis} on a crossing interval incurs
+at most two bounded errors. Thus the packets, the resulting
+sets in individual shells, are uniformly regular in normalized
+coordinates by \eqref{AD}.
+
+Write $E_c$ for the union of the packets and $c$. It is compact
+and Ahlfors $s$-regular. To see this give each packet its normalized
+measure scaled by $r^s$. The shell has distance between $10r$ and
+$(H+\sqrt D)r$ from $c$ by the triangle inequality.
+For balls much smaller than the radius of their shell, use its
+regularity; for comparable balls the whole shell mass gives
+the upper bound up to constants and a small ball in it gives the
+lower bound. At larger radii use the geometric series at $c$:
+the first shell wholly inside a ball about $c$ has comparable
+radius. The same argument applies after translating the centre
+of that ball by at most half its radius.
+
+For fixed $j$, all but finitely many packets include $j$ among
+the constraints. On all sufficiently late packets
+$f_j(z)=L_j(z)+O_j(r)$ by Taylor's theorem, uniformly on the cube.
+Consequently $|f_j|\ge c_j/2$ and \eqref{count} holds through
+level $N$ including the perturbation. It holds on all later levels
+by the universal schedule, hence on all intervals of levels.
+For finitely many initial packets we may enlarge the constants.
+This proves the upper Assouad estimate of exponent $1-\eps_j$
+on each packet image with a common constant, since intermediate
+radii are handled by rounding the larger radius up and the smaller down to powers of $P$.
+
+For clarity, the estimate persists on $\phi_j(E_c)$ with no
+loss in exponent. The late images lie in annuli of radii
+comparable to their shell radii, about $\phi_j(c)$, with
+constants allowed to depend on $j$. In a ball of radius $R$,
+if the centre has distance $>2R$ from $\phi_j(c)$, only boundedly
+many annuli can meet it. Otherwise sum the individual covering
+estimates from shell radius $O_j(R)$ down to the covering
+scale, using $1-\eps_j>0$; the smaller shells cost $O_j(1)$ balls.
+
+Conversely for any listed map, use its repeated matching trials.
+After normalization the marked grid of Lemma~\ref{array} survives
+up to $O_{D,j}(P^{-N})$ by Taylor approximation and continuation
+inside retained cubes. With $N=J+a+4$ this yields the lower
+Assouad bound $1-\eps_j$, discarding a bounded fraction for
+separation if necessary. For any $\phi\in\Phi$ differentiable
+at $c$ with gradient direction outside the list at $c$, use
+\eqref{often} and the trials from the net. Up to sign, the
+gradient differs by $O(P^{-N})$ from the trial vector,
+and the Taylor error is $O_{\phi}(r)$ for the fixed map.
+Thus in the normalized image there are $\gtrsim_\phi P^a$
+points separated by $\gtrsim_\phi P^{-J-a}$ in an interval
+of length $O_\phi(P^{-J})$, for arbitrarily large $a$.
+This gives $\ass\phi(E_c)=1$.
+
+\paragraph{Three centres suffice.}
+At each centre the pairwise coincidence of listed directions is
+avoided by deleting countably many lines and points: for two
+distinct pins delete their joining line, and for a pin and a
+projection delete the line through that pin parallel to the
+projection direction. Choose $c_1,c_2$ in this way, also requiring
+that their joining line contain no listed pin and be parallel to
+no listed direction. At either centre $c$ the unlisted maps not
+covered by the full-dimension conclusion are among
+\begin{itemize}
+\item projections parallel to lines from $c$ to a listed pin;
+\item distances from points on one of the countably many lines
+through $c$ in the listed gradient directions, or from $c$ itself.
+\end{itemize}
+These two exceptional lists for $c_1,c_2$ have at most
+countable intersection: two lines in the second case cannot
+coincide by the extra choice. Choose $c_3$ avoiding both the
+original exclusions and the coincidences between each remaining
+unlisted map and each listed map, and avoiding singularities of
+the remaining maps. Then every unlisted map is covered at some
+centre. A finite union of these regular sets is regular (add the
+measures), and Assouad dimension is stable under finite unions.
+Taking $E=E_{c_1}\cup E_{c_2}\cup E_{c_3}$ proves
+Theorem~\ref{main}.
+
+\paragraph{Verification.}
+The accompanying Lean library \texttt{AssignedGaps} proves
+Lemma~\ref{slots}, including uniformity in all integer shifts.
+It also verifies discrete steps used in Sections~\ref{trees}
+and~\ref{plant}, including the balancing estimate, disjointness
+of the controls and simultaneous steering in mixed radices.
+The file \texttt{Statement.lean} gives independent statements
+of the scheduling and steering results. The geometric construction
+and the dimension assertions are paper proofs.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{FK} J.~M.~Fraser and A.~K\"aenm\"aki,
+Attainable values for the Assouad dimension of projections,
+\arX{1811.00951}.
+\bibitem{PP} A.~Hu, Pinned distance sets of small Assouad dimension,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/8d8a5bb82f0cd831f13d6b680ba4ef0ee1d14be8/papers/pruned-pins}{preprint}.
+\bibitem{Wu} M.~Wu, Projection theorems with countably many exceptions
+and applications to the exact overlaps conjecture, \arX{2503.21923}.
+\end{thebibliography}
+\end{document}

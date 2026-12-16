@@ -30,6 +30,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 99 | [Box dimension in the plane under the open set condition](peak-pressure/) | [PDF](peak-pressure/paper.pdf) · [TeX](peak-pressure/paper.tex) · [Lean](../formal/PeakPressure.lean) |
 | 103 | [A compact set with no extremal measure for the lower dimension](anticipation/) | [PDF](anticipation/paper.pdf) · [TeX](anticipation/paper.tex) · [Lean](../formal/Anticipation.lean) |
 | 105 | [Pinned distance sets of small Assouad dimension](pruned-pins/) | [PDF](pruned-pins/paper.pdf) · [TeX](pruned-pins/paper.tex) · [Lean](../formal/PrunedPins.lean) |
+| 107 | [Prescribing the Assouad dimensions of projections and distance sets](assigned-gaps/) | [PDF](assigned-gaps/paper.pdf) · [TeX](assigned-gaps/paper.tex) · [Lean](../formal/AssignedGaps.lean) |
 
 ## Ingleton and finite groups
 
