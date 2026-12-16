@@ -106,3 +106,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [113](../papers/analytic-craters/) | [`PowerCrust`](PowerCrust.lean) | [13 modules](PowerCrust/) | — | — |
 | [115](../papers/sparse-markers/) | [`SparseMarkers`](SparseMarkers.lean) | [14 modules](SparseMarkers/) | — | — |
 | [117](../papers/analytic-thickness/) | [`AnalyticThickness`](AnalyticThickness.lean) | [11 modules](AnalyticThickness/) | — | — |
+| [119](../papers/rare-cylinders/) | [`RareCylinders`](RareCylinders.lean) | [11 modules](RareCylinders/) | — | — |

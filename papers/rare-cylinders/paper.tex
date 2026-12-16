@@ -1,0 +1,525 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Small values on rare cylinders of analytic attractors},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\low}{\dim_{\mathrm L}}
+\newcommand{\ass}{\dim_{\mathrm A}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ub}{\overline{\dim}_{\mathrm B}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+\newcommand{\bad}{\mathcal P}
+\newcommand{\spec}{\dim_{\mathrm A}^{\theta}}
+\title{\vspace{-8mm}Small values on rare cylinders of analytic attractors}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\mn}{\mathfrak m}
+\newcommand{\C}{\mathbb C}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ph}{\varphi}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{document}
+\maketitle
+\begin{abstract}
+At the end of an arbitrary prefix of length $n$, how much
+further must one look to see decay of a small-ball probability?
+For an analytic iterated function system of bi-Lipschitz
+contractions and a finite-dimensional family of analytic tests,
+we prove a relative small-value bound conditional on every
+address cylinder. At a further factor $e^{-V}$ below the supremum
+on the observed cylinder, the exponent in the probability bound
+is at least a constant times $V\min(1,V/(1+n))^\gamma$, provided
+$V\ge C(1+n)^{1-\eta}$. Here $\gamma,\eta>0$. A descent on
+the order of a visible derivative works by making the allowed
+order follow the square root of the remaining precision.
+Two planar maps suffice to show that the loss in the exponent
+is necessary, even for strongly separated analytic systems.
+\end{abstract}
+
+\section{A conditional estimate}
+
+Let $K\subset\R^d$ be the attractor of a finite nonempty
+family of real-analytic contractions $f_i:\R^d\to\R^d$ with
+\begin{equation}\label{lip}
+ e^{-B}|x-y|\le |f_i x-f_i y|\le e^{-A}|x-y|,
+                      \qquad 0<A<B .
+\end{equation}
+Use outermost letter first in compositions; write $f_w$ for
+the map of a word $w$, $[w]$ for its address cylinder and $\pi$
+for the coding map. Assume a probability $\Pr$ on the addresses
+with
+\begin{equation}\label{full}
+            \Pr[wi]\ge p_0\Pr[w],\qquad p_0>0 ,
+\end{equation}
+for every $w,i$. This allows arbitrary dependence, without
+stationarity. Neither separation nor conformality is required.
+
+\begin{thm}\label{main}
+Fix a finite-dimensional space $\calL$ of restrictions of
+real-valued analytic functions on $\R^d$ to $K$. There are
+$c,C,\gamma>0$ and $0<\eta<1$ such that, for every word
+$w$ of length $n$, every $F\in\calL$ with $\|F\|_K>0$, and
+$V\ge C(1+n)^{1-\eta}$,
+\begin{equation}\label{thm}
+ \Pr\left\{|F(\pi)|\le e^{-V}\|F\|_{f_wK}\,\middle|\,[w]\right\}
+ \le C\exp\left[-cV\min\left(1,\frac V{1+n}\right)^\gamma\right].
+\end{equation}
+Norms here are suprema. The exponents $\gamma,\eta$ may be
+chosen in terms of $B/A$ alone. Constants are uniform for
+laws with a common $p_0$.
+\end{thm}
+
+For $V\ge\epsilon n$ with any fixed $\epsilon>0$ this recovers
+an exponential bound in $V$ as in \cite{smooth}. The point is
+a power saving in the length of the window, with an explicit
+form of the loss. Absolute values of vectors of tests can also
+be used by taking a component of largest supremum. To estimate
+$|F-y|$ relative to the oscillation of $F$, adjoin constants
+and note that $\osc F\le2\|F-y\|$ on any cylinder.
+Unlike the measures constructed inside balls in \cite{quant},
+the law here is prescribed, including on arbitrarily rare prefixes.
+
+\begin{thm}\label{example}
+For every integer $m\ge2$ put
+$\lambda_m=\log m/\log(2m)$ and $\gamma_m=\log m/\log 2$.
+There are two analytic contractions as in \eqref{lip} in the
+plane, with disjoint first-level pieces, and a single analytic
+function $Q$ with the following property. For the fair
+independent law, for every large $n$ and
+$C_m n^{\lambda_m}\le V\le c_m n$, some length-$n$ word
+$w$ satisfies
+\[
+ \Pr\left\{|Q(\pi)|\le e^{-V}\|Q\|_{f_wK}\,\middle|\,[w]\right\}
+             \ge\exp\left[-C_m V(V/n)^{\gamma_m}\right].
+\]
+\end{thm}
+
+Thus at the lower endpoint this probability stays bounded
+away from zero. Even closer to linear precision, say at
+$V=n/\log n$, no fixed exponential rate in $V$ is possible.
+In particular $\gamma$ must be at least $\gamma_m$ on this
+example and no system-independent positive $\eta$ works.
+We do not claim matching upper and lower exponents on a
+given system.
+
+\section{Local analytic data}
+
+We recall the setup and two estimates from
+\cite[\S\S2,5,6]{quant}. For a singleton the main theorem is
+immediate, so suppose $K$ is nontrivial. Work in the minimal
+analytic coordinates $E=\Phi(K)\subset\R^p$ with inverse
+embedding $J$ on a connected ball containing $E$.
+No patch of $E$ lies in a real-analytic hypersurface. Indeed
+one first sends $K$ by a word into a patch lying in an analytic
+manifold of the smallest possible dimension and flattens the
+manifold there. Identities of analytic maps on $E$ hold
+as germs, since otherwise repeated differentiation and the
+implicit function theorem would put a patch in a hypersurface.
+
+Use a fixed reblocking into words of length $b_0$. Denote
+the new maps by $g_i$, and the coding into $E$ by $\pi_E$.
+One can take $a=b_0 A/2\ge1$, $b=2b_0 B$. For a scalar
+analytic test $W$ on a neighbourhood of $E$, $z\in E$ and
+a radius $r$, write
+\[
+ M_r(W,z)=\sum_{l\ge1} r^l\|D^lW(z)\|/l!,
+ \qquad J_{k,r}(W,z)=\sum_{1\le l\le k} r^l\|D^lW(z)\|/l! .
+\]
+The norms are operator norms on symmetric complex multilinear
+forms. The same convention applies to maps. At centres in $E$
+the letters have $M_r/r\le e^{-a}$, and their inverse germs
+have $M_{r e^{-b}}/r\le 1$, for every $0<r\le r_*$ with $r_*$
+sufficiently small. This follows by strict derivative bounds,
+compactness and a common radius of analyticity. Distances on
+$E$ shrink exponentially. Reblocked laws satisfy \eqref{full}
+with a possibly smaller constant, also after conditioning
+on any prefix.
+
+Follow an address, let $z_t$ be its tail after $t$ letters,
+and put $W_t=W\circ g_{i_1\cdots i_t}$, $M_t=M_r(W_t,z_t)$,
+$J_{k,t}=J_{k,r}(W_t,z_t)$ and
+$D_{k,t}=\log(M_t/J_{k,t})$, with infinite deficit when
+the denominator vanishes. For positive $M_t$, set
+$u_t=\log(M_t/M_{t+1})$. The elementary composition estimates are
+\begin{equation}\label{step}
+ \begin{split}
+ M_{t+1}&\le e^{-a}J_{k,t}+e^{-a(k+1)}M_t,\qquad u_t\ge a,\\
+ J_{k,t+1}&\ge e^{-bk}J_{k,t},\qquad
+ D_{k,t+1}-D_{k,t}\le bk-u_t .
+ \end{split}
+\end{equation}
+The last inequality is used for finite deficits only.
+They follow by substitution in the multilinear series, using
+the inverse germ and truncation for the second line.
+In particular, for a sufficiently large $H=H(a,b)$,
+\begin{equation}\label{speed}
+                  D_{k,t}\ge H k^2 \quad\Longrightarrow\quad u_t\ge ak.
+\end{equation}
+
+If $D_{k_0,0}\le Q$, then for $k\ge k_0$,
+\begin{equation}\label{cost}
+ \sum_{\substack{0\le t<N\\ D_{k,t}\ge H k^2}}u_t
+ \le C\big(k_0 N(k/k_0)^{-\alpha}+Q\big),
+\end{equation}
+where $\alpha>0$ depends only on $b/a$ and $C$ on $a,b$.
+This is the discrete estimate of \cite[Lemma 5.1]{quant}
+and uses only \eqref{step} and \eqref{speed}.
+We will also use the following fixed-order visibility fact.
+Fix $k$ and a compact interval of radii in $(0,r_*]$.
+If $D_{k,t}<Hk^2$, at some $z'\in E$ within $r/4$ of
+$z_t$ one has
+\begin{equation}\label{see}
+                 |W_t(z')-W_t(z_t)|\ge c_k M_t .
+\end{equation}
+Indeed after division by $M_t$ and subtraction of the constant,
+the series in rescaled coordinates are normal in the open unit ball.
+A failing sequence, passing to limits of centres and radii, would
+give a function vanishing on a patch of $E$ but with nonzero jet
+through order $k$. By germ uniqueness this is impossible.
+Only fixed $k$ will be used in \eqref{see}.
+
+\section{Descent on the order}
+
+Pick $\lambda>0$ with $2\lambda\le r_*$ and use
+$r_j=\lambda j/(j+1)$ for $j\ge1$. In this section $W$
+is an arbitrary scalar analytic function on a neighbourhood
+of $E$, subject to
+\begin{equation}\label{normal}
+                       M_{r_j}(W,z)\le1\qquad(z\in E).
+\end{equation}
+As usual the expansions are taken to represent the function
+locally. We require that they represent it at all points of
+$E$ within the open balls of these radii around their centres.
+This holds for an original test by choosing $\lambda$ small
+and persists under all the subsequent operations, by contraction
+on the rescaled balls.
+
+\begin{lem}\label{hit}
+There are exponents $D>P+2$, $P>2$ depending only on $b/a$
+and constants $C,c>0$ such that, for every $j\ge1$, $Q\ge1$,
+$T\ge C j^D(Q+j^2)$ and $W$ as in \eqref{normal},
+\begin{equation}\label{claim}
+ \Pr\{\,|W(\pi_E)|\le e^{-T},\
+           J_{j,r_j}(W,\pi_E)\ge e^{-Q}\,\}
+                  \le \exp(-c T/j^P).
+\end{equation}
+\end{lem}
+The witness and even its order can depend on the point. The
+polynomial threshold in $j$ is important.
+
+\begin{proof}
+We first verify \eqref{claim} for orders up to any fixed
+$j_*$, with constants allowed to depend on $j_*$.
+On every address in the event, $M_0\ge J_{j,0}\ge e^{-Q}$,
+where the radius is $r_j$. Up to time $N=\lfloor T/(3bj_*)\rfloor$
+we have $M_t\ge e^{-Q-bj_*t}\ge e^{-T/2}$ by \eqref{step}.
+Choose a fixed $k$ sufficiently large in \eqref{cost} with
+$k_0=j$, then $C$ sufficiently large. Since $u_t\ge a$,
+at least $N/2$ times $t<N$ have $D_{k,t}<Hk^2$.
+At each such prefix \eqref{see} gives a continuation of a
+fixed length $l$ whose entire cylinder misses the event.
+Indeed the normalized functions are uniformly Lipschitz on
+the half-ball, so an address of $z'$ can be truncated after
+a bounded number of letters. Condition \eqref{full} assigns
+the excluded continuation probability at least $p_0^l$.
+
+For clarity, condition on the event assuming it has positive
+probability. At each prefix with an exclusion, the conditional
+relative entropy of the next $l$ symbols against their original
+conditional distribution is at least $-\log(1-p_0^l)$.
+Take expectations under the conditioned law and sum over $t<N$.
+By splitting into $l$ residue classes and using the chain rule,
+the sum is at most $l$ times minus the log event probability.
+This proves the fixed-order case.
+
+In the induction we use the threshold $C j^D(Q+C_1 j^2)$,
+where $C_1\ge1$ is a fixed constant chosen for the restart
+below. This merely changes the final constant in the statement.
+We now induct, taking $j>j_*$ with $j_*$ sufficiently large
+as specified below. Keep $r=r_j$ along a tested path.
+Write
+\[
+       x_t=\log(M_0/M_t),\qquad R_t=1-x_t/T.
+\]
+Use the following alternative:
+\begin{enumerate}
+\item[(i)] for some $1\le h\le j/2$ and $t\ge0$,
+\begin{equation}\label{alt}
+        R_t\ge(h/j)^2,\qquad D_{h,t}<H h^2 ;
+\end{equation}
+\item[(ii)] at some $t\le1+8T/(aj)$ we have
+$x_t>T(1-4/j^2)$.
+\end{enumerate}
+If (i) fails, at any time with $R_t\ge 4/j^2$ put
+$h=\lfloor j\sqrt{R_t}/2\rfloor$. It lies between
+$j\sqrt{R_t}/4$ and $j/2$, so \eqref{speed} gives
+$u_t\ge aj\sqrt{R_t}/4$. As long as the next time is also
+above the cutoff,
+\[
+      \sqrt{R_t}-\sqrt{R_{t+1}}
+       =\frac{u_t}{T(\sqrt{R_t}+\sqrt{R_{t+1}})}
+       \ge\frac{aj}{8T}.
+\]
+This proves the alternative. A fixed cutoff on the earlier
+speed would not give this bound on elapsed time.
+
+\paragraph{Case (i): restart at lower order.}
+Fix $h,t$ and an integer $s$ with $e^{-s-1}<M_t\le e^{-s}$.
+There are $O(j(1+T)^2)$ choices since $t\le T/a$ and
+$M_t\ge\exp(-Q-x_t)$.
+Extend each such prefix by a fixed number $l_0$ of symbols
+so that the tail is in a ball of radius $r/4$ and the norm of
+the new rescaled map there, including its displacement from
+the old centre, is at most $1/2$. More precisely choose $l_0$
+with $e^{-al_0}\le1/4$ and
+$\diam(g_v E)\le r_1/4$ for $|v|=l_0$. On each length
+$t+l_0$ cylinder meeting this part of the event, the same test
+\[
+                       W'=e^s W_{t+l_0}
+\]
+satisfies \eqref{normal} at radius $r_h$ on all of $E$.
+To check this, take any witness in the cylinder and express
+$g_v$ at any centre in units of $r$ about its $z_t$.
+The constant term has norm at most $1/4$ and the sum for
+positive orders at most $1/4$. Substitute into the series
+for $W_t$ at $z_t$. The same calculation ensures the
+representation property in \eqref{normal}.
+
+On each of our tested addresses inside this cylinder
+\[
+ J_{h,r_h}(W',z_{t+l_0})
+  \ge 2^{-h} e^{-bhl_0} e^{-Hh^2-1}\ge e^{-C_1 h^2}
+\]
+by \eqref{step} and $r_h/r\ge1/2$. Also
+\[
+ |W'(z_{t+l_0})|\le e^{-T+s}
+        \le \exp\big(-T(h/j)^2+Q\big)
+        \le \exp\big(-T(h/j)^2/2\big).
+\]
+Thus apply induction with order $h$, $Q'=C_1h^2$ and
+$T'=T(h/j)^2/2$ to the conditional tail law.
+For $D$ large enough,
+\[
+ \frac{T'}{C h^D(Q'+C_1 h^2)}
+        \ \ge\ \frac{(j/h)^D}4\ge1 .
+\]
+The conditional bound is at most
+$\exp(-2cT/j^P)$ when $P\ge4$, since $h\le j/2$.
+For fixed $h,t,s$ sum with the probabilities of the
+disjoint cylinders; there is no factor for their number.
+
+\paragraph{Case (ii): differentiate at the original centre.}
+If $J_{1,r_j}(W,z_0)\ge e^{-Q}/2$, we can use the order-one
+case directly with $Q+\log 4$, since $r_1/r_j\ge1/2$.
+Otherwise there is a coordinate derivative $G_i=\partial_i W$
+such that
+\[
+ J_{j-1,r_{j-1}}(G_i,z_0)\ge c_2 e^{-Q}.
+\]
+Indeed the sum of the norms with one input specialized to
+coordinate vectors dominates the multilinear norm, and
+$(r_{j-1}/r_j)^{j-1}=(1-1/j^2)^{j-1}\ge1/2$.
+At every centre $z\in E$ we have
+$M_{r_{j-1}}(G_i,z)\le C_2 j^2$ since
+$l(1-j^{-2})^{l-1}\le j^2$. The series represent the
+derivatives on the indicated patches: equality on a patch of
+$E$ gives equality of germs at each of its points.
+
+By the inverse derivative bound at the time in (ii),
+\[
+ |G_i(z_0)|\le r_1^{-1} e^{-x_t+bt}
+       \le r_1^{-1}\exp[-T(1-4/j^2)+b+8bT/(aj)].
+\]
+Consequently $G_i/(C_2j^2)$ satisfies the test in \eqref{claim}
+at order $j-1$ with
+\[
+      T'=(1-C_3/j)T,\qquad Q'=Q+C_4+2\log j
+\]
+for $C_3=10+8b/a$, $C_4$ fixed and $C$ large enough.
+The key here is that the derivative can be taken at the root,
+so there are only $p$ choices, not exponentially many choices
+of prefix.
+
+\paragraph{Closing the induction.}
+Fix $P>C_3+4$ and $D>P+2$. For sufficiently large $j_*$
+and $j>j_*$,
+\[
+ (1-C_3/j)\left(\frac{j}{j-1}\right)^P\ge1+\frac1j ,
+ \qquad
+ (1-C_3/j)\left(\frac{j}{j-1}\right)^D
+ \ge \frac{Q+C_4+2\log j+C_1(j-1)^2}{Q+C_1 j^2}.
+\]
+Thus all derivative tests meet their thresholds and have
+probability at most $\exp[-(1+1/j)cT/j^P]$. The same upper
+bound holds for the order-one test. Take $c$ from the
+fixed-order argument for this $j_*$. Finally increase $C$
+so the factor $\exp(-cT/j^{P+1})$ absorbs all polynomial
+union costs, since $T\ge C j^{D+2}$. This proves \eqref{claim}.
+\end{proof}
+
+\section{Starting after a prescribed prefix}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+It suffices to bound
+\[
+       |W(\pi_E)-y|\le e^{-V}\osc_{[w]}W
+\]
+for nonconstant tests, uniformly in $y$. In fact if the
+original event is nonempty, the oscillation on that cylinder
+is at least $(1-e^{-V})$ times the supremum, so it suffices
+to lose $\log 2$ from $V$. Nonzero constants are immediate.
+Use the minimal coordinates, adjoin constants to the test
+space and choose analytic representatives on a common
+neighbourhood by lifting a basis. Remove the constant direction
+and use the unit sphere of a complement, absorbing shifts and
+scalings into $y$ and the oscillation. By compactness, analyticity
+and germ uniqueness, we can take $\lambda$ small, rescale by
+one common factor and fix $j_0,Q_0$ so that at all $z\in E$,
+\[
+     M_\lambda(W,z)\le1,\qquad J_{j_0,r_1}(W,z)\ge e^{-Q_0}.
+\]
+Indeed if this failed for the second bound, a limiting
+normalized test would be constant on an open set in the
+connected coordinate ball, hence on $E$. Also no tested cylinder
+can have zero oscillation: that would make the composed test
+constant on $E$ and, by germ uniqueness, kill its jets, contrary
+to the inverse bound in \eqref{step}.
+
+We use reblocked letters, dropping a possible incomplete
+final block of the prefix. This only enlarges the oscillation
+and costs a fixed conditional probability factor by \eqref{full}.
+Write $n$ for the resulting block count. Along every tested
+address use radius $\lambda$ and put
+\[
+        N=n+\lceil 2V/a\rceil,\qquad
+        j=\left\lceil C_5(1+n/V)^{1/\alpha}\right\rceil .
+\]
+Choose $C_5$ large enough that $j\ge j_0$ and, by \eqref{cost},
+the total $u_t$ at times $t<N$ with $D_{j,t}\ge Hj^2$
+is at most $V/8$ for $V$ large. Take the first $t\ge n$
+with $D_{j,t}<Hj^2$; it satisfies $t<N$ by $u_t\ge a$.
+At $t_0=\max(0,n-l_0)$, we have $\osc_{[w]}W\le C M_{t_0}$.
+This is the Taylor bound on the last $l_0$ letters; when
+$n<l_0$ use $M_0\ge e^{-Q_0}$ and compactness.
+At any good time with $D_{j,t}<Hj^2$ the cost is at most
+$Hj^2+bj$ by \eqref{step}. Thus
+\[
+             M_t\ge c e^{-V/4}\osc_{[w]} W
+\]
+provided $V$ is sufficiently large compared with $1+j^2$.
+
+As in the restart in Lemma \ref{hit}, group the addresses
+by $t$ and by the integer $s$ satisfying
+$e^{-s-1}<M_t\le e^{-s}$. We have $0\le s\le Q_0+b j_0 N$.
+Condition on the prefix through time $t+l_0$.
+The normalized test $e^s(W_{t+l_0}-y)$ meets \eqref{normal}
+at radius $r_j$, and is tested with $Q'=C_1 j^2$, $T'=V/2$.
+It suffices that $V\ge C_6 j^{D+2}$, which follows by increasing
+the constant in the theorem and taking
+\[
+           \eta=\frac{\alpha}{\alpha+D+2}.
+\]
+The resulting probability bound $\exp(-c V/(2j^P))$
+absorbs a polynomial in $n+V$ on decreasing $c$:
+indeed $n+V$ is then polynomially bounded in $V$, and
+$V/j^P\gg V^{1-P/(D+2)}$.
+Summing as before proves \eqref{thm} with
+$\gamma=P/\alpha$.
+\end{proof}
+
+\section{When an exponential rate fails}
+
+\begin{proof}[Proof of Theorem \ref{example}]
+Take $r=(10m)^{-1}$ and put
+\[
+  \ph(x)=\frac{x^m}{1+x^{2m}},\qquad Q(x,y)=\ph(x)+y,
+\quad A(x,y)=(rx,r^{2m}y),\quad
+ G(x,y)=(r Q(x,y),1/2+rx).
+\]
+These maps are globally bi-Lipschitz analytic contractions:
+$|\ph'|\le m$ and $G$ can be inverted by first recovering
+$x$ from the second coordinate. They send the unit square
+into itself with disjoint images by the second coordinate.
+Let $K$ be their attractor and write
+$Z(z)=-\log_{1/r} Q(z)$ on $K$, using $+\infty$ at the
+origin. For $k\ge1$ and $U_k=A^kG$ we have
+\begin{equation}\label{clock}
+ Z(U_k z)=m(k+1)+m\min(Z(z),k-1)+O_m(1).
+\end{equation}
+Indeed $Q(U_k z)$ is between constant multiples of
+$r^{m(k+1)} Q(z)^m+r^{2mk}$ on the square.
+On $A^\ell K$ we have $Z\ge m\ell-1$, while $G(0,0)\in K$
+has $Z\le1$.
+
+Let $k_0\ge 4m\ell$, $k_{i+1}\ge 2m k_i$, and form the
+word $w=U_{k_{q-1}}\cdots U_{k_0}$. Compare the two starting
+bounds $s=m\ell-1$ from below and $t=1$ from above.
+At step $i$ update them by
+\[
+        s'=m(k_i+1)+ms-C,\qquad
+        t'=m(k_i+1)+mt+C
+\]
+for a common bound $C$ on the errors in \eqref{clock}.
+In fact $C=1$ suffices by comparing $Q(U_kz)$ with the
+larger summand, up to a factor of two.
+Indeed $s\le k_i-2$ is preserved since
+$k_{i+1}-s'\ge m(k_i-s)-m+C$. Thus the minimum does not
+interfere with the lower bound, and for the upper bound
+we can discard it. For $C=1$, the difference minus two grows by a factor of
+at least $m$ at every step; the final gap is at least
+$m^q(m\ell-4)+2$ for $m\ell\ge4$.
+It follows that on the fraction $2^{-\ell}$ of extensions
+that start with $A^\ell$, the value of $Q$ is at most
+$\exp(-c'\ell m^q)\|Q\|_{f_w K}$.
+
+Fix a sufficiently small $\delta>0$ and use
+\[
+ q=\left\lfloor\log_2(\delta n/V)\right\rfloor,\qquad
+ k_0=\left\lfloor\frac{n}{2(2m)^q}\right\rfloor,\qquad
+ \ell=\left\lfloor\frac{k_0}{4m}\right\rfloor.
+\]
+By taking $c_m$ small and $C_m$ large in the theorem,
+$q\ge1$ and $\ell$ is sufficiently large throughout,
+since $1-\lambda_m=1/\log_2(2m)$. Start with
+$k_i=(2m)^ik_0$. The sum of the $k_i+1$ is at most $n$;
+increase the last $k_i$ to achieve equality, which also
+works when $q=1$. With the original $\ell$,
+\[
+      \ell m^q\asymp_m n/2^q\ge V/\delta,\qquad
+      \ell\asymp_{m,\delta} V(V/n)^{\gamma_m}.
+\]
+This proves the claimed lower bound.
+\end{proof}
+
+\paragraph{Verification.}
+The Lean files check the discrete order-selection argument,
+the induction thresholds and rates, and the propagation of
+the probability estimate given the recursive inequalities.
+For the example they also check the finite ratio bound with
+exponent $m^q(m\ell-4)+2$ directly for the indicated maps
+on the whole unit square. The analytic and probabilistic
+theorems are proved in the text, not in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{quant} A. Hu,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/9bbc52d22d2df2dc7a90130830dc675c97e3f0bc/papers/analytic-thickness}
+{Quantitative continuation and thickness of analytic attractors},
+preprint (2026).
+\bibitem{smooth} A. Hu, Positive quasi-lower dimension for smooth
+contracting systems, companion manuscript (2026).
+\end{thebibliography}
+\end{document}
