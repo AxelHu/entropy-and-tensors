@@ -99,3 +99,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [97](../papers/slit-rendezvous/) | [`SlitRendezvous`](SlitRendezvous.lean) | [20 modules](SlitRendezvous/) | — | [93](../papers/reuleaux-gaps/), [95](../papers/plane-diameter/) |
 | [99](../papers/peak-pressure/) | [`PeakPressure`](PeakPressure.lean) | [48 modules](PeakPressure/) | — | — |
 | [103](../papers/anticipation/) | [`Anticipation`](Anticipation.lean) | [17 modules](Anticipation/) | — | — |
+| [105](../papers/pruned-pins/) | [`PrunedPins`](PrunedPins.lean) | [9 modules](PrunedPins/) | — | — |

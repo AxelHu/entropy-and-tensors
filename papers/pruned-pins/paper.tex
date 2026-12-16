@@ -1,0 +1,416 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Pinned distance sets of small Assouad dimension},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\low}{\dim_{\mathrm L}}
+\newcommand{\ass}{\dim_{\mathrm A}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ub}{\overline{\dim}_{\mathrm B}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+\newcommand{\bad}{\mathcal P}
+\newcommand{\spec}{\dim_{\mathrm A}^{\theta}}
+\title{\vspace{-8mm}Pinned distance sets of small Assouad dimension}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A compact planar set can have upper box dimension arbitrarily close
+to two, while every point of the set determines a distance set of
+Assouad dimension strictly less than one. This answers a question
+of Fraser. A countable family of quadratic polynomials can be
+controlled simultaneously by deleting at most one bit per scale
+from rational grids. If there are uncountably many bad pins, we
+show instead that the Hausdorff dimension of the original set is
+strictly less than one and its upper box dimension strictly less
+than $3/2$. Unless all but countably many bad pins are collinear
+the latter bound drops to one. Both thresholds are sharp, even
+requiring every point of the set to be bad. We give the corresponding
+sharp envelopes for the Assouad spectrum.
+\end{abstract}
+
+\section{The question and the answers}
+For bounded nonempty $F\subset\R^2$ set
+\[
+ D_x(F)=\{|x-y|:y\in F\},\qquad
+ \bad(F)=\{x\in\R^2:\ass D_x(F)<1\}.
+\]
+Call the points in $\bad(F)$ bad pins. They may be anywhere in
+the plane. Fraser \cite[Question 17.9.3]{Fr} asks whether
+$\ass F>1$ forces a pin in $F$ which is not bad. The unpinned
+distance set always has full Assouad dimension in this range
+\cite[Theorem 3.1]{NP}. The difference is substantial.
+
+\begin{thm}\label{pins}
+There exists a countable compact planar set $F$ with
+$\ass F\ge 3/2$ and $F\subset\bad(F)$.
+In fact, one can have $\ub F$ arbitrarily close to two
+and just one accumulation point.
+\end{thm}
+
+Our explicit example in the first assertion has an end-to-end
+Lean proof. For the upper bounds on the size of a set admitting
+many bad pins, we use Wu's countability theorem \cite[Theorems 1.7 and 1.15]{Wu}.
+Fraser already showed $\hd \bad(F)\le1$ when $\ass F\ge1$
+\cite[Corollary 3.7]{NP}.
+
+\begin{thm}\label{bound}
+If $\hd F\ge1$ or $\ub F\ge3/2$, then $\bad(F)$ is at most countable.
+If $\ub F\ge1$, then all but countably many bad pins lie on a single
+line.
+\end{thm}
+
+Thus in the uncountable case of Fraser's question a counterexample
+must have Hausdorff dimension strictly below one, and the threshold
+for upper box dimension is different. In particular there is no
+counterexample of Hausdorff dimension one, even at that endpoint.
+
+Write $N_r(A)$ for the least number of closed radius-$r$ balls
+needed to cover $A$, with centres unrestricted. We use the
+usual definitions: $\ub F$ is the upper limit of
+$\log N_r(F)/\log(1/r)$ as $r$ tends to zero, and $\ass F$ the
+infimum of exponents $s\ge0$ such that
+\begin{equation}\label{ass}
+ N_r(F\cap B(z,R))\le C(R/r)^s,\qquad
+ z\in F,\quad 0<r\le R\le1.
+\end{equation}
+The spectrum $\spec F$ restricts \eqref{ass} to $r=R^{1/\theta}$,
+$0<\theta<1$. We set its value at $\theta=0$ to $\ub F$, and
+use $\theta=1$ here as a label for the ordinary Assouad dimension,
+not a claim that this is the limiting value. Fixed multiplicative
+changes of scales are harmless by Euclidean subdivision.
+Use the following two functions, with value two at the right endpoint:
+\[
+ b_1(\theta)=\min\{2,1+\tfrac1{2(1-\theta)}\},\qquad
+ b_2(\theta)=\min\{2,\tfrac1{1-\theta}\}.
+\]
+
+\begin{thm}\label{sharp}
+Let $i=1$ if $\bad(F)$ is uncountable, or take $i=2$ under the
+stronger assumption that $\bad(F)$ is not covered by one line
+and a countable set. Then for some $\eta>0$ depending on $F$,
+\[
+ \hd F <1,\qquad \spec F\le b_i(\theta)-\eta
+                     \quad (0\le\theta\le1).
+\]
+Conversely, for either $i$ and every $\eps>0$ there is a compact
+$F\subset\bad(F)$ with $\bad(F)$ containing $i$ distinct lines,
+$\hd F>1-\eps$ and
+\[
+               \spec F\ge b_i(\theta)-\eps
+                       \quad(0\le\theta\le1).
+\]
+\end{thm}
+
+\section{A simultaneous test for all rational pins}\label{sec:test}
+
+We record two elementary facts for later use. For a bounded subset
+of the line, Assouad dimension below one is equivalent to a
+uniform hole in every sufficiently short interval: some subinterval
+of fixed positive relative length misses the set. Indeed,
+\eqref{ass} with $s<1$ gives such a hole by subdivision. Conversely
+divide each interval into $N$ equal children, with $N$ so large
+that one child lies inside the hole. Iteration gives exponent
+$\log_N(N-1)<1$. The same arguments with uniform constants work
+for families at all scales. Also, on subsets of the nonnegative
+axis, squaring preserves Assouad dimension. On each annulus
+$[a,2a]$ it is bi-Lipschitz after rescaling with absolute
+constants. An interval of length $R$ away from zero by at least
+$R$ is handled on one annulus. Near zero sum the bounds
+$O((2^{-j}R/r)^s)$ on the dyadic annuli down to length $r$,
+for any admissible $s>0$. The same proof applies to the inverse.
+
+Fix an integer base $B\ge 4$. Enumerate the polynomials
+\[
+                 g_j(u,v)=c(u^2+v^2)-2(au+bv)
+           \qquad ((a,b,c)\in\mathbb Z^3)
+\]
+by $j=0,1,\dots$; nonnegative coefficients $a,b,c$ suffice for
+the first example. Give the positive integer $m$ to index $j$
+when $2^j$ exactly divides $m$. Thus every index occurs with
+bounded gaps. At time $m$, remove all points $z$ whose
+$B^m g_j(z)$ has fractional part in \emph{one} of
+\[
+                    (1/5,2/5),\qquad (3/5,4/5).
+\]
+Choose the less populated of the two intervals. On a finite
+set this costs at most a factor two in cardinality, regardless of
+previous restrictions.
+
+\begin{lem}\label{cut}
+Suppose finite sets $G_k$ have coordinates in
+$B^{-d_k}\mathbb Z$ and lie in $B(0,C B^{-2a_k})$,
+where $a_k,d_k$ are positive integers tending to infinity,
+$a_k<2d_k$, and the windows $[a_k,2d_k)$ are disjoint.
+There are subsets $P_k\subset G_k$ of sizes at least
+$2^{-(2d_k-a_k)}|G_k|$ such that
+\[
+                  E=\{0\}\cup\bigcup_k P_k
+\]
+is compact, and every rational point of the plane is a bad pin
+for $E$.
+\end{lem}
+\begin{proof}
+Run the tests in the indicated window separately on each $G_k$.
+For any fixed $j$ and all sufficiently large $m$ given to $j$,
+one of the two periodic exclusions then holds on \emph{all} of $E$.
+Indeed at most one window is active. On older sets with
+$m\ge2d_k$ the tested value is an integer. On sets with $m<a_k$
+the tested value is $O_j(B^{m-2a_k})$, uniformly small.
+The origin passes both tests. Any short interval of length $L$
+contains a whole period for a tested $m$ with $B^{-m}\asymp_j L$,
+using bounded gaps. Thus $\ass g_j(E)<1$.
+For any rational pin the squared distances are one of these
+polynomials up to a nonzero factor and an additive constant.
+Use invariance under squaring. Compactness follows from the
+radii tending to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pins}]
+For the first assertion let $B=1024$, $n=8^k$, and use
+$G_k=B^{-3n}\{0,\dots,B^n-1\}^2$. Take $a_k=n$, $d_k=3n$.
+The surviving points in the ball of radius $2B^{-2n}$
+about the origin are $B^{-3n}$-separated and number at least
+$B^{2n}2^{-5n}=B^{3n/2}$. This proves the local lower bound.
+All points, including the origin, are rational. For this particular
+set the tests with $a,b,c\ge0$ suffice, since all the pins
+required for the assertion have nonnegative coordinates.
+
+For upper box dimension near two choose $B$ sufficiently large,
+$a_k\to\infty$ rapidly, $d_k=a_k^2$ and $a_{k+1}>2d_k$.
+Use the grid with spacing $B^{-d_k}$ in $[0,B^{-2a_k}]^2$.
+Counting the survivors at scale $B^{-d_k}/3$ gives
+$\ub E\ge 2-2\log_B2$. The origin is the only accumulation point.
+\end{proof}
+
+\section{From many bad pins to a quadratic change of coordinates}
+
+\begin{lem}\label{pencil}
+If $\ass F\ge1$, there is $p\in\R^2$ such that $\bad(F)$
+lies on countably many lines through $p$.
+\end{lem}
+\begin{proof}
+We give the tangent argument to specify exactly the exceptional
+set. Take $s_j\uparrow1$ with $0<s_j<1$ and choose a ball of
+radius $R_j\le 1/j$ containing more than
+$j(R_j/r_j)^{s_j}$ points of $F$ separated by $r_j$, for some
+$0<r_j<R_j$. This follows from failure of \eqref{ass}, since
+boundedness allows any fixed upper cutoff. Among balls of radii
+$\rho\in[r_j,R_j]$ maximize the number of these points divided
+by $\rho^{s_j}$, up to a factor two. Let $p_j,\rho_j$ denote
+the chosen centre and radius. The number selected is at least
+$(j/2)(\rho_j/r_j)^{s_j}$, so $\rho_j/r_j\to\infty$ by planar
+packing. Translate by $-p_j$, divide by $\rho_j$, and take the
+uniform measure on the selected points. Every ball of radius
+$r_j/\rho_j\le t\le1$ has mass at most $2t^{s_j}$.
+
+Pass to a subsequence with $p_j\to p$, the normalized finite
+sets converging in Hausdorff distance to a compact $K$ and their
+measures converging weakly. The limit probability is supported
+on $K$, has mass $O(t)$ on balls of radius $t$, and so
+$\ass K\ge\hd K\ge1$. For $x\ne p$, distances to $x$ on the
+selected points, after subtraction of $|p_j-x|$ and division
+by $\rho_j$, converge as sets to the projection of $K$ onto
+the direction $p-x$, by differentiation. Its Assouad
+dimension is at most $\ass D_x(F)$: any finite separated
+configuration in a ball lifts, up to fixed factors in the radii,
+to these rescaled distance sets. Wu's theorem now leaves at
+most countably many directions for bad pins.
+\end{proof}
+
+For a line $\ell$ choose Euclidean coordinates with $\ell$ as
+the first axis and put
+\[
+                         H_\ell(u,v)=(u,v^2).
+\]
+If $\ell$ contains uncountably many bad pins, then
+\begin{equation}\label{compression}
+                         \ass H_\ell(F)<1 .
+\end{equation}
+In fact the further shear $(u,w)\mapsto(u,w+u^2)$
+is bi-Lipschitz on bounded sets. Squared distances to $(t,0)$
+are precisely its projection by the functional
+$(u,w)\mapsto w-2tu$ up to translation. Squaring preserves
+the dimension, so \eqref{compression} follows by applying
+Wu's theorem a second time, now to the sheared image.
+In particular $\hd F<1$: off the axis, $H_\ell$ is locally
+bi-Lipschitz, and on the axis it is an isometry.
+
+\begin{proof}[Upper bounds in Theorems~\ref{bound} and \ref{sharp}]
+When $\ass F<1$ they are immediate. Otherwise if there are
+uncountably many bad pins, Lemma~\ref{pencil} supplies a line
+$\ell$ with uncountably many. Under the second hypothesis there
+are two such lines through $p$.
+
+First, any one bad pin gives $\ass F<2$. Indeed, the radii in
+a ball of size $R$ are covered by $O((R/r)^s)$ intervals of
+size $r$ for some $s<1$. Each annular strip inside the ball
+costs only $O(R/r)$ balls. To see this split into four sectors
+where a chosen signed coordinate relative to the pin dominates
+in absolute value. The radius and the other coordinate give
+uniformly bi-Lipschitz coordinates there, by the difference of
+squares.
+
+Take $\ass H_\ell(F)<s<1$. In any ball of radius $R$ we have
+\begin{equation}\label{one}
+        N_r(F\cap B(z,R))\lesssim (R/r)^s r^{-1/2}.
+\end{equation}
+For $|v|\ge\sqrt r$ cover the image at scale $r^{3/2}$.
+Separating signs, each piece pulls back to diameter $O(r)$,
+at total cost $O((R/r^{3/2})^s)$, using Lipschitz continuity
+on the bounded domain. For $|v|\le\sqrt r$ cover the image at
+scale $r$. Each piece pulls back into a strip of width $O(r)$
+and height $2\sqrt r$, proving \eqref{one}. Radii enlarged
+by fixed constants or the replacement of $R$ by a fixed
+global bound require only a change of constants.
+
+In the two-line case take a common $s<1$ in
+\eqref{compression}. In an annulus about $p$ of radii $a,2a$,
+each point is at distance $\gtrsim a$ from at least one of
+the lines. Cover those two images at scale $ar$, noting their
+diameters are $O(a)$. As above each piece costs $O(1)$
+balls of radius $r$ after separating signs. Summing over
+dyadic annuli down to $a\asymp r$ gives
+\[
+                         N_r(F)\lesssim r^{-s}\log(2/r).
+\]
+These estimates prove Theorem~\ref{bound}. For $0<\theta\le1/2$
+substitute $r=R^{1/\theta}$; use an exponent slightly larger
+than $s$ to absorb the logarithm. For $\theta\ge1/2$ use
+$\ass F<2$. The gaps are uniform in $\theta$.
+\end{proof}
+
+\section{Sharpness with whole lines of bad pins}\label{sec:sharp}
+
+Let $B$ be a large integer and use the digits $0,\ldots,B-2$.
+Let $T$ be the set of their infinite base-$B$ fractions and
+$T_j$ the subset stopped at $j$ digits. Write $d=\log_B(B-1)$.
+Then $\hd T=\ass T=d$: each level-$k$ cylinder has diameter
+at most $B^{-k}$ and the uniform digit law gives it mass
+$(B-1)^{-k}$. An interval at that scale meets boundedly many
+cylinders. In particular all truncations have a common covering
+estimate with exponent $d$.
+
+We use the following elementary observation about local covers.
+Suppose a finite set of centres $Z$ on the line has a common
+estimate \eqref{ass} of exponent $d$, and is $c r_0$-separated.
+Replace each point by a set within distance $C r_0$ of it
+satisfying the same estimate, uniformly, at scales up to
+$O(r_0)$. The union has a uniform estimate with the same exponent.
+For $R\lesssim r_0$ use separation. For $r\gtrsim r_0$ cover
+the centres. In the remaining case at most $O((R/r_0)^d)$
+pieces are needed and each costs $O((r_0/r)^d)$.
+Similarly, one can take a union of pieces in annuli of radii
+$\asymp r_j$ about a fixed point, $r_{j+1}\le r_j/2$, provided
+their estimates are uniform. For a ball far from the fixed
+point only boundedly many pieces meet it; near it use the
+geometric sum of $(r_j/r)^d$ between scales $R$ and $r$, then
+one bounded cover below $r$. Here $d>0$.
+
+Use rapidly increasing even integers $n$ that are perfect squares,
+with $a=\sqrt n$ and the next square root greater than $4n$.
+For $i=1,2$ form the following finite sets $G_n$:
+\begin{align*}
+ i=1:\quad &
+ B^{-2a}(2+T_{2n-2a})\ \times\ B^{-n}(2+T_n),\\
+ i=2:\quad &
+ B^{-n}(2+T_n)\ \times\ B^{-n}(2+T_n).
+\end{align*}
+The mesh is $r_0=B^{-2n}$. Apply Lemma~\ref{cut} with
+$a_k=a$, $d_k=2n$, starting sufficiently late. Adjoin the
+translated Cantor set $1+T$ on the horizontal axis, and in
+case $i=2$ also on the vertical axis. Call the resulting
+compact set $F$. It has Hausdorff dimension $d$.
+Every surviving grid point and the origin are still bad pins:
+distances to the extra sets are Lipschitz images by maps
+bi-Lipschitz on the corresponding parameter interval, since
+the grid points are near the origin.
+
+\paragraph{Pins anywhere on an indicated axis.}
+Consider $x=(t,0)$ with $t\ne0$ fixed; in case $i=2$
+the other axis works by symmetry. The images of the Cantor
+sets have Assouad dimension at most $d$, by splitting an
+absolute value into the two signs, or using monotonicity with
+derivative bounded away from zero on $[1,2]$ for the
+perpendicular axis. For the finite sets work with
+\[
+                     |x-(u,v)|^2=(t-u)^2+v^2 .
+\]
+For all sufficiently large $n$ the horizontal centres $(t-u)^2$
+are a uniformly bi-Lipschitz image of the horizontal coordinate
+set. They are separated by $\gtrsim_t r_0$ and have uniform
+exponent $d$. The second term contributes a copy of
+$r_0(2+T_n)^2$, again with uniform exponent $d$.
+The replacement observation gives that exponent for each
+layer. Relative to $t^2$ the layers lie in annuli of radii
+$\asymp_t B^{-2a}$ or $\asymp_t B^{-n}$, respectively,
+by the linear term $-2tu$. The annular observation gives
+the bound for their union. Discarded finitely many layers
+do not matter. The origin was already handled. Thus the
+entire indicated lines and all of $F$ are in $\bad(F)$.
+
+\paragraph{One example at all scale ratios.}
+Given $\tau>0$, take $B$ so large that in case $i=1$
+there are at least $B^{(3-\tau)n}$ surviving points per
+layer for all large $n$, and in case $i=2$ at least
+$B^{(2-\tau)n}$. Indeed, before the tests the respective
+sizes are $(B-1)^{3n-2a}$ and $(B-1)^{2n}$,
+and the loss is at most $2^{4n}$.
+These counts at resolution $B^{-2n}$ give the asserted
+lower bounds on upper box dimension, since a ball of this radius meets
+boundedly many points.
+
+For $0<\theta\le1/2$ first cover a layer at radius
+$B^{-2\theta n}$. This costs $O(B^{2\theta n})$ in case $i=1$,
+and $O(1)$ in case $i=2$, by the containing rectangles.
+Applying a spectrum estimate down to $B^{-2n}$ therefore gives
+\[
+             \spec F\ge b_i(\theta)-\frac{\tau}{2(1-\theta)}.
+\]
+For $1/2\le\theta<1$ choose the largest integer $k$ with
+$v=\theta^k\ge1/2$. Thus $k\ge1$ and $v<2^{-k/(k+1)}\le1/\sqrt2$.
+At radius $B^{-2vn}$ the two costs are respectively at most
+$O(B^{(4v-1)n})$ and $O(B^{(4v-2)n})$. Apply the spectrum
+estimate $k$ times, down to $B^{-2n}$. At each step recenter
+the covering balls on the set using bounded subdivision.
+The constants may depend on $\theta$ but not on $n$.
+In either case
+\[
+                 \spec F\ge 2-\frac{\tau}{2(1-v)}\ge2-2\tau.
+\]
+The ordinary Assouad dimension dominates these estimates.
+Taking $\tau$ small and $B$ large finishes Theorem~\ref{sharp}.
+
+\section*{Verification}
+The accompanying Lean library \texttt{PrunedPins} proves the
+first assertion of Theorem~\ref{pins}, including compactness,
+countability, the dimension lower bound and the strict dimension
+loss for every pin of that set. Its independent entry point
+\texttt{Statement.lean} uses the Euclidean plane and the
+covering definitions directly. The remaining results, including
+the countability thresholds and the spectrum envelopes,
+are paper proofs.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{Fr} J.~M.~Fraser, \emph{Assouad Dimension and Fractal Geometry},
+Cambridge University Press, 2020.
+\href{https://jonathan-fraser.github.io/homepage/Chapter17.pdf}{Updated Chapter 17}.
+\bibitem{NP} J.~M.~Fraser,
+A nonlinear projection theorem for Assouad dimension and applications,
+\arX{2004.12001}.
+\bibitem{Wu} M.~Wu, Projection theorems with countably many exceptions
+and applications to the exact overlaps conjecture, \arX{2503.21923}.
+\end{thebibliography}
+\end{document}
