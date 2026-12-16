@@ -1,0 +1,735 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A sharp simultaneous restriction theorem for Assouad dimension},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\low}{\dim_{\mathrm L}}
+\newcommand{\ass}{\dim_{\mathrm A}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ub}{\overline{\dim}_{\mathrm B}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+\newcommand{\bad}{\mathcal P}
+\newcommand{\spec}{\dim_{\mathrm A}^{\theta}}
+\title{\vspace{-8mm}A sharp simultaneous restriction theorem for Assouad dimension}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dir}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\E}{\mathbb E}
+\newcommand{\qa}{\dim_{\mathrm{qA}}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\dd}{\mathfrak d}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given countably many Borel observations on a set of positive
+Hausdorff dimension, how much of the dimension can we keep if each
+image must have small Assouad dimension? For real-valued observations
+and bounds $0<\alpha_i\le1$, the optimal guaranteed fraction, as a
+supremum, is
+\[
+                    \frac{1}{1+\sum_i(1/\alpha_i-1)} .
+\]
+The bounds on the images are exact. The same formula works in
+arbitrary Euclidean target dimensions after normalization. A single
+family of smooth functions on a compact set of positive measure gives
+the obstruction for every choice of bounds, even though each full
+image has upper box dimension zero. The proof tracks the mass of the
+first cell with too many children, simultaneously in several unrelated
+trees. It also gives a measure restriction theorem for lower and upper
+local dimensions.
+\end{abstract}
+
+\section{The dimension budget}
+
+Let $X\subset\R^d$ be Borel, with $s=\hd X>0$. Fix a nonempty
+finite or countable index set and integers $m_i\ge1$. An observation
+is a Borel map $f_i:X\to\R^{m_i}$. For a nonempty subset $S$ write
+\[
+    a_i(S)=\frac{\ass f_i(S)}{m_i},\qquad
+    \dd(a)=\frac1a-1,\qquad
+    \Gamma(\alpha)=\frac1{1+\sum_i\dd(\alpha_i)}.
+\]
+Use $1/0=\infty$ and $1/\infty=0$. We take $0<\alpha_i\le1$.
+Here $\ass F$ is the infimum of $u\ge0$ for which every ball of
+radius $R$ meets $F$ in a set coverable by $C(R/r)^u$ balls of
+radius $r$, for all $0<r<R$. There is no bound on $R$.
+
+\begin{thm}\label{main}
+For every such $X$,
+\[
+ \inf_{(f_i)}\ \sup\left\{\frac{\hd S}{s}:
+       \varnothing\ne S\subset X\text{ compact},
+           \ a_i(S)\le\alpha_i\ \text{for all }i\right\}
+     =\Gamma(\alpha).
+\]
+One family of observations, depending on $X$ but not on $\alpha$,
+attains the infimum simultaneously for all $\alpha$. It satisfies
+\begin{equation}\label{total}
+           \sum_i\dd(a_i(S))\le\frac{s}{\hd S}-1
+                  \qquad(S\subset X,\ \hd S>0),
+\end{equation}
+without any regularity requirement on $S$.
+\end{thm}
+
+For two real observations with both bounds $1/2$ we can thus keep
+arbitrarily close to one third of the original dimension, not just
+one quarter as given by two successive restrictions. For $k$ equal
+bounds $\alpha$ the answer is $\alpha/(k-(k-1)\alpha)$. For a
+countable family, the necessary and sufficient condition to guarantee
+a positive-dimensional compact witness is $\sum_i(1-\alpha_i)<\infty$.
+In particular, every countable family admits such a witness with
+\emph{all} images of strictly deficient Assouad dimension.
+In general one cannot insist on a fixed positive normalized deficit
+at infinitely many coordinates.
+
+\begin{thm}\label{smooth}
+One may take $X$ compact of positive Lebesgue measure in $[0,1]^d$
+and the family realizing \eqref{total} to be restrictions of
+$C^\infty$ maps on $\R^d$, with all positive-order derivatives
+zero on $X$ and $\ub f_i(X)=0$ for each $i$.
+Moreover, for a \emph{fixed} profile $\alpha$ with $\Gamma(\alpha)>0$
+there is a possibly different family with the same smoothness,
+flatness and upper box dimension properties for which
+\begin{equation}\label{qa}
+       \qa S\le d\,\Gamma(\alpha)
+            \qquad\text{if } S\subset X,\ a_i(S)\le\alpha_i\ \forall i .
+\end{equation}
+\end{thm}
+
+In \eqref{qa} the quasi-Assouad dimension uses the same covering
+condition as Assouad dimension but with $r\le R^{1+\eta}$,
+$0<R<1$, then takes the limit of the infima as $\eta\downarrow0$.
+It dominates upper box dimension for bounded sets.
+For a divergent sum the infimum with $\qa S$ in place of $\hd S$
+on this $X$ is still zero, by using longer finite initial lists.
+
+There is also an endpoint statement. We distinguish exact bounds on
+images from attainment of the optimal dimension of the source.
+\begin{thm}\label{prod}
+If $\delta=\prod_i\alpha_i>0$ then there is a $\sigma$-compact
+$S\subset X$ with $a_i(S)\le\alpha_i$ for all $i$ and
+$\hd S\ge \delta s$. If $X$ is compact then $S$ can be taken
+compact. This attains the optimum when at most one bound is nontrivial.
+\end{thm}
+
+Our positive argument is not based on geometry of the maps: it
+allows their output trees to be arranged adversarially on the same
+probability space. We obtain a single random measure controlling
+every pair of events, including events not mentioned in the pruning.
+Its geometric consequences are in Section~\ref{limit}. The negative
+argument uses sparse rectangles in products of alphabets. This is
+related to the hypergraph method of Bienvenu, Csima and Harrison-Trainor
+\cite{BCH} for single-source Kolmogorov extractors. In the equal-bound
+case their threshold $k t/(1+(k-1)t)$ is precisely the inverse of
+our fraction as a function of $\alpha$. We work instead with arbitrary
+Borel observations, control of all local scales, and a simultaneous
+family of geometric obstructions. Neither direction uses a theorem
+about algorithmic randomness.
+
+\section{One tree and the product bound}\label{one}
+
+Let $\mu$ be a nonnegative weight on a finite set $\cX$; write
+$M=\mu(\cX)$ and $\mu_x=\mu(\{x\})$. A tree is a finite list of
+digits, that is, maps on $\cX$ into finite alphabets. A cell is
+specified by a prefix, and children refine it by one digit. Only
+positive mass counts. Width at most $b$ means that every cell has
+at most $b$ positive children. Different points may have identical
+codes.
+
+\paragraph{Rounding.}
+For numbers $\lambda_i\in[0,1]$ of sum at most an integer $k$,
+one can choose random $U_i\in[0,1]$ with at most $k$ positive,
+$\E U_i=\lambda_i$ and $\E U_iU_j\le\lambda_i\lambda_j$ for
+$i\ne j$. Indeed choose two fractional entries, and randomly move
+in the direction $(1,-1)$ to one of the two endpoints in the unit
+square, preserving their expectations. Only their own pair product
+decreases in expectation, by concavity. Repeat to at most one
+fractional coordinate. This is the elementary pair version of
+dependent rounding; see e.g.\ \cite{GKPS}.
+
+\begin{lem}\label{power}
+Suppose a tree has width at most $b$, $0<a<1$, and $k\ge b^a$
+is an integer. There is a random nonnegative weight $\nu$ supported
+on the support of $\mu$, of width at most $k$, satisfying
+\begin{equation}\label{mark}
+        \E\nu_x=\mu_x,\qquad
+        a\,\E[\nu_x\nu(A)]\le\mu_x M^{1-a}\mu(A)^a
+            \quad(x\in\cX,\ A\subset\cX).
+\end{equation}
+\end{lem}
+\begin{proof}
+Induct on the depth. Zero mass and the empty digit list require
+no change. At the first split let $p_i$ be the positive child masses
+and take $\lambda_i=(p_i/M)^{1-a}$; their sum is at most $b^a$.
+Multiply independently constructed child outputs by
+$g_i=U_i/\lambda_i$, with the rounding independent of those outputs.
+The multipliers have means one, cross moments at most one, and
+$\E g_i^2\le1/\lambda_i$.
+
+If $x$ is in child $i$, put $y=\mu(A)$ and let $z$ be the mass
+of $A$ there. After multiplication by $a$, the contribution in
+\eqref{mark} from its own child is at most
+$\mu_x p_i^{1-a}z^a/\lambda_i=\mu_x M^{1-a}z^a$. Other children
+cost at most $a\mu_x(y-z)$. Since $z\le y\le M$,
+\[
+               a(y-z)\le M^{1-a}(y^a-z^a).
+\]
+This proves the bound without paying a constant at every level.
+\end{proof}
+
+For probability input we will use the convention
+\begin{equation}\label{general}
+ \E\nu_x=\mu_x,\qquad
+ \E[\nu_x\nu(A)]\le C\mu_x\mu(A)^a .
+\end{equation}
+If a further restriction satisfying \eqref{mark} at exponent $b'$
+is applied to each realized $\nu$, conditioning and H\"older give
+\begin{align*}
+ b'\,\E[\xi_x\xi(A)]
+ &\le \E[\nu_x\nu(A)^{b'}\nu(\cX)^{1-b'}]\\
+ &\le \big(\E[\nu_x\nu(A)]\big)^{b'}
+       \big(\E[\nu_x\nu(\cX)]\big)^{1-b'}
+ \le C\mu_x\mu(A)^{ab'}.
+\end{align*}
+Thus finitely many successive restrictions give the product of their
+exponents with constant the reciprocal of that product. The input
+width of each new tree may use all previous restrictions, since
+shrinking supports preserves upper bounds on width.
+
+For example, for any finite list of nonnegative test weights
+$w(x,i)$ and events $A(x,i)$, some realization, normalized to a
+probability $\rho$, satisfies
+\[
+ \sum_{x,i} w(x,i)\rho_x\rho(A(x,i))
+       \le C\sum_{x,i} w(x,i)\mu_x\mu(A(x,i))^a .
+\]
+Indeed sum \eqref{general} and use $\E[\nu(\cX)^2]\ge1$. The chosen
+realization can depend on the test budget; the random law does not.
+
+\section{Adding reciprocal costs}\label{recip}
+
+The following estimate is the reason for the denominator in
+Theorem~\ref{main}. In this section $\mu$ is a probability.
+No bound depends on the lengths of the digit lists.
+
+\begin{thm}\label{rounds}
+Suppose there are $h\ge1$ trees of respective widths at most $b_i$.
+Take an integer $K\ge4h$, and set
+\[
+        q=2h/K,\qquad B_i=\max(1,b_i/K),\qquad G=\prod_i B_i .
+\]
+There is a random nonnegative weight $\nu$ with $\E\nu_x=\mu_x$,
+supported on the support of $\mu$, of width at most $2K$ in every
+tree, such that for every $x,A$ and integer $t\ge0$,
+\begin{equation}\label{envelope}
+        \E[\nu_x\nu(A)]\le\mu_x\big(G^t\mu(A)+q^t\big).
+\end{equation}
+In particular \eqref{general} holds with
+\begin{equation}\label{power2}
+        a=\frac{\log(1/q)}{\log(G/q)},\qquad C=2/q .
+\end{equation}
+\end{thm}
+
+Call a cell overfull if it has more than $2K$ positive children.
+For tree $i$, point $x$ and current weights $w$, let $P_i(w,x)$
+be the \emph{first} overfull cell on the path to $x$, or the empty
+set if there is none. Put $p_i(w,x)=w(P_i(w,x))$. Crucially,
+if the support shrinks then $P_i(w,x)$ can only shrink: even if
+the mass of some cells increases, the numbers of positive children
+cannot increase.
+
+\begin{lem}\label{peel}
+One update in tree $i$ produces random $w'$ with
+$0\le w'_x\le B_iw_x$ and $\E w'_x=w_x$. The first overfull cell
+on each path ceases to be overfull, and
+\begin{align}
+ p_i(w',x)&\le p_i(w,x)/K,\label{self}\\
+ \E[w'_xw'(A)]&\le w_x\big(w(A)+p_i(w,x)/K\big).\label{other}
+\end{align}
+\end{lem}
+\begin{proof}
+Work independently in the disjoint first overfull cells. Leave
+everything else unchanged. Within one such cell of mass $p$ set
+$m=p/K$. At each visited node with child masses $p_j>0$ use
+\[
+             \lambda_j=\min\{1,\max\{p_j/m,1/B_i\}\}.
+\]
+Their sum is at most $p/m+b_i/B_i\le2K$. Use the rounding of
+Section~\ref{one} independently at different nodes, multiplying
+weights within child $j$ by $U_j/\lambda_j$. For $p_j>m$ the
+multiplier is one almost surely; continue down that child.
+For $p_j\le m$ the entire resulting child has mass at most $m$;
+stop there. Stop also at the end of the digit list. The lottery
+can be restricted to outcomes of positive probability.
+
+There is at most one nonconstant multiplier on each path. All
+visited nodes are now within budget. Any remaining overfull
+descendant is inside one of the stopped light children, proving
+\eqref{self}. For the second moment, distinct stopped children
+have multipliers with product expectation at most one, either by
+the rounding or by independence. If $x$ has a nonconstant multiplier,
+the whole stopped child containing it contributes at most
+$m\E w'_x=mw_x$ to the left of \eqref{other}, since its realized
+mass is bounded. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rounds}]
+Start with $w=\mu$. A round is one update in each tree, in a fixed
+order. Previous restrictions need not be enforced again. Every
+round increases by one the number of initial levels definitely
+within budget in every tree, unless the entire tree is already
+within budget. So the procedure ends after at most the maximum
+depth; further rounds do nothing.
+
+Fix a mark $x$. For the current random $w$ keep the $h$ accounts
+\[
+         D_j=\E[w_xp_j(w,x)]
+        \quad\text{and the test}\quad
+         T=\E[w_x w(A)].
+\]
+An update in tree $i$ makes $D_i$ at most $D_i/K$ by
+\eqref{self} and the conditional first moment. Each other
+account and $T$ increase by at most $D_i/K$ by \eqref{other}:
+for $D_j$ condition on the old weights, test on $P_j(w,x)$,
+and use the inclusion of the new cell in the old one.
+If all accounts are at most $c$ before a round, none exceeds
+$2c$ during it: after $\ell$ steps they are at most
+$c+2\ell c/K$ by induction. At the end each has been updated
+and so is at most $2hc/K=qc$. The total cost to $T$ is at most
+$qc$ as well.
+
+Initially $c=\mu_x$. After $t$ rounds the realized mass of $A$
+is at most $G^t\mu(A)$, and $\E w_x=\mu_x$. All subsequent
+increments to $T$ cost at most $\mu_xq^{t+1}/(1-q)\le\mu_xq^t$.
+This gives \eqref{envelope}. For $\mu(A)>0$ choose $t$ with
+$(q/G)^{t+1}<\mu(A)\le(q/G)^t$. Both terms are then at most
+$q^t<\mu(A)^a/q$. Null events are immediate.
+\end{proof}
+
+\paragraph{Why a harmonic expression?}
+For a finite list take $K=2^k$, and group dyadic digits of the
+$i$th output into blocks of length
+\[
+      L_i=\left\lceil\frac{k+1}{m_i\alpha_i}\right\rceil,\qquad
+      b_i=2^{m_i L_i}.
+\]
+The new width $2K$ is at most $2^{m_i\alpha_i L_i}$. In base two,
+$\log B_i=k\dd(\alpha_i)+O_{m_i,\alpha_i}(1)$. Thus the reciprocal
+of \eqref{power2}'s exponent tends to $1+\sum_i\dd(\alpha_i)$.
+The block lengths can depend on the desired accuracy, but do not
+grow with the depth of the trees.
+
+\section{Passing to observations}\label{limit}
+
+Here is a measure version. Lower and upper local dimensions of a
+finite measure $\lambda$ are the lower and upper limits, respectively,
+of $\log\lambda(B(z,r))/\log r$ as $r\downarrow0$. By an admissible
+exponent we mean either
+\[
+       0<a<\Gamma(\alpha)
+       \qquad\text{or}\qquad
+       a=\prod_i\alpha_i>0 .
+\]
+
+\begin{thm}\label{measure}
+Let $\mu$ be a Borel probability on $X$. For every admissible
+exponent $a$ there is a random finite measure $\nu$ with
+\begin{equation}\label{events}
+      \E\nu(A)=\mu(A),\qquad
+      \E[\nu(A)\nu(B)]\le C\mu(A)\mu(B)^a
+           \quad(A,B\subset X\text{ Borel}).
+\end{equation}
+Almost surely there is a Borel carrier $S$ of $\nu$ with
+$a_i(S)\le\alpha_i$ for every $i$. For each $i$ and exponent
+$u>m_i\alpha_i$ the covering constant can be chosen independently
+of $\mu$ and of the sample. For any further countable list of
+Euclidean-valued Borel maps $g$, the lower and upper local dimensions
+of $g_*\nu$ at $g(x)$ are at least $a$ times the corresponding
+ones of $g_*\mu$, almost surely for $\nu$-almost every $x$.
+\end{thm}
+
+\begin{proof}
+We give the coding and compactness details because both the
+lack of continuity and the endpoint bounds on the images matter.
+
+\paragraph{Bounded charts.}
+Encode each output in the open unit cube of its dimension.
+On the closed unit ball use a fixed similarity into one small
+subcube. On its exterior apply inversion $y\mapsto y/|y|^2$
+and a fixed similarity into a disjoint subcube. Write $F_i$
+for the encoded $f_i$. A uniform covering bound of positive
+exponent $u$ on an encoded set implies one with the same exponent
+on the original set. Indeed inversion changes distances by
+the factor $1/(|y||z|)$, so on each annulus
+$2^j\le |y|\le2^{j+1}$ the distortion up to a similarity is
+bounded uniformly. A ball far from the origin meets only boundedly
+many annuli; if its centre has norm at most $2R$, sum the costs
+$O((2^j/r)^u)$ for $r\lesssim 2^j\lesssim R$ geometrically and
+use bounded cost inside radius $O(r)$. Treat the unit ball
+separately.
+
+\paragraph{Finite restrictions.}
+Use the usual binary expansions, terminating in zeros at dyadic
+rationals. For the product exponent, for each $i$ choose dyadic
+rationals $1=\beta_{i,0}\ge\beta_{i,1}\ge\cdots\downarrow\alpha_i$,
+and positive integers $L_{i,t}$, $t\ge1$, with
+$L_{i,t-1}\mid L_{i,t}$ for $t>1$ and $\beta_{i,t}L_{i,t}$
+integral. At step $t$ impose width
+$2^{m_i\beta_{i,t} L_{i,t}}$ on the tree of consecutive blocks of
+$L_{i,t}$ levels, starting at level zero. The former width implies
+input width at most $2^{m_i\beta_{i,t-1} L_{i,t}}$, by divisibility.
+Apply Lemma~\ref{power} with exponent
+$\beta_{i,t}/\beta_{i,t-1}$, omitting unchanged constraints if
+the bound already follows. In every finite initial collection of
+steps, taken in order for each $i$, the product is at least
+$\delta=\prod_i\alpha_i$. Thus \eqref{general} holds with exponent
+$\delta$ and constant $1/\delta$.
+
+For $a<\Gamma(\alpha)$ instead use Theorem~\ref{rounds} and
+the block lengths following it on a finite initial list. Take the
+list long enough and $k$ large enough that the exponent in
+\eqref{power2} times the product of the remaining $\alpha_i$
+is bigger than $a$. This is possible since the tail product
+tends to one. Impose the remaining bounds by the product method
+and the composition estimate of Section~\ref{one}. The constant
+in \eqref{general} stays bounded, independently of all truncations.
+
+\paragraph{Limit law.}
+Record also the point of $X$ itself, using binary digits of a
+continuous coordinatewise homeomorphism of $\R^d$ onto $(0,1)^d$.
+The joint code lies in a compact countable product of finite
+alphabets. Its actual range is Borel with Borel inverse: decode
+the domain coordinates, test membership in $X$ and recompute
+the entire code. Identify $\mu$ with its image in this product.
+
+Take increasing finite lists of restrictions exhausting those
+above. For each, use a finite cylinder partition retaining the
+corresponding output digits to a common horizon, a multiple of
+all the relevant lengths tending to infinity, and also exhausting
+all the code coordinates. Apply the finite result on its atoms
+and spread each new mass according to the original conditional
+probability there. The resulting random measures $\nu_N$ have
+mean $\mu$ and satisfy \eqref{events} on unions of atoms by summing
+over the mark. In particular the second moments of total mass are
+bounded. The laws of the random measures are tight in the weak
+topology of finite measures, since on the compact product bounded
+total mass gives compactness. Pass to a subsequential limiting law.
+
+Uniform integrability preserves the mean on clopen sets and hence
+on Borel sets. Lower semicontinuity of integrals of nonnegative
+continuous functions of the measure gives the second inequality
+on clopen pairs. It extends to Borel pairs, for example by
+approximating in the finite measure given by $\mu$ plus the
+two marginals of $\E(\nu\otimes\nu)$. The mean identity ensures
+that almost surely the complement of the actual range carries no
+mass. Pull back to $X$ and let $S$ consist of those points whose
+codes lie in the closed support of the limiting measure.
+
+Every prescribed finite branching bound passes to this support.
+It is a closed condition, since strictly positive masses on too
+many clopen children would be an open violation. Only countably
+many conditions occur. A tree on $L$-level blocks of width
+$2^{uL}$ gives the local covering estimate of exponent $u$ on
+its decoded image: between $R$ and $r$ round to successive block
+scales, paying bounded factors at the ends. The larger ball meets
+boundedly many initial cubes of comparable side, and each selected
+small cube has bounded covering cost. This works also at dyadic
+endpoints with closed cubes. Taking all imposed lengths and
+undoing the charts proves the claimed bounds, with uniform constants.
+
+\paragraph{Local dimensions.}
+For any one $g$ set $\xi=g_*\nu$, $\lambda=g_*\mu$. At dyadic
+level $n\ge1$ let $Q^+$ denote a half-open cube $Q$ together
+with its adjacent cubes. By \eqref{events},
+\[
+ \E\sum_Q \xi(Q)\,
+    {\bf1}_{\{\xi(Q^+)> C n^2\lambda(Q^+)^a\}}\le n^{-2}.
+\]
+Null neighbourhoods are harmless by the first moment. Sum over
+$n$; for almost every realization and $\xi$-almost every $z$,
+eventually $\xi(B(z,2^{-n-1}))\le C n^2
+\lambda(B(z,C_g2^{-n}))^a$. Constant factors in radii do not
+change either limiting dimension. Intersect over the given list.
+\end{proof}
+
+\begin{proof}[Lower bound in Theorem~\ref{main}]
+If $\Gamma=0$ there is nothing to show. For each $s'<s$ positive,
+Frostman's lemma for Borel sets gives a probability on $X$ with
+$\mu(B(x,r))\lesssim r^{s'}$. Apply Theorem~\ref{measure} with
+$g$ the identity. Some realization is nonzero. Take a compact
+subset of its Borel carrier of positive mass, by inner regularity.
+Its dimension is at least $as'$ by the local mass bound (or by
+restricting to points with a common starting scale at any smaller
+exponent). Let $s'\uparrow s$ and $a\uparrow\Gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{prod}]
+We explain how to take a union at the product exponent; Assouad
+dimension is not countably stable. Choose probabilities as above
+with $s'\uparrow s$ and a support point for each coded probability.
+Pass to a subsequence so these points converge in the compact code
+space. Let $z_i$ denote the decoded limit of the $i$th (bounded)
+output, which need not itself be attained.
+
+Choose the probabilities along this subsequence successively.
+At step $n$ restrict the chosen one to a sufficiently small cylinder
+around its support point so the first $n$ bounded outputs are
+arbitrarily close to their respective $z_i$. This is possible by
+continuity of decoding and choice of a sufficiently late index.
+Further restrict each such output to $\{z_i\}$ or to a dyadic
+annulus about $z_i$, retaining positive mass by countability.
+At each new step require the nonzero outer radii for each previously
+treated output to be less than a tenth of the last nonzero inner
+radius, if any. Renormalization preserves the Frostman exponent.
+Apply Theorem~\ref{measure} with $a=\delta$ and take a compact
+positive-mass piece as before.
+
+For each fixed output the pieces have uniform estimates in the
+bounded chart at every exponent above its bound. Apart from
+finitely many pieces they sit at the centre or in geometrically
+decreasing annuli. Their union satisfies the same estimates by
+the annulus summation above. Undo the chart. The union of source
+pieces attains the desired dimension. If $X$ is compact the
+decoded domain coordinates approach a point of $X$; require at
+step $n$ that the piece be within $1/n$ of that point. Adjoining
+the point makes the union compact and adds at most one point to
+each image.
+\end{proof}
+
+\section{Sparse labels}\label{sparse}
+
+Here and below logarithms are to base two unless indicated.
+The elementary finite estimate below will be used with tests
+which are rectangles.
+
+\begin{lem}\label{labels}
+Let $U,V$ be finite, $V$ nonempty. Let $\cF$ be a family of
+subsets of $V$, each of size at most $B$. There is a labelling
+$g:U\to V$ with $|g^{-1}(A)|<k$ for every $A\in\cF$ provided
+\[
+                 |\cF|(1+B/|V|)^{|U|}<2^k .
+\]
+\end{lem}
+\begin{proof}
+For a uniformly random labelling,
+$\E 2^{|g^{-1}(A)|}=(1+|A|/|V|)^{|U|}$. Sum over $A$.
+\end{proof}
+
+Fix a finite nonempty set $F$ of indices and numbers $0<c_i<1$
+for $i\in F$. Write $\gamma=(1+\sum_{i\in F}\dd(c_i))^{-1}$.
+For a large integer $M$, label at most $2^M$ objects with tuples
+of binary words, the $i$th consisting of $m_i$ strings of length
+\begin{equation}\label{length}
+                l_i=\left\lceil \gamma M/(m_i c_i)\right\rceil .
+\end{equation}
+One may arrange that every choice of at most $2^{\gamma M}$
+labels in each coordinate catches at most $M^2 2^{\gamma M}+1$
+objects simultaneously. Indeed the fraction of the alphabet
+covered by such a rectangle is at most
+\[
+        2^{-\gamma M\sum_{i\in F}\dd(c_i)}
+               =2^{-(1-\gamma)M}.
+\]
+The log number of tests is $O_F(M2^{\gamma M})$, with constants
+also depending on the fixed parameters. Apply Lemma~\ref{labels}.
+The costs of the number of tests and of the expected number of
+hits thus balance at the same exponential order.
+
+We use these labels as successive binary digits of $f_i$,
+with all unspecified digits zero. Separate payloads by runs of
+at least three zeros, so there is no ambiguity of expansions.
+We record a useful fact. For a fixed prefix before a payload of
+length $l$ in each component of $f_i$, if $\ass f_i(S)<u$ then
+\begin{equation}\label{read}
+       \#\{\text{payloads attained on }S\text{ after this prefix}\}
+                       \le C_{i,u,S}2^{ul}.
+\end{equation}
+Indeed the prefix is one dyadic cube, and an output ball at the
+finer resolution meets boundedly many of its small subcubes.
+This uses the full local definition, irrespective of the position
+of the payload in the digit string.
+
+\begin{proof}[Upper bound in Theorem~\ref{main}]
+Enumerate all finite nonempty $F$ with all rational choices of
+$c_i\in(0,1)$, each test recurring infinitely often. At stage $j$
+cover $X$ by disjoint half-open dyadic cubes of side $2^{-n}$,
+$n\ge N_j$, with
+\[
+                 \sum_{\text{cubes}} 2^{-(s+1/j)n}\le1 .
+\]
+Such covers follow from $\hd X=s$ by passing to dyadic covers
+and deleting nested repetitions. We require also that on each
+address the new depth be at least the square of the previous depth.
+For this, cover separately inside each preceding cube, apportioning
+the cost among the countably many cubes, with the indicated lower
+cutoff on depths. Take $N_j\ge j+2$ as large as necessary.
+
+At each depth $n$ of this stage label the cubes by the preceding
+construction, with $M=\lceil(s+1/j)n\rceil$ and the current
+$F,c_i$. The output uses the payload in \eqref{length} for the
+unique cube containing the point. Reserve one position range for
+each pair $(n,j)$ in increasing order of $n$, breaking ties by $j$.
+Only finitely many stages use any given $n$. The finite ranges
+can have arbitrary zero padding, and the resulting maps are Borel.
+For each point there is only one potentially nonzero range per stage.
+
+At a fixed pair $(n,j)$ the possible earlier prefixes for points
+using that range number at most $2^{o(n)}$, uniformly as $n$ grows.
+In fact, all earlier payload depths are at most $\sqrt n$ and
+there are $O(\log\log(n+2))$ of them along that address.
+Each earlier payload uses $O_d(\sqrt n)$ bits in any one output
+component, since $\gamma\le c_i$, and its position is specified
+by $O(\log n)$ bits. Later stages on this address have larger
+depths, so cannot affect these prefixes.
+
+Suppose $S\subset X$ and $a_i(S)<c_i$ for all $i$ in a fixed
+test $F$. Take $u_i$ strictly between $\ass f_i(S)$ and $m_i c_i$.
+Along recurrences of that test, \eqref{read} and the prefix bound give
+at most $2^{o(n)+u_i l_i}\le2^{\gamma M}$ different $i$th labels
+for all large depths. Hence at most $M^2 2^{\gamma M}+1$ of the
+cubes at that depth can meet $S$. Summing their Hausdorff costs
+over $n\ge N_j$ at any exponent above $s\gamma$ gives a bound
+tending to zero along the recurrences. Thus $\hd S\le s\gamma$.
+Let the rational bounds decrease to the actual normalized dimensions
+and exhaust the indices with $a_i(S)<1$. This proves \eqref{total}
+for all $S$ simultaneously, including the obstruction when the
+sum diverges.
+\end{proof}
+
+\section{Smooth obstructions}\label{smoothproof}
+
+Let $X\subset[0,1]^d$ be obtained by deleting, for every $n\ge1$,
+the open $c\,2^{-n^2}$-neighbourhoods of all coordinate grid
+hyperplanes at depth $n$, including the boundary. A sufficiently
+small $c>0$ makes $X$ compact of positive volume. Arbitrary labels
+constant on the depth-$n$ grid on $X$ can be realized by smooth
+functions: on each interval of the grid use a smooth cutoff equal
+to one outside the deleted strips in that interval, supported
+inside it, and take products. A payload starting after $T$ binary
+places, viewed as a vector in the target, has an extension whose
+derivatives of order $r$ are bounded by
+\[
+                     C_{r,d,i,c}\,2^{-T+rn^2}.
+\]
+Only one cutoff product per grid can be nonzero at a point, and
+they are flat on $X$. We use payloads at $T=n^4$ and may start
+at sufficiently large $n$. Their lengths per component are at most
+$dn+1$ below. Thus the series is $C^\infty$ with all positive-order
+derivatives vanishing on $X$. Through level $t$ at most
+$O_d(\sqrt t)$ binary places per component can vary. All the
+full images have upper box dimension zero.
+
+\begin{proof}[Proof of Theorem~\ref{smooth}, first assertion]
+In the universal construction use one depth $n=n_j$ at each
+stage, with $n_{j+1}\ge n_j^2$, and label all $2^{dn}$ source
+cubes using $M=dn$. The same argument proves \eqref{total},
+and the preceding extension applies.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{qa}]
+Put $\gamma=\Gamma(\alpha)>0$. Partition the input digits into
+successive blocks of lengths $1,2,3,\ldots$ in every component.
+In block $j$ write $M=dj$. Code the $2^M$ possible input blocks
+by output words of lengths
+\[
+                 l_i=\lceil\gamma M/(m_i\alpha_i)\rceil
+\]
+for a finite increasing list of indices exhausting the nontrivial
+ones. Skip a finite initial segment if necessary.
+Use the same labelling regardless of the preceding input.
+The block ends at depth $n=j(j+1)/2$ and the smooth extension
+just given applies.
+
+We specify the simultaneous property required of these codes.
+For each fixed nonempty finite $F$ of nontrivial indices put
+\[
+     b_F=1-\gamma\sum_{i\in F}\dd(\alpha_i)\ge\gamma .
+\]
+For every rational $\eps>0$, for all sufficiently large $j$,
+every rectangle testing these indices, with each side containing
+at most $2^{(\gamma+\eps)M}$ labels, must catch at most
+\begin{equation}\label{block}
+                         2^{(b_F+(|F|+2)\eps)M}
+\end{equation}
+input blocks. Such codes exist. For each fixed test format $(F,\eps)$
+the log number of rectangles is $O_{F,\eps}(M2^{(\gamma+\eps)M})$,
+while the mean hits per rectangle are at most
+$2^{(b_F+|F|\eps)M}$. Thus the probability of any failure for that
+format tends to zero by the proof of Lemma~\ref{labels}. Enforce
+a slowly increasing finite list of formats at each stage, since
+any fixed finite list succeeds for all sufficiently large $j$.
+
+Now fix $S$ satisfying the image bounds. After any input prefix
+ending at a block boundary, the earlier output digits are fixed.
+For each fixed $F,\eps$ and all large $j$, \eqref{read}, with
+$u_i$ sufficiently close to $m_i\alpha_i$ from above, bounds the
+available next labels by $2^{(\gamma+\eps)M}$ in each tested
+coordinate. Therefore \eqref{block} bounds the number of next
+input blocks meeting $S$, uniformly over the prefix.
+Between arbitrary source depths $N<N'$ with $N'\ge(1+\eta)N$,
+$\eta>0$ fixed, multiply these bounds on complete blocks.
+The two incomplete end blocks and any unconstrained initial
+digits cost $O_{F,\eps,S}(\sqrt{N'}+1)=o(N'-N)$ bits.
+Consequently the log number of depth-$N'$ cells meeting $S$
+inside any depth-$N$ cell is at most
+\[
+           d\big(b_F+(|F|+2)\eps\big)(N'-N)+o(N'-N).
+\]
+The same upper exponent holds for the ball definition by rounding
+to dyadic scales (use $\eta/2$ for the digit estimate).
+Let $\eps\downarrow0$, then exhaust the indices so that
+$b_F\downarrow\gamma$. If all bounds are trivial \eqref{qa} is
+immediate. This completes the proof.
+\end{proof}
+
+\paragraph{The full interval.}
+For a prescribed divergent profile even $X=[0,1]$ admits a
+smooth obstruction to a positive-dimensional witness. Partition
+the indices into countably many sublists, each still having
+divergent sum of reciprocal costs, by distributing successive
+finite batches of cost at least one. On sublist $j$ apply the
+first smooth construction in dimension one to the compact set
+avoiding the deleted strips at all depths $n\ge j$ (start
+the payloads after $j$). The points outside the union of these
+compact sets have Hausdorff dimension zero: they belong to
+infinitely many of the deleted neighbourhoods, whose costs
+are summable at every positive exponent. A positive-dimensional
+subset therefore meets some compact set in positive dimension,
+contradicting the sublist bound.
+
+\paragraph{Scope of verification.}
+The Lean library \texttt{Pruning} proves the finite weighted
+tree estimates, including \eqref{mark}, iteration, the deterministic
+test-budget statement, \eqref{envelope} and its power conversion,
+and the finite sparse-labelling lemma. The companion
+\texttt{Statement.lean} gives four stand-alone formulations in
+Mathlib notation. The limiting, geometric and smooth statements
+are proved in this paper, not by that library.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BCH} L.~Bienvenu, B.~F.~Csima and M.~Harrison-Trainor,
+Optimal bounds for single-source Kolmogorov extractors,
+\arX{1806.05936}.
+\bibitem{GKPS} R.~Gandhi, S.~Khuller, S.~Parthasarathy and
+A.~Srinivasan, Dependent rounding and its applications to approximation
+algorithms, \href{https://doi.org/10.1145/1147954.1147956}{J.~ACM,
+2006}.
+\end{thebibliography}
+\end{document}
