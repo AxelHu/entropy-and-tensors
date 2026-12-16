@@ -1,0 +1,831 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Quantitative continuation and thickness of analytic attractors},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\low}{\dim_{\mathrm L}}
+\newcommand{\ass}{\dim_{\mathrm A}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ub}{\overline{\dim}_{\mathrm B}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+\newcommand{\bad}{\mathcal P}
+\newcommand{\spec}{\dim_{\mathrm A}^{\theta}}
+\title{\vspace{-8mm}Quantitative continuation and thickness of analytic attractors}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\mn}{\mathfrak m}
+\newcommand{\C}{\mathbb C}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ph}{\varphi}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{document}
+\maketitle
+\begin{abstract}
+A nontrivial attractor of finitely many real-analytic bi-Lipschitz
+contractions can have lower dimension zero. We show that in any
+ball of radius $R$ about a point of the attractor, a power lower
+covering law holds below $R\exp(-C|\log R|^{1-\eta})$, for some
+$\eta>0$. This applies also to every nonconstant global real-analytic
+image. Planar strongly separated examples show that no exponent
+$\eta$ works for all systems. Our main tool is quantitative
+continuation from a fractal: in minimal analytic coordinates,
+smallness $e^{-T}$ on the attractor gives smallness
+$\exp(-cT^\delta)$ on an open complex ball. We interpolate
+fractional iterates at periodic points, without separation of the
+eigenvalue products, and show that the resulting flows generate an
+open set.
+\end{abstract}
+
+\section{Statements}
+
+Let $K\subset\R^d$, with at least two points, be the compact
+attractor of finitely many real-analytic contractions $f_i$ of
+$\R^d$ satisfying
+\begin{equation}\label{ass}
+ e^{-B}|x-y|\le |f_i(x)-f_i(y)|\le e^{-A}|x-y|
+ \qquad(0<A<B).
+\end{equation}
+All words are composed outermost letter first.
+Write $N_\rho$ for covering number by closed balls of radius $\rho$.
+We require no separation condition.
+
+\begin{thm}\label{main}
+There are $\beta>0$ and $0<\eta<1$ with the following property.
+Let $Y=F(K)$ for a real-analytic map $F:\R^d\to\R^l$ nonconstant
+on $K$, in particular $Y=K$ is allowed. For all $y\in Y$ and
+sufficiently small $R>0$, the set $Y\cap B(y,R)$ supports a
+probability $\nu$ with
+\begin{equation}\label{power}
+ \nu(B(z,\rho))\le(\rho/R)^\beta
+ \quad\text{whenever}\quad
+ \log(R/\rho)\ge C|\log R|^{1-\eta}.
+\end{equation}
+In particular $N_\rho(Y\cap B(y,R))\ge (R/\rho)^\beta$ in this range.
+The exponent $\eta$ can be chosen in terms of $d$ and $B/A$ alone.
+The exponent $\beta$ may depend on the system; the threshold and
+the constant $C$ may also depend on $F$.
+\end{thm}
+
+An empty annulus about a point of $Y$ with outer radius $R$
+and inner radius $\rho$ thus has $\log(R/\rho)\le C|\log R|^{1-\eta}$.
+For each $\theta<1$ the covering law eventually applies at
+all $\rho\le R^{1/\theta}$, giving positive quasi-lower dimension
+\cite{CCW,CF}. The conclusion for $K$ at such fixed powers also
+follows from the smooth theorem in \cite{smooth}; our purpose
+is to control how close the two scales can be.
+
+In the other direction, Fraser's question \cite[p.~4]{Fr} on
+uniform perfectness has a negative answer even for globally
+real-analytic contractions in the plane \cite{marker}. We give
+a quantitative family of such examples.
+
+\begin{thm}\label{ex}
+For each odd $m\ge3$ there are four maps as in \eqref{ass} in
+the plane, with disjoint first-level pieces, and empty annuli
+about points of their attractor with $R\to0$ and
+\[
+              \log(R/\rho)\ge c_m |\log R|^{\log m/\log(2m)}.
+\]
+In particular the exponent $\eta$ in Theorem~\ref{main} cannot
+be uniform over all planar systems.
+\end{thm}
+
+The main step in the upper bound on gaps is a local Remez-type
+estimate. Use a superscript $\C$ for complex balls.
+A patch of a compact set is its intersection with an open
+neighbourhood of one of its points.
+
+\begin{thm}\label{rem}
+Suppose no patch of $K$ is contained in a real-analytic
+hypersurface. Given $r>0$, let $z\in K$ and let $H$ be holomorphic
+of modulus at most one on $B^\C(z,r)$. Then for $T\ge1$
+\begin{equation}\label{cont}
+ \sup_{K\cap B(z,r)} |H|\le e^{-T}
+ \quad\Longrightarrow\quad
+ \sup_{B^\C(z,r/16)} |H|\le C\exp(-cT^\delta),
+ \qquad \delta=(4d+6)^{-d}.
+\end{equation}
+The constants $C,c>0$ can be taken independent of $z,H,T$.
+The result holds in the minimal analytic coordinates of
+Section~\ref{chartsec} without any hypersurface hypothesis on $K$.
+\end{thm}
+
+For example, polynomials $P$ of degree at most $k\ge1$ in these
+coordinates satisfy
+\[
+ \sup_{B^\C(z,r/16)}|P|
+       \le \exp(C k^{1/\delta})\sup_{K\cap B(z,r)}|P|.
+\]
+Indeed normalize the left side to one. The supremum on the
+large ball is then at most $16^k$ by restricting to complex
+lines and using the maximum principle outside the small disc.
+Apply \eqref{cont} after division by $16^k$.
+
+To prove Theorem~\ref{rem}, each periodic contraction supplies a
+continuous radial motion. Exact real times are not accessible
+by iteration; to approximate them we take powers returning the
+rotations close to the identity. The potentially very close
+eigenvalues are handled together by Hermite interpolation in
+the right half-plane. The analytic uniqueness property makes
+at most $d$ such motions sufficient. For Theorem~\ref{main}
+we then adapt the jet accounting of \cite{smooth} with a
+single norm controlling all orders, charging large drops of
+scale to intervals of high-order contact. A single visible
+derivative on a suitable descendant suffices for the probability
+in \eqref{power}; this is not a claim about a prescribed measure
+conditioned on a ball.
+
+\section{The analytic coordinates}\label{chartsec}
+
+Take the least $p$ for which some patch of $K$ lies in an embedded
+real-analytic $p$-manifold. We have $p>0$: every point lies in
+arbitrarily small injective images of $K$. Flatten the manifold
+on this patch, first applying a word mapping all of $K$ into a
+sufficiently small part of the patch. The first $p$ coordinates
+give an analytic map $\Phi$ taking $K$ bijectively to a compact
+set $E\subset\R^p$. Its inverse on $E$ is the restriction of
+an analytic embedding $J$ on a connected open ball containing
+$E$: include in the flattened manifold and undo the chart and
+the word. Indeed the original letters are global analytic
+diffeomorphisms, having invertible derivative and open and
+closed image by \eqref{ass}.
+
+No patch of $E$ lies in an analytic hypersurface, by minimality
+and the embedding $J$. An analytic function vanishing on a
+patch therefore has all derivatives zero there: first apply the
+implicit function theorem if a first derivative is nonzero, then
+repeat with the first derivatives, and so on. Thus identities on
+$E$ between analytic maps on neighbourhoods hold also as germs
+at every point of $E$. In particular we can differentiate
+\[
+              J g_w=f_w J,\qquad g_w=\Phi f_w J,
+\]
+on $E$. This gives
+\begin{equation}\label{bounds}
+ C_0^{-1}e^{-B|w|}\le\mn(Dg_w)\le\|Dg_w\|\le C_0 e^{-A|w|},
+\end{equation}
+where $\mn$ denotes minimum expansion; the bounds use compactness
+and injectivity of $DJ$. Distances on $E$ obey the same estimates
+with a possibly larger $C_0$.
+
+Reblock by words of a common length $b_0$ large enough that on $E$
+the new letters $g$ have derivative norms strictly below $e^{-a}$
+and minimum expansions strictly above $e^{-b}$, where
+$a=b_0 A/2$, $b=2b_0 B$. We may suppose $a\ge1$.
+On a fixed small complex tube $\Omega$ about $E$ all letters
+are holomorphic and have derivative norm at most $\lambda<1$.
+They send the tube into itself by comparison with the nearest
+point of $E$. Use actual compositions on the tube.
+In the full-dimensional case of Theorem~\ref{rem} we simply
+use $E=K$. Below we prove \eqref{cont} for $E$, with $p$ in
+place of $d$.
+
+\section{Fractional iterates at a periodic point}
+
+We give details to keep track of the uniformity; in particular
+no Diophantine estimate on the eigenvalues is used. Fix any
+nonempty word $f$ of the new letters and its fixed point $z\in E$.
+
+\paragraph{Normal form.}
+In analytic coordinates near $z=0$, complexified in a basis
+respecting the real structure, the map has the form
+\begin{equation}\label{normal}
+       f=D U,\qquad D=\operatorname{diag}(\lambda_1,\ldots,\lambda_p),
+          \quad 0<|\lambda_i|<1,
+\end{equation}
+where $U$ has unipotent linear part and is polynomial, with
+monomials $x^\alpha$ in its $i$th component only if
+$\lambda^\alpha=\lambda_i$. Put $w_i=-\log|\lambda_i|$.
+Thus $U$ preserves weights $w\cdot\alpha$ and commutes with $D$.
+
+Here is a proof of this contracting normal form. Put the linear
+part into Jordan form. At degree $l\ge2$ a homogeneous coordinate
+change $h$ changes the degree-$l$ term by the homological operator
+$h\mapsto h\circ Df(0)-Df(0)h$ up to sign. Grouping by input
+eigenvalue product and output eigenvalue, this has triangular
+blocks with diagonal $\lambda^\alpha-\lambda_i$. Remove the
+nonresonant blocks to an arbitrarily high finite order $N$,
+respecting complex conjugation. The resonances have bounded degree
+by positivity of the weights. This leaves a map $f_0$ equal
+to $P=D U$ as above up to $O(|x|^{N+1})$.
+
+On polynomials of bounded weight the pullback by $U$ is
+unipotent, by ordinary degree filtration and unipotence on each
+homogeneous quotient. Hence its integer powers are polynomial
+in the exponent, extending by the binomial formula to all real
+$s$. Applied to coordinates, they give polynomial maps $U_s$.
+Substitution, the group law and preservation of the resonances
+extend from nonnegative integer powers by polynomial identity.
+In particular $P^{-n}=D^{-n}U_{-n}$ has coefficients
+$O((1+n)^{C}e^{n\max w_i})$, with degrees bounded.
+Choose $\max|\lambda_i|<q_0<1$ and $N$ large enough that
+$q_0^{N+1}e^{\max w_i}<1$. In an adapted norm $f_0$ contracts
+a small complex ball by $q_0$ (rescale the Jordan chains).
+The differences of $P^{-n}f_0^n$ telescope with bounds
+$O((1+n)^C e^{n\max w_i} q_0^{n(N+1)})$, by comparing $f_0$
+and $P$ at $f_0^n x$. The limit is holomorphic with derivative
+identity and conjugates $f_0$ to $P$, proving \eqref{normal}.
+
+Define in these coordinates the radial flow
+\[
+             V_s(x)=\operatorname{diag}(e^{-s w_i})\,U_s(x).
+\]
+It is real on the real subspace and fixes zero. Its infinitesimal
+field $X=\partial_s V_s|_{s=0}$ has invertible derivative at
+zero, since the eigenvalues of that derivative are $-w_i$.
+Use these maps on a small neighbourhood for $0\le s\le2$.
+
+\begin{lem}\label{inter}
+There is a neighbourhood $D_f$ of the fixed point and, for
+each large integer $k$, a family $V_{k,s}$ converging to $V_s$
+in $C^1$ there (in both $x$ and $s$) for $0\le s\le2$, with the following property.
+For each holomorphic $H$ bounded by one on $\Omega$ and every
+$x\in D_f$,
+\[
+ \sup_{n\ge0}|H(f^n x)|\le\eps\quad\Longrightarrow\quad
+ \sup_{1\le s\le2}|H(V_{k,s}x)|
+       \le \exp(C k^{4p+5})\eps+C e^{-ck}.
+\]
+Constants here can depend on the word and tube.
+\end{lem}
+\begin{proof}
+Work in \eqref{normal} on a fixed small polydisc lying in the
+tube after change back to the original coordinates. All choices
+of smaller neighbourhoods below are independent of $k$.
+Choose $L\in[k,2k]$ whose distance from every monomial weight
+is at least $\Delta=k^{-p}$. This is possible for large $k$
+since there are $O(k^p)$ weights up to $3k$.
+By simultaneous pigeonholing there is an even integer
+\[
+ k^{p+4}\le q\le C k^{3p+4},\qquad
+ \lambda_i^q=|\lambda_i|^q e^{\mathrm i\epsilon_i},\qquad
+ |\epsilon_i|\le k^{-2}.
+\]
+Indeed use multiples of an even integer of size $2k^{p+4}$
+and $O(k^2)$ subintervals of the circle per coordinate.
+Angles respect conjugation and satisfy
+$\alpha\cdot\epsilon=\epsilon_i$ on the finitely many
+resonances of $U$, by reduction modulo $2\pi$.
+Set
+\[
+ V_{k,s}=\operatorname{diag}
+        \big(\exp(s(-w_i+\mathrm i\epsilon_i/q))\big)\,U_s .
+\]
+These are real maps on real points, with the stated convergence.
+
+Consider the monomials of weight below $L$. List the nodes
+$t_\alpha=\lambda^{q\alpha}$ once per monomial, including repetitions
+and the constant monomial; let their number be $h=O(k^p)$.
+All lie in the open right half-plane since $|\alpha|=O(k)$.
+For $\sigma=s/q$, let $P(t)=\sum_{n<h}p_n t^n$ be the Hermite
+interpolant of the principal branch $t^\sigma$ at these nodes,
+with the indicated multiplicities.
+On polynomials $G$ of weight below $L$ we have
+\begin{equation}\label{her}
+                G(V_{k,s}x)=\sum_{n<h}p_n G(f^{qn}x).
+\end{equation}
+Indeed the pullback by $f^q$ splits by the nodes, with each
+block a scalar $t_\alpha$ times the pullback by $U_q$.
+A polynomial taking the derivatives of $t^\sigma$ through order
+one less than the block size takes this block to
+$t_\alpha^\sigma$ times the pullback by $U_s$, by the finite
+binomial expansion on the unipotent part. Since the small angles
+have not wrapped, this is exactly the left side of \eqref{her}.
+
+The key estimate for the remainder is
+\begin{equation}\label{pol}
+ \sum_{n<h}|p_n|\zeta^n\le C h,\qquad \zeta=e^{-qL}.
+\end{equation}
+To see this, order the nodes arbitrarily as $t_0,\ldots,t_{h-1}$.
+On the right half-plane use the integral
+\[
+ t^\sigma=c_\sigma\int_0^\infty u^{\sigma-1}\frac{t}{u+t}\,du,
+ \qquad c_\sigma^{-1}=\int_0^\infty v^{\sigma-1}(1+v)^{-1}\,dv .
+\]
+This follows by substitution on the positive axis and analytic
+continuation. Thus $t^\sigma$ is a probability mixture of
+$(1+u)t/(u+t)$, with law $c_\sigma u^{\sigma-1}du/(1+u)$.
+Each kernel has Newton coefficients
+\[
+ d_0=\frac{(1+u)t_0}{u+t_0},\qquad
+ d_j=\frac{(-1)^{j-1}(1+u)u}{\prod_{i=0}^j (u+t_i)}
+ \quad (j\ge1).
+\]
+Indeed multiplication of the Newton polynomial by $u+t$
+gives $(1+u)t$ modulo $\prod_{i<h}(t-t_i)$, by telescoping.
+This verifies the interpolation with all multiplicities.
+Since $|u+t_i|\ge\max(u,|t_i|)$ and $|t_0|\le1$,
+we have $(1+u)|t_0|\le2|u+t_0|$ and hence
+$|d_j|\prod_{i<j}|t_i|\le 2$.
+The same estimate holds for the mixture, which interpolates
+$t^\sigma$ by local uniform differentiability under the integral.
+Replacing each $|t_i|$ in the product by $|t_i|+\zeta$
+costs at most $(1+e^{-q\Delta})^h\le2$.
+By expansion of the Newton products this gives \eqref{pol}
+with $C=4$, hence also $\sum |p_n|\le4 h\exp(q L h)$.
+No differences of close nodes enter these bounds.
+
+For any omitted monomial of weight $W\ge L+\Delta$ we have
+\[
+ |(f^{qn}x)^\alpha|
+       \le (C|x|)^{|\alpha|}(1+qn)^{C|\alpha|}e^{-qn W}
+       \le (C|x|)^{|\alpha|}\zeta^n\qquad(n\ge0).
+\]
+In fact $(W-L)/|\alpha|\gg k^{-p-1}$ and $q\ge k^{p+4}$.
+Shrinking $D_f$ once, the tail of the Taylor series of $H$ at
+$f^{qn}x$ therefore has modulus at most $Ce^{-ck}\zeta^n$
+by Cauchy estimates, since omitted degrees are $\gg k$.
+At $V_{k,s}x$ it is likewise at most $Ce^{-ck}$.
+Apply \eqref{her} to the retained polynomial and use
+\eqref{pol}, absorbing polynomial factors by decreasing $c$.
+This proves the lemma.
+\end{proof}
+
+\section{Reaching an open set}
+
+For each nonempty word $f$ as above choose $N_f$ so large that
+$f^{N_f}(\Omega)$ is in a sufficiently small part of $D_f$ and
+\[
+               B_f(s)= V_s f^{N_f},\qquad 0\le s\le2,
+\]
+maps $\Omega$ back into the tube, also with $V_s$ replaced by
+$V_{k,s}$ for large $k$. Indeed $f^n E$ converges uniformly to
+its fixed point by \eqref{bounds} and comparison with a nearest
+point gives uniform convergence on the tube. We can work with
+closed smaller coordinate neighbourhoods throughout.
+
+\begin{lem}\label{rank}
+There are $p$ words $f_1,\ldots,f_p$ and $x\in E$ such that
+the map
+\[
+      \mathbf s\longmapsto
+        B_{f_p}(s_p)\cdots B_{f_1}(s_1)x
+\]
+has full real rank at $\mathbf s=0$.
+\end{lem}
+\begin{proof}
+Start with the identity. Suppose a composition $A(\mathbf s)$
+of $r<p$ factors has rank $r$ in the parameters at zero, for
+an input $x_0\in E$. The ordinary word $A(0)$ is a local
+diffeomorphism near $x_0$. For $y=A(0)x$ near $A(0)x_0$
+the $r$ parameter derivatives give an analytic frame of rank
+$r$, written $L(y)$. Choose a periodic point $z=A(0)x_1$
+with $x_1\in E$ close enough to $x_0$. Namely take the fixed
+point of $f=A(0)g_v$ with $v$ a long prefix for $x_0$
+and put $x_1=g_v z$.
+
+If appending $B_f(s)$ gives no increase in rank for inputs
+in $E$ near $x_1$, then
+\[
+        (Df^{N_f}(y))^{-1} X(f^{N_f}y)\in\operatorname{span} L(y)
+        \qquad(y=A(0)x,\ x\in E\text{ near }x_1).
+\]
+All the required minors are analytic in $x$, hence vanish on an
+open neighbourhood of $x_1$. So this relation holds near $z$
+in the ambient space. Its left side vanishes at $z$ and has
+invertible derivative there, being the pullback of $X$.
+But a field in an analytic frame that vanishes at $z$ has
+derivative with image in $\operatorname{span}L(z)$, by writing
+it with analytic coefficients using an invertible minor.
+This is impossible. The induction proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rem}]
+Fix a centre $z$ and radius $r$. Choose an ordinary word $g_v$
+mapping the tube into $B^\C(z,r/4)$. Apply the preceding
+construction to $G=H g_v$. We have $|G(g_w x)|\le e^{-T}$ for
+$x\in E$ and every ordinary word $w$, including the empty word.
+
+At each of the $p$ steps maintain the estimate
+\[
+            |G(g_w x')|\le e^{-T'}
+                        \qquad \text{for every }w ,
+\]
+where $x'$ is the point so far reached, starting with $x$ in
+Lemma~\ref{rank}. To append the motion for $f$ use
+Lemma~\ref{inter} with $G g_w$ at $f^{N_f}x'$. The hypothesis
+holds for every $w$ because $w$ can include any ordinary
+prefix. Choose $k=\lfloor(T')^{1/(4p+6)}\rfloor$.
+For large $T'$ the resulting points $V_{k,s}f^{N_f}x'$,
+$1\le s\le2$, satisfy the same estimate with $T'$ replaced
+by $c(T')^{1/(4p+6)}$. The choices are uniform over all times
+in this interval and all $w$.
+
+Thus $H$ is bounded by $\exp(-c T^\delta)$ on the resulting
+$p$-parameter image followed by $g_v$. The unperturbed map
+including $g_v$ has full rank at zero and hence somewhere
+in $(1,2)^p$, by analyticity of its determinant. By $C^1$
+convergence the image contains a fixed nonempty real ball for
+all sufficiently large $T$. Here one can restrict to a small
+parameter ball where, after applying the inverse of the derivative
+at the centre, the derivatives are within $1/2$ of the identity,
+and use the contraction principle.
+
+We recall why the estimate extends to $B^\C(z,r/4)$ with
+a change in $c$. On a small real cube in this ball of smallness
+extend one variable at a time to a small complex disc. In one
+variable interpolate on $m+1$ equally spaced points of $[-u,u]$,
+taking $u$ small enough that the function is bounded by one on
+$|t|\le 8u$. On $|t|\le u$ the sum of absolute Lagrange basis
+values is $\le (2e)^m$ by the factorial denominators, and the
+interpolation error is $O((2/7)^m)$ by the Cauchy remainder
+on the outer circle. A small fixed multiple of $T^\delta$ for
+$m$ gives the required estimate at each step. Now apply the
+three-circles theorem along complex lines about the cube centre,
+which belongs to $B(z,r/4)$, using outer radius $2r/3$ and
+intermediate radius $r/2$.
+Finally take a finite $r/16$-net in $E$, applying the preceding
+argument at its centres with radius $r/2$. This gives the stated
+uniform version with radius $r/16$. Enlarge $C$ for bounded $T$.
+\end{proof}
+
+\section{The cost of high-order contact}
+
+Use the analytic coordinates from Section~\ref{chartsec}.
+For a fixed small $\lambda_0>0$ use centred rescaled coordinates
+$x\mapsto z+\lambda_0 x$ at each $z\in E$. For a letter $g$
+from $z'$ to $z=g z'$, its expression $U$ in these coordinates
+has zero constant term. Write
+\[
+ \|W\|_*=\sum_{h\ge1}\|W_h\|,\qquad
+ J_j(W)=\sum_{h=1}^j\|W_h\|,\qquad W_h=D^hW(0)/h!,
+\]
+using complex multilinear operator norms; constants are ignored.
+We can take $\lambda_0$ so small that uniformly over letters
+and centres
+\[
+                  \|U\|_*\le e^{-a},
+           \qquad \|U^{-1}(e^{-b}\,\cdot)\|_*\le1 .
+\]
+This follows from the strict derivative estimates, compactness
+and local analytic inverses: coefficients above first order
+contribute $O(\lambda_0)$ by Cauchy's estimate and polarization.
+Fix $\lambda_0$ independently of $F$ in the tube.
+Begin with the finite family of observables $FJg_v$ for all
+words of a common sufficiently large length, depending on $F$,
+so that the maps have convergent expansions on larger balls.
+This just starts each address after the corresponding prefix.
+Each observable is nonconstant as a germ at every point of $E$,
+since $g_v$ is a local diffeomorphism and $FJ$ is nonconstant
+on a connected neighbourhood.
+
+Follow an address with successive tails $z_t=g_{i_{t+1}} z_{t+1}$.
+Let $W_t$ be the observable after the first $t$ letters, centred
+and rescaled in its argument at $z_t$. Thus $W_{t+1}=W_t U$
+with the next letter expressed as above. Put
+\[
+ M_t=\|W_t\|_*,\quad u_t=\log(M_t/M_{t+1}),\quad
+ D_{j,t}=\log(M_t/J_j(W_t)).
+\]
+There are $j_0$ and $Q\ge1$ such that initially, uniformly
+on $E$,
+\begin{equation}\label{start}
+          e^{-Q}\le J_{j_0}(W_0)\le M_0\le e^Q .
+\end{equation}
+Indeed at every point some positive-order derivative is
+nonzero. Use compactness. We only use $j\ge j_0$.
+
+Composition and inverse composition through order $j$ give
+\begin{equation}\label{step}
+ \begin{split}
+ M_{t+1}&\le e^{-a} M_t,\qquad
+ M_{t+1}\le e^{-a}J_j(W_t)+e^{-a(j+1)}M_t,\\
+ J_j(W_{t+1})&\ge e^{-bj}J_j(W_t),\qquad
+ D_{j,t+1}-D_{j,t}\le bj-u_t .
+ \end{split}
+\end{equation}
+In fact the contribution of $W_h$ to a composition with a
+zero-constant series of norm $s$ is bounded by $\|W_h\|s^h$,
+by expanding and symmetrizing. For the lower bound apply this
+to $W_{t+1}$ composed with $U^{-1}(e^{-b}\,\cdot)$,
+ignoring orders above $j$. In particular $u_t\ge a$.
+
+\begin{lem}\label{budget}
+For some $\alpha>0$ depending only on $b/a$, all $j\ge j_0$
+and all $N$,
+\begin{equation}\label{budgeteq}
+        \sum_{\substack{0\le t<N\\D_{j,t}\ge H j^2}}u_t
+       \le C\big(j_0 N(j/j_0)^{-\alpha}+Q\big),
+\end{equation}
+where $H,C$ can depend on $a,b$.
+\end{lem}
+\begin{proof}
+Let $E_j$ be the set of indices in the sum and $P_j$ the sum.
+They decrease with $j$. On $E_j$, $u_t\ge aj$ by \eqref{step}
+for $H$ large enough. Also $P_{j_0}\le bj_0 N+2Q$ by summation.
+
+Take $H\ge 2b$ large enough as above, fix an integer
+$L>6b/a$, and let $j=j_0 L^i$ with $i\ge1$. Define
+\[
+ X_t=\max(0,D_{j,t}-H(j/L)^2-bj).
+\]
+We claim that
+\[
+ u_t {\bf1}_{E_j}(t)\le 2bj\,{\bf1}_{E_{j/L}}(t)+2(X_t-X_{t+1}).
+\]
+Outside $E_{j/L}$ both reserves vanish by \eqref{step}.
+On $E_{j/L}$ the right side is nonnegative since the increase in
+reserve is at most $bj$. On $E_j$ we have $D_{j,t}\le2X_t$.
+If $X_{t+1}=0$ use $u_t\le bj+D_{j,t}$; otherwise
+$u_t\le bj+X_t-X_{t+1}$. This proves the claim. Summing gives
+\[
+ P_{Lj}\le P_j\le2bj\,|E_{j/L}|+4Q
+       \le\frac{2bL}{a}(P_{j/L}-P_{Lj})+
+                       \tfrac12P_{Lj}+4Q .
+\]
+Thus $P_{Lj}-8Q\le\kappa(P_{j/L}-8Q)$ with
+$\kappa=(2bL/a)/(2bL/a+1/2)<1$ depending only on $b/a$.
+Iterate and use monotonicity between powers, giving
+\eqref{budgeteq} with $\alpha=-\log\kappa/(2\log L)$.
+\end{proof}
+
+\section{Recovering a power law}
+
+\begin{lem}\label{see}
+Suppose $D_{j,t}<H j^2$. In the ball $|x|<1/4$ there is a
+point with $z_t+\lambda_0 x\in E$ at which
+$\|D W_t(x)\|\ge M_t\exp(-Cj^P)$; there is also such a point
+with $|W_t(x)-W_t(0)|\ge M_t\exp(-Cj^P)$. Here
+$P=2(4p+6)^p$ and $C$ is independent of the observable and
+its target dimension.
+\end{lem}
+\begin{proof}
+Divide by $M_t$ and subtract the constant. The resulting function
+has norm at most one on the complex unit ball and its derivative
+is bounded by a constant on the half-ball. For some $1\le h\le j$
+its order-$h$ coefficient has norm at least $e^{-Hj^2}/j$.
+Thus on the complex ball of radius $1/64$ both the function
+and its derivative have supremum at least $e^{-C j^2}$, by
+Cauchy's estimate and the polarization bound $h^h/h!\le e^h$.
+For the derivative one can also integrate along a segment to
+obtain this bound. Apply Theorem~\ref{rem} with radius
+$\lambda_0/4$ before rescaling, to scalar components chosen by
+norm-one linear functionals at points of large modulus, for the
+function and for its derivative. This proves the two assertions.
+\end{proof}
+
+We use a second consequence of the budget, this time only at
+fixed jet order. Give the reblocked alphabet the uniform
+independent law, with coding map $\pi$ into $E$.
+
+\begin{lem}\label{absolute}
+For any analytic observation $W$ on the chart with \eqref{start}
+at every centre for $j_0=1$, its image law satisfies
+\[
+     \Pr(W(\pi)\in B(z,e^{-u}))\le e^{-c_0 u}
+                     \qquad(u\ge C_0 Q),
+\]
+with $c_0,C_0$ independent of $Q,W$.
+The observation need only have the indicated expansions at
+points of $E$.
+\end{lem}
+\begin{proof}
+For $N=\lfloor u/(3b)\rfloor$, at each $t<N$ we have
+$M_t\ge e^{-Q-bt}\ge e^{-u/2}$ if $C_0$ is large.
+Choose $j$ fixed large enough in \eqref{budgeteq}, and then
+increase $C_0$, so that $|E_j|\le N/2$ for every address,
+using $u_t\ge a$. At every other time a point whose address
+has that prefix differs from the observation on the given
+address by at least $c M_t$, with $c>0$ fixed, by
+Lemma~\ref{see}. The same holds with $c/2$ throughout
+one continuation of a fixed length $l_0$, by the uniform
+derivative bound $O(M_t)$ in the rescaled half-ball and
+the uniform shrinking of cylinders.
+
+For each address hitting the indicated ball, therefore, at least
+$N/2$ of its prefixes of lengths $0,\ldots,N-1$ exclude a whole
+continuation of length $l_0$ from that event. To spell out the
+count, condition the address law on the event if it has positive
+probability. For a prefix excluding a continuation the conditional
+relative entropy of the next $l_0$ letters against the uniform
+law is at least $-\log(1-|\mathcal A|^{-l_0})$, with $\mathcal A$
+the reblocked alphabet. This follows from the maximum entropy
+on the remaining words. Sum over prefixes with their conditional
+probabilities and then over times. The result is at most $l_0$
+times minus the logarithm of the event probability: split times
+into $l_0$ residue classes, use the chain rule on disjoint blocks
+and bound by the relative entropy of the entire conditioned law.
+This gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose an address giving $y$ and follow it with the initial
+observable described above. Put $T=|\log R|$,
+$N=\lceil 3T/a\rceil$, $j=\lceil T^{1/(P+\alpha)}\rceil$,
+$\eta=\alpha/(P+\alpha)$. We take $T$ large enough for $j\ge j_0$.
+By \eqref{budgeteq} the total cost of times in $E_j$
+is $O(T^{1-\eta})$. At each other time $u_t\le H j^2+bj$
+by \eqref{step}. As $M_0>R$ and $M_N\le e^{Q-3T}$, there
+is a first time $t<N$ outside $E_j$ with $M_t\le R$:
+the step crossing $R$ and the following bad steps can lose
+only $O(T^{1-\eta})$ on the log scale. Thus
+\begin{equation}\label{find}
+          R\exp(-C T^{1-\eta})\le M_t\le R.
+\end{equation}
+The possible dependence of $Q,j_0$ on $F$ is harmless here.
+Decreasing $\eta$ by using $d$ instead of $p$ in $P$ gives
+the stated dependence.
+
+Use the derivative point of Lemma~\ref{see}. Around it choose
+a descendant cylinder $g_v E$ of length $l\le C(1+j^P)$ such
+that, in rescaled input coordinates, the entire cylinder lies
+in the half-ball and the derivative there has norm at least
+$M_t e^{-Cj^P}$. This is possible since the rescaled second
+derivative is $O(M_t)$ and diameters decrease exponentially.
+
+The observation on this cylinder, divided by $M_t$ and translated
+by $-y/M_t$, satisfies \eqref{start} with $j_0=1$ and
+$Q'=C(1+j^P)$. Indeed the first derivative in the input
+coordinates at any new centre has norm at least
+$e^{-Cj^P-bl}$ by the minimum derivative bound for $g_v$.
+For the upper bound one may directly use the multilinear
+series: for each new centre $z'$ the series
+$(g_v(z'+\lambda_0\,\cdot)-z_t)/\lambda_0$ has constant
+term of modulus $<1/2$ and nonconstant norm at most $e^{-al}$,
+so substitution into the normalized $W_t$ costs at most one
+when $l$ is sufficiently large.
+
+Take the image of the uniform independent address law on this
+descendant, in the original output coordinates. Its support
+is within distance $M_t$ of $y$. Lemma~\ref{absolute} and
+\eqref{find} apply as soon as $\log(R/\rho)\ge C T^{1-\eta}$
+for a sufficiently large $C$, since $j^P=O(T^{1-\eta})$
+and $\log(M_t/\rho)\ge\frac12\log(R/\rho)$. This gives
+\eqref{power} with $\beta=c_0/2$.
+\end{proof}
+
+\section{Gaps with exponents tending to one}
+
+\begin{proof}[Proof of Theorem~\ref{ex}]
+We vary the order and the timing in the cubic construction
+of \cite{marker}. Fix odd $m\ge3$, and let $r>0$ be sufficiently
+small in terms of $m$ throughout. Put
+\[
+ \gamma=r^{m+1},\qquad d_0=(1-r)r,\qquad
+ k_0=3m+1,\quad k_{j+1}=2m k_j+2m,\quad
+ h_j=2k_j-m+2\quad (j\ge1).
+\]
+Let $\sigma_l$ be ones for $l\ge0$ except for zeros at
+$k_j$ $(j\ge0)$ and $h_j$ $(j\ge1)$. Define
+\[
+ \xi_l=(1-r)\sum_{u\ge l}\sigma_u r^{u-l},\qquad
+ \xi=\xi_0,\qquad
+ \ph(t)=\frac{t^m}{1+t^{m-1}},\qquad Q(x,y)=\ph(x-\xi)+y .
+\]
+Use the four maps
+\[
+ A_i(x,y)=(rx+(1-r)i,r^{2m}y)\quad(i=0,1),\qquad
+ (x,y)\longmapsto (c-\gamma Q(x,y),d_0+\gamma(x-\xi))
+                   \quad(c=r,1/2).
+\]
+Denote the last two by $G,H$ in that order.
+The derivative of $\ph$ is bounded on the line. Inverting the
+last two maps by recovering $x$ first gives globally Lipschitz
+inverses. Thus \eqref{ass} holds for some $0<A<B$.
+The maps preserve $[0,1]\times[0,2r]$, where $|Q|\le2$.
+The two pairs of images are separated vertically (second
+coordinates $\le2r^{2m+1}$ versus $\ge r/2$), and within
+each pair horizontally. Let the attractor be $K$.
+
+Write $X,Y$ for the two coordinates, $W_l=A_{\sigma_0}\cdots
+A_{\sigma_{l-1}}$, $U_l=W_l G$.
+The reference address gives $(\xi,0)$, with $Q=0$.
+On $W_l K$,
+\[
+ |X-\xi|\le r^l,\qquad 0\le Y\le 2r^{2ml+1},\qquad
+ |Q|\le2r^{ml}.
+\]
+If the first different letter at $l$ is not a $G$ in place
+of a zero, $Q$ is negative when $\sigma_l=1$ and positive
+when $\sigma_l=0$, with $|Q|\ge c_m r^{ml}$ in either case.
+Indeed after the prefix the horizontal discrepancy is at least
+$2/5$, and $|\ph(t)|\ge |t|^m/2$ for $|t|\le1$.
+
+For zeros put $\Delta_l=r-\xi_l=(1-r)\sum_{u>l:\sigma_u=0}r^{u-l}$.
+At the exceptional exit
+\begin{equation}\label{exception}
+ X(U_l z)-\xi=r^l(\Delta_l-\gamma Q(z)),\qquad
+ Y(U_l z)=r^{2ml}(d_0+\gamma(X(z)-\xi)).
+\end{equation}
+Set
+\[
+ v_j=d_0 r^{2m k_j},\quad w_j=r^{2m k_j+m},\quad
+ q_j=(Q-v_j)/w_j,\quad a_j=2^{-m^j-3},\quad
+ t_j(z)=\frac{X(U_{k_j}z)-\xi}{r^{2k_j+1}} .
+\]
+For $k=k_j$ one has
+\begin{align}
+ q_j(U_k z)&=\frac{t_j(z)^m}{1+(X(U_k z)-\xi)^{m-1}}
+                         +r(X(z)-\xi),\label{powerread}\\
+ t_0&=-r^{-2m-1}Q+O(r^{k_1-2k_0-1}),\qquad
+ t_j=-q_{j-1}+O(r^{k_{j+1}-2k_j-1})\quad(j\ge1).\label{primary}
+\end{align}
+In the second identity the first zero after $k_j$ is $h_j$,
+whose contribution is $(1-r) r^{k_j-m+2}=\gamma v_{j-1}$;
+the remaining contributions sum to at most $r^{k_{j+1}-k_j}$.
+Also $\gamma w_{j-1}=r^{k_j+1}$.
+
+We prove by induction that everywhere on $K$
+\begin{equation}\label{gap}
+             |q_j|\le a_j\quad\text{or}\quad |q_j|\ge 1/r ,
+\end{equation}
+that the small alternative is nonempty and contained in $U_{k_j}K$,
+and additionally that a first discrepancy at any zero $l\le2k_j-1$
+implies $|Q|\ge r^{2ml+2}$. The last estimate is already true
+for ordinary exits.
+
+At the primary exit $U_{k_0}z$, if $z$ follows at least three
+reference letters then $|t_0|\le3r^{m-1}$, giving the small
+alternative. Otherwise $Q(z)\le-c_m r^{2m}$, so
+$t_0\ge c_m/r$, giving $q_0(U_{k_0}z)\ge2r^{1-m}$.
+For $j\ge1$, at $U_{k_j}z$ a small input $|q_{j-1}(z)|\le
+a_{j-1}$ gives $|t_j|\le2a_{j-1}$ and
+\[
+ |q_j(U_{k_j}z)|\le(2a_{j-1})^m+r^{k_{j-1}+1}\le a_j
+\]
+by the location of that input and $k_{j-1}\ge 3m^j$.
+The large input gives $|t_j|\ge1/(2r)$, so
+$|q_j(U_{k_j}z)|\ge2r^{1-m}$. As $v_j/w_j=(1-r)r^{1-m}$,
+these estimates give the required additional lower bound on
+$|Q|$ at each primary exit.
+
+At the secondary exit $u=U_h z$, $h=h_j$, $j\ge1$,
+one has $\Delta_h\le r^{k_{j+1}-h}$, so
+$|X(u)-\xi|\le3r^{h+m+1}=3r^{2k+3}$ and $|Q(u)|\le v_j/2$.
+To retain the additional lower bound, first note that $Q(z)\le0$
+gives $X(u)\ge\xi$ and $Y(u)\ge r^{2mh+1}/2$.
+If $Q(z)>0$, its first discrepancy is at a zero $l$.
+When $l\ge k$, $Q(z)\le2r^{mk}$, so \eqref{exception}
+gives $|X(u)-\xi|\le r^{2h+1}$, again leaving $Y(u)$ dominant.
+When $l<k$, we have $l\le2k_{j-1}-1$ and
+\[
+          Q(z)\ge r^{2ml+2}\ge r^{h-5m}.
+\]
+Thus $X(u)-\xi\le-r^{2h-1}$, so the negative term
+$\ph(X(u)-\xi)$ dominates $Y(u)$ in modulus.
+In all cases $|Q(u)|\ge r^{2mh+2}$.
+
+The remaining points with $Q\le0$ satisfy the large alternative.
+For $Q>0$, an ordinary exit at a zero $l\le2k-1$ has
+$Q\ge c_m r^{2mk-m}\ge2v_j$, an earlier exceptional exit has
+$|Q|\ge2v_j$ by the induction bound at $l\le2k_{j-1}-1$,
+and later zeros have $l\ge k_{j+1}$ so $|Q|\le v_j/2$.
+This proves \eqref{gap} and all induction claims.
+
+Use the cylinder $A_0^{2k} H K$, $k=k_j$. Its horizontal
+coordinate is a constant minus $R q_j$, with
+$R=r^{2k}\gamma w_j$. The vertical range is at most
+$2r^{4mk+1}\le a_j R$. About any point from the small
+alternative, the closed $R$-ball therefore meets this cylinder
+only in the open $4a_j R$-ball. No outside point intervenes:
+an earlier non-$A_0$ at position $i<2k$ gives horizontal
+coordinate at least $r^i(r-2\gamma)$, and after $2k$ correct
+letters the horizontal range of $H$ is separated by at least
+$1/4$ from the other ranges before scaling.
+Now $|\log R|\asymp_m k_j\asymp_m(2m)^j$ for fixed $r=r(m)$,
+while $|\log(4a_j)|\asymp m^j$. This proves the assertion.
+\end{proof}
+
+\paragraph{Verification.}
+The accompanying Lean library checks the resolvent identity
+and weighted coefficient estimate for arbitrary probability
+mixtures, and the discrete budget and scale crossing for jet
+histories satisfying the displayed bounds. The analytic and
+geometric theorems are proved in the text, not in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{CCW}
+H. Chen, Y. Du and C. Wei,
+\href{https://doi.org/10.1142/S0218348X17500347}{Quasi-lower dimension and quasi-Lipschitz mapping},
+\emph{Fractals} (2017).
+\bibitem{CF}
+H. Chen, M. Wu and Y. Chang,
+Lower Assouad-type dimensions of uniformly perfect sets in doubling
+metric spaces, \arX{1807.11629}.
+\bibitem{Fr}
+J.~M. Fraser,
+\href{https://jonathan-fraser.github.io/homepage/Chapter17.pdf\#page=4}
+{Assouad dimension and fractal geometry: updates on open problems},
+8 January 2025.
+\bibitem{smooth} A. Hu, Positive quasi-lower dimension for smooth
+contracting systems, companion manuscript (2026).
+\bibitem{marker} A. Hu,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/4c3ef6f30188cd16df6830606ea7933252250671/papers/sparse-markers}
+{A planar real-analytic attractor of lower dimension zero},
+preprint (2026).
+\end{thebibliography}
+\end{document}

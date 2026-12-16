@@ -35,6 +35,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 111 | [Attractors of lower dimension zero and a sharp pinching threshold](staircase/) | [PDF](staircase/paper.pdf) · [TeX](staircase/paper.tex) · [Lean](../formal/Staircase.lean) |
 | 113 | [Two rational contractions with lower dimension zero](analytic-craters/) | [PDF](analytic-craters/paper.pdf) · [TeX](analytic-craters/paper.tex) · [Lean](../formal/PowerCrust.lean) |
 | 115 | [A planar real-analytic attractor of lower dimension zero](sparse-markers/) | [PDF](sparse-markers/paper.pdf) · [TeX](sparse-markers/paper.tex) · [Lean](../formal/SparseMarkers.lean) |
+| 117 | [Quantitative continuation and thickness of analytic attractors](analytic-thickness/) | [PDF](analytic-thickness/paper.pdf) · [TeX](analytic-thickness/paper.tex) · [Lean](../formal/AnalyticThickness.lean) |
 
 ## Ingleton and finite groups
 
