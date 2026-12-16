@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Prefix rigidity from partial multiplication tests},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{\big[#1\big]_+}
+\newcommand{\lnn}{\log 2}
+\newcommand{\M}{\mathcal M}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\spanK}{\operatorname{span}_K}
+\title{\vspace{-8mm}Prefix rigidity from partial multiplication tests}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant, in the research, formalization and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a bilinear map admits a family of linear readouts that
+multiply possibly lossy input coordinates in division rings.
+Assume only that some readout detects each pair of nonzero inputs.
+Grow both input spaces from dimension one to $N$, one dimension at
+a time, and let $d(k)$ be the dimension of the output span. There
+is a single $k\le N$ for which $d(k)\ge\max(N,2k-2)$.
+In fact, the full sharp logarithmic law for one multiplication
+persists, even though its jump inequality need not hold.
+The proof eliminates input directions in the kernel of one test
+at a time while preserving the saving on a whole interval.
+It also gives a linear lower bound on the slice-rank distance
+from these maps to any uniformly cheaper family.
+\end{abstract}
+
+\section{One product versus many partial products}
+
+Let $B:U\times V\to W$ be bilinear over a field $K$. For
+finite-dimensional subspaces $X\subseteq U$ and $Y\subseteq V$ let
+\[
+  B[X,Y]=\spanK\{B(x,y):x\in X,\ y\in Y\},\qquad
+  d_B(X,Y)=\dim_K B[X,Y].
+\]
+We consider linear maps
+\[
+ u_i:U\to D_i,\qquad v_i:V\to D_i,\qquad p_i:W\to D_i,
+\]
+where $D_i$ are division rings containing $K$ centrally.
+The index set can be infinite. Our assumptions are
+\begin{align}
+ p_i(B(x,y))&=u_i(x)v_i(y) \qquad\text{for all }i,x,y;\label{product}\\
+ x\ne0,\ y\ne0 &\ \Longrightarrow\
+       \text{some }i\text{ has }u_i(x)\ne0,\ v_i(y)\ne0.\label{cover}
+\end{align}
+In particular $B$ is nonsingular, meaning that $B(x,y)\ne0$ whenever both
+inputs are nonzero. The readouts need not separate all of $W$ or even
+the whole output span. No single readout need detect all nonzero pairs.
+
+For example, take $U=V$ to be the space of polynomials of degree below
+$m$ and take $2m-1$ simultaneous evaluations at distinct field elements,
+when available. Componentwise multiplication of the evaluations
+satisfies \eqref{cover}; every individual input coordinate has a
+nontrivial kernel for $m>1$. More generally, if $B$ is nonsingular and
+linear functionals of rank one on $B$, after scalar extension to an
+algebraic closure, span the dual of its output space there, then
+\eqref{product}--\eqref{cover} hold by restricting the two factors
+of each functional to the original inputs.
+
+\begin{thm}[A finite peak]\label{peak}
+Let $X_k,Y_k$ be two flags through size $N\ge1$, with
+$\dim X_k=\dim Y_k=k$, and set $d(k)=d_B(X_k,Y_k)$.
+Under \eqref{product}--\eqref{cover},
+\[
+       \text{some }1\le k\le N\text{ satisfies }
+                       d(k)\ge \max\{N,\,2k-2\}.
+\]
+More precisely, whenever $1\le a\le b\le N$ and $d(k)<2k-2$
+for every $a<k\le b$, one has $d(a)\ge b$.
+\end{thm}
+
+For a single multiplication in a division ring, a new product forces
+$d(k)\ge2k-2$ by the jump lemma of \cite{PF}. That implication is
+false under our assumptions. For example, take an extension $E/K$ of
+degree eight and a flag through size eight. Let $f$ be a linear
+functional zero on $X_5$ but not on $X_6$, and put
+$B(x,y)=(xy,f(x)f(y))$, using the same flag for both inputs.
+The first coordinate alone spans $E$ at size five: a nonzero
+functional $\lambda$ annihilating $X_5X_5$ would make the
+nondegenerate pairing $(x,y)\mapsto\lambda(xy)$ vanish on
+$X_5\times X_5$, impossible by dimension.
+Thus $d(5)=8$ and $d(6)=9<10$. The second assertion of
+Theorem~\ref{peak} is what replaces the jump lemma.
+
+\section{Elimination on a whole interval}
+
+Here and below a product of subspaces of a division ring means its
+linear span. We use the following form of the jump lemma from
+\cite{PF}: if $P\subseteq P'$ and $Q\subseteq Q'$ and $PQ\ne P'Q'$,
+then
+\begin{equation}\label{jump}
+                     \dim P'Q'\ge\dim P+\dim Q.
+\end{equation}
+Its proof uses a linear Kemperman transform as in \cite[Section 7]{EL};
+it requires no separability or commutativity of the division ring.
+
+Allow the two flags on an integer interval $[a,b]$ to pause independently.
+Write $x_k=\dim X_k$, $y_k=\dim Y_k$ and $d_k=d_B(X_k,Y_k)$.
+Thus each of $x_k,y_k$ increases by zero or one at a step.
+Intersecting either flag with a fixed kernel preserves this property.
+
+\begin{lem}\label{cheap}
+Assume \eqref{product}--\eqref{cover}, $x_b>0$, and
+\begin{equation}\label{low}
+                         d_k+2<x_k+y_k\qquad(a<k\le b).
+\end{equation}
+Then $d_a\ge y_b$.
+\end{lem}
+\begin{proof}
+Induct on $x_b+y_b$. If $y_b=0$ there is nothing to show.
+Otherwise both sides are nonzero throughout the interval:
+at the first common positive time $k$, one dimension would be
+one if $k>a$, while nonsingularity gives $d_k\ge\max(x_k,y_k)$.
+
+Choose one readout seeing a nonzero pair in $X_a\times Y_a$ and
+drop its subscript. Put
+\[
+ A_k=u(X_k),\quad C_k=v(Y_k),\quad
+ X'_k=X_k\cap\ker u,\quad Y'_k=Y_k\cap\ker v.
+\]
+Write $s_k=\dim A_k$, $t_k=\dim C_k$, $P_k=A_k C_k$.
+Since the image under $p$ of $B[X_k,Y_k]$ is $P_k$,
+\begin{equation}\label{pay}
+     d_k\ge\dim P_k+
+        \max\big\{d_B(X'_k,Y_k),d_B(X_k,Y'_k)\big\}.
+\end{equation}
+Also $\dim P_k\ge\max(s_k,t_k)$ because both coordinate images
+are nonzero from time $a$. Thus either kernel restriction preserves
+\eqref{low}: it saves at least as much in output dimension as it
+removes from the corresponding input.
+
+If $X'_b\ne0$, use the first restriction. Its terminal left dimension
+is smaller, and induction gives $d_B(X'_a,Y_a)\ge y_b$.
+
+Suppose now $X'_b=0$, so $s_k=x_k$. We claim that $P_k=P_a$
+throughout. At any change at $k>a$, \eqref{jump} would give
+\[
+      \dim P_k\ge x_{k-1}+t_{k-1}\ge x_k+t_k-2 .
+\]
+But $d_B(X_k,Y'_k)\ge y_k-t_k$ by fixing one nonzero left input.
+This and \eqref{pay} contradict \eqref{low}. The right restriction
+has smaller terminal size, so induction and \eqref{pay} at time $a$
+give
+\[
+     d_a\ge\dim P_b+d_B(X_a,Y'_a)\ge t_b+(y_b-t_b)=y_b .
+\]
+\end{proof}
+
+For full flags this gives the second assertion of Theorem~\ref{peak}.
+For the first, choose the last $k\le N$ with $d(k)\ge 2k-2$
+and apply the second assertion on $[k,N]$.
+
+\section{A sharp distribution and a distance bound}
+
+\begin{cor}\label{law}
+For the flags of Theorem~\ref{peak}, put $m=\floor{\log_2 N}$.
+For $1\le r\le2$ we have
+\begin{align}
+ \int_1^N {\bf1}_{\{d(\floor{x}+1)\le rx\}}\frac{dx}{x}
+ &\le m\log r+\pos{\log\frac{rN}{2^{m+1}}},\label{dist}\\
+ \sum_{j=1}^{N-1}\frac{d(j+1)}{j(j+1)}
+ &\ge m+2-\frac{2^{m+1}}N .
+\end{align}
+These bounds are simultaneously sharp, and for infinite flags $d(k)\ge
+2k-2$ infinitely often.
+\end{cor}
+\begin{proof}
+Let $s(k)$ be the last $j\le k$ with $d(j)\ge 2j-2$ and put
+$e(k)=d(s(k))$. Theorem~\ref{peak} gives $k\le e(k)\le d(k)$.
+Whenever $e$ changes at $k$, it is at least $2k-2$. Hence the scalar
+comparison in \cite[Section 3]{PF} applies to $e$. For clarity,
+on every interval $[a,b)$ where $e(\floor{x}+1)$ is constant
+the value is at least $\max(2a,b)$. Thus the sublevel set in
+\eqref{dist} has logarithmic length at most
+$\max(0,\min(\log r,\log(rb/(2a))))$ there. The profile
+$e_*(j+1)=2^{1+\floor{\log_2 j}}$ has sublevel length at least
+that much on the same interval, by periodicity in log coordinates.
+Summing gives the first inequality; integrating the tails gives
+the second. Replacing $e$ by $d$ cannot hurt either bound.
+One multiplication on the tower of quadratic extensions of a finite
+field attains both. Finally $e(k)\ge k$ forces infinitely many changes.
+\end{proof}
+
+The next consequence allows different readouts and even a different
+bilinear map at each cutoff. A slice is a bilinear map of one of the
+forms $\ell(x)F(y),\,\ell(y)F(x),\,b(x,y)z$ with $\ell$ scalar linear,
+$F$ vector linear, $b$ scalar bilinear and $z$ a fixed output vector.
+Slice rank is the minimum number of slices in a sum.
+
+\begin{cor}[Finite rigidity]\label{rigid}
+Let $T:U\times V\to W$ be any bilinear map. On flags through $N$,
+suppose $d_T(X_k,Y_k)\le rk+t$ for $1\le k\le N$, $0\le r\le2$, $t\ge0$.
+For every $B$ satisfying \eqref{product}--\eqref{cover},
+\[
+       \operatorname{slice\!-\!rank}\big((B-T)|_{X_N\times Y_N}\big)
+                \ge(1-r/2)N-r-t .
+\]
+\end{cor}
+\begin{proof}
+For subspaces $P\subseteq X_N,\ Q\subseteq Y_N$ of codimensions $u,v$
+respectively, put $w=d_{B-T}(P,Q)$. It suffices to show the same bound
+for $u+v+w$. Indeed take the common kernels of the linear forms
+on the two inputs in any slice decomposition: the remaining output
+span has dimension at most the number of output slices. Conversely
+the minimum of $u+v+w$ equals slice rank: use bases adapted to $P,Q$,
+pay $u+v$ slices for the discarded rows and columns and $w$ for the
+remaining block.
+
+Suppose $u<N$, since otherwise the bound is immediate. Write
+$x_j,y_j,d_j$ for the two dimensions and the output dimension of $B$
+on $X_j\cap P,\ Y_j\cap Q$. Take the last $1\le k\le N$ with
+$d_k+2\ge x_k+y_k$; the first index qualifies.
+By Lemma~\ref{cheap} on $[k,N]$,
+\[
+ d_k\ge N-v,\qquad d_k+2\ge 2k-u-v,\qquad
+ d_k\le rk+t+w .
+\]
+Hence $(2-r)(N-v)\le (2-r)d_k\le r(2+u+v)+2(t+w)$, as required.
+\end{proof}
+
+For instance the coefficient at $r=\sqrt2$ is $1-1/\sqrt2$.
+This is relevant to a quadratic-graph approach to dense Sidon sets:
+a symmetric nonsingular map in odd characteristic gives a Sidon graph
+$x\mapsto(x,T(x,x))$. Indeed equality of the two sums first gives the
+same input sum and then equality of the diagonal products of the input
+differences. Subtracting those products and using nonsingularity recovers
+the differences up to sign. Any approach seeking cost $\sqrt2\,k+o(k)$
+at \emph{every} prefix must depart from the readout model by a linear
+slice rank. Nothing here bounds arbitrary nonsingular bilinear maps
+or arbitrary integer Sidon sets.
+
+\section{Scope and verification}
+
+The readout hypothesis is substantive. For odd $q$ and odd $m>1$
+consider the symmetric map on $\F_{q^m}$ over $\F_q$ given by
+$B(x,y)=x^qy+xy^q$. It is nonsingular: a counterexample would give
+a nonzero $z$ with $z^q=-z$, impossible after $m$ iterations.
+It has no nonzero test of the indicated kind. In fact for any such
+test choose $z$ with $u(z)$ and $v(z)$ nonzero; symmetry ensures such a
+choice as soon as one pair is detected. Replace $u,v$ by
+$u(z)^{-1}u$ and $v\,v(z)^{-1}$ and normalize $p$ on both sides.
+The two input maps now coincide and all their values commute.
+They generate a commutative subfield, which also contains the image
+of $p$ since $B(1,y)=y+y^q$ is onto. After extending scalars to an
+algebraic closure of that subfield, the input algebra is a product
+of copies of the field, indexed by Frobenius embeddings.
+The map then has components $x_{i+1}y_i+x_i y_{i+1}$, with indices
+cyclic. Every scalar contraction has zero diagonal on the coordinate
+basis, so it cannot be the square of a nonzero linear form.
+
+The Lean library \texttt{ChannelFlags} proves Lemma~\ref{cheap},
+Theorem~\ref{peak}, the sharp comparison with exact finite sums for
+infinite flags, and the finite distance estimate in the equivalent subspace form, using
+\texttt{ProductFlags} for \eqref{jump} and the scalar optimization.
+Its standalone statements include the finite peak and distance estimates
+for arbitrary finite-dimensional prefixes without requiring an infinite
+flag. The slice interpretation, examples and Sidon discussion are paper arguments.
+
+\begin{thebibliography}{9}
+\bibitem{PF} A. Hu, \emph{A sharp logarithmic law for growing products},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/product-flags}{companion preprint}, 2026.
+\bibitem{EL} S. Eliahou and C. Lecouvey,
+\emph{On linear versions of some addition theorems},
+\href{https://arxiv.org/abs/0802.3523}{arXiv:0802.3523}, 2008.
+\end{thebibliography}
+\end{document}
