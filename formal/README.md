@@ -104,3 +104,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [109](../papers/pruning/) | [`Pruning`](Pruning.lean) | [35 modules](Pruning/) | — | — |
 | [111](../papers/staircase/) | [`Staircase`](Staircase.lean) | [13 modules](Staircase/) | — | — |
 | [113](../papers/analytic-craters/) | [`PowerCrust`](PowerCrust.lean) | [13 modules](PowerCrust/) | — | — |
+| [115](../papers/sparse-markers/) | [`SparseMarkers`](SparseMarkers.lean) | [14 modules](SparseMarkers/) | — | — |
