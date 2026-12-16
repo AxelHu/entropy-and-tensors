@@ -1,0 +1,653 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={An arithmetic threshold for full Assouad spectrum},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\lo}{\underline{\dim}_{\rm B}}
+\newcommand{\hi}{\overline{\dim}_{\rm B}}
+\newcommand{\bd}{\dim_{\rm B}}
+\newcommand{\hd}{\dim_{\rm H}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\boxdim}{\dim_{\rm B}}
+\newcommand{\qa}{\dim_{\rm qA}}
+\newcommand{\asa}{\dim_{\rm A}^{\theta}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\cw}{\mathcal W}
+\newcommand{\bq}{\bar q}
+\newcommand{\bi}{\mathbf i}
+\newcommand{\bj}{\mathbf j}
+\newcommand{\bk}{\mathbf k}
+\newcommand{\les}{\lesssim_*}
+\newcommand{\ges}{\gtrsim_*}
+\newcommand{\ar}{\asymp_*}
+\title{\vspace{-8mm}An arithmetic threshold for full Assouad spectrum}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In each dimension $d\ge3$ we construct a free system of three
+similarities of common ratio $t\in(0,1/3)$ with full Assouad
+spectrum on an explicit interval ending at one. Put $u=\log_2(1/t)$.
+A sufficient condition is
+$(1/\theta-1)u(d-1)^2(1+u(d-2))\le 1$.
+The proof uses integer quaternions, an elementary divisor bound
+and counting in thin spherical shells. It uses no spectral gap,
+equidistribution theorem or unspecified rate of mixing.
+\end{abstract}
+
+\section{Result}
+
+For a bounded set $F$, write $N_r(F)$ for the smallest number of
+radius-$r$ balls covering it. The Assouad spectrum $\asa F$,
+$0<\theta<1$, is the infimum of $s\ge0$ for which
+\[
+      N_r(F\cap B(x,R))\le C(R/r)^s \qquad
+      (x\in F,\ r=R^{1/\theta},\ 0<R<\rho)
+\]
+for some $C,\rho>0$. In the definition of quasi-Assouad dimension
+$\qa$, use all $0<r\le R^{1+\beta}$ and let $\beta\downarrow0$.
+Write $\boxdim$ for the common value of upper and lower box dimensions
+when they agree. All logarithms below have base two.
+
+\begin{thm}\label{main}
+For each $d\ge3$ there are explicit algebraic $S,T\in\SO(d)$
+and a nonzero algebraic vector $e$ such that for every $0<t<1/3$
+the three similarities
+\begin{equation}\label{maps}
+            x\longmapsto tSx,\qquad tTx,\qquad tx+(1-t)e
+\end{equation}
+freely generate a semigroup. For their compact attractor $K$, put
+\[
+      u=\log(1/t),\quad D=\log(3)/u,\quad
+      A=u(d-1)^2\big(1+u(d-2)\big).
+\]
+Then $\qa K=d$ and for all $0<\theta<1$,
+\[
+  \asa K\ \ge\ D+(d-D)\min\left\{1,\frac{1}{A(1/\theta-1)}\right\}.
+\]
+In particular $\asa K=d$ for $A/(1+A)\le\theta<1$.
+Moreover $\dim_{\rm H}K=\boxdim K=D<1$.
+\end{thm}
+
+The elementary part gives $\boxdim K\le D$ and the spectrum
+lower bound with $\boxdim K$ in place of $D$. Only the identification
+of Hausdorff and box dimensions with the similarity dimension
+will use Hochman's theorem \cite{Ho}. There is no claim that the
+left endpoint of the interval is optimal.
+
+\paragraph{Context.}
+Fraser \cite[Question~17.5.3]{Fr} asks if quasi-Assouad and box
+dimensions agree for all self-similar sets. The companion work
+\cite{cloud} gives a short negative answer in three dimensions by
+reduction modulo five, then uses two rotation blocks and a spectral
+gap to get full quasi-Assouad dimension. Here we give a separate
+arithmetic construction with an explicit exponent. Spherical orbits
+of rotations appear in the inhomogeneous construction of
+Baker, Fraser and M\'ath\'e \cite[\S3]{BFM}. Quaternion rotations in
+the study of the distribution of points on the sphere go back in
+particular to Lubotzky, Phillips and Sarnak \cite{LPS}.
+We need many separated points, not a net at every location.
+The saving matters because a split norm-two quaternion alphabet
+can then support the entire construction, in all dimensions.
+
+\section{Two rotations}
+
+Use the real quaternion algebra with $\bi^2=-3,\ \bj^2=-5$ and
+$\bk=\bi\bj=-\bj\bi$. Thus $\bk^2=-15$.
+Conjugation negates the three imaginary coordinates and the norm is
+\[
+        \mathcal N(a+x\bi+y\bj+z\bk)=a^2+3x^2+5y^2+15z^2 .
+\]
+Give the imaginary space $W$ its Euclidean structure from this form.
+For a nonzero quaternion $q$, write $O_q x=qx\bar q/\mathcal N(q)$
+on $W$. These are rotations, as also follows by rescaling to
+the usual real quaternions. Put
+\[
+ \omega=(-1+\bi)/2,\qquad \alpha=(\bi+\bk)/3,\qquad
+ U=O_{\omega\alpha},\qquad V=O_{\omega^2\alpha}.
+\]
+Both generators have quaternion norm two. In the basis
+$(\bi,\bj,\bk)$ their matrices are
+\begin{equation}\label{mat}
+       \frac16
+     \begin{pmatrix}
+     -4&0&10\\3s&3&6s\\-1&3s&-2
+     \end{pmatrix}
+       \qquad (s=1,-1\text{ respectively}).
+\end{equation}
+Their axes are $f=\bi+3\bj+\bk$ and $f'=\bi-3\bj+\bk$
+and their angles have cosine $-3/4$.
+Set $E=W\cap f^\perp$, a two-plane.
+
+\paragraph{Three letters in any dimension.}
+Write $m=d-2$. To $W$ adjoin pairwise orthogonal vectors
+$f_1,\ldots,f_{m-1}$ of the same length as $f$, perpendicular
+to $W$, and put $f_0=f$. Extend $U,V$ by the identity. Take
+$T=V$. For $s_0=(-1)^{m-1}$ choose on $E$ a rotation $S$
+whose $m$th power is $s_0 U|_E$, and on its orthogonal complement set
+\[
+          S f_j=f_{j+1}\ (0\le j<m-1),\qquad
+          S f_{m-1}=s_0 f_0 .
+\]
+Thus $\det S=1$ and $S^m=s_0 U$. In dimension three simply $S=U$.
+Use the translation direction
+\begin{equation}\label{direction}
+                    e=\bi+f_1+\cdots+f_{m-1}.
+\end{equation}
+All data are algebraic in standard orthonormal coordinates.
+
+\begin{lem}\label{free}
+The two rotations $S,T$ freely generate a semigroup.
+\end{lem}
+\begin{proof}
+Use the basis $\bi,\bk,(\bj+\bk)/2,f_1,\ldots,f_{m-1}$.
+By \eqref{mat}, $2U$ and $2T$ have entries with odd denominators.
+Modulo two only column three is nonzero; on the first three
+coordinates it equals $(1,0,1)^{\mathsf T}$ and
+$(1,1,1)^{\mathsf T}$ respectively, with zeros elsewhere.
+
+Here are details to make the same reduction for $S$.
+Let $\lambda$ be an eigenvalue of $U|_E$ and take $\beta^{-1}$
+the eigenvalue of $S|_E$ on that eigenline.
+Thus $\beta^m=s_0\lambda^{-1}$ and
+$2\beta^{2m}+3s_0\beta^m+2=0$.
+In $\Z[\beta]$ there is a reduction to $\F_2$ sending $\beta$
+to zero. Indeed the primitive minimal polynomial of $\beta$
+has leading coefficient two by Gauss's lemma:
+$\beta$ is not integral since $\beta^m$ has trace $-3s_0/2$.
+All conjugates have modulus one, so the constant coefficient
+has absolute value two as well. We also invert all elements with
+nonzero reduction.
+
+The orthogonal projection $\Pi$ onto $E$ has odd denominators:
+$\mathcal N(f)=63$, and all three scalar products of $f$ with
+the first three basis vectors are integers. The projector $P$ onto
+the $\lambda$ line inside $E$ and zero on the complement is
+\[
+ P=\frac{(2U-2s_0\beta^m I)\Pi}{-3-4s_0\beta^m}.
+\]
+Its reduction equals that of $2U$ since $U$ fixes $E^\perp$.
+The signed cycle on $E^\perp$ extended by zero on $E$ also has
+odd denominators; call it $C$. Now
+$\beta S=P+\beta^2(\Pi-P)+\beta C$ reduces to the same matrix.
+Consequently a product of $S,T$, after multiplication by $\beta$
+for each $S$ and by $2$ for each $T$, has nonzero reduction equal
+to the reduction for its first letter. The empty word gives
+the identity. If two products agree, their normalizing factors are
+comparable by divisibility: $2=-3s_0\beta^m/(1+\beta^{2m})$ is
+a unit times $\beta^m$. A strict difference of powers is impossible
+by nonzero reduction. Equality gives the same first letter or two
+empty words. Cancel and repeat.
+\end{proof}
+
+The attractor contains $0,e$ and lies in the ball of radius $|e|$.
+Equal similarities have the same word length, then by Lemma~\ref{free}
+the same rotation word after erasing the translation letters.
+The first mismatch would therefore be between a rotation letter and
+the translated one. Their images of the ball are disjoint since
+$t<1/3$. This proves freeness in \eqref{maps}.
+
+The level-$n$ cover gives $\overline{\dim}_{\rm B}K\le D$. For
+completeness box dimension exists here without invoking a dimension
+theorem. A maximal $r$-separated family contains at least $N_r(K)$
+points. At each take a cylinder of common ratio comparable to $r$
+and diameter less than $r/4$. Iterating this separated family and
+then taking $r\downarrow0$ proves equality of lower and upper box
+dimensions.
+
+For the Hausdorff assertion, the rotation group is dense in $\SO(d)$.
+The powers of $S^{2m}=U^2$ and of $T$ give circles about distinct axes
+of $W$ (their angles are irrational multiples of $\pi$ since
+$-3/2$ is not an algebraic integer). Hence they generate densely
+the rotations of $W$. Conjugation by powers of $S$ supplies all
+rotations of $E+\R f_j$; these contain a generating set of coordinate
+plane rotations for $\SO(d)$. Thus the system is linearly irreducible.
+Two distinct rotation words of lengths at most $n$ differ by at least
+$c^n$ in matrix norm, for some $c>0$: clear fixed denominators in
+a number field and use the integer norm of a nonzero entry difference,
+noting that all conjugates grow at most exponentially.
+When the rotation words agree, the first mismatch argument gives a
+translation distance at least $t^{n-1}(1-3t)|e|$. Thus Hochman
+\cite[Theorem~1.4 and Corollary~1.6]{Ho} gives $\dim_{\rm H}K=D$,
+also for transcendental $t$. No further argument will use this theorem.
+
+\section{Two elementary pair counts}
+
+We write $X\les Y$ if $X\le 2^{o(n)}Y$ as the integer $n$ tends to
+infinity; the implicit factors will be uniform in the indicated
+scales. Write $X\ges Y$ for the reverse and $X\ar Y$ for both.
+A fixed number of such losses is harmless, as is summation over
+$O(n)$ scales. Ordinary $\lesssim$ denotes a constant factor.
+
+For $l$ a multiple of four and $l\asymp n$, let $\cw_l$ be the
+uniform law on words in $U,V$ of length $l$ containing each letter
+$l/2$ times. Its support has size $\ar 2^l$. Each such rotation
+is a word on $S,T$ of length
+\begin{equation}\label{length}
+                  L_l=(m+1)l/2
+\end{equation}
+since $s_0^{l/2}=1$. For two rotations on $W$ let $s(g,h)$ be
+the sine of half the angle of $g^{-1}h$, nonnegative.
+
+\begin{lem}\label{pair}
+For independent $g,h$ of law $\cw_l$, and $0<r\le 1$,
+\begin{align}
+    \pr\{s(g,h)\le r\}&\les 2^{-l}+r^2,\label{angle}\\
+    \pr\{|g\bi-h\bi|\le r\}&\les 2^{-l}+r^2.\label{axis}
+\end{align}
+Both estimates persist for restrictions retaining at least a fixed
+fraction of words and after left multiplication by a common rotation.
+\end{lem}
+\begin{proof}
+The lattice
+\[
+       \Lambda=\Z+\Z\omega+\Z\alpha+\Z\omega\alpha
+\]
+is closed under multiplication and conjugation. Use
+$\omega^2=-\omega-1,\ \alpha^2=-2,\ \alpha\omega=-\omega\alpha-\alpha-1$.
+The coordinates of its elements have denominator dividing six.
+The number of solutions of $x^2+15y^2=B$, $x,y\in\Z$,
+$0\le B\le 36\cdot 2^{2l}$, is at most $2^{o(n)}$.
+Here is an elementary count also valid with $3$ in place
+of $15$. For $B>0$ divide out the common gcd, at most $\tau(B)$
+choices, where $\tau$ counts positive divisors. For either
+coefficient $D'=3,15$, at primitive norm $b\mid B$ the coordinate
+$y$ is a unit modulo $b$. Thus $a=x/y$ is a root of $z^2=-D'$
+modulo $b$. Fix one root $a_0$. Give $a\in[0,b)$ the two labels
+\[
+              g=\gcd(b,a-a_0),\qquad \lfloor 2D'a/b\rfloor .
+\]
+They determine it: $b/g\mid a+a_0$, so the difference of two
+roots with the same $g$ is a multiple of $b/\gcd(g,b/g)$.
+The denominator divides $2D'$ since it divides $2a_0$ and $b$.
+The second label forces this difference to vanish.
+Two solutions giving the same root have determinant divisible by
+$b$ but of magnitude at most $b/\sqrt{D'}$, so differ at most by
+sign. The count is at most $4D'\tau(B)^2$. This is subpower:
+in the prime factorisation, each exponent $a$ contributes
+$a+1\le 2^a$; for an integer $k\ge1$ and $p<2^k$ use
+$(a+1)^k\le(k\,2^{\lfloor a/k\rfloor})^k\le k^k p^a$ instead.
+Hence $\tau(B)^k\le (k^k)^{2^k}B$.
+
+Words of length $l$ give distinct quaternions of norm $2^l$
+by freeness. For fixed $g$, a quaternion for $h$ with
+$s(g,h)\le r$ is within $O(r2^{l/2})$ of one of the two signs of
+the quaternion for $g$, since unit quaternions double-cover the
+rotations. Fix the $\bi,\bj$ coordinates; there are
+$O((1+r2^{l/2})^2)$ choices. The other two coordinates are bounded
+in number by the preceding estimate. This proves \eqref{angle}.
+
+For \eqref{axis}, first remove a common prefix. If $q,p$ are
+the remaining words, of length $a\ge1$, their initial letters
+differ. We claim that any prescribed value of $\bq p$ has
+$O(1)$ such representations. Indeed
+\[
+ \Lambda/2\Lambda\simeq M_2(\F_2),\qquad
+ \omega\mapsto\begin{pmatrix}0&1\\1&1\end{pmatrix},\qquad
+ \alpha\mapsto\begin{pmatrix}0&1\\0&0\end{pmatrix}
+\]
+by the relations and linear independence of the four basis images.
+Both generator matrices have the first coordinate line as kernel;
+their images are the two other lines. Every nonempty product has
+the image line of its first letter. Thus the two images for $p,q$
+are complementary. We can solve
+$pX+qY\equiv1\bmod 2^a\Lambda$: first solve modulo two, then
+multiply on the right by a finite geometric series in the error.
+If $\bq p=\bar v w$ for another representation, then
+$v\bq p=2^a w$ and $v\bq q=2^a v$. It follows that
+$v\bq/2^a\in\Lambda$ has norm one, leaving only a bounded number
+of choices of $v$, each determining $w$.
+
+The distance condition in \eqref{axis} forces the $\bj,\bk$
+coordinates of $\bq p$ to be $O(r2^a)$, by commuting the
+relative unit quaternion with $\bi$. Its norm is $2^{2a}$,
+so for each of $O((1+r2^a)^2)$ coordinate pairs the first two
+coordinates have $2^{o(n)}$ choices. There are at most $2^{l-a}$
+prefixes. Including the diagonal and dividing by the square of
+the word count proves \eqref{axis}, since
+\[
+        2^l+\sum_{a=1}^l 2^{l-a}(1+r2^a)^2
+                    \lesssim 2^l+r^2 2^{2l}.
+\]
+\end{proof}
+
+\section{A small patch in three dimensions}
+
+Take $n\to\infty$ through multiples of four and set
+\[
+ \delta=2^{-n},\qquad \sigma=\frac{t^{L_{2n}+1}}{1-t},\qquad
+ \eta=\sigma\delta,\qquad
+ N=4\left\lceil \tfrac12\log (1/\eta)\right\rceil .
+\]
+Thus $N\asymp n$ and $2^{-N}\asymp \eta^2$. We work at separation
+$\eta$ inside a ball of radius $O(\sigma)$ before a common rescaling.
+
+We use two elementary observations. If two samples from a discrete
+law fall within distance $r$ with probability at most $\kappa$, the
+support contains at least $1/\kappa$ points at mutual distances
+greater than $r/2$. Indeed partition it by a maximal such packing,
+and apply Cauchy--Schwarz to the cell masses. Also, a sphere of
+bounded radius in three dimensions meets $O(s^{-2})$ grid cubes
+of side $s<1$, by volume in the $O(s)$-thickened sphere.
+
+\paragraph{A selection inequality.}
+We give the common finite step of this section and the next.
+Let $C$ index equally likely centres (repeated values permitted)
+and $G$ equally likely rotations, chosen independently. For each
+$c\in C$, split $G$ into at most $B$ packets and let $X_c$ be
+a set of at least $m_0$ old points. For each $x\in X_c$, let
+$v_c(x)$ be one of a fixed list of labels, with at most $L$
+points per label. Write $P(c,x,g)$ for the output point.
+Assume that:
+\begin{itemize}
+\item in a fixed packet, at most $F$ different old points can
+have an output in the same radius-$\eta$ ball;
+\item if $g,h$ are in the same packet and
+$|P(c,x,g)-P(c,x,h)|\le2\eta$, then
+$(c,v_c(x),g,h)$ belongs to a specified set $\mathcal T$.
+\end{itemize}
+Call a packet bad if its output contains at most $J$ points at
+mutual distances $>\eta$. If $W_0$ counts pairs $(c,g_*)$ for
+which the packet of $g_*$ is bad, then
+\begin{equation}\label{selection}
+       (W_0m_0)^2\ \le\ |C|BJF\,L|\mathcal T|.
+\end{equation}
+Indeed take all triples $(c,x,g)$ over bad packets.
+In each such packet choose a maximal separated set and round
+outputs to this set within distance $\eta$. Record $c$, the
+packet, rounded point and $x$: at most $|C|BJF$ records.
+Pairs of triples with equal records are counted by $\mathcal T$
+with multiplicity at most $L$. Apply Cauchy--Schwarz.
+
+\begin{lem}\label{patch}
+There is a probability law on centres
+$z=(1+\sigma)g_*e$, $g_*\in\cw_N$,
+with the following two properties.
+\begin{enumerate}
+\item Within $C\sigma$ of each centre one can select
+$\ges\delta^{-3}$ points separated by $\eta$ from
+\begin{equation}\label{base}
+            g(e+\sigma h e),\qquad g\in\cw_N,\quad h\in\cw_{2n}.
+\end{equation}
+Their differences from $z$ belong to $W$.
+\item The projection of the centre to $E$ satisfies
+\begin{equation}\label{frost}
+       \pr\{|\Pi z-y|\le r\}\les r^2
+                      \qquad(y\in E,\ r\ge\eta).
+\end{equation}
+\end{enumerate}
+Here membership in a law denotes membership in its support.
+\end{lem}
+
+\begin{proof}
+First take a $\delta$-separated subset $H$ of the inner orbit
+$h\bi$, $h\in\cw_{2n}$, of size $\ges\delta^{-2}$ by \eqref{axis}.
+After discarding a small fraction and taking one hemisphere we may
+suppose that all scalar products with $\bi$ have the same sign and
+absolute values at least $a=2^{-o(n)}$. Indeed a belt of width $a$
+on this sphere contains $O((a+\delta)\delta^{-2})$ separated points,
+so one can choose $a$ a small constant times $|H|\delta^2$.
+
+For independent uniform $v\in H$ and $g,g'\sim\cw_N$ we claim
+\begin{equation}\label{angular}
+     \pr\{|(g-g')(\bi+\sigma v)|\le 10\eta\}\les\eta^2.
+\end{equation}
+Put $s=s(g,g')$. On $W$ the norm of $(g-g')x$ is twice $s$
+times the distance from $x$ to the relative rotation axis.
+If $s<\delta$ the event requires $|(g-g')\bi|\lesssim\eta$,
+at cost $\les\eta^2$ by \eqref{axis}. On a dyadic band
+$u'\le s\le 2u'$, $u'\ge\delta$, it requires
+$|(g-g')\bi|\lesssim\sigma u'$, at cost $\les(\sigma u')^2$.
+For such a pair the axis makes angle $O(\sigma)$ with the line
+of $\bi$. The possible $v$ project onto the plane perpendicular
+to this axis in a disk of radius $O(\delta/u')$. On our hemisphere
+the projection has inverse Lipschitz constant $O(1/a)$, since
+$\sigma=o(a)$ and the axial component has fixed sign and magnitude
+$\gtrsim a$. By separation the admissible fraction is
+$\les(\delta/u')^2$. Summing the bands proves \eqref{angular}.
+
+Apply \eqref{selection} with one centre, $G=\cw_N$,
+$X=H$ and $m_0=|H|\ges\delta^{-2}$. Use $v$ itself as label,
+so $L=1$. The packets are $\sigma$-cubes of $g\bi$ in $W$, so
+$B\lesssim\sigma^{-2}$. The test in \eqref{angular} gives
+$|\mathcal T|\les |H||G|^2\eta^2$.
+An output $g(e+\sigma h e)$ with $h\bi=v$ has $W$-radius
+$|\bi+\sigma v|$. By taking differences of squares, outputs in
+a common $\eta$-ball require $\langle\bi,v\rangle$ in an interval
+of length $O(\delta)$. The same belt estimate gives $F\lesssim
+\delta^{-1}$. Therefore
+\[
+            (W_0/|G|)^2\les J\delta^3 .
+\]
+Taking $J=\lfloor\delta^{-3}/P_n\rfloor$ with $P_n=2^{o(n)}$
+sufficiently large makes the proportion of bad choices $o(1)$.
+Every point lies within $C\sigma$ of the packet centre
+$z=(1+\sigma)g_*e$ and agrees with it outside $W$.
+
+To obtain the second simultaneously, also partition $g_*\bi$ into
+$\eta$-cubes. The sum of squared masses is $\les\eta^2$ by
+\eqref{axis}. Remove cubes of mass larger than $n$ times this sum.
+They have total mass at most $1/n$. The remaining law before
+normalization gives mass $\les r^2$ to every ball of radius
+$r\ge\eta$ on the sphere, by covering by $O((r/\eta)^2)$ cubes.
+Further discard the belt where $|\langle f,g_*\bi\rangle|\le
+2^{-o(n)}$, choosing that subexponentially small width to make the
+discarded mass $o(1)$, just as for $H$. On either remaining
+hemisphere the projection to $E$ has inverse Lipschitz constant
+$2^{o(n)}$. Restricting to all the good choices and normalizing
+therefore proves \eqref{frost}.
+\end{proof}
+
+\section{Increasing the dimension one at a time}
+
+Let $W_k=W+\operatorname{span}(f_1,\ldots,f_{k-3})$ for
+$3\le k\le d$. The sets of centres and the constants below are
+allowed to vary with $k$; there are only $d-3$ steps. At each
+step the estimates with a star are uniform in the centres retained.
+
+\begin{lem}\label{step}
+Suppose a bounded random centre $z$ satisfies \eqref{frost}
+and each centre carries a set of $\ges\delta^{-k}$ points at
+separation $\eta$ in $(z+W_k)\cap B(z,C_k\sigma)$. Assume that
+$z$ agrees with $(1+\sigma)e$ outside $W_k$.
+If $3\le k<d$, one can produce a law of centres at stage $k+1$
+with the same properties. New centres have the form $g_* S z$.
+Their points are drawn from the images $g S x$ of the old points.
+Here all $g,g_*$ used in this step are words of one common length
+$L_N+O(1)$ in $S,T$.
+\end{lem}
+
+\begin{proof}
+We describe first the distribution of the new centres. Choose
+$j\in\{0,1,2\}$ and restrict $\cw_N$ to at least a third of
+its words so that for $g=V^j g_0$, with $g_0$ in this restriction,
+\[
+                    |\langle f,g f\rangle|\gtrsim1 .
+\]
+Indeed $f,V^{-1}f,V^{-2}f$ span $W$, since $f$ is neither parallel
+nor perpendicular to the axis of $V$ and the sine of the rotation
+angle is nonzero. Write $\lambda$ for this law of $g$.
+Both pair bounds of Lemma~\ref{pair} still apply.
+Initially take $z,g_*$ independent with $g_*\sim\lambda$.
+
+Write $b$ for the $W$-component of $S z$. Since $S$ rotates $E$
+and moves $f_{m-1}$ into $s_0 f$, we have
+\[
+       b=y+s_0(1+\sigma)f,\qquad y=S\Pi z\in E .
+\]
+In particular $y$ obeys \eqref{frost}. For each allowed $g_*$,
+the $E$-projection of $g_* S z$ is an affine function of $y$
+with linear part $\Pi g_*|_E$ having determinant bounded away
+from zero by the angle condition above. Thus \eqref{frost}
+persists for the new centres, even if we subsequently restrict to
+an event of probability at least $1/2$. The coordinates beyond
+$W_{k+1}$ are as required by the cycle of $S$.
+
+For every fixed $v\in E$ with $|v|\le 2C_k\sigma$, take independent
+$g,g'\sim\lambda$ independent of $z$. Then
+\begin{equation}\label{ang2}
+          \pr\{|(g-g')(b+v)|\le 10\eta\}\les\eta^2 .
+\end{equation}
+Indeed the component along $f$ is fixed and bounded away from zero,
+and $b$ is bounded. If $s(g,g')\asymp u'\ge\eta$, the condition
+restricts $y$ to a disk of radius $O(\eta/u')$ by intersecting
+the tube about the relative axis with this fixed transverse plane.
+More explicitly, the direction map on that bounded part of the
+plane is bi-Lipschitz, and there are at most two choices of sign.
+This costs $\les(\eta/u')^2$ by \eqref{frost}; the band itself
+costs $\les(u')^2$ by \eqref{angle}. Smaller angles together
+cost $\les\eta^2$. This proves \eqref{ang2}.
+
+Take the centres $z$ with their multiplicities from the preceding
+stage and discard $|y|<2^{-o(n)}$, choosing the threshold small
+enough for $o(1)$ loss by \eqref{frost}. This keeps \eqref{ang2}
+up to a constant. For each $z$ split the allowed rotations $G$
+into packets by the $\sigma$-cube of $g b$, so
+$B\lesssim\sigma^{-2}$. Each old point $x$ has $Sx$ with
+$W$-component $b+v_x$, $v_x\in E$, since
+\[
+            S W_k= E+\operatorname{span}(f_1,\ldots,f_{k-2}).
+\]
+The other varying components form a vector $p_x$ in the indicated
+$(k-2)$-space, measured relative to $S z$. Round $v_x$ within
+$\eta$ to a deterministic grid of $O(\delta^{-2})$ labels in
+$|v|\le2C_k\sigma$. For each label use the test in
+\eqref{ang2}; this gives
+$|\mathcal T|\les |C||G|^2\delta^{-2}\eta^2$ and detects all
+required collisions for $P(z,x,g)=gSx$ by the triangle inequality.
+For each label $L\lesssim\delta^{-(k-2)}$ by separation and the
+range of $p_x$.
+
+The pair
+\begin{equation}\label{invariants}
+                        (p_x,\ |b+v_x|)
+\end{equation}
+is unchanged when $Sx$ is replaced by $gSx$.
+A ball of radius $2\eta$ in this pair accounts for only
+$\les\delta^{-1}$ surviving points. Indeed $p_x$ already varies
+by $O(\eta)$ there. In the unit direction $y/|y|$ the derivative of
+$v\mapsto |b+v|$ is bounded below by $c|y|\ge 2^{-o(n)}$
+on our disk, since $\sigma$ is exponentially small.
+For each interval of length $\eta$ in the other coordinate of $v$,
+the allowed $y$-direction coordinate thus lies in an interval of
+length at most $\eta\,2^{o(n)}$, by the Lipschitz bound in the
+other coordinate. There are $O(\delta^{-1})$ intervals, proving
+the assertion by packing.
+
+Thus $F\les\delta^{-1}$, since \eqref{invariants} changes by at
+most the distance between two outputs in a common packet.
+Using $m_0\ges\delta^{-k}$ in \eqref{selection} gives
+\[
+        \big(W_0/(|C||G|)\big)^2\les J\delta^{k+1}.
+\]
+As in the initial step, retain all but $o(1)$ of the choices
+of $(z,g_*)$ and obtain $\ges\delta^{-(k+1)}$ separated outputs.
+All points are within $C_{k+1}\sigma$ of $g_* S z$ by the common
+cell of $g b$, and their differences from this centre belong
+to $W_{k+1}$. This proves the induction.
+\end{proof}
+
+\section{From separation to the spectrum}
+
+Begin with Lemma~\ref{patch} and apply Lemma~\ref{step} $d-3$ times.
+We obtain $\ges\delta^{-d}$ points separated by $\eta$ in a ball
+of radius $C_d\sigma$, of the form
+\[
+          g_m S g_{m-1} S \cdots S g_1(e+\sigma h e).
+\]
+For $m=1$ the expression means $g_1(e+\sigma h e)$.
+The rotation product before the parentheses has one common length
+$b_n=m L_N+O_d(1)$ in $S,T$. Multiplying the points by
+$(1-t)t^{b_n}$ puts them in $K$: start with the fixed point $e$,
+apply the $L_{2n}$ zero-centred letters for $h$, use the translated
+letter once, then the outer word. Recentring at one of the points
+and allowing a fixed factor leaves a ball of radius
+\[
+              R\asymp t^{b_n}\sigma,\qquad
+              \log(1/R)=A n+O_{d,t}(1).
+\]
+Indeed $\log(1/\sigma)=u(m+1)n+O(1+u)$ and
+$N=2(1+u(m+1))n+O(1+u)$, so the coefficient is
+$u(m+1)(1+m(1+u(m+1)))=A$.
+The separation is $\asymp R\delta$ or better.
+
+Write $\rho=1/\theta-1$, $r=R^{1+\rho}$.
+If $A\rho\le1$, a radius-$r$ ball can contain at most
+$O((r/(R\delta))^d)$ points, up to a constant at the endpoint,
+so the spectrum equals $d$. In particular $\qa K=d$.
+For $A\rho>1$, enlarge the parent radius by a fixed factor
+and place through each of the separated points a cylinder
+of diameter comparable to, but sufficiently smaller than, the
+separation scale $R\delta$. They are pairwise at distance greater
+than $2r$ for large $n$ and each requires at least
+$(R\delta/r)^{\boxdim K-o(1)}$ balls. Fixed multiplicative factors in
+the radii do not affect these estimates. Hence
+\[
+   \asa K\ge\frac{d+(A\rho-1)\boxdim K}{A\rho},
+\]
+which proves Theorem~\ref{main}.
+
+\paragraph{Finite verification.}
+The accompanying Lean library proves the two arithmetic counts,
+including the following uniform integer version of Lemma~\ref{pair}.
+Write $A(w)$ for the integral matrix obtained from a length-$l$
+word by omitting the factor $1/6$ at each step. For any subfamily
+of binary words of length $l$ and any nonnegative rational $b$,
+count ordered pairs satisfying each of the two tests
+\[
+ \frac{|(A(w)-A(w'))\bi|^2}{36^l}\le b,\qquad
+ \frac{\|A(w)-A(w')\|_{\mathrm{HS}}^2}{8\cdot36^l}\le b .
+\]
+Here the Hilbert--Schmidt norm uses the specified weighted metric.
+The second left side is the squared sine of the half-angle.
+The sum of the two counts is at most $c_l(2^l+b4^l)$, where for
+every integer $k>0$ one has $c_l^k\le C_k16^l$ simultaneously for
+all $l$. This is the statement in \texttt{Statement.lean} after
+clearing denominators. The library also proves the packet inequality
+\eqref{selection} for arbitrary finite observations in a pseudometric
+space, including the choice of separated sets. The realization
+in $\R^d$, geometric estimates and conclusions about dimension are
+mathematical proofs here, not end-to-end Lean claims.
+
+\paragraph{Origins of the two arguments.}
+The mod-five example and the two-layer spectral-gap argument
+were developed first in the work \cite{cloud}. The arithmetic
+alternative began with a count of pairs of quaternion rotations.
+The norm-two alphabet was suggested in the course of the joint
+investigation. The present argument uses that alphabet with
+equal-length coding, a signed cycle, and projected centre laws
+to obtain the explicit threshold.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}\raggedright
+\bibitem{BFM} S.~Baker, J.~M.~Fraser and A.~M\'ath\'e,
+Inhomogeneous self-similar sets with overlaps, \arX{1509.03589}.
+\bibitem{Fr} J.~M.~Fraser, \emph{Assouad Dimension and Fractal Geometry},
+Cambridge University Press, 2020,
+\href{https://jonathan-fraser.github.io/homepage/Chapter17.pdf\#page=3}{Chapter 17}.
+\bibitem{Ho} M.~Hochman, On self-similar sets with overlaps and inverse
+theorems for entropy in $\R^d$, \arX{1503.09043}.
+\bibitem{cloud} A.~Hu, Self-similar sets with small box dimension
+and full quasi-Assouad dimension, companion preprint.
+\bibitem{LPS} A.~Lubotzky, R.~Phillips and P.~Sarnak,
+Hecke operators and distributing points on the sphere I,
+\emph{Comm. Pure Appl. Math.} \textbf{39} (1986), S149--S186.
+\href{https://doi.org/10.1002/cpa.3160390710}{doi:10.1002/cpa.3160390710}.
+\end{thebibliography}
+\end{document}

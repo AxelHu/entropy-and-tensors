@@ -98,6 +98,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [95](../papers/plane-diameter/) | [`PlaneDiameter`](PlaneDiameter.lean) | [54 modules](PlaneDiameter/) | [SteinerMatching](SteinerMatching.lean) | — |
 | [97](../papers/slit-rendezvous/) | [`SlitRendezvous`](SlitRendezvous.lean) | [20 modules](SlitRendezvous/) | — | [93](../papers/reuleaux-gaps/), [95](../papers/plane-diameter/) |
 | [99](../papers/peak-pressure/) | [`PeakPressure`](PeakPressure.lean) | [48 modules](PeakPressure/) | — | — |
+| [101](../papers/arithmetic-cloud/) | [`ArithmeticCloud`](ArithmeticCloud.lean) | [21 modules](ArithmeticCloud/) | — | — |
 | [103](../papers/anticipation/) | [`Anticipation`](Anticipation.lean) | [17 modules](Anticipation/) | — | — |
 | [105](../papers/pruned-pins/) | [`PrunedPins`](PrunedPins.lean) | [9 modules](PrunedPins/) | — | — |
 | [107](../papers/assigned-gaps/) | [`AssignedGaps`](AssignedGaps.lean) | [17 modules](AssignedGaps/) | — | — |

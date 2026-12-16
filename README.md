@@ -10,6 +10,9 @@ preprints, not peer-reviewed publications.
 
 **[Exact overlaps and full slices](papers/similarity-guide.md)** · Hochman’s Conjecture 1.3 for self-similar sets in any Euclidean dimension, the stronger fixed-direction conclusion and the entropy formula for self-similar measures. [Lean statements](papers/fixed-slices/Statement.lean) · [Unified paper and standalone Lean proofs](https://github.com/AxelHu/exact-overlaps).
 
+The series continues from no. 129 in [Mathematics research](https://github.com/AxelHu/math-research).
+Earlier papers retain their original numbers and links here.
+
 ## By subject
 
 <a name="a-rank-test-for-torsion-and-the-gap-between-abelian-and-mixed-linear-entropy"></a><a name="what-lean-verifies"></a><a name="sylow-coordinates-for-finite-groups-secret-sharing-and-the-geometry-of-code-tensors"></a><a name="what-lean-verifies-1"></a><a name="elementary-covers-and-the-operational-power-of-homomorphic-network-coding"></a><a name="what-lean-verifies-2"></a><a name="forcing-entropy-profiles-by-perfect-secret-sharing"></a><a name="what-lean-verifies-3"></a><a name="duality-changes-the-optimal-information-ratio-of-perfect-secret-sharing"></a><a name="what-lean-verifies-4"></a>

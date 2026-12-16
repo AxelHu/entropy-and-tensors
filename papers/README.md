@@ -28,6 +28,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 82 | [Affine images in weakly separated self-similar sets](weak-embeddings/) | [PDF](weak-embeddings/paper.pdf) · [TeX](weak-embeddings/paper.tex) · [Lean](../formal/WeakEmbeddings.lean) |
 | 84 | [Projections of non-homogeneous products](clock-projections/) | [PDF](clock-projections/paper.pdf) · [TeX](clock-projections/paper.tex) · [Lean](../formal/ClockProjections.lean) |
 | 99 | [Box dimension in the plane under the open set condition](peak-pressure/) | [PDF](peak-pressure/paper.pdf) · [TeX](peak-pressure/paper.tex) · [Lean](../formal/PeakPressure.lean) |
+| 101 | [An arithmetic threshold for full Assouad spectrum](arithmetic-cloud/) | [PDF](arithmetic-cloud/paper.pdf) · [TeX](arithmetic-cloud/paper.tex) · [Lean](../formal/ArithmeticCloud.lean) |
 | 103 | [A compact set with no extremal measure for the lower dimension](anticipation/) | [PDF](anticipation/paper.pdf) · [TeX](anticipation/paper.tex) · [Lean](../formal/Anticipation.lean) |
 | 105 | [Pinned distance sets of small Assouad dimension](pruned-pins/) | [PDF](pruned-pins/paper.pdf) · [TeX](pruned-pins/paper.tex) · [Lean](../formal/PrunedPins.lean) |
 | 107 | [Prescribing the Assouad dimensions of projections and distance sets](assigned-gaps/) | [PDF](assigned-gaps/paper.pdf) · [TeX](assigned-gaps/paper.tex) · [Lean](../formal/AssignedGaps.lean) |
