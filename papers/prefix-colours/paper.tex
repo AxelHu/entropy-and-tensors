@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The sharp prefix cost of colouring a growing clique},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rootq}{\sqrt{2}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\cS}{\mathcal S}
+\title{\vspace{-8mm}The sharp prefix cost of colouring a growing clique}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant, in the research, formalization and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Colour the edges of an infinite complete graph properly, and count the colours seen on the
+first $n$ vertices. The least possible limsup of this count divided by $n$ is $\sqrt 2$.
+We attain the bound at every scale in the sense of an upper bound $\floor{\rootq\,n}$,
+even for the entire multiplication table of a totally symmetric quasigroup.
+Conversely, beating $\rootq$ on a sufficiently long interval of prefix sizes
+requires deleting a positive fraction of all cells. This gives an obstruction to
+sparse multiplication tables in a quadratic-graph approach to dense Sidon sets.
+\end{abstract}
+
+\section{Growing prefixes}
+Write $[n]=\{1,\dots,n\}$. An array is \emph{proper} if no entry is repeated
+in a row or column. We initially require entries only off the diagonal.
+For a proper array on the positive integers let $m(n)$ count the distinct symbols
+in $[n]^2$ off the diagonal. Symmetric arrays are exactly proper colourings of
+the edges of an ordered complete graph. A different colouring for each final
+size would use at most $n$ colours, by adding the vertex labels modulo $n$.
+We ask for one colouring that works at every size.
+
+\begin{thm}\label{main}
+For every such array and every $N$,
+\begin{equation}\label{budget}
+ \sum_{j=1}^N \frac{\rootq\,j-m(j)}{j(j+1)}
+ \ \le\ 2+\frac{m(N)}{N+1}.
+\end{equation}
+In particular $\limsup m(n)/n\ge\rootq$.
+Conversely there is an operation $\star$ on the positive integers with
+\[
+ i\star j=j\star i,\qquad i\star(i\star j)=j,\qquad
+ [n]\star[n]\subseteq[\floor{\rootq\, n}]\quad(n\ge1).
+\]
+\end{thm}
+Thus even if the vertices arrive one at a time and previously assigned
+colours cannot change, the sharp asymptotic ratio to the finite optimum
+is $\rootq$. Randomization does not improve the ratio in expectation,
+even for a stopping size fixed independently of the random choices:
+take expectations in \eqref{budget} and use divergence of the harmonic series.
+On the upper side, the cancellation law makes each row a permutation.
+We first explain where the factor $\rootq$ enters the construction.
+
+\section{A short band and its completion}
+Set $b_i=\floor{\rootq\, i}$ and $a_i=\floor{i/\rootq}=\floor{b_i/2}$.
+For positive $i,j$ we have $j\le b_i$ exactly when $a_j<i$.
+Call a pair $i<j$ short if $j\le b_i$. At $i$ include a loop as a short
+pair exactly when $b_i$ is even, counting it once. The short neighbours of $i$
+are the integers in $(a_i,b_i]$, omitting $i$ when $b_i$ is odd.
+There are exactly $a_i$ of them. Among neighbours below $i$,
+those not short are $1,\ldots,a_i$.
+
+\begin{lem}\label{band}
+The short pairs can be labelled symmetrically so that the labels at
+vertex $i$ are exactly $[a_i]$, each once.
+\end{lem}
+\begin{proof}
+Process $i$ in increasing order. The labels of pairs with smaller neighbours
+are already distinct and lie in $[a_i]$. Take the larger neighbours $j$
+in increasing order and assign to $ij$ any label in $[a_i]$ not yet used
+at either endpoint. At $i$ precisely $j-a_i-2$ labels have been used
+at this step; at $j$ at most $i-a_j-1$ have been used. There is room, since
+\[
+ j-a_j\le b_i-a_{b_i}=b_i-i+1\le 2a_i-i+2 .
+\]
+Here $j-a_j$ is nondecreasing and $a_{b_i}=i-1$.
+Give the loop the last unused label if it is present.
+\end{proof}
+
+For a short pair $ij$ labelled $h$, put
+\[
+ i\star j=h,\qquad i\star h=j,\qquad j\star h=i
+\]
+and impose symmetry. Indeed $h\le\min(a_i,a_j)$, so the latter pairs
+are long. Every long pair $h<i$, $h\le a_i$, is treated exactly once:
+use the unique short neighbour of $i$ carrying $h$. This remains consistent
+when that neighbour is $i$. For any diagonal entry still unset put $i\star i=i$.
+The rules are invariant under permuting the three roles, giving cancellation.
+The answer for a long pair $h<i$ is a short neighbour of $i$, hence at
+most $b_i$. All other answers plainly obey the desired bound.
+
+\section{The matching certificate}
+Write $g_i=1/(i(i+1))$. Give an unordered pair $i<j$ weight
+\[
+ w(i,j)=g_j+\min(g_i,2g_j).
+\]
+Use this same weight in both orientations. For fixed $j$ let $u$ be
+the first $i\in[j]$ with $g_i<2g_j$. Telescoping gives
+\begin{align}
+ \sum_{i<j} w(i,j)
+ &=(j-1)g_j+2(u-1)g_j+\frac1u-\frac1j \notag\\
+ &=2(u-2)g_j+\frac1u
+ \ \ge\ \frac{2\rootq}{j+1}-4g_j .\label{row}
+\end{align}
+The last step uses $2u/(j+1)^2+1/u\ge2\rootq/(j+1)$.
+
+\begin{lem}\label{fee}
+Suppose a symbol first appears at prefix $t$. Its entries, even in a
+partial proper array, have total weight at most $4/t$.
+\end{lem}
+\begin{proof}
+Put $f=1/(2t^2)$ and assign each row and each column of index $i$ price
+\[
+ p_t(i)=
+ \begin{cases}
+ f&i<t,\\
+ 3g_i-f&t\le i<2t,\\
+ g_i&i\ge2t.
+ \end{cases}
+\]
+For $i\ge t$ the price equals $\max(g_i,3g_i-f)$. For an occurrence
+with endpoints $i<j$, necessarily $j\ge t$. When $i<t$ the two prices
+cover $3g_j$; otherwise they cover $g_i+g_j$. Both bounds cover $w(i,j)$.
+The symbol uses each row and column at most once. On either side the
+total price is
+\[
+ (t-1)f+3\left(\frac1t-\frac1{2t}\right)-tf+\frac1{2t}
+ =\frac2t-f.\qedhere
+\]
+\end{proof}
+
+Apply the lemma to the table up to $N$, assigning birth time $t_c$ to
+each symbol $c$ present. Since
+\[
+ \sum_c \frac1{t_c}=\frac{m(N)}{N+1}+\sum_{j=1}^N m(j)g_j ,
+\]
+comparison with twice \eqref{row}, summed over $j$, proves \eqref{budget}.
+If $m(n)\le rn$ eventually for some $r<\rootq$, its left side tends
+to infinity while its right side stays bounded. This proves Theorem~\ref{main}.
+
+\section{Deleting entries}
+One might hope to lower the prefix cost by leaving exceptional entries
+unconstrained. In fact one needs quadratically many of them, even if
+a different table is constructed for each $N$.
+
+\begin{thm}\label{holes}
+Let $0\le r<\rootq$, choose an integer $k$ with
+$(\rootq-r)k>3r+9$, and let $N\ge2^k$.
+In a partial proper array on $[N]^2$ off the diagonal suppose
+$m(j)\le rj$ for $\floor{N/2^k}<j\le N$.
+Then more than $N^2/4^k$ off-diagonal entries are missing.
+\end{thm}
+\begin{proof}
+For any $0\le m<N$ keep only entries with larger endpoint greater
+than $m$. Measure birth times anew on these entries: no symbol is born
+before $m+1$, and at most $m(j)$ symbols have appeared by time $j$.
+If $m(j)\le rj$ for $m<j\le N$, Lemma~\ref{fee} gives a total weight
+at most $4r+4r\sum_{j=m+1}^N 1/(j+1)$.
+Each of the $E$ holes in this region costs at most $3g_{m+1}$.
+By \eqref{row},
+\begin{equation}\label{ann}
+ (\rootq-r)\sum_{j=m+1}^N \frac1{j+1}
+ \le r+\frac{2}{m+1}+\frac{3E}{4(m+1)(m+2)}.
+\end{equation}
+Take $m=\floor{N/2^k}\ge1$. Each interval $(2^i m,2^{i+1}m]$,
+$0\le i<k$, contributes at least $1/3$ to the sum.
+Thus the last term on the right exceeds $1$, giving
+$E>(m+1)^2>N^2/4^k$.
+\end{proof}
+
+The same certificate restricts where an optimal colouring can put its
+symbols. Here we record one form of this rigidity.
+\begin{prop}\label{stable}
+Suppose the full off-diagonal array satisfies $m(n)\le\rootq\, n+O(1)$.
+Then $m(n)/n\to\rootq$. For every fixed $0<\varepsilon<1/10$,
+all but $o(N^2)$ entries with endpoints $i<j\le N$, in either orientation,
+satisfy the following rules for the birth time $t$ of their symbol:
+\begin{align*}
+ j\le(\rootq-\varepsilon)i &\ \Longrightarrow\ t\le(1/2+\varepsilon)i,\\
+ j\ge(\rootq+\varepsilon)i &\ \Longrightarrow\ t>i\quad\text{and}\quad t\ge(1/2-\varepsilon)j .
+\end{align*}
+\end{prop}
+\begin{proof}
+By \eqref{budget}, $\sum_j(\rootq\,j-m(j))_+g_j<\infty$.
+A deficit of order $j$ persists on an interval of length comparable to $j$
+immediately to its left, by monotonicity. This proves convergence.
+The total slack of the pairwise price bounds in Lemma~\ref{fee} is
+finite as well: summing up to $N$ bounds it by
+$8+4m(N)/(N+1)+4\sum_{j\le N}(m(j)-\rootq\,j)g_j$.
+
+For $j\le(\rootq-\varepsilon)i$ and large $j$ we have
+$2g_j-g_i\gg_\varepsilon j^{-2}$. If $i<t$, this much slack is automatic.
+If $i\ge t>(1/2+\varepsilon)i$, the first endpoint alone overpays $g_i$
+by $2g_i-f\gg_\varepsilon j^{-2}$.
+For $j\ge(\rootq+\varepsilon)i$, instead $g_i-2g_j\gg_\varepsilon j^{-2}$,
+so $t\le i$ gives this much slack. When $i<t<(1/2-\varepsilon)j$,
+the price sum exceeds $3g_j$ by $f-2g_j\gg_\varepsilon j^{-2}$.
+Consequently the sum of $j^{-2}$ over all violations is finite,
+which implies the count claimed by discarding a fixed initial segment.
+\end{proof}
+
+\newpage
+\section{A sparse bilinear obstruction}
+Let $V_n$ be a flag with $\dim V_n=n$ over any field. Suppose a
+bilinear map $B:V\times V\to W$, $V=\bigcup V_n$, satisfies
+$B(x,y)\ne0$ whenever both inputs are nonzero.
+Put $W_n=\operatorname{span}B(V_n,V_n)$, $d(n)=\dim W_n$.
+\begin{cor}\label{monomial}
+If $\limsup d(n)/n<\rootq$, then some $\delta>0$ has the following
+property. For every sufficiently large $N$, choose any two bases of
+$V_N$ adapted to the flag, and any quotient of $W_N$ of kernel
+dimension at most $\delta N/2$ with any choice of basis. At least $\delta N^2$
+pairs of input basis elements have product with two or more nonzero
+coordinates in this quotient.
+\end{cor}
+\begin{proof}
+Fix $\limsup d(n)/n<r<\rootq$ and take $k$ from Theorem~\ref{holes}.
+In each row the unprojected products are linearly independent, as they
+are in each column. If the quotient kills $e$ dimensions, remove all
+zero entries and all but one representative of each coordinate axis
+among single-coordinate entries, first in rows and then in columns.
+This deletes at most $2Ne$ entries: each row or column loses at most
+$e$ independent directions on projection, also for any sublist.
+Leave out the diagonal and all multiple-coordinate products.
+The remaining labels form a proper partial array, and labels in each
+prefix count at most $d(n)$ as distinct axes are independent.
+Theorem~\ref{holes} gives the claim, for instance with $\delta=4^{-k}/2$
+once $e\le 4^{-k}N/4$.
+\end{proof}
+
+For context, if $B$ is symmetric in odd characteristic, the graph
+$\{(x,B(x,x)):x\in V\}$ is Sidon in the additive group $V\oplus W$:
+a nonzero difference determines $x-y$ and then $x+y$ by injectivity
+of $B(x-y,\cdot)$. Over a finite field the prefix graph uses $n+d(n)$
+ambient coordinates for $n$ input coordinates. For a monomial table the
+liminf of this dimension ratio $n/(n+d(n))$ cannot exceed
+$1/(1+\rootq)=\rootq-1$, the exponent obtained by Ruzsa and
+Cilleruelo for infinite Sidon sequences of integers \cite{R,C}.
+Here each basis product being a single nonzero multiple of a basis
+vector suffices; the multiples themselves are unrestricted.
+The comparison motivates the question. No embedding into the integers
+is asserted, nor is a proper table guaranteed to admit coefficients
+giving a nonsingular bilinear map. In particular this does not settle
+\href{https://www.erdosproblems.com/39}{Erd\H os problem 39}.
+
+\paragraph{Verification.}
+The Lean library \texttt{PrefixColours} proves the two bounds of
+Theorem~\ref{main} (the lower asymptotic bound in the arbitrarily-large-prefix
+form), \eqref{budget}, \eqref{ann} and Theorem~\ref{holes}.
+It uses Hall's theorem for the row choices, with the capacity check
+of Lemma~\ref{band}. The expectation observation,
+Proposition~\ref{stable} and Corollary~\ref{monomial} are paper arguments.
+
+\begin{thebibliography}{2}
+\bibitem{C} J. Cilleruelo, \href{https://arxiv.org/abs/1209.0326}{Infinite Sidon sequences},
+Adv. Math. \textbf{255} (2014), 474--486.
+\bibitem{R} I. Z. Ruzsa, \href{https://www.sciencedirect.com/science/article/pii/S0022314X97921922}{An infinite Sidon sequence},
+J. Number Theory \textbf{68} (1998), 63--71.
+\end{thebibliography}
+\end{document}

@@ -77,6 +77,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 65 | [Spectral reduction and hidden phases in doubled codes](spectral-residue/) | [PDF](spectral-residue/paper.pdf) · [TeX](spectral-residue/paper.tex) · [Lean](../formal/SpectralResidue.lean) |
 | 79 | [Odd formats and heights over a spectral segment](tangent-median/) | [PDF](tangent-median/paper.pdf) · [TeX](tangent-median/paper.tex) · [Lean](../formal/TangentMedian.lean) |
 | 81 | [Graph menus for asymptotic circuit complexity](graph-menus/) | [PDF](graph-menus/paper.pdf) · [TeX](graph-menus/paper.tex) · [Lean](../formal/GraphMenus.lean) |
+| 121 | [The sharp prefix cost of colouring a growing clique](prefix-colours/) | [PDF](prefix-colours/paper.pdf) · [TeX](prefix-colours/paper.tex) · [Lean](../formal/PrefixColours.lean) |
 
 ## Covers and rank descent
 
