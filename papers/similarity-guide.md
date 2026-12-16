@@ -1,6 +1,6 @@
 # Exact overlaps and full slices for self-similar sets and measures
 
-[Hochman's question, p. 6](https://arxiv.org/pdf/1503.09043#page=6) · [Fixed-direction statement in Lean](fixed-slices/Statement.lean) · [Measure statement in Lean](similarity-dimension/Statement.lean) · [All papers](README.md)
+[Unified paper and standalone Lean proofs](https://github.com/AxelHu/exact-overlaps) · [Hochman's question, p. 6](https://arxiv.org/pdf/1503.09043#page=6) · [Fixed-direction statement in Lean](fixed-slices/Statement.lean) · [Measure statement in Lean](similarity-dimension/Statement.lean) · [All papers](README.md)
 
 **Hochman’s Conjecture 1.3 in arbitrary Euclidean dimension.** Suppose a finite affinely irreducible
 system of contracting similarities has a dimension drop but no exact

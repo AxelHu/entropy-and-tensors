@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A sharp logarithmic law for growing products},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{\big[#1\big]_+}
+\newcommand{\lnn}{\log 2}
+\newcommand{\M}{\mathcal M}
+\title{\vspace{-8mm}A sharp logarithmic law for growing products}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant, in the research, formalization and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Take two increasing sequences of sets of size $n$ in any group, or of
+$n$-dimensional spaces in any division algebra. A single product can
+have size $n$, but such small products cannot persist along both flags.
+We determine the largest logarithmic frequency with which the product
+has size at most $rn$: it is $\log_2 r$ for $1\le r\le 2$.
+In fact there is an exact finite stochastic comparison, simultaneously
+at every cutoff. A tower of index-two extensions is optimal, and its
+logarithmic mean cost is $1/\ln 2$. The same proof works for sets and
+subspaces and requires neither commutativity nor separability.
+\end{abstract}
+
+\section{A common extremizer for all cutoffs}
+
+Write $|A|$ for either cardinality or dimension in the following settings:
+\begin{itemize}
+\item finite subsets of an arbitrary group, with $AB=\{ab:a\in A,b\in B\}$;
+\item finite-dimensional $K$-subspaces of a division ring containing the
+  field $K$ centrally, with $AB=\operatorname{span}_K\{ab:a\in A,b\in B\}$.
+\end{itemize}
+A flag $A=(A_n)$ is increasing under inclusion, with $|A_n|=n$.
+The two flags need not coincide. Write
+\[
+       d(n)=|A_n B_n|,\qquad C(x)=\frac{d(\floor{x}+1)}x,\qquad x\ge 1 .
+\]
+The offset is useful: if we grow from $n$ to $n+1$, the two previous
+inputs each cost $n$. Integrating the resulting cost on $[n,n+1)$
+avoids the rounding of individual thresholds. All unmarked logarithms
+are natural.
+
+\begin{thm}\label{main}
+For any two flags and any integer $N\ge1$, put $k=\floor{\log_2 N}$.
+For every $1\le r\le2$,
+\begin{align}
+ \int_1^N {\bf1}_{\{C(x)\le r\}}\frac{dx}{x}
+  &\le k\log r+\pos{\log\frac{rN}{2^{k+1}}},\label{cdf}\\
+ \int_1^N C(x)\frac{dx}{x}
+  =\sum_{j=1}^{N-1}\frac{d(j+1)}{j(j+1)}
+  &\ge k+2-\frac{2^{k+1}}N .\label{mean}
+\end{align}
+A single pair of infinite flags gives simultaneous equality everywhere,
+in each setting. In the linear case this is possible over every prime field.
+\end{thm}
+
+Indeed the optimal profile is
+\begin{equation}\label{block}
+       d_*(j+1)=2^{1+\floor{\log_2 j}}\qquad(j\ge1).
+\end{equation}
+Thus for logarithmically sampled $x\in[1,N)$ the random variable
+$C_*(x)$ is stochastically smaller than $C(x)$: thresholds below $1$
+or above $2$ are automatic. In particular \eqref{mean} follows from
+\eqref{cdf}. Both statements also apply to finite flags through size $N$.
+There is no claim that $d_*$ minimizes each individual $d(n)$: a subgroup
+of order three, for example, permits $d(3)=3$ whereas $d_*(3)=4$.
+
+\begin{cor}\label{asym}
+For infinite flags, $d(n)\ge 2n-2$ infinitely often. Moreover, for $1\le r\le2$,
+\[
+ \limsup_{N\to\infty}
+ \frac1{\log N}\sum_{\substack{n\le N\\d(n)\le rn}}\frac1n
+ \le\log_2 r,\qquad
+ \liminf_{N\to\infty}\frac1{\log N}\sum_{n\le N}\frac{d(n)}{n^2}
+ \ge\frac1{\lnn}.
+\]
+Both are equalities, with limits, for \eqref{block}. In particular the least
+possible limsup of $d(n)/n$ is $2$.
+\end{cor}
+
+The fixed-size ingredient is the unique-expression inequality of
+Kemperman and its linear version of Eliahou and Lecouvey
+\cite[Theorems 2.2 and 7.1]{EL}. We give the short common transform
+argument, to specify the order of multiplication in the noncommutative
+case. The optimization of the whole profile uses only a scalar jump
+condition and is independent of that argument.
+
+\section{What a new product costs}
+
+Use $U\vee V$ for union or subspace sum. Intersections are the usual
+ones, so $|U\vee V|+|U\cap V|=|U|+|V|$.
+
+\begin{lem}[Avoidance]\label{avoid}
+If $1\notin H$ and $U,V,UV\subseteq H$, then $|U|+|V|\le|H|$.
+\end{lem}
+\begin{proof}
+Among violating pairs for a fixed $H$, choose one maximizing $|U|+|V|$,
+then $|U|$. Take $q$ in $U\cap V$, nonzero in the linear case; this is
+possible by the size assumption. The two Kemperman transforms
+\[
+  (U\vee Uq,\ V\cap q^{-1}V),\qquad
+  (U\cap Uq^{-1},\ V\vee qV)
+\]
+still have both entries and their products in $H$. For example
+$(Uq)(V\cap q^{-1}V)\subseteq UV$, and $Uq\subseteq UV$.
+Their size sums average to the initial sum, by translating intersections.
+Thus neither sum can change. But $U\vee Uq$ is strictly larger than $U$:
+otherwise $Uq=U$ and $q\in Uq$ would put $1$ in $U$.
+\end{proof}
+
+\begin{lem}[Jump]\label{jump}
+Let $A\subseteq X$, $B\subseteq Y$. If $AB\ne XY$, then
+\[
+                      |XY|\ge |A|+|B|.
+\]
+\end{lem}
+\begin{proof}
+Choose $x\in X$ and $y\in Y$ with $xy\notin AB$. We may arrange that
+$xB\subseteq AB$ or $Ay\subseteq AB$: if the first fails, replace $y$
+by a witness in $B$. Normalize
+\[
+       U=x^{-1}A,\quad V=By^{-1},\quad
+       H=x^{-1}(AB)y^{-1},\quad J=x^{-1}(XY)y^{-1}.
+\]
+Then $1\notin H$, $UV\subseteq H$, and $U,V,H\subseteq J$.
+If $U\subseteq H$, apply Lemma~\ref{avoid} to $U,V\cap H$ to obtain
+\[
+       |U|+|V|\le |H|+|V|-|V\cap H|=|H\vee V|\le|J|.
+\]
+If $V\subseteq H$ exchange the roles in the intersection argument,
+keeping the product order fixed. The choice of $x,y$ ensures one case holds.
+\end{proof}
+
+It follows that
+\begin{equation}\label{schedule}
+  d(n)\ge n,\qquad d(n+1)\ne d(n)\ \Longrightarrow\ d(n+1)\ge 2n .
+\end{equation}
+The first inequality follows by fixing a suitable element of one factor.
+An infinite profile has infinitely many jumps. The same statements
+hold for products of any fixed number of flags at least two: apply the
+jump lemma to the first flag and the product of the rest.
+
+\section{The scalar comparison}
+
+Partition $[1,N)$ into maximal intervals $[a,b)$ on which
+$d(\floor{x}+1)=D$ is constant. By \eqref{schedule},
+\begin{equation}\label{plateau}
+                          D\ge\max(2a,b).
+\end{equation}
+At the first interval $2a=2$ follows from size alone.
+In logarithmic coordinates write $u=\log(b/a)$, $L=\lnn$,
+$\rho=\log r$. The set where $D/x\le r$ has logarithmic length at most
+\[
+ \pos{\log(rb/D)}
+ \le \max(0,\min(\rho,u-L+\rho)).
+\]
+For \eqref{block}, the sublevel set in log coordinates consists of the
+last $\rho$ units of each period of length $L$, up to endpoints. Any
+interval of length $u\ge L$ meets this periodic set in length at least
+$\rho$; if $u<L$ it misses at most $L-\rho$. Thus even on the intervals
+of the \emph{other} profile the sublevel set for $d_*$ has at least as
+much logarithmic mass. Summing gives \eqref{cdf}, since there are $k$
+full periods and a final incomplete one.
+
+Integrating the complementary tail probability gives the mean inequality.
+For $d_*$ a full interval $[a,2a)$ contributes
+$2a(1/a-1/(2a))=1$ to the mean integral, and the last contributes
+$2-2^{k+1}/N$. This proves \eqref{mean}. For Corollary~\ref{asym},
+on $[n-1,n)$ the inequality $d(n)\le rn$ implies $C(x)\le r+\varepsilon$
+for all large $n$; the reverse comparison uses $r$ itself. Also
+$\log(n/(n-1))=1/n+O(1/n^2)$ and $1/n^2$ is at least
+$(1-\varepsilon)/((n-1)n)$ for large $n$. First let $N$ grow, then
+let $\varepsilon$ decrease to zero. For $d_*$ the two means differ by
+$O(1)$ before normalization, since $d_*(n)\le2n$.
+
+\section{Sharpness and stability}
+
+Take a chain of subgroups of sizes $2^j$, or of division subalgebras
+of dimensions $2^j$. For instance use the first $j$ coordinates in
+the infinite binary product group, or the subfields
+$\F_{p^{2^j}}\subseteq\overline{\F_p}$. Set both flags equal to these
+at the indicated sizes and fill in arbitrarily between them, adding
+one element or one dimension at a time. The flags may even use
+different fillings. At each size $a=2^j$ the product has size $a$.
+At the next size it must grow, so it reaches at least $2a$ and
+is contained in the next member of the chain. This gives \eqref{block}
+and completes Theorem~\ref{main}.
+
+\begin{prop}\label{stab}
+Equality in \eqref{mean} at $N=2^k$ forces \eqref{block} through $N$.
+In particular a pair attaining equality at arbitrarily large dyadic
+cutoffs comes, up to fixed left and right translations, from such a chain.
+If instead the normalized mean tends to $1/\lnn$ along any cutoffs,
+then along those cutoffs all but a vanishing fraction of logarithmic
+length lies in intervals with $b/a$ close to $2$ and $D/(2a)$ close to $1$.
+\end{prop}
+\begin{proof}
+The contribution of $[a,b)$ to the mean integral is
+$D(1/a-1/b)$. Writing $t=b/a$, it is at least
+\[
+        \max(2,t)(1-1/t)\ge\log_2 t.
+\]
+For $1<t\le2$, the difference $2-2/t-\log_2 t$ first increases
+then decreases, with endpoint values zero. For $t>2$ the difference
+$t-1-\log_2 t$ is strictly increasing. Thus a dyadic equality forces
+exactly $t=2$ and $D=2a$ throughout.
+Normalize the two flags by multiplying on the left and the right by
+the inverses of fixed elements of their first terms, nonzero as needed.
+Both now contain $1$. At size $a=2^j$ the product contains both factors
+and has the same size, so the two factors coincide and are closed under
+multiplication. Each permissible translation into this common object
+is onto by size, hence gives inverses.
+
+For stability divide each contribution by $\log t$. The lower bound
+$\max(2,t)(1-1/t)/\log t$ has a strict minimum at $2$, tends to $2$
+as $t\downarrow1$ and tends to infinity as $t\to\infty$. The actual
+contribution per logarithmic length multiplies this bound by
+$D/\max(2a,b)\ge1$. Any fixed deviation as in the statement thus
+costs a fixed positive excess per logarithmic length.
+\end{proof}
+
+\section{Quadratic graphs and formal scope}
+
+One use is to distinguish the cost of a multiplication table from the
+cost of the symbols in its individual cells. Over a finite field $K$
+of odd order $q$, take a flag $A_n$ in a field extension and form the graph
+\[
+              \{(x,x^2):x\in A_n\}\ \subseteq\ A_n\oplus A_n A_n .
+\]
+The graph is Sidon: a sum recovers the sum and product of the two inputs
+and hence their unordered pair. Its linear storage exponent is
+$n/(n+d(n))$, where $d(n)=|A_n A_n|$. Indeed squares span the product
+space by polarization. The liminf of this exponent is at most $1/3$,
+and the tower attains this. In contrast, a proper table with no requirement
+of being field multiplication can use asymptotically only $\sqrt2\,n$
+symbols at its worst prefixes \cite{PC}. These are restrictions on
+particular compatible constructions, not on arbitrary Sidon sequences in
+the integers or a solution to Erd\H{o}s problem 39 \cite{E}.
+
+The Lean library \texttt{ProductFlags} proves the jump lemma, both finite
+inequalities for two flags, the arbitrarily late lower bound and both
+attaining infinite flags. The integral in \eqref{cdf} is represented by
+the sum over $j$ of the increments of
+$u\mapsto[\log r+\log u-\log d(j+1)]_+$ from $j$ to $j+1$.
+The integral interpretation, limiting statements, rigidity and stability,
+additional factors and the application above are paper arguments.
+
+\begin{thebibliography}{9}
+\bibitem{EL} S. Eliahou and C. Lecouvey,
+\emph{On linear versions of some addition theorems},
+\href{https://arxiv.org/abs/0802.3523}{arXiv:0802.3523}, 2008.
+\bibitem{PC} A. Hu, \emph{The sharp prefix cost of colouring a growing clique},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/prefix-colours}{companion preprint}, 2026.
+\bibitem{E} T. F. Bloom, \emph{Erd\H{o}s Problem 39},
+\url{https://www.erdosproblems.com/39}.
+\end{thebibliography}
+\end{document}

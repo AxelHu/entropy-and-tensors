@@ -108,3 +108,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [117](../papers/analytic-thickness/) | [`AnalyticThickness`](AnalyticThickness.lean) | [11 modules](AnalyticThickness/) | — | — |
 | [119](../papers/rare-cylinders/) | [`RareCylinders`](RareCylinders.lean) | [11 modules](RareCylinders/) | — | — |
 | [121](../papers/prefix-colours/) | [`PrefixColours`](PrefixColours.lean) | [12 modules](PrefixColours/) | — | — |
+| [123](../papers/product-flags/) | [`ProductFlags`](ProductFlags.lean) | [14 modules](ProductFlags/) | — | [121](../papers/prefix-colours/) |

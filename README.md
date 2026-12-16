@@ -8,7 +8,7 @@ Each title in the catalogue leads to a short account of the result, the PDF,
 the LaTeX source and what has (and has not) been formalized. These are
 preprints, not peer-reviewed publications.
 
-**[Exact overlaps and full slices](papers/similarity-guide.md)** · Hochman’s Conjecture 1.3 for self-similar sets in any Euclidean dimension, the stronger fixed-direction conclusion and the entropy formula for self-similar measures. [Lean statements](papers/fixed-slices/Statement.lean).
+**[Exact overlaps and full slices](papers/similarity-guide.md)** · Hochman’s Conjecture 1.3 for self-similar sets in any Euclidean dimension, the stronger fixed-direction conclusion and the entropy formula for self-similar measures. [Lean statements](papers/fixed-slices/Statement.lean) · [Unified paper and standalone Lean proofs](https://github.com/AxelHu/exact-overlaps).
 
 ## By subject
 

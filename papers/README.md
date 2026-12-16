@@ -78,6 +78,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 79 | [Odd formats and heights over a spectral segment](tangent-median/) | [PDF](tangent-median/paper.pdf) · [TeX](tangent-median/paper.tex) · [Lean](../formal/TangentMedian.lean) |
 | 81 | [Graph menus for asymptotic circuit complexity](graph-menus/) | [PDF](graph-menus/paper.pdf) · [TeX](graph-menus/paper.tex) · [Lean](../formal/GraphMenus.lean) |
 | 121 | [The sharp prefix cost of colouring a growing clique](prefix-colours/) | [PDF](prefix-colours/paper.pdf) · [TeX](prefix-colours/paper.tex) · [Lean](../formal/PrefixColours.lean) |
+| 123 | [A sharp logarithmic law for growing products](product-flags/) | [PDF](product-flags/paper.pdf) · [TeX](product-flags/paper.tex) · [Lean](../formal/ProductFlags.lean) |
 
 ## Covers and rank descent
 
