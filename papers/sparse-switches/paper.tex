@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Badly approximable points beyond dynamical dimension},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cP}{\mathcal P}
+\title{\vspace{-10mm}Badly approximable points beyond dynamical dimension}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}\maketitle\vspace{-6mm}
+
+\begin{abstract}
+On every irreducible Bara\'nski sponge with distinguishable coordinates,
+every hyperplane absolute winning set has full Hausdorff dimension,
+even when the dynamical dimension is smaller. We insert sparse,
+independent switches into an arbitrary Frostman distribution.
+After all coordinate stopping prefixes have been specified, a
+suitable switch remains fair and moves the point away from a
+given hyperplane. The proof also applies to nonlinear coordinate
+maps. In contrast, a planar attractor of two strongly separated
+smooth contractions can have just one badly approximable point,
+even though no proper real analytic zero set contains infinitely
+many points of the attractor. This answers Questions 5.1 and 5.3
+of Das, Fishman, Simmons and Urba\'nski.
+\end{abstract}
+
+\section{Two questions}
+
+Let $\Bad_d$ consist of the vectors $x\in\R^d$ for which
+\[
+      \inf_{q\in\Z_{\ge 1}} q^{1/d}\dist(qx,\Z^d)>0 .
+\]
+Take a finite alphabet $E\subset\prod_{i=1}^d A_i$ of allowed tuples.
+A letter $a$ acts by
+\[
+         F_a(x)_i=f_{i,a_i}(x_i),\qquad x\in[0,1]^d.
+\]
+In the affine case the coordinate maps are contracting similarities
+of the unit interval into itself. The attractor $K$ is a
+\emph{Bara\'nski sponge} if, for each $i$, the images of $(0,1)$
+under the different symbols of $A_i$ are disjoint. Write
+$i\preceq j$ if $|f'_{i,a_i}|\ge |f'_{j,a_j}|$ for all $a\in E$.
+The coordinates are \emph{distinguishable} if every two contraction
+lists differ in at least one entry. The sponge is \emph{irreducible}
+if for each $i$ two allowed letters differ at $i$ but agree at
+every $j$ for which $i\not\preceq j$.
+
+\begin{thm}\label{main}
+If $K$ is an irreducible Bara\'nski sponge with distinguishable
+coordinates, then for every hyperplane absolute winning set
+$S\subset\R^d$,
+\[
+      \dim_H (S\cap K)=\dim_H K .
+\]
+In particular this holds with $S=\Bad_d$.
+\end{thm}
+
+Das, Fishman, Simmons and Urba\'nski \cite[Theorem 1.5]{DFSU}
+obtained the dynamical dimension as a lower bound for the badly
+approximable intersection. Their Question 5.1 asks for full
+Hausdorff dimension when there is a gap. We use neither a
+variational principle nor a measure invariant under the shift.
+The same argument gives a nonlinear extension below. The existence
+question for nonlinear, nonconformal systems \cite[Question 5.2]{DFSU}
+has already been answered by Anttila, Fraser and Koivusalo \cite{AFK}.
+
+For the opposite phenomenon, asked for in \cite[Question 5.3]{DFSU},
+we prove the following.
+
+\begin{thm}\label{neg}
+There are two globally bi-Lipschitz $C^\infty$ contracting
+diffeomorphisms of $\R^2$ with disjoint first-level pieces, whose
+attractor $K$ is bi-Lipschitz equivalent to the middle-thirds Cantor
+set and satisfies $|K\cap\Bad_2|=1$. No nonzero real analytic
+function on a connected open neighborhood of $K$ vanishes at
+infinitely many points of $K$.
+\end{thm}
+
+\section{The switch construction}
+
+More generally let the coordinate maps be $C^{1+\alpha}$ for
+some $\alpha>0$, with disjoint open images as before and
+\[
+       0<b\le |f'_{i,a_i}(t)|\le c<1 .
+\]
+Say that $j$ is faster than $i$ if for all $a\in E$,
+\[
+           \max |f'_{j,a_j}|\le \min |f'_{i,a_i}|,
+\]
+strictly for at least one $a$. We require for each $i$ a pair
+of letters differing at $i$ and agreeing in all other coordinates
+except possibly those faster than $i$. These conditions hold in
+Theorem~\ref{main}.
+
+Write $f_{i,w}$ for the $i$-coordinate of a word, composed
+with the first letter outermost, and $\ell_i(w)$ for the length
+of $f_{i,w}([0,1])$. There is $D\ge1$ independent of words and
+coordinates such that
+\[
+ D^{-1}\ell_i(w)\le |f'_{i,w}(t)|\le D\ell_i(w).
+\]
+Indeed, summing the variations of log derivatives from the last
+letter backwards gives a geometric series. For $0<R<1$, stop
+each coordinate of an address at the first prefix of length
+$n_i$ for which $\ell_i\le R$. Retaining the $i$-th symbols up
+to $n_i$ for each $i$ gives a finite partition $\cP_R$ of the
+address space $E^{\mathbb N}$. These partitions refine as $R$
+decreases. A cell has image under the coding map $\pi$ in a
+closed box of side lengths between $D^{-1}bR$ and $R$. Distinct
+boxes have disjoint interiors: different stopped words in a
+coordinate are incomparable. Thus any ball of radius $R$ meets
+at most $C$ such boxes. All conditioning below is on address
+cells, not on subsets of Euclidean space identified along their
+boundaries.
+
+Choose a fixed marker word containing every letter of $E$.
+For each $i$ choose the witnessing pair above and append to
+both the same word such that their closed $i$-intervals have
+positive distance. This is possible because the projected
+attractor has a point in $(0,1)$: it cannot be finite since
+the coordinate maps are injective contractions and at least
+two have disjoint open images. Indeed a finite invariant set
+would have to be a common fixed point, impossible even at an
+endpoint, where both open intervals would extend to the same
+side. A sufficiently long prefix of
+an address of that point gives the common appended word.
+
+Fix $0<s<\dim_H K$ and let $\nu$ be an $s$-Frostman probability
+on $K$. Lift it to addresses (for instance, take the first
+address in lexicographic order; the prefix images are compact).
+After every $m$ original letters insert a block consisting of
+the marker followed by one choice from each of the $d$ pairs
+in order. All choices are independent fair coins, independent
+of the original address. The inserted block has a fixed length
+$h$ independent of $m$. Denote the new address law by $\mu_m$.
+
+\begin{lem}\label{mass}
+For some $C_0$ independent of $m$ and all sufficiently large $m$,
+\[
+      \mu_m(P)\le C_s R^{s(1-C_0/m)}
+                     \qquad (P\in\cP_R).
+\]
+\end{lem}
+\begin{proof}
+A stopped coordinate prefix has at most $1+\log(1/R)/\log(1/c)$
+symbols. Deleting the inserted positions leaves a prescribed
+original coordinate prefix. Removal of a single run $v$ of at
+most $h$ inserted symbols, including a final partial block,
+increases length by a factor at most $D^2 b^{-h}$:
+compare $\ell_i(uw)$ to $\ell_i(uvw)$ using distortion of $u$
+and the lower derivative bound for $v$. There are at most
+$1+O(\log(1/R)/m)$ runs per axis. Thus all possible original
+points lie in one box with sides $O(R^{1-C_0/m})$.
+Apply the original Frostman bound.
+\end{proof}
+
+\begin{lem}\label{strip}
+For fixed $m$ there exist $\delta_m,R_m>0$ such that for
+$R\le R_m$, $P\in\cP_R$ and any affine hyperplane $L$,
+\[
+ \mu_m\{\omega\in P:\dist(\pi\omega,L)\le\delta_m R\}
+                                             \le\tfrac12\mu_m(P).
+\]
+\end{lem}
+\begin{proof}
+For all augmented addresses, whenever $j$ is faster than $i$,
+the $j$-length at time $n_i$ is $o(R)$ uniformly as $R\to0$.
+Indeed each full marker multiplies the upper bound on the
+derivative ratio by a fixed factor less than one, no letter
+increases it, and $n_i\to\infty$ uniformly. Consequently
+$n_j\le n_i$ at all sufficiently small scales.
+
+Let $u$ be a unit normal to $L$, and choose $i$ with
+$|u_i|\ge d^{-1/2}$. On the original sample space of old addresses
+and coins, flip the first $i$-switch starting strictly after the
+$n_i$-th position. The index of this coin is fixed on $P$.
+The flip preserves the event of membership in $P$: coordinate
+$i$ and the faster coordinates have already stopped, and in
+all other coordinates the two options are identical. Thus the
+flip is measure preserving on this event. The $i$-coordinates
+of the paired points are separated by at least $\kappa_m R$,
+with $\kappa_m>0$ independent of the cell: the stopped length
+is at least $D^{-1}bR$, the wait is at most $m+h$ symbols, and
+the fixed pair has a positive gap. All other changes are $o(R)$.
+The scalar products with $u$ therefore differ by at least
+$\kappa_m R/(2\sqrt d)$ for small $R$. Choosing
+$\delta_m<\kappa_m/(4\sqrt d)$ proves the assertion.
+\end{proof}
+
+\section{Playing the game}
+
+Recall the hyperplane absolute game \cite{BFKRW}, with
+$0<\beta<1/3$. When Bob plays a closed ball of radius $\rho$,
+Alice deletes a neighborhood of an affine hyperplane of
+thickness at most $\beta\rho$. Bob must play a closed ball
+of radius at least $\beta\rho$ in the remainder. For a
+hyperplane absolute winning set $S$, Alice can force the limit
+point into $S$ in plays with radii tending to zero, for every
+such $\beta$.
+
+\begin{proof}[Proof of Theorem~\ref{main}, including the nonlinear extension]
+Fix $m$ large, put $C=4\sqrt d$ and choose $\beta$ arbitrarily
+small with $(2C+\sqrt d)\beta<\delta_m$. Use scales
+$R_l=R_0\beta^l$ with $0<R_0<R_m$. Associate to each positive
+cell of $\cP_{R_l}$ a Bob ball of radius $C R_l$ centered at
+an image point of the cell. Each child ball is contained in
+the parent ball since its center moves by at most $\sqrt d R_l$.
+Start from any one positive cell at $l=0$ and fix a winning
+strategy for Alice. Retain all positive children whose balls
+avoid her deletion. All image points of every discarded child
+lie within $(2C+\sqrt d)\beta R_l$ of her hyperplane. Thus at
+least half the parent mass survives, by Lemma~\ref{strip}.
+
+On this tree assign probability to children in proportion to
+their original $\mu_m$-masses among those retained. The resulting
+probability of any cell $P$ at level $l$ is at most
+$2^l\mu_m(P)$ divided by the mass of the initial cell. The
+infinite paths give points in $K\cap S$ by nestedness and
+the winning strategy. Since radius-$R_l$ balls meet boundedly
+many boxes, Lemma~\ref{mass} gives a Frostman estimate of
+exponent
+\[
+                  s(1-C_0/m)-\frac{\log 2}{\log(1/\beta)} .
+\]
+The implied constant can depend on $\beta$, so the geometric
+sequence of radii suffices. Send $\beta$ to zero, then $m$ to
+infinity and $s$ to $\dim_H K$.
+
+For clarity, the badly approximable case requires only the
+following classical simplex argument. In twice Bob's ball,
+the rational points $p/q$ with $1\le q\le c_d\rho^{-d/(d+1)}$
+lie on a hyperplane. Otherwise a simplex has volume at least
+$(d!\prod_{i=0}^d q_i)^{-1}$ and at most $(4\rho)^d/d!$,
+impossible for small $c_d$. Delete the $\beta\rho$-tube
+of this hyperplane. At the first eligible scale for any $q$,
+the limit point is at distance at least $\beta\rho$ from
+every $p/q$; for our fixed geometric scales this is at least
+a positive constant times $q^{-1-1/d}$, allowing a smaller
+constant at the initial scale.
+\end{proof}
+
+By the stability properties of the game
+\cite[Proposition 2.3]{BFKRW}, one may in particular require
+bad approximation after each of countably many prescribed
+$C^1$ diffeomorphisms of $\R^d$.
+
+\section{A smooth system with one badly approximable point}
+
+\begin{proof}[Proof of Theorem~\ref{neg}]
+Write $\xi=\sqrt[3]{2}$ and $y_0=\xi^2$. First,
+$(\xi,y_0)\in\Bad_2$. For $q\ge1$ let $(p_1,p_2)$ be
+nearest integers to $q(\xi,y_0)$. Pigeonholing the pairs in
+$\{0,\ldots,\lfloor\sqrt q\rfloor\}^2$ modulo the linear
+form $k p_1+l p_2\bmod q$ gives a nonzero pair $(k,l)$ of
+size at most $\sqrt q$ in each coordinate, with
+$k p_1+l p_2=mq$. Then $|m|\ll\sqrt q$. The algebraic
+integer $k\xi+l\xi^2-m$ is nonzero and its two other
+conjugates have size $O(\sqrt q)$, so it has absolute value
+$\gg q^{-1}$. Multiplying by $q$ proves the claim.
+
+Conversely, if $\dist(qy,\Z)\le q^{-5}$ for arbitrarily
+large integers $q$, then $(x,y)\notin\Bad_2$ for \emph{every}
+$x$. Indeed take $1\le a\le q^2$ with
+$\dist(aqx,\Z)\le q^{-2}$. The other error is at most
+$q^{-3}$, and $\sqrt{aq}\le q^{3/2}$.
+
+Let $C$ be the middle-thirds Cantor set translated to left
+endpoint $\xi$, so $x=\xi+\sum_{j\ge1}2e_j3^{-j}$,
+$e_j\in\{0,1\}$. We prescribe an injective function on $C$
+which is flat to every order there. Fix a large integer $M$,
+and set
+\[
+      \delta_j=2^{-(M+j)!},\qquad
+      u(x)=\sum_{j\ge1}e_j\delta_j .
+\]
+Choose rationals $z_n\in(y_0+\delta_n,y_0+2\delta_n)$.
+Put $f(\xi)=y_0$ and
+\[
+         f(x)=z_n+\delta_n u(x),\qquad
+         n=\min\{j:e_j=1\}\quad(x\ne\xi).
+\]
+The ranges for different $n$ are disjoint, and $u$ is
+injective by domination of its tail by its first differing
+digit. Every $f(x)$ with $x\ne\xi$ satisfies the preceding
+approximation condition: truncating at $j\ge n$, the denominator
+divides $Q_x2^{(M+j)!}$ for a fixed integer $Q_x$, and the
+error is $O(2^{-(M+j+1)!})$. Use these denominators without
+reducing the fractions.
+
+If $x,x'$ first differ at digit $j$, their distance is at
+least $3^{-j}$ and their values of $f$ differ by at most
+$6\delta_j$. Thus for every integer $k\ge1$ the difference
+is $o(|x-x'|^k)$ uniformly as $|x-x'|\to0$. Extend $f$ to
+the line by constants outside the convex hull and by a fixed
+smooth step function, rescaled in both variables, on each
+complementary interval. Take the step to have all derivatives
+of positive order zero at its endpoints. The resulting function
+is $C^\infty$ with every positive-order derivative zero on
+$C$: on a gap $(a,b)$ its derivative of order $k\ge1$ is
+bounded by $C_k|f(b)-f(a)|(b-a)^{-k}$, tending to zero
+with the gap length. This proves continuity of the extended
+derivatives; differentiability on $C$ follows successively
+by taking the intervening endpoint and applying the mean
+value theorem on the gap. By increasing $M$ we arrange
+$\|f'\|_\infty<1/10$.
+
+Now conjugate the similarities
+\[
+     (x,y)\longmapsto
+        \big(\xi+(x-\xi)/3+2i/3,\ y/3\big),\qquad i=0,1,
+\]
+by $H(x,y)=(x,y+f(x))$, using $H\circ F_i\circ H^{-1}$.
+Both $H$ and $H^{-1}$ have Lipschitz constant at most $11/10$,
+so the conjugates are still contractions. Their attractor is
+the graph of $f$ on $C$, with the desired separation and
+badly approximable intersection.
+
+Finally, suppose a nonzero analytic function as in the
+statement vanishes on a sequence of distinct graph points
+tending to $(x_*,f(x_*))$. Locally factor it as
+\[
+  (y-f(x_*))^k\big(g(x)+(y-f(x_*))h(x,y)\big)
+\]
+for some $k\ge0$, where $g$ is analytic and not identically
+zero near $x_*$. Such a finite $k$ exists by analyticity
+and connectedness. By injectivity we can divide by the first
+factor along the sequence, omitting its limit. But $|g(x)|$
+is bounded below by a positive constant times some finite
+power of $|x-x_*|$, contradicting flatness. Compactness
+now gives the last claim.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AFK}
+R. Anttila, J. M. Fraser and H. Koivusalo,
+\href{https://arxiv.org/abs/2603.11822}{Badly approximable
+points on non-linear carpets}, 2026.
+\bibitem{BFKRW}
+R. Broderick, L. Fishman, D. Kleinbock, A. Reich and B. Weiss,
+\href{https://arxiv.org/abs/1106.1621}{The set of badly
+approximable vectors is strongly $C^1$ incompressible},
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{153} (2012), 319--339.
+\bibitem{DFSU}
+T. Das, L. Fishman, D. Simmons and M. Urba\'nski,
+\href{https://doi.org/10.1017/etds.2017.42}{Badly approximable
+points on self-affine sponges and the lower Assouad dimension},
+\emph{Ergodic Theory Dynam. Systems} \textbf{39} (2019), 638--657.
+See \href{https://arxiv.org/pdf/1608.03225\#page=18}{Questions 5.1--5.3}.
+\end{thebibliography}
+\end{document}

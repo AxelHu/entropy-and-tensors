@@ -1,0 +1,682 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Exact overlap rates with a dependent clock},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\dimh}{\dim_{\mathrm H}}
+\newcommand{\boxdim}{\dim_{\mathrm B}}
+\newcommand{\bF}{\mathcal F}
+\newcommand{\law}{\mathcal L}
+\newcommand{\card}{\#}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\D}{\mathcal D}
+\newcommand{\bP}{\mathbf P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sig}{\sigma}
+\newcommand{\qa}{\dim_{\rm qA}}
+\title{\vspace{-10mm}Exact overlap rates with a dependent clock}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}\maketitle\vspace{-6mm}
+
+\begin{abstract}
+We compute the dimension of a stationary ergodic coding law for
+contracting scalar similarities with arbitrary real coefficients,
+under a hypothesis on the sequence of absolute contraction ratios
+alone. It suffices that at some finite gap the joint law of its
+past and future is not singular to the product law. We also allow
+a change of clock with tight discrete errors, giving examples
+with mutually singular past and future at every gap.
+On the line the answer is the exact composition entropy rate
+divided by the contraction rate, capped at one. We obtain
+the corresponding minimum over linear quotients in any dimension.
+The main estimate controls the concentration in time of an
+arbitrary assignment of delayed mass by overlapping finite words.
+\end{abstract}
+
+\section{Statements}
+
+Use base-two logarithms and let
+\[
+        f_a(x)=b_a+\lambda_a x,\qquad a\in\A,\quad
+             b_a\in\R^d,\quad 0<|\lambda_a|<1
+\]
+be a nonempty finite family. Compose in written order, first
+letter outermost. Write $B(w)$, $\Lambda(w)$ for the translation
+and multiplier of a word and $T(w)=-\log|\Lambda(w)|$.
+Let $W$ be a stationary ergodic process on $\A^\Z$, put
+$W_{i:j}=W_i\ldots W_{j-1}$, and set
+\[
+ Y=\lim_n B(W_{0:n}),\quad \mu=\law(Y),\quad
+ \ell_i=-\log|\lambda_{W_i}|,\quad
+ T_i=T(W_{0:i}),\quad \chi=\E\ell_0.
+\]
+For a linear subspace $V$, project orthogonally to $V^\perp$
+by $\pi_V$ and define the exact rate
+\[
+ R_V=\lim_n\frac1n H\big(\pi_V B(W_{0:n}),\Lambda(W_{0:n})\big).
+\]
+The entropy is discrete Shannon entropy, with \emph{no}
+rounding. The limit exists by subadditivity; the multiplier
+alone costs $O(\log(n+1))$ bits by counting letters.
+
+A stationary finite-alphabet process $L$ has a
+\emph{nonsingular cut} if for some integer $g\ge0$
+\begin{equation}\label{cut}
+  \law(L_{<0},L_{\ge g})\quad\text{and}\quad
+  \law(L_{<0})\otimes\law(L_{\ge g})
+                       \quad\text{are not mutually singular}.
+\end{equation}
+For example, absolute regularity suffices, as does finite
+mutual information across one cut. A quasi-Bernoulli upper
+bound $\pr(uv)\le C\pr(u)\pr(v)$ for all words of $L$
+also suffices, by domination first on finite rectangles
+and then on the generated sigma field.
+
+\begin{thm}\label{main}
+If $(\ell_i)$ has a nonsingular cut then
+\begin{equation}\label{formula}
+             \dim\mu=\min_{V\le\R^d}
+                    \left(\dim V+\frac{R_V}{\chi}\right).
+\end{equation}
+In particular on the line $\dim\mu=\min(1,R_0/\chi)$.
+There is no separation condition, no restriction to algebraic
+coefficients, and no mixing assumption on the letters beyond
+the stated assumption on their durations.
+\end{thm}
+
+Here $\dim\mu$ is the almost sure local dimension, also
+the Hausdorff dimension of the measure. Exact dimensionality
+holds generally by Feng and Hu \cite[Theorem 2.8]{FH}.
+For Bernoulli inputs on the line see \cite{KK,O}, and for
+stationary inputs with exponential separation see \cite{JR}.
+The argument below uses the sparse-scale estimate for
+arbitrary stationary ergodic inputs in \cite{Real}.
+The arithmetic conditions there guarantee a common short
+description of many translated copies. Here we only need
+such a description within one clock class. We prove that
+the delayed signals for a typical class cannot all accumulate
+at the exceptional times of the sparse-scale estimate.
+
+\begin{thm}[Change of clock]\label{change}
+The conclusion still holds in the following situation.
+Couple the process stationarily with a stationary ergodic
+process $(L_i)$ taking finitely many strictly positive real
+values and having a nonsingular cut. Write $S_i=\sum_{j<i,\ j\ge0}L_j$.
+Suppose there is a bounded deterministic real sequence $(a_j)$
+such that for each $\eps>0$ there is a finite $F\subset\R$ with
+\begin{equation}\label{tight}
+ \sup_{j\ge0}\pr\{T_j-S_j-a_j\notin F\}<\eps.
+\end{equation}
+Then \eqref{formula} holds.
+\end{thm}
+The point is tightness on a \emph{discrete} list of errors;
+tightness on bounded intervals alone is not the assumption.
+Taking the same clock twice gives Theorem~\ref{main}.
+
+For instance take a constant reference clock $L_i=\chi$.
+If the count discrepancies
+$\#\{0\le j<n: W_j=c\}-n\pr(W_0=c)$ are tight in the usual
+sense for each letter $c$, use
+$a_n=\sum_c(\lfloor n\pr(W_0=c)\rfloor-n\pr(W_0=c))T(c)$.
+The integer remainders give \eqref{tight}.
+One can also add a balanced deterministic component to a
+random clock. For $0<\omega<1$ irrational and $U$ uniform
+on the circle, put
+\[
+ Z_j=\lfloor U+(j+1)\omega\rfloor-\lfloor U+j\omega\rfloor,
+ \qquad \ell_j=C_j+b Z_j
+\]
+with independent positive iid finite-valued $C_j$ and $b>0$.
+Use $L_j=C_j+b\omega$ and
+$a_n=b(\lfloor n\omega\rfloor-n\omega)$.
+This stationary process is ergodic by weak mixing of the
+independent process. With the two ranges of $\ell_j$ disjoint,
+the past and the future of this clock determine the same
+continuous phase $U$ even across a fixed gap, so \eqref{cut}
+fails for the original clock. Indeed the partial sums of the
+rotation digits give comparisons with a dense set of thresholds.
+The coding letters may carry arbitrary additional stationary
+information, provided the joint input is ergodic.
+
+\section{A bound on delayed mass}\label{arrival}
+
+We first record the probabilistic estimate that replaces
+a common description across classes.
+
+\begin{lem}\label{dom}
+If $L$ is stationary ergodic with \eqref{cut}, for every $\eta>0$
+there are $g<\infty$ and $C<\infty$ such that for every measurable
+$0\le f\le1$ on the two halves at gap $g$,
+\[
+    \E f(L_{<0},L_{\ge g})
+            \le \eta+C\,\E f(L_{<0},L'_{\ge g})
+\]
+where $L'$ is an independent copy.
+\end{lem}
+\begin{proof}
+For integers $i\le j$, pull back to the process a set
+supporting the singular part of the joint law of
+$(L_{<i},L_{\ge j})$ and null under the product law.
+Call this event $A_{ij}$. Modulo null sets it contains
+every event of these two halves null under their product law.
+Thus $A_{ij}$ increases in $i$ and decreases in $j$, since
+such events pull back to product-null events of the larger
+halves. Choose versions by shifts and impose all these countably
+many containments on a common full-measure set. The events
+$\bigcap_{j\ge i} A_{ij}$ increase in $i$ and have constant
+probability, so they coincide almost surely and are invariant
+modulo null sets. That probability is less than one by
+\eqref{cut}, hence zero. Now take $g$ with singular mass
+less than $\eta/2$ and truncate the density of the absolutely
+continuous part, discarding integral less than $\eta/2$.
+\end{proof}
+
+Let $n,N$ be positive integers. A profile $b(s,h)$ is any
+function of $n$ clock symbols $s$ and an integer $h$, with
+\[
+      0\le b\le1,\qquad \sum_{h\in\Z}b(s,h)\le n.
+\]
+Write $b_i(h)=b(L_{i:i+n},h)$. There are no regularity or
+range requirements on the delays $h$.
+
+\begin{lem}\label{ui}
+Under the assumptions of Theorem~\ref{change}, put
+\[
+           Z(t)=\frac1n\sum_{i=0}^{N-1}
+                         b_i(t-\lceil T_i\rceil).
+\]
+Then, uniformly in $n,N,b$,
+\begin{equation}\label{tail}
+    \frac1N\E\sum_{t\in\Z} Z(t)\one_{\{Z(t)>A\}}
+                              \longrightarrow 0 \qquad(A\to\infty).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Use first $S_i$ in place of $T_i$. A basic one-sided estimate,
+uniformly in $x\in\R$ and $D\ge1$, is
+\begin{equation}\label{reverse}
+ \frac1n\E\sum_{j\ge0}\sum_{h:\ |h+S_j-x|\le D} b_j(h)
+                             \ \le\ C_0(D+1).
+\end{equation}
+Shift $j$ to the origin in each expectation. For a fixed
+realization there, $b_0(h)$ is common, and
+$\sum_{k=-j}^{-1} L_k$ increases with $j$ by at least
+$\min L>0$. Thus each $h$ occurs at most $C_0(D+1)$ times.
+No independence within this future process is needed.
+
+Fix $\eta>0$ and take $g,C$ from Lemma~\ref{dom}.
+At a fixed $t$ write $z_i(t)=b_i(t-\lceil S_i\rceil)/n$.
+If $Z(t)>A$, the terms for which the sum of terms strictly
+later is $\le A/2$ have combined mass at most $A/2+1$.
+For $A\ge 6$ this leaves at least $Z(t)/3$ in terms with
+later sum $>A/2$. For such a term $i$ discard the following
+$n+g-1$ indices; the sum over $j\ge i+n+g$ still exceeds
+$A/4$ for $A>4(1+g)$. With $h=t-\lceil S_i\rceil$ this
+last sum is bounded above by
+\[
+  U_i(h)=\frac1n\sum_{j\ge i+n+g}
+   \ \sum_{\substack{v\in\Z:\\
+     |v+(S_j-S_{i+n+g})-(h-(S_{i+n}-S_i))|\le 2+g\max L}}
+                                                     b_j(v).
+\]
+This uses only the first $n$ symbols from $i$ and the future
+after the gap. By Lemma~\ref{dom}, the expectation of
+\[
+            \frac1n\sum_h b_i(h)\one_{\{U_i(h)>A/4\}}
+\]
+is at most $\eta+C\,O_g(1)/A$: the test is bounded by one,
+and with independent future, \eqref{reverse} and Markov's
+inequality give the bound for every fixed past and $h$.
+Sum over $i$ and take first $A\to\infty$, then $\eta\to0$.
+This proves \eqref{tail} for $S$.
+
+By \eqref{tight}, omitting indices where
+$|\lceil T_i\rceil-\lceil S_i\rceil|>K$ discards arbitrarily
+small mean total mass divided by $N$, uniformly for $K$
+large. The remaining sum is bounded by the sum of $2K+1$
+fixed translates of the version for $S$. A finite sum
+preserves \eqref{tail}, as do uniform approximations in
+this normalized $L^1$ norm, proving the lemma.
+\end{proof}
+
+We will test only disjoint blocks. Take $N=4nM$ and in each
+interval $[4nj,4n(j+1))$ independently of the process and
+the other intervals choose
+\[
+              i=4nj+n+u,\qquad u\ \text{uniform in }\{0,\ldots,n-1\}.
+\]
+For any subset of these slots fixed in advance let $\mathcal I$
+be its chosen starts. If $E\subset\Z$ is any random set, dependent
+also on the choices, with $\E|E|=o(N)$, then
+\begin{equation}\label{sample}
+  \E\sum_{i\in\mathcal I}\sum_{t\in E}
+                b_i(t-\lceil T_i\rceil)=o(N).
+\end{equation}
+Indeed the inner process $\sum_{i\in\mathcal I} b_i(t-\lceil T_i\rceil)$,
+conditioned on all clocks, has mean and variance at most $Z(t)$.
+The mean contribution on $E$ is $o(N)$ by \eqref{tail};
+the fluctuation costs at most $\sqrt{\E|E|\cdot N}$ by
+Cauchy--Schwarz, since $\sum_t Z(t)\le N$.
+
+\section{The sparse-scale input}\label{data}
+
+Normalize by a common homothety so that translations of words
+and coding points lie in the unit ball. Put
+$\D_t^\theta(x)=\lfloor 2^t(x-\theta)\rfloor$ coordinatewise,
+and $\Theta=\{0,1/3,2/3\}^d$. For a finite law $\xi$ define
+\[
+ d_t(\xi)=2^t\sum_{\theta\in\Theta}\E|X-X'|\quad(t\ge0),
+\]
+where in each term the two copies are independent conditional
+on a common cell of $\D_t^\theta$, itself sampled by mass.
+Put $d_t=0$ for negative integers. For laws on the unit ball,
+\begin{equation}\label{disp}
+       d_t(\xi)\le C_d,\qquad \sum_t d_t(\xi)\le C_d H(\xi).
+\end{equation}
+For the latter bound fix an atom, classify the conditional
+second draw by the first different dyadic child, and sum the
+geometric weights up to each such split. Missing the correct
+child of relative probability $p$ costs at most $-\log p$;
+these costs telescope on the atom's path. Average over atoms.
+Also, refining the conditioning used to define a random law
+increases its mean $d_t$ by at most a factor two, by inserting
+a third draw within the cell from the less conditioned law.
+The common-scale loss inequality \cite[\S3]{Real}, based on
+a threshold argument of Kittle and Kogler \cite{KK}, says that
+for independent $X_a$ of such laws $\xi_a$,
+\begin{equation}\label{loss}
+ \sum_{a=1}^m H(X_a)-H\left(\sum_{a=1}^m X_a\right)
+ \le C_{d,m}\left(1+
+      \sum_{a\ne b}\sum_t\sqrt{d_t(\xi_a)d_t(\xi_b)}\right).
+\end{equation}
+
+Write $s_V=\dim\law(\pi_V Y)$, $s=s_0$. Suppose that
+there is no saturated line:
+\[
+                 s<1+s_V\qquad(\dim V=1).
+\]
+We state explicitly the consequence of \cite[\S\S4--6]{Real}
+we use. There is no arithmetic hypothesis up to the random
+displacement step of that argument; we will \emph{not} use
+that step.
+
+\begin{lem}\label{sparse}
+Suppose $R_0>\chi s$ and there is no saturated line. Take
+$n\to\infty$ and for each $n$ take $N=4nM$ sufficiently large,
+with $M$ even. Use the first $M/2$ slots of \eqref{sample}.
+There exist a random set $E\subset\Z$ with $\E|E|=o(N)$
+and finite conditioning data for each selected block $W_{i:i+n}$.
+Choose $i$ uniformly among these $M/2$ starts. Write $\xi$
+for the conditional law of $B(W_{i:i+n})$, with the choices
+of all starts also given. Then
+\begin{align}
+       \E H(\xi)&\ge (R_0-\chi s)n-o(n),\label{remain}\\
+       \E\sum_{h:\ h+\lceil T_i\rceil\notin E}d_h(\xi)&=o(n).
+                                                            \label{rare}
+\end{align}
+The data include $E$ and $\lceil T_i\rceil$.
+\end{lem}
+
+\begin{proof}
+Here are the details of the reduction, in particular the
+change from equal to variable block lengths. Fix the selected
+starts. The two fillers on the sides of the selected block
+in each slot, and the selected block, give a deterministic
+partition into lengths $n_j\in[n,2n]$. Complete the second
+half in the same way. Write $V_j$ for the partition words,
+$A_j$ for elapsed duration at their starts, $J_j=\lceil A_j\rceil$
+and $X_j$ for $B(V_j)$ times the signed preceding multiplier.
+Include the full list $U$ of block multipliers. Under the
+product $Q$ of word marginals define
+\[
+ v_{jt}^\theta=4^t\operatorname{tr}\operatorname{Cov}_Q
+             (X_j\mid U,\D_t^\theta X_j)
+                   \qquad(t\ge J_j).
+\]
+These are functions of the observed data, evaluated on
+the actual path. The sparse-scale proposition of \cite[\S5]{Real}
+gives for each $\eta>0$
+\[
+ \E\sum_{0\le t<\lceil T_N\rceil}
+  \one_{\{\max_{\theta\in\Theta}
+                  \sum_{j:J_{j+1}\le t} v_{jt}^\theta\ge\eta\}}
+                                               =o(N).
+\]
+Here and below a random range inside an expectation means
+expectation of the sum.
+
+For precision, the estimates in that proposition are uniform
+over these partitions. In the notation of \cite[\S4]{Real}
+the relative entropy to the product of marginals and the
+information budget after adding the earlier past are bounded by
+\[
+       \sum_j\big(H(W_{0:n_j})-n_j h\big)+H(U)=o(N),
+\]
+where $h$ is letter entropy rate and
+$H(U)=O(N\log(n+1)/n)$. The history chain rule on each
+offset is unchanged. The pathwise carry bound is the sum
+of the individual surprises, of mean at most $N\log|\A|$.
+In the current-cell estimate replace each deterministic
+relative length $\lfloor n\chi\rfloor$ by
+$\lfloor n_j\chi\rfloor$: the summed mean absolute discrepancies
+are $o(N)$ by the ergodic theorem, uniformly as $n_j\ge n$.
+The stopping-index tests of the local entropy lemma there
+still use each letter index with bounded multiplicity.
+For every fixed packet length $D$ the boundary strips cost
+$O_D(N/n)$, and the total duration and end entropy refer
+to the same $N$-word. These are all uses of the partition
+lengths in the packet budget. Selection and amplification
+inside a packet involve only its current block and the
+already started blocks; all parameters are fixed before $n$
+tends to infinity. They give the displayed estimate exactly
+as for equal lengths. In particular these arguments use no
+conditioning of the process on a variable choice of lengths.
+
+Take a threshold tending to zero sufficiently slowly.
+Let $E_0$ be the positions of the displayed event. Give
+$U,E_0$ and, for the tested block $j$, its own end labels
+$D_j=(\D_{J_{j+1}}^\theta X_j)_{\theta\in\Theta}$.
+The set $E_0$ costs $o(N)$ bits by binary entropy.
+As in \cite[\S6]{Real},
+\[
+ \sum_j I(V_j;U,E_0)\le
+       H(U,E_0)+\sum_j H(V_j)-H(W_{0:N})=o(N).
+\]
+For a test block $H(D_j\mid U)\le n\chi s+o(n)$ by natural
+resolution entropy, since the changes of grid cost only a
+constant. Its translation has entropy $nR_0+o(n)$.
+This proves \eqref{remain} after averaging.
+
+For clarity, take $N$ so large that in every test block
+all distinct translations given the multipliers are separated
+at $\lceil T_N\rceil$ in absolute coordinates. The finite
+test alphabet and the duration of the entire second half
+permit this choice uniformly in the partition. Let $\nu_j$
+be the law of $X_j$ given the data just specified.
+The variance transfer of \cite[\S6]{Real} gives
+\[
+ \sum_{j\ {\rm tested}}\E\sum_{\substack{t\ge J_{j+1}\\
+                       t\notin E_0^{+l}}}
+  4^t\E_{\nu_j}\operatorname{tr}\operatorname{Cov}_{\nu_j}
+           (X_j\mid\D_t^\theta X_j)=o(N)
+\]
+and $O(N)$ without the set restriction. Here $l\to\infty$
+sufficiently slowly that $l\E|E_0|=o(N)$ and the superscript
+denotes an integer neighbourhood. Indeed the cost to change the
+successive child probabilities from $Q$ after the own end cell
+is at most the preceding sum of mutual informations plus
+$O_d(1)$ per tested block for the other end labels. The squared
+increments of the old conditional means, in current units,
+are bounded, so their new expectation is controlled by a
+constant times old variance plus this divergence, by the
+entropy inequality. The squared error about the old cell mean
+is bounded by the sum of these squared increments at finer
+levels with geometric weights; levels more than $l$ away
+cost $O(2^{-l}N)$. This proves the transfer.
+
+Take $E=E_0^{+(2l+6)}$, already determined by the data.
+At a start $i$ corresponding to block $j$, a relative level
+$h$ pulls back to an absolute level $h+A_j$ up to rounding.
+Before $J_{j+1}+3$ the support diameter given the end cell
+bounds the summed relative dispersions by $O_d(1)$.
+At later levels the grid comparison of \cite[\S3]{Real}
+bounds each dispersion by a constant times a geometrically
+weighted sum of the preceding variances, starting at
+$\lfloor h+A_j\rfloor-3$ and using the finite set of grids.
+If $h+J_j$ is outside $E$, the first $l$ finer levels avoid
+$E_0^{+l}$ and the tail again costs $O(2^{-l}N)$ in total.
+Divide by $M/2$ to obtain \eqref{rare}. All bounds were
+uniform in the selected starts, so we may now randomize them.
+\end{proof}
+
+\section{A short list within a class}
+
+We prove Theorem~\ref{change}. The upper bounds
+$s\le \dim V+s_V$ and $\chi s_V\le R_V$ follow from
+covering bounded fibres and from natural-resolution entropy,
+respectively \cite[\S2]{Real}. Quotient by a subspace of
+largest dimension with $s=\dim V+s_V$. A saturated line in
+that quotient would lift to a larger such space. The clock
+is unchanged and the zero-dimensional case is immediate.
+Thus it suffices to contradict $R_0>\chi s$ in the situation
+of Lemma~\ref{sparse}.
+
+Choose a fixed large integer $B$ and take $n$ through multiples
+of $B$. For each test sample of that lemma let $C_i$ be
+the list of sums of $L$ over the consecutive $B$-letter
+subblocks of $W_{i:i+n}$. Each such sum has only polynomially
+many possibilities in $B$. Give $C_i$ and also the list of
+actual signed multipliers on these subblocks. The combined
+entropy cost is $O(n\log(B+1)/B)$.
+
+For a subblock at offset $j=0,B,\ldots,n-B$ call it exceptional
+if
+\[
+          (T_{i+j}-T_i)-(S_{i+j}-S_i)-a_j\notin F .
+\]
+By stationarity of the coupling and \eqref{tight}, give the
+letters of all exceptional subblocks at mean cost at most
+$\eps n\log|\A|$. The two lists already identify their
+locations. Let $\xi$ now denote the conditional law after all
+these refinements. Choose $B$ large and then $\eps$ small.
+By \eqref{remain}, for some $\gamma>0$,
+\begin{equation}\label{left}
+       \E H(\xi)\ge\gamma n .
+\end{equation}
+Also \eqref{rare} still holds by the refinement observation
+after \eqref{disp}. The coupling to $L$ need not be a function
+of $W$: the estimates before refinement concern only the
+original marginal and the extra data are finite.
+
+For a given class $C_i$ there is a common list of at most
+$C_* n$ vectors, $C_*$ independent of $n$, such that every
+sampled law of that class is supported on a translate of
+the subset sums of this list. Indeed the exceptional terms
+are a known translation. Include for each offset $j$ all vectors
+\[
+        \pm 2^{-(S_{i+j}-S_i)-a_j-f} B(v)
+            \qquad(f\in F,\ v\in\A^B).
+\]
+The initial clock sum in this formula is determined by
+the class, and one entry suffices at each nonexceptional
+offset. The known translation may vary across samples.
+
+Define the deterministic profile for this experiment by
+\[
+          b_i(h)=C_1^{-1}\E[d_h(\xi)\mid C_i]
+                         \quad\text{as a function of the class}.
+\]
+The conditional expectation here refers to the experiment
+with a \emph{uniformly chosen} test slot, not a separate
+function for each start. Evaluate this same function on
+the class of every $n$-word of clock symbols, choosing zero
+on null classes. By \eqref{disp} and $H(\xi)\le n\log|\A|$,
+a fixed $C_1$ makes this a profile for Lemma~\ref{ui}.
+Consequently \eqref{sample} gives
+\begin{equation}\label{paired}
+  \E \sum_{h:\ h+\lceil T_i\rceil\in E} b_i(h)=o(n)
+\end{equation}
+for a uniformly chosen test slot.
+
+Draw two independent copies of the whole experiment
+\emph{conditional on the same class}, first sampling the
+class by its marginal. Denote the laws by $\xi,\xi'$.
+On levels with $h+\lceil T_i\rceil\notin E$ for the first
+copy, \eqref{rare}, \eqref{disp} and Cauchy--Schwarz give
+a mean cost $o(n)$ in $\sum_h\sqrt{d_h(\xi)d_h(\xi')}$.
+On the remaining levels, the mean sum of $d_h(\xi')$
+is $o(n)$ by conditional independence and \eqref{paired}.
+A second Cauchy--Schwarz argument therefore yields
+\[
+        \E\sum_h\sqrt{d_h(\xi)d_h(\xi')}=o(n).
+\]
+No independence between a sample's own law and its own
+exceptional set has been asserted.
+
+Now take any fixed $m$ independent experiments conditional
+on the class. Given all the parameters draw independent
+vectors with these laws. By \eqref{loss} and \eqref{left}
+the expected entropy of the sum given the parameters is
+at least $m\gamma n-o_m(n)$. But each list entry has total
+multiplicity in $\{0,\ldots,m\}$ and the translations are
+given, so the upper bound is $C_* n\log(m+1)$. Choose $m$
+large, then $n$ large. This contradiction proves the theorem.
+\hfill$\square$
+
+
+\section{What would a line counterexample require?}
+
+Return to the question of quasi-Assouad dimension for
+self-similar sets \cite[Problem 17.5.3]{Fr}, restricting to
+the line. We give a necessary condition on the clock of
+\emph{every} maximizing process for a counterexample.
+Let $K$ be the nonempty compact attractor. Choose $C\ge1$
+with $|b_a|\le C(1-|\lambda_a|)$ for every letter. Write
+\[
+ M_n=\max_{x\in\R}\#\{f_w: |w|=n,\ |B(w)-x|\le C|\Lambda(w)|\},
+ \qquad \Gamma=\lim_n n^{-1}\log M_n .
+\]
+Here only distinct maps count. Splitting a word $uv$ gives
+the same test at $x$ for $u$ and at $f_u^{-1}x$ for $v$,
+so $M_{n+m}\le M_n M_m$ and the limit exists.
+
+Call a word canonical if it is lexicographically first for
+its map at its length, using a fixed order on $\A$.
+Every contiguous subword of such a word is canonical.
+Let $\mathcal X$ be the subshift of two-sided sequences with
+all finite subwords canonical. For a stationary process put
+\[
+                  c(W)=H(W_0\mid W_{<0},Y).
+\]
+
+\begin{prop}\label{max}
+We have
+\[
+          \Gamma=\max\{c(W): W\text{ stationary ergodic on }
+                                                  \mathcal X\}.
+\]
+If $\dimh K<1$ then any stationary ergodic process on $\mathcal X$
+with $c(W)>0$ has mutually singular past and future duration
+laws versus their product across \emph{every} finite gap.
+In fact no coupling as in Theorem~\ref{change} is possible.
+\end{prop}
+\begin{proof}
+After reading the first $i$ letters, knowing $Y$ is equivalent
+to knowing its inverse image $Y_i$ under that prefix.
+The chain rule and stationarity therefore give
+\[
+         nc(W)=H(W_{0:n}\mid W_{<0},Y)\le\log M_n
+\]
+on $\mathcal X$. Indeed $Y$ lies in the image of $[-C,C]$
+for each possible prefix and the prefix is canonical.
+
+Conversely choose $x_n$ attaining $M_n$ and take a uniform
+canonical representative for one of the counted maps. Extend
+the sampled word arbitrarily on both sides. Take a weak limit
+of the laws averaged over the $n$ shifts starting in the word.
+It is invariant by telescoping and carried by $\mathcal X$
+since each fixed window misses the ends with probability
+tending to one.
+
+Test a strictly positive continuous probability predictor
+of the next letter given the last $b$ letters and a point of
+$[-C,C]$. At index $i\ge b$ use as point the inverse image of
+$x_n$ by the observed prefix. This is a genuine predictor
+from the prefix alone. The expected total negative log score
+(with uniform predictions for $i<b$) is at least $\log M_n$,
+by the chain rule and nonnegativity of relative entropy.
+The supplied point and $Y_i$ are at distance at most
+$2C(\max_a|\lambda_a|)^{n-i}$, by applying the suffix to two
+points of $[-C,C]$. Replacing the point by $Y_i$ therefore
+costs $o(n)$ by uniform continuity of the log score.
+Passing to the limit gives a cost at least $\Gamma$ for every
+such predictor. The infimum over these predictors and $b$
+equals $c(W)$: smooth conditional probabilities by mixing
+with the uniform law, approximate in $L^1$ by continuous
+probabilities, and use martingale convergence for increasing
+pasts, as in \cite[\S8]{Real}. Since the ergodic component
+is measurable from the past by backward word frequencies,
+$c(W)$ averages the component values. The upper bound
+already proved implies that almost every component attains
+$\Gamma$.
+
+Finally $R_0=h$ on each such ergodic input, where $h$ is
+the letter entropy rate, because length-$n$ maps distinguish
+the words. The projection entropy identity
+$h-c(W)=\chi\dim\mu$ holds without any separation or clock
+assumption \cite[\S8]{Real}. If $\dimh K<1$, then
+$\dim\mu<1$; applying Theorem~\ref{change} would give
+$\chi\dim\mu=R_0=h$, which is impossible when $c(W)>0$.
+\end{proof}
+
+In particular, if $\qa K>\dimh K$, then $\dimh K<1$ and
+$\Gamma>0$, so the obstruction in Proposition~\ref{max}
+is necessary and nonvacuous. Here $\qa$ denotes the limiting
+local covering exponent for $0<r\le R^{1+\delta}$ as
+$\delta\downarrow0$. To see the claim, recall that the box
+and Hausdorff dimensions of $K$ agree: from a maximal
+$u$-separated set, stop an address at each point at first
+ratio at most $u/(8C)$. The resulting disjoint cylinders
+have ratios at least a constant times $u$ and give a separated
+subsystem, proving the reverse bound on upper box dimension
+by letting $u\downarrow0$. If $\Gamma=0$, stop instead at
+first ratio at most $R$. Within a radius-$R$ ball the
+intersecting cylinders have centres in an interval of length
+$O(R)$ and ratios comparable to $R$. Testing a bounded mesh
+of points in this interval, with spacing at most
+$CR\min_a|\lambda_a|$, counts all their distinct maps at
+each length by $O(M_n)$. There are $O(1+|\log R|)$ possible
+lengths, all $O(1+|\log R|)$. Hence there are at most
+$R^{-o(1)}$ such maps as $R\downarrow0$. Cover each copy at
+cost $O_\eps((R/r)^{\dimh K+\eps})$; for each fixed $\delta>0$
+the prefactor is absorbed by $(R/r)^\eps$ at small $R$.
+This proves the claim. We do not exclude general singular
+clocks.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{FH} D.-J. Feng and H. Hu,
+Dimension theory of iterated function systems, \arX{1002.2036}.
+\bibitem{Fr}
+J.~M.~Fraser, \emph{Assouad Dimension and Fractal Geometry},
+Cambridge University Press, 2020, \href{https://doi.org/10.1017/9781108778459.018}{Chapter~17}.
+\href{https://jonathan-fraser.github.io/homepage/Chapter17.pdf\#page=3}{Author's updated list of questions}.
+\bibitem{Real}
+A.~Hu, Exact overlap formulas for ergodic projections and
+$L^q$ dimensions, \href{https://github.com/AxelHu/entropy-and-tensors/tree/7e4a252/papers/real-overlap}{preprint and verification scope}.
+\bibitem{JR} T. Jordan and A. Rapaport,
+Dimension of ergodic measures projected onto self-similar sets with
+overlaps, \arX{1908.00271}.
+\bibitem{KK} S. Kittle and C. Kogler,
+The exact overlaps conjecture for self-similar measures on the real
+line, \arX{2610.10511}.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{The entropy-rate dimension formula for self-similar measures on the line},
+2026.
+\end{thebibliography}
+\end{document}

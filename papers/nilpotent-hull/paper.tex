@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Extremality is not inherited from the Schubert hull},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Mat}{\operatorname{Mat}}
+\title{\vspace{-10mm}Extremality is not inherited from the Schubert hull}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}\maketitle\vspace{-6mm}
+
+\begin{abstract}
+We construct a connected analytic surface of $4$-by-$2$ matrices
+on which every point is very well approximable but whose
+determinantal hull is strongly extremal. The ordinary Diophantine
+exponents are almost surely $3/5$ on the surface and $1/2$ on the
+hull. This answers negatively the proposed hull criterion of
+Beresnevich, Kleinbock and Margulis, for both ordinary and strong
+extremality. In the homogeneous formulation it also disproves
+the conjectured inheritance of the exponent from the intersection
+of all pencils in a remark of Aka, Breuillard, Rosenzweig and
+de Saxc\'e. The mechanism is a first-order cancellation along the
+nilpotent cone that is invisible to every individual pencil.
+\end{abstract}
+
+\section{Introduction}
+
+For $Y\in\Mat_{4,2}(\R)$ write
+\[
+ \omega(Y)=\sup\{s:\|Ya-p\|<\|a\|^{-s}
+                 \text{ for infinitely many }
+                 (a,p)\in(\Z^2\setminus\{0\})\times\Z^4\}.
+\]
+We use the supremum norm unless otherwise indicated. The Dirichlet
+lower bound is $1/2$; an exponent strictly larger means very well
+approximable. A matrix is very well multiplicatively approximable
+if for some $\eps>0$ there are infinitely many such pairs with
+\begin{equation}\label{mult}
+ \prod_{j=1}^4 |(Ya-p)_j|
+          <\left(\prod_{i=1}^2\max(1,|a_i|)\right)^{-1-\eps}.
+\end{equation}
+A manifold is extremal, respectively strongly extremal, if almost
+no point has the first, respectively second, property. On a real
+algebraic set we use Hausdorff measure in its top dimension.
+Strong extremality implies extremality.
+
+For a manifold $\cM$, Beresnevich, Kleinbock and Margulis
+\cite[\S7.2]{BKM} consider the hull $\cH(\cM)$ obtained by
+intersecting all sets
+\[
+ \{Y:\det(AY+B)=0\},\qquad
+ A\in\Mat_{2,4}(\R),\quad B\in\Mat_{2,2}(\R),\quad\rank(A\mid B)=2,
+\]
+that contain $\cM$. They ask about characterizing (strong)
+extremality by that of this hull, as in the one-row and one-column
+cases. We give a counterexample to both equivalences.
+
+\begin{thm}\label{main}
+There exist real numbers $\alpha,\gamma$ such that, with
+$\theta=\sqrt{2}$ and
+\[
+               Y_R=\begin{pmatrix}\alpha I_2+R\\
+                                      \gamma I_2+\theta R\end{pmatrix},
+\]
+the following hold.
+\begin{enumerate}
+\item For every $2$-by-$2$ real matrix $R$ with $R^2=0$ one has
+$\omega(Y_R)\ge3/5$, with equality almost everywhere on this cone.
+\item For either connected component $\cM$ of the nonzero part of
+this family,
+\[
+              \cH(\cM)=\cN:=\{Y_R:\rank R\le1\}.
+\]
+The hull $\cN$ is strongly extremal, so $\omega=1/2$ almost everywhere
+on it.
+\end{enumerate}
+\end{thm}
+
+We also give the corresponding counterexample for the Schubert
+closure in $\Mat_{4,6}(\R)$ in Section~\ref{pencils}. This concerns
+\cite[Remark~5.15, p.~34]{ABRS}, numbered Remark~5.2.11 in the
+authors' preprint. It does not concern their theorem on
+inheritance from the \emph{Pl\"ucker} closure or the rational case.
+The distinction is that the hull keeps individual determinantal
+equations, not arbitrary linear relations between minors.
+
+\section{The hull and the arithmetic parameters}
+
+\paragraph{The hull.}
+The nonzero matrices with $R^2=0$ are
+$R=\rho v(v^\perp)^{\mathsf T}$, where $v$ is a Euclidean unit
+vector, $v^\perp$ its quarter turn and $\rho\ne0$.
+Each sign gives a connected analytic surface (identify $v$ with
+$-v$); it spans the trace-zero matrices. Indeed take $v$ in the
+two coordinate directions and on the diagonal. For fixed $A,B$
+as above, $AY_R+B=CR+D$ for fixed $C,D$. On the cone
+\[
+          \det(CR+D)=\det D+\tr((\adj D)C R).
+\]
+Vanishing on one component forces $\det D=0$ by scaling, then
+$(\adj D)C$ is scalar by the spanning property. It has rank at
+most one, so it is zero. Thus the same determinant vanishes on
+the entire rank-one family and at $R=0$.
+Conversely the hull can impose $\det(Y_{\rm top}-\alpha I_2)=0$
+and each entry of
+$Y_{\rm bottom}-\theta Y_{\rm top}=(\gamma-\theta\alpha)I_2$.
+For the latter take the relevant linear combination of rows
+with its constant correction as the first row of $AY+B$,
+and the complementary coordinate vector as the second row.
+These choices meet the rank condition. This proves the hull
+identity.
+
+\paragraph{Two approximations with a common tangent.}
+Let $q_0=16$ and $q_{n+1}=q_n^8$. Put $d_n=q_n^{-4}+q_n^{-8}$
+and choose $e_n$ to be the nearest multiple of $q_{n+1}^{-1}$
+to $\theta d_n$. Use the constants
+\[
+ \alpha=\sum_{n\ge0} d_n,\qquad \gamma=\sum_{n\ge0} e_n,
+ \qquad
+ \alpha_n=\sum_{j<n}d_j,\quad\gamma_n=\sum_{j<n}e_j .
+\]
+Both truncations are in $q_n^{-1}\Z$. Writing $t_n=\alpha-\alpha_n$,
+we have
+\begin{equation}\label{tangent}
+ q_n^{-4}\le t_n\le 2q_n^{-4},\qquad
+       |\gamma-\gamma_n-\theta t_n|\ll q_n^{-8}.
+\end{equation}
+We will also need
+\begin{equation}\label{bad}
+ |b-\alpha a|\gg |a|^{-3},\qquad
+ |b-\theta a|\gg |a|^{-1}\qquad(a,b\in\Z,\ a\ne0).
+\end{equation}
+The second bound follows by taking the quadratic norm.
+For the first, $\alpha_n$ has reduced denominator $q_n$ for $n\ge1$,
+since its numerator is odd. For $q_n\le |a|\le q_n^3/4$ use this
+truncation: if $b=a\alpha_n$ use $|a|t_n$, and otherwise use
+$1/(2q_n)$. For $q_n^3/4<|a|<q_{n+1}$ use $\alpha_{n+1}$, giving
+at least $1/(2q_{n+1})\gg|a|^{-3}$. The remaining bounded range
+follows by irrationality, also immediate from the truncations.
+
+\paragraph{Cancellation.}
+For $R^2=0$, the determinant of $R+t_n I$ is $t_n^2$ and
+its inverse has norm $O_R(t_n^{-2})$. By Minkowski's theorem take
+a nonzero $h\in\Z^2$ such that
+\[
+             \|(R+t_n I)h\|\ll t_n,\qquad \|h\|\ll_R t_n^{-1}.
+\]
+Hence for $a=q_n h$ and $p=(\alpha_n a,\gamma_n a)$ we have
+\[
+          \|a\|\ll_R q_n^5,\qquad \|Y_Ra-p\|\ll_R q_n^{-3},
+\]
+using \eqref{tangent} for the bottom pair. Since $\|a\|\ge q_n$,
+this proves the lower bound $3/5$. For an arbitrary rank-one
+$R$ the determinant has the extra term $t_n\tr R$.
+
+\section{A scalar lattice count}
+
+\begin{lem}\label{count}
+For $h\ge1$, $D>0$ and $0<w\le1$, let $S(h,D,w)$ count integer
+triples $(a,b,c)$ satisfying
+\[
+         |a|\le h,\quad |b-\alpha a|\le D,\quad
+         |c-\gamma a-\theta(b-\alpha a)|\le w .
+\]
+Then
+\begin{equation}\label{scalar}
+ S(h,D,w)\ll 1+hDw+h^{3/4}D^{1/4}+h\sqrt{Dw}.
+\end{equation}
+Fixed constant factors in the box widths change only the
+implicit constant.
+\end{lem}
+\begin{proof}
+The map to the three coordinates in the inequalities is unimodular.
+Scale them by $h^{-1},D^{-1},w^{-1}$. Let $j$ be the rank of
+the points of the resulting lattice in the unit cube
+$[-1,1]^3$. When $j>0$ their number is $O(1)$ times the reciprocal
+of the covolume of the lattice in their span. Indeed $j$ independent
+points in the cube give bounded covering radius there, so disjoint
+nearest-point cells have bounded total volume.
+For $j=3$ this gives $O(hDw)$; $j=0$ is immediate.
+
+When $j=1$ and the primitive generator has first coordinate
+$a\ne0$ before scaling, the number of positive multiples is at most
+\[
+             O(\min(h/|a|, D|a|^3))=O(h^{3/4}D^{1/4})
+\]
+by \eqref{bad}. If $a=0$ but $b\ne0$, use
+$\min(D/|b|,O(w|b|))\ll\sqrt{Dw}$ instead. If $a=b=0$ there
+are $O(1)$ points.
+
+For $j=2$, let $(p,q,r)$ be the primitive integral normal to the
+plane in the original coordinates. A basis of its integral lattice
+has cross product equal to this normal up to sign. After the
+change of variables the cross product becomes, up to sign,
+\[
+        (hDw)^{-1}\big(h(p+\alpha q+\gamma r),
+                            D(q+\theta r),wr\big).
+\]
+If $r\ne0$ the reciprocal norm is
+$\ll\min(hD/|r|,hw|r|)\le h\sqrt{Dw}$ by \eqref{bad}.
+If $r=0$, $q\ne0$, it is at most $hw$, which is bounded by
+$h\sqrt{Dw}$ when $D\ge w$. We will only need $D\ge w$;
+for $D<w$ we may instead use
+$|p+\alpha q|\gg |q|^{-3}$ and the bound
+$\min(Dw|q|^3,hw/|q|)\ll h^{3/4}D^{1/4}w$.
+Finally $q=r=0$ gives at most $Dw$.
+\end{proof}
+
+\section{The exponent on the nilpotent cone}
+
+Write $v=(\cos\varphi,\sin\varphi)$ and
+$R=\rho v(v^\perp)^{\mathsf T}$. It suffices to use bounded
+parameter boxes with $|\rho|$ bounded away from zero. Take a dyadic
+$H$, $H/2<\|a\|\le H$ for $a\in\Z^2$, and $\eps=H^{-s}$ with
+$s>3/5$. Decompose the parameters by $L/2<\|Ra\|\le L$ dyadically
+down to $\eps$, grouping $\|Ra\|\le\eps$ at $L=\eps$.
+For fixed $a,p$ the parameter area in a band with
+$\|Y_R a-p\|\le\eps$ is
+\begin{equation}\label{nil}
+                \ll\min(\eps/H,\eps^2/L^2).
+\end{equation}
+Indeed $Ra$ must be in a fixed square of side $2\eps$.
+The map $(\rho,\varphi)\mapsto Ra$ has absolute Jacobian
+$|\rho|\,|(v^\perp)^{\mathsf T}a|^2\asymp L^2$ and bounded
+multiplicity off zero. Also, for $L$ a small enough fraction
+of $H$, fixing $\rho$ gives the first bound: on each of the
+two short arcs where $v$ is close to parallel to $a$, the component
+of $Ra$ along $a/\|a\|_2$ has derivative of magnitude $\gg H$.
+This covers the bottom band too. For larger $L$ the Jacobian
+bound suffices.
+
+Writing $p=(b,c)$, each scalar triple $(a_i,b_i,c_i)$ is counted
+by Lemma~\ref{count} with widths $H, O(L), O(\eps)$.
+There are therefore at most
+\[
+          O(1+H^2 L^2\eps^2+H^{3/2}L^{1/2}+H^2 L\eps)
+\]
+choices of $a,p$. Multiply by \eqref{nil}. The last two products
+are largest at $L=\sqrt{H\eps}$, so the total area per band is
+\[
+               \ll \eps/H+H^2\eps^4+
+                           H^{3/4}\eps^{5/4}+H^{3/2}\eps^{5/2}.
+\]
+This is summable over dyadic $H$ even after the $O_s(\log H)$
+bands. Borel--Cantelli and a countable sequence $s\downarrow3/5$
+give the claimed upper bound (fixed factors in $\eps$ do not matter).
+
+\section{Strong extremality of the hull}
+
+Parametrize the rank-one matrices as $R=u v^{\mathsf T}$,
+$u,v\in\R^2$ nonzero. It suffices to prove the assertion for
+Lebesgue almost all parameters in each bounded box: the map is
+locally a submersion onto the rank-one stratum, as is also seen
+by normalizing one nonzero coordinate of $v$ to one and keeping
+the scale as an extra variable.
+
+Use dyadic heights $h_i$ with
+$h_i/2<\max(1,|a_i|)\le h_i$, and $H=\max h_i$, assumed large.
+For each fixed $a$ the parameters where $|v^{\mathsf T}a|\le H^{-4}$
+have mass $O(H^{-5})$, summable even over $O(H^2)$ choices of $a$
+and all dyadic $H$. Elsewhere take dyadic bands
+\[
+                  L/2<|v^{\mathsf T}a|\le L,\qquad
+                           H^{-4}<L\ll H .
+\]
+The parameter $v$ thus costs $O(L/H)$ in area. We take nearest
+integers for the four targets since this can only decrease
+the product. Exact zero errors for a fixed nonzero $a$ form
+a null set, so use dyadic upper bounds in $(0,1]$ for their
+absolute values, each within a factor two. For coordinate $i$ let
+$p_i\le w_i$ be the smaller and larger of the top and bottom
+error bounds, respectively in order of \emph{size}.
+Write
+\[
+             z_i=h_i p_i w_i,\qquad Z=z_1z_2 .
+\]
+For \eqref{mult} we need $Z\ll_\eps H^{-\eps}$.
+
+Fixing $v$, the variable $(Ra)_i=u_i(v^{\mathsf T}a)$ has range
+$O(L)$ and the two errors restrict it to an interval of length
+$O(\min(p_i,L))$. Each scalar integer triple belongs to a box
+as in Lemma~\ref{count} with widths
+$h_i,O(L+w_i),O(w_i)$: the last bound follows by subtracting
+$\theta$ times the first error from the second.
+Summing over all triples for each coordinate, and using the cost
+of $v$ separately for each $a$, gives the following upper bound
+for the measure of the union at these scales:
+\begin{equation}\label{pair}
+ \ll \frac{B_1 B_2}{H},\quad
+ B_i=\frac{\min(p_i,L)}{\sqrt L}
+ \Big(1+h_i(L+w_i)w_i+h_i^{3/4}(L+w_i)^{1/4}
+                     +h_i\sqrt{(L+w_i)w_i}\Big).
+\end{equation}
+There are only four choices of which error is the smaller one
+in each pair.
+
+We verify that \eqref{pair} is $O(Z^{1/4})$ for $Z\le1$.
+Suppress the index, writing $z=hpw$.
+For $L\le1$,
+\begin{equation}\label{small}
+                    B\ll (Hz)^{1/4}+(Hz)^{1/2}.
+\end{equation}
+Indeed $\min(p,L)/\sqrt L\le\sqrt p$.
+The constant term costs at most $z^{1/4}$, and the terms
+linear in $h$ cost $O(h\sqrt{p w})=O(\sqrt{h z})$.
+For the remaining term use
+\[
+ \frac{\min(p,L)}{\sqrt L}(L+w)^{1/4}
+                 \ll p^{3/4}+\sqrt p\,w^{1/4}
+                 \ll(pw)^{3/8}.
+\]
+This costs $O((h z)^{3/8})$.
+For $1\le L\ll H$, instead use
+\begin{equation}\label{large}
+           B\ll L^{1/2}z+H^{1/4}z^{3/4}
+                          +(H/L)^{1/4}z^{1/2}.
+\end{equation}
+Here $L+w\asymp L$, $\min(p,L)=p$, and
+$p\le\sqrt{pw}$, $p\sqrt{w}\le(pw)^{3/4}$.
+
+For completeness, a product of two powers $z_1^a z_2^b$ is at most
+$Z^{\min(a,b)}H^{|a-b|}$ since $z_i\le H$.
+In \eqref{small} each coefficient product times $H^{|a-b|}$
+is at most $H$. In \eqref{large} the three diagonal products
+are $L,H^{1/2},(H/L)^{1/2}$ and the three off-diagonal products,
+after that extra factor, are
+\[
+        L^{1/2}H^{1/2},\qquad L^{1/4}H^{3/4},
+                 \qquad H^{3/4}L^{-1/4}.
+\]
+All are $O(H)$. This proves the bound.
+
+Finally, there are $O((\log H)^2)$ joint choices of $L$ and the height
+pair for each $H$. Once these are fixed, the number of error
+tuples with $Z=2^{-j}$ is $O((1+j+\log H)^3)$ by counting four
+nonnegative dyadic indices with specified sum. Thus the total
+over $j\ge \eps\log_2 H-O_\eps(1)$ and all dyadic $H$ converges.
+Borel--Cantelli proves strong extremality and completes
+Theorem~\ref{main}.
+
+\section{All pencils in the homogeneous formulation}\label{pencils}
+
+For $T:\R^6\to\R^4$ let $\beta(T)$ denote the exponent for
+$\|T v\|<\|v\|^{-s}$ with infinitely many nonzero $v\in\Z^6$.
+For an irreducible algebraic family let $\widehat\beta$ denote
+the almost sure value. A pencil is a rank constraint
+$\rank(T|_W)\le r$ for a fixed real subspace $W$.
+Write $\cS$ for the intersection of all pencils containing a
+family, as in \cite{ABRS}.
+
+\begin{cor}\label{cor}
+For the irreducible algebraic set
+$\cL=\{T_R=(Y_R\mid -I_4):R^2=0\}$,
+\[
+                \widehat\beta(\cL)=3/5,\qquad
+                \widehat\beta(\cS(\cL))=1/2 .
+\]
+\end{cor}
+\begin{proof}
+For graph matrices $\beta(T_R)=\omega(Y_R)$: when the error is
+small, $\|(a,p)\|\asymp_R\|a\|$. The nilpotent cone is irreducible,
+for example by its polynomial parametrization
+$R=\rho v(v^\perp)^{\mathsf T}$ now allowing arbitrary $v\in\R^2$.
+Use the real coordinates
+\[
+             x=a,\quad y=b-\alpha a,\quad
+             z=c-\gamma a-\theta y,\qquad p=(b,c),
+\]
+and let $X=\{y=z=0\}$ and $D=\{z=0\}$. After an invertible
+output operation $T_R$ acts by $(R x-y,z)$. We claim
+\begin{equation}\label{all}
+       \cS(\cL)=\{T:\rank(T|_X)\le1,\ \rank(T|_D)\le2\}.
+\end{equation}
+Both constraints hold on $\cL$. Given any $W$, first add the
+dimension of its $z$-projection to the rank on $W\cap D$;
+this is exact for $T_R$ and an upper bound for arbitrary $T$.
+On $W\cap D$ contained in $X$ the maximal rank is one unless
+the space is zero. If its $y$-projection has dimension two, $R=0$
+already gives rank two. If this projection is a line, it gives
+rank one for $R=0$; whenever the space has dimension at least
+two it contains a nonzero pure $x$ vector. Choose a nilpotent
+$R$ with image and kernel equal to a line different from both
+the pure vector's direction and the projected line. This gives
+rank two. These possibilities attain every rank allowed on
+$W$ by the right hand side, proving \eqref{all}.
+
+The variety in \eqref{all} is irreducible: choose two arbitrary
+output vectors, let the $X$-columns be multiples of the first,
+the other $D$-columns arbitrary combinations of both, and the
+last two columns free. This polynomial parametrization covers it.
+On the nonempty open chart where the block on $(b,c)$ is invertible,
+output normalization gives $(Y\mid -I_4)$. The rank bound on $D$
+forces the kernel into $D$ (both have intersection of dimension
+at least two), so the graph satisfies
+$Y_{\rm bottom}-\gamma I=\theta(Y_{\rm top}-\alpha I)$.
+The bound on $X$ imposes $\rank(Y_{\rm top}-\alpha I)\le1$.
+Thus the chart is precisely an arbitrary invertible output factor
+times the graphs of $\cN$. Its complement is algebraic of smaller
+dimension. Invertible output factors do not affect $\beta$, and
+the product chart transfers the almost sure statement by Fubini.
+\end{proof}
+
+\paragraph{A cubic curve.}
+Even the polynomial curve given by $v=(1,t)^{\mathsf T}$,
+$R=t\,v(v^\perp)^{\mathsf T}$, $1<t<2$, has the same hull
+$\cN$: the coefficients of degrees one, two and three in $R$
+span the trace-zero matrices, so the determinant argument in
+Section~2 applies. Every point of this curve is very well
+approximable. Its generic exponent is again $3/5$ by
+\cite[Theorem~1.4]{ABRS}: the graph matrices have the same
+Pl\"ucker span as for the full nonzero positive component,
+since all minors are affine in $R$ on the rank-one locus
+(the variable part has rank one).
+
+\begin{thebibliography}{9}
+\bibitem{ABRS}
+M. Aka, E. Breuillard, L. Rosenzweig and N. de Saxc\'e,
+\href{https://doi.org/10.1007/s00039-018-0436-0}
+{Diophantine approximation on matrices and Lie groups},
+\emph{Geom. Funct. Anal.} \textbf{28} (2018), 1--57.
+See \href{https://d-nb.info/1159839832/34\#page=34}{Remark~5.15};
+\href{https://www.math.univ-paris13.fr/~desaxce/publications/diophantine2.pdf\#page=32}
+{preprint, Remark~5.2.11}.
+\bibitem{BKM}
+V. Beresnevich, D. Kleinbock and G. Margulis,
+\href{https://doi.org/10.5802/jtnb.890}
+{Non-planarity and metric Diophantine approximation for systems of linear forms},
+\emph{J. Th\'eor. Nombres Bordeaux} \textbf{27} (2015), 1--31.
+See \href{https://www.numdam.org/item/JTNB_2015__27_1_1_0.pdf\#page=29}
+{\S7.2, p.~28}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,788 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={There is no planar self-affine dimension gap},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\di}{\operatorname{diag}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\bP}{\mathbf P}
+\newcommand{\SL}{\mathrm{SL}_2(\R)}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\wh}{\widehat}
+\newcommand{\law}{\mathcal L}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\tail}{h_{\rm tail}}
+\newcommand{\rw}{h_{\rm RW}}
+\newcommand{\mn}{\underline}
+\newcommand{\sig}{\sigma}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\len}{\ell}
+\newcommand{\Lya}{\mathcal D}
+\newcommand{\dimb}{\overline{\dim}_{\mathrm B}}
+\newcommand{\dimh}{\dim_{\mathrm H}}
+\newcommand{\mb}{\mathbf b}
+\title{\vspace{-10mm}There is no planar self-affine dimension gap}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Hausdorff dimension of any planar self-affine attractor
+of finitely many invertible contractions is the supremum of
+the dimensions of its coding measures with independent blocks
+of a common length. In particular, the dynamical dimension equals
+the Hausdorff dimension, in contrast to dimension three.
+We allow arbitrary overlaps. Both intermediate dimensions are
+continuous at the Hausdorff endpoint, with an inverse logarithmic
+bound on the error.
+
+We use dimension theorems for Bernoulli measures from companion
+works. The main new step concerns triangular products whose
+horizontal coordinate contracts more slowly. At a good scale
+for the upper local dimension of the horizontal marginal of
+a Frostman measure, the mass of each thin sloping strip
+can be estimated from two horizontal information values.
+A description of the strip remains readable from an exact
+product after arbitrarily many blocks have been appended.
+\end{abstract}
+
+\section{The variational principle}\label{intro}
+
+Let $\Phi=(F_i)_{i\in\Lambda}$ be a finite nonempty family of
+invertible affine contractions of $\R^2$, $K$ its attractor,
+$\Sigma=\Lambda^{\mathbb N}$ and $\pi:\Sigma\to K$ its coding map.
+The first letter acts on the outside. Write $\sigma$ for the
+left shift. We use $\dimh\nu$ for the infimum of the Hausdorff
+dimensions of Borel sets of full $\nu$-measure. Put
+\[
+ \dim_{\mathrm D}\Phi=
+ \sup_{\nu:\sigma_*\nu=\nu}\dimh(\pi_*\nu),
+\]
+with $\nu$ ranging over Borel probability measures, following
+Das and Simmons \cite[Definition~2.6]{DS}. An $n$-block law $p$
+is any probability on $\Lambda^n$, including laws with zero
+weights. Write $\mu_p$ for the law on $K$ obtained by taking
+successive $n$-blocks independently with law $p$.
+
+\begin{thm}\label{main}
+For every such system,
+\[
+ \boxed{\quad
+ \dimh K
+  =\sup_{n\ge1}\ \sup_{p\ \mathrm{on}\ \Lambda^n}\dimh\mu_p
+  =\sup_{\nu\ \mathrm{invariant,\ ergodic}}\dimh(\pi_*\nu)
+  =\dim_{\mathrm D}\Phi .\quad}
+\]
+\end{thm}
+
+It suffices to prove the first equality. Indeed the stationary
+version of the block process, obtained by averaging over its
+$n$ phases, is ergodic. A shift-invariant event is invariant
+under the block shift, so has probability zero or one in the
+initial phase and the same probability in each phase. In every
+phase the projected measure is either $\mu_p$ or a finite
+mixture of its images by invertible affine maps. Thus its
+dimension is unchanged. The proof also gives the same suprema
+using the infimum over sets of positive measure: our
+approximating measures have the required lower dimension.
+
+Das and Simmons \cite[Theorem~2.8]{DS} constructed self-affine
+sponges with a strict dimension gap in every dimension at least
+three. Banaji \cite[p.~4, following Open Question~1.4]{Ban}
+notes the planar question. Theorem~\ref{main} settles this
+question for invertible affine contractions. It does not
+assert that the supremum is attained, or address the general
+problem for planar expanding maps \cite[Questions~9.1]{DS}.
+It also does not require the existence of a box dimension:
+even planar self-affine attractors can have different lower
+and upper box dimensions \cite{OB}. Section~\ref{window} proves continuity of both
+intermediate dimensions at the Hausdorff endpoint even in that
+case.
+
+\paragraph{Inputs and organization.}
+The proof uses the Bernoulli measure theorems of
+\cite{DD,TR,SD,PR}. In particular the general triangular and
+strongly irreducible results used here are from companion
+manuscripts, not claims about the scope of earlier
+separation theorems. The argument for the strongly irreducible
+case is a fixed-length refinement of the set argument in
+\cite{PR}. For a triangular system, even after restriction to
+words with the same diagonal coefficients, a cylinder need
+not be approximately axis parallel. The proof distinguishes a
+record of anisotropy from a good horizontal information scale;
+only in the latter case must we recover a precise slope.
+The two-direction permutation case also uses horizontal
+information but has no slope cost.
+
+All logarithms, including those in entropies, have base two.
+Write $F_w=F_{w_1}\circ\cdots\circ F_{w_n}$ and $L_w$ for its
+linear part. Fixed invertible changes of basis are harmless.
+After a change of basis it suffices that all sufficiently long
+products contract uniformly exponentially. All finite products
+send bounded sets into a common bounded set. We use closed
+balls, with the max norm in coordinate estimates.
+
+
+\section{Exact labels, scales and reductions}\label{reductions}
+
+Given a block law, the exact entropy rate $h$ of its maps is
+\[
+      h=\lim_{m\to\infty}\frac1m H(G_1\cdots G_m),
+\]
+where the maps $G_j$ are independent with this law and the
+product denotes composition. The limit exists by subadditivity.
+Equal maps are identified with probabilities added; orientation
+and translation are part of a map. For blocks inducing maps
+on the horizontal coordinate, write $h_X$ for the analogous
+rate of these latter maps, and likewise $h_Y$ when applicable.
+
+\begin{lem}[Readable labels]\label{read}
+Suppose the block map $G$ is a function of finite data $D$,
+sampled independently at each block, and $C=C(D)$ is a label.
+If the exact product of a nonempty string of blocks restricts
+the first label to at most $L$ possibilities, uniformly over
+string lengths, then
+\[
+                         h\ge H(C)-\log L .
+\]
+The same assertion holds for the induced coordinate maps.
+\end{lem}
+\begin{proof}
+Given the product and all earlier data, cancel the earlier
+maps to obtain the remaining product. By the chain rule
+the conditional entropy of the data at this position is at
+most $\log L+H(D\mid C)$, since we may first read the label.
+Subtract from $H(D)$ per position and take the limit.
+\end{proof}
+
+Fix $0<d<\dimh K$; if the latter is zero there is nothing to
+prove. By Frostman's lemma choose a probability measure $\nu$
+on $K$ with
+\begin{equation}\label{frost}
+                   \nu(B(z,r))\le C r^d .
+\end{equation}
+Use a Borel choice of address at each point, for instance
+the lexicographically first address, obtained inductively
+using the compact cylinders. We use the following two elementary
+observations.
+
+\begin{enumerate}
+\item If an event at time $n$ occurs infinitely often on a set
+of positive measure, then for arbitrarily large $n$ its measure
+is at least $n^{-2}$. Further pigeonholing into polynomially
+many classes leaves mass $2^{-o(n)}$. Upon conditioning on such
+a class, every atom bound from \eqref{frost} loses at most a
+factor $2^{o(n)}$. We may do this for a sequence of tolerances
+tending to zero, choosing each $n$ sufficiently large.
+\item Suppose that for unbounded $n$ there is mass $2^{-o(n)}$
+on points whose length-$n$ cylinders have diameter at most
+$2^{-t+o(n)}$ and whose matrices have least singular value at
+least $2^{-t-o(n)}$, with $t\asymp n$. Then there are block
+measures of dimension at least $d-o(1)$. Indeed select points
+mutually more than four times the diameter bound apart.
+A maximal selection has size $N\ge2^{dt-o(n)}$ by
+\eqref{frost}, with distinct words and disjoint compact
+cylinders. For any fixed such family, the uniform Bernoulli
+law has lower dimension at least $\log N/(-\log s)$, where
+$s$ is the minimum of the least singular values. If the
+first-level gap is $g>0$, two distinct level-$m$ cylinders
+are separated by at least $gs^{m-1}$. This gives the claim by
+the mass bound for balls, with $n$ fixed while $m\to\infty$.
+\end{enumerate}
+
+If $K$ lies in a line and is not a singleton, that line is
+preserved by every map. We may restrict to the line and use
+observation 2, binning the log contractions into $O(n)$ unit
+intervals. The same proof works when the normalized matrices
+$|\det L_w|^{-1/2}L_w$ have uniformly bounded condition numbers.
+In particular this holds if a finite invariant set of at least
+three directions exists: projective transformations permuting
+that set are finite in number, since three images determine a
+projective transformation.
+
+We may therefore assume that $K$ spans the plane. If there
+is a common invariant direction use triangular coordinates
+with this direction vertical. If there is an invariant pair
+but no single invariant direction, use those axes, so each
+matrix has one nonzero entry in each row and column. We call
+this the monomial case. Otherwise the system is strongly
+irreducible. We treat the first two cases in Sections
+\ref{coords}--\ref{slowx} and the last in Section~\ref{irr}.
+
+
+\section{Coordinate systems and block laws}\label{coords}
+
+In triangular coordinates write
+\[
+         F_i(x,y)=(a_i x+u_i,c_i x+b_i y+v_i).
+\]
+If some $q,r\in\R$ satisfy
+\begin{equation}\label{layer}
+      q(b_i-a_i^2)=0,\qquad c_i=a_i q u_i+(a_i-b_i)r
+                            \quad(i\in\Lambda),
+\end{equation}
+the change $(x,y)\mapsto(x,y-qx^2/2-rx)$ makes the maps
+diagonal. This conjugacy is bi-Lipschitz on compact sets,
+intertwines all codings and does not change dimensions.
+In that case work henceforth in the new coordinates and,
+if necessary, choose the Frostman measure and addresses
+again. The remaining triangular systems will be called free.
+The horizontal maps of a free system have no common fixed
+point by the spanning assumption.
+
+For a prefix $w$ of length $n$, let $a_w,b_w$ be the diagonal
+coefficients, or in the monomial case the nonzero coefficients
+in the first and second row. Put
+\[
+          A=-\log|a_w|,\quad B=-\log|b_w|,\quad
+          \alpha=2^{-A},\quad\beta=2^{-B}.
+\]
+Along an address denote the successive values by $A_j,B_j$,
+starting at zero. Both are comparable to $n$ at time $n$ and
+have bounded increments, even if individual increments in a
+changed basis are negative. There are polynomially many
+possible pairs at time $n$: each absolute coefficient is a
+product from a fixed finite list. For triangular products put
+$M_n=\max_{0\le j\le n}(A_j-B_j)$. Expanding the lower left
+entry gives
+\begin{equation}\label{shear}
+ \frac{c_w}{a_w}
+   =\sum_{j=0}^{n-1}
+      \frac{b_{w|j}}{a_{w|j}}\frac{c_{w_{j+1}}}{a_{w_{j+1}}},
+        \qquad |c_w|\le C n\alpha 2^{M_n}.
+\end{equation}
+
+We choose a positive-mass class as in Section~\ref{reductions}
+with $A,B$ fixed, and in the monomial case with the permutation
+also fixed. Sample $w$ using the conditional law of the address.
+In the monomial case append a fixed swapping letter if necessary
+so all completed blocks are diagonal. In the free case append
+an independent word chosen with full support on words of length
+$s\in\{2,3\}$, where $n+s$ is odd. No extension is needed in
+the diagonal case. The costs of the completed blocks satisfy
+\[
+       \chi=-\E\log|a_{\rm block}|=A+O(1),\qquad
+       \eta=-\E\log|b_{\rm block}|=B+O(1).
+\]
+
+\begin{lem}\label{guard}
+In the free case the completed block family is free and has
+nonconstant horizontal coding.
+\end{lem}
+\begin{proof}
+Suppose invertible real affine maps $g_i$ act on a scalar
+and all $g_wg_v$ with one fixed $w$ and arbitrary $|v|=s$
+fix a number $x$. All $g_v x$ agree. By cancelling common
+outer letters all $g_i x$ agree, say with $y$, and likewise
+all $g_i y$ agree. If $y\ne x$, all $g_i$ are identical,
+and an odd iterate of this real affine map fixes $x$, which
+forces it to fix $x$ itself. Thus all $g_i$ fix $x$.
+This applies to horizontal fixed points.
+
+A pair $(q,r)$ in \eqref{layer} describes the invariant slope
+field $qx+r$. The action of one letter on fields is
+\[
+    (q,r)\longmapsto
+    \left(\frac{b_i}{a_i^2}q,\
+          \frac{b_i}{a_i}r+\frac{c_i}{a_i}
+                    -\frac{b_i}{a_i^2}q u_i\right).
+\]
+If the completed words fix a pair with $q\ne0$, varying the last
+letter shows all $b_i/a_i^2$ are equal, and this number is one
+by odd length. Thus for either $q=0$ or $q\ne0$ the individual
+letters preserve the first coordinate of this pair, and the
+scalar argument for $r$ contradicts freeness.
+\end{proof}
+
+Here are the measure inputs in the notation needed below.
+For free blocks with $\chi>\eta$ use \cite[Theorem~1.1]{SD}:
+\begin{equation}\label{dimy}
+ \dimh\mu_p=\frac{p_*}{\eta}+\frac{s_*-p_*}{\chi},\qquad
+ p_*=\min(h,\eta),\quad s_*=\min(h,\eta+h_X,\eta+\chi).
+\end{equation}
+For $\chi<\eta$ put $x_*=\min(\chi,h_X)$. For free blocks use
+\cite[Theorem~1.1]{TR}, and for diagonal blocks use
+\cite[Theorem~1.1]{DD}, obtaining
+\begin{equation}\label{dimx}
+   \dimh\mu_p=\frac{x_*}{\chi}
+       +\frac{\min(\eta,h-x_*,[h_Y])}{\eta}.
+\end{equation}
+Here the bracketed term is included only for diagonal blocks.
+The distinct-ratio-list condition in \cite{DD} follows from
+the strict inequality of the two mean costs. All these measures
+are exact dimensional.
+
+
+\section{Records and nearly equal scales}\label{record}
+
+First suppose the system is free and $A_n-B_n$ is unbounded
+above on a set of positive $\nu$-measure. On this set there
+are arbitrarily late strict records $A-B=M_n$, with the
+record value greater than any fixed constant. Use observation
+1 on records high enough to ensure $\chi>\eta$, taking the
+block laws of Section~\ref{coords}. By \eqref{shear},
+$|c_w|\le C n\beta$.
+
+Use the label of the actual point $(x,y)$ in the rectangular
+grid of mesh $(\alpha,\beta)$. Include it in the sampled data,
+whether or not it is determined by $w$. The product of any
+number of completed blocks starting with this block sends
+the origin to within $O(\alpha)$ horizontally and $O(n\beta)$
+vertically of the point, since after $w$ both tails are bounded.
+Thus the rectangle label can be read up to $O(n)$ possibilities.
+The horizontal label alone can be read from the horizontal
+product up to bounded ambiguity.
+
+A rectangle lies in a ball of radius $O(\beta)$, and is
+also covered by $O(\beta/\alpha)$ balls of radius $\alpha$.
+The horizontal label gives a strip covered on the bounded
+support by $O(1/\alpha)$ such balls. By \eqref{frost},
+conditioning and Lemma~\ref{read},
+\begin{equation}\label{rec}
+ h\ge\max\{dB,dA-(A-B)\}-o(n),\qquad
+ h_X\ge(d-1)A-o(n).
+\end{equation}
+For $d\le1$ the first term suffices in \eqref{dimy}; for
+$d>1$ the second and the horizontal bound give
+$s_*\ge\eta+(d-1)\chi-o(n)$ and $p_*=\eta$ for large $n$.
+In either case the dimension is at least $d-o(1)$.
+
+In the remaining free case we may restrict to a positive-mass
+set where $M_n$ is uniformly bounded for every $n$. Hence
+$|c_w|\le Cn\alpha$. For diagonal and monomial systems no such
+restriction is needed. In all remaining cases, if
+$|A_n-B_n|\le\sqrt n$ infinitely often on a set of positive
+mass then the two observations in Section~\ref{reductions}
+apply with $t=A$: the operator norm is at most
+$2^{-A+o(n)}$ and the determinant has modulus $2^{-A-B}$.
+
+We are left with paths on which the difference eventually has
+a fixed sign, since its increments are bounded. In the free
+case the only possibility is $B_n-A_n>\sqrt n$ eventually.
+In the diagonal or monomial case we can interchange the two
+axes and restrict to a positive-mass subset to obtain this same
+inequality. In particular we now use only $\chi<\eta$.
+
+
+\section{A good horizontal information scale}\label{slowx}
+
+Write $\nu_X$ for the horizontal projection of the original
+Frostman law in the current coordinates, before conditioning.
+Define for real $t\ge0$
+\[
+       I(t,x)=-\log\nu_X([x-2^{-t},x+2^{-t}]).
+\]
+We have $I(t,x)\ge(d-1)t-O(1)$ by the vertical strip bound,
+and for $\nu_X$-almost every $x$,
+\[
+             \lambda(x)=\limsup_{k\to\infty}I(k,x)/k\le1
+                         \qquad(k\text{ integral}).
+\]
+Indeed in a bounded interval the total mass of dyadic cells
+with mass less than $2^{-(1+\delta)k}$ is $O(2^{-\delta k})$.
+Monotonicity gives the same limsup for real $t$.
+
+For a point on the paths retained above, take large integers
+$k$ approaching this limsup and use the first $n$ with
+$A_n\ge k+C_0$. The constant $C_0$ is fixed, large enough
+that $2^{-k}$ contains the enlarged horizontal widths below
+as radii. Then $A=k+O(1)$ and $B\ge A+\sqrt n$ for all large
+choices. Along these times
+\[
+                 I(B,x)\le \frac BA I(k,x)+o(n).
+\]
+More precisely, fix a small $\delta>0$ and impose
+$I(k,x)/k\ge\lambda(x)-\delta$ and
+$I(B,x)/B\le\lambda(x)+\delta$. These events occur infinitely
+often on a positive-mass set. Use observation 1 and then let
+$\delta$ tend to zero. We may pigeonhole $k,A,B$, the
+permutation and the integer parts $I,J$ of $I(k,x),I(B,x)$:
+there are only polynomially many classes. Thus on a class
+of mass $2^{-o(n)}$ we have
+\begin{equation}\label{ij}
+   (d-1)A-O(1)\le I\le A+o(n),\qquad
+             J\le (B/A)I+o(n).
+\end{equation}
+
+\paragraph{A thin-strip label.}
+For a free triangular word put $S_w=c_w/a_w$, so $|S_w|\le Cn$.
+For diagonal and monomial words put $S_w=0$. In all cases write
+$(u_w,v_w)=F_w(0)$. Set
+\[
+ U=\floor{u_w/\alpha},\qquad
+ R=\floor{S_w\alpha/\beta},\qquad
+ T=\floor{\big(v_w+S_w(U\alpha-u_w)\big)/\beta}.
+\]
+The actual point
+of the sampled address satisfies
+\begin{equation}\label{strip}
+ |x-U\alpha|\le C\alpha,\qquad
+ \left|y-\beta T-\frac{\beta R}{\alpha}(x-U\alpha)\right|
+                   \le C\beta .
+\end{equation}
+In the triangular case use
+$y-v_w-S_w(x-u_w)=b_w y_{\rm tail}$, and in the monomial
+case simply use the row widths.
+
+A horizontal label has mass at most $2^{-I}$ before
+conditioning, since its entire range lies inside the
+$2^{-k}$-interval at any of its points in the chosen class.
+For one fixed triple $(U,R,T)$, take a maximal disjoint
+collection of $\beta$-radius intervals centered on horizontal
+coordinates of its points in the class. Each such interval
+has $\nu_X$-mass at least $2^{-J-1}$. All lie in a single
+$2^{-k}$-radius interval centered at one of these points,
+by our choice of $C_0$. There are therefore at most
+$2^{J+1-I}$ intervals. Doubling their radii covers the
+horizontal coordinates, and over each doubled interval
+\eqref{strip} is covered by $O(n+1)$ balls of radius $\beta$
+because the slope has size $O(n+1)$. By \eqref{frost} and
+conditioning we obtain
+\begin{equation}\label{label}
+ H(U)\ge I-o(n),\qquad H(U,R,T)\ge dB-J+I-o(n).
+\end{equation}
+The point of the two scales is that one does not pay the full
+aspect ratio on a sparse projection.
+
+\paragraph{Reading across arbitrarily many blocks.}
+Let $G=F_w H$ be a product starting with the sampled word,
+where $H$ includes the extra letters of its block and any
+number of subsequent completed blocks. Its translation
+$(u_G,v_G)$ is known. We have $|u_G-u_w|=O(\alpha)$, so
+$U$ has bounded ambiguity, even from the horizontal action
+of the completed product alone. In the diagonal and monomial
+cases $|v_G-v_w|=O(\beta)$ also, giving bounded ambiguity
+for the triple.
+
+In the free case every completed block has slope $O(n)$
+and ratio $|b/a|=O(2^{-\sqrt n})$. The composition rule
+$S_{FG}=S_F+(b_F/a_F)S_G$ and a geometric series show that
+$S_H=O(n)$, uniformly in the number of blocks. In particular
+\[
+    S_G=S_w+(b_w/a_w)S_H,\qquad
+                  |S_G-S_w|=O(n\beta/\alpha).
+\]
+For each candidate $U$, use the centered height:
+\begin{align*}
+ v_G+S_G(U\alpha-u_G)
+   &= v_w+S_w(U\alpha-u_w)
+        +b_w v_H+(b_w/a_w)S_H(U\alpha-u_G)\\
+   &= v_w+S_w(U\alpha-u_w)+O(n\beta).
+\end{align*}
+Thus the triple has polynomial ambiguity. Using $v_w$
+alone instead of this centered height would lose precision
+on a tilted cylinder.
+
+By Lemma~\ref{read}, \eqref{ij} and \eqref{label},
+\begin{equation}\label{hh}
+ h_X\ge I-o(n),\qquad
+ h\ge dB-\left(\frac BA-1\right)I-o(n).
+\end{equation}
+For diagonal completed blocks we also have
+$h_Y\ge(d-1)B-o(n)$, by applying the horizontal-strip
+version of \eqref{frost} to the actual $\beta$-mesh label
+of $y$, readable from the vertical product.
+
+Now $x_*\ge I-o(n)$, so
+\[
+ 1+\frac{x_*}{\chi}\ge d-o(1),\qquad
+ \frac h\eta+x_*\left(\frac1\chi-\frac1\eta\right)\ge d-o(1)
+\]
+by \eqref{ij} and \eqref{hh}. The extra term $h_Y$ in
+\eqref{dimx} is harmless when $h_X\le\chi$, since the exact
+diagonal product is determined by its two coordinate products
+and hence $h\le h_X+h_Y$. When $h_X>\chi$, use $x_*=\chi$
+and the bound on $h_Y$. This proves the desired lower bound
+in all coordinate cases.
+
+
+\section{Strong irreducibility with a fixed block length}\label{irr}
+
+Suppose finally that no nonempty finite set of directions
+is invariant and that the determinant-normalized group is
+unbounded. We use \cite[Theorem~1.1]{PR}: in this case, for
+any positive Bernoulli weights and no common fixed point,
+the coding measure is exact dimensional with dimension
+\[
+        \min\left\{\frac{h}{\chi_1},\
+                    1+\frac{h-\chi_1}{\chi_2},\ 2\right\},
+\]
+where $\chi_1\le\chi_2$ are the positive contraction exponents
+from the singular values. We give the details making all
+new words of a common length.
+
+\paragraph{Connections.}
+Choose a proximal word $D$ as in \cite[Section~8]{PR}, of
+length $l$, with attracting and repelling eigenlines $a,b$.
+Words of length divisible by $l$ still form a strongly
+irreducible semigroup: otherwise the union of the images
+of a finite invariant set under the words of lengths
+$0,\ldots,l-1$ would be invariant for the original system.
+Choose a word $B$ of length divisible by $l$ with
+$L_B a\notin\{a,b\}$ and $L_B b\ne b$. Indeed first send
+$a$ off $\{a,b\}$ by a word $U$. If $U$ fixes $b$ projectively,
+choose $V$ moving $b$ and use $V D^j U$ for large $j$:
+the orbit of $L_Ua$ under $L_D$ is infinite. All these words
+may be chosen in the indicated semigroup.
+
+There are a small closed interval of directions $J$ about
+$a$, a finite list of word pairs $(P,Q)$ and a threshold
+$T$ as follows. Whenever $\sigma_1(L_w)/\sigma_2(L_w)>T$,
+one pair gives $f=PwQ$ carrying $J$ into $J$, and for all
+unit vectors $v$ in these directions
+\begin{equation}\label{cone}
+    \|L_fv\|\gtrsim\sigma_1(L_f),\qquad
+    \angle(L_P^{-1}L_f v,e(w))
+                \lesssim\sigma_2(L_w)/\sigma_1(L_w),
+\end{equation}
+where $e(w)$ is the major output axis of $L_w$ and angles
+are unoriented. For completeness, take $Q$ empty or $B$
+to avoid the minor input axis uniformly, using that $a,L_Ba$
+are distinct and shrinking $J$ first. One of the identity
+and $L_B$ sends the major output axis uniformly away from $b$.
+Follow it by a fixed large power of $L_D$ to land strictly
+inside $J$; this gives $P$. Singular value decomposition
+proves \eqref{cone} and invariance for large enough $T$.
+
+For every sufficiently large length $lN$ there are also
+auxiliary words of precisely this length carrying $J$ into
+itself, with no common fixed point, strongly irreducible and
+nonconformal. Take $D^N$ and $D^j B D^k$ with $j+k=N-|B|/l$
+and $j,k$ as equal as possible. These work for the linear
+conditions since any finite invariant set for $D^N$ lies in
+$\{a,b\}$. If $F_B$ fixes the fixed point $z_0$ of $F_D$,
+choose an additional word $R$ of length divisible by $l$
+moving $z_0$ with $L_Ra\ne b$. One may use the $l$-th power
+of a letter moving $z_0$, preceded if necessary by $B$.
+Use $D^{j'}R D^{k'}$ of the prescribed length, again splitting
+the remaining powers evenly. All these words preserve $J$
+for large $N$ by attraction. Their log singular values are
+$O(N)$ in absolute value.
+
+\paragraph{Sampling.}
+At every large $n$, sort length-$n$ prefixes by unit bins of
+the singular value costs
+\[
+                 \sigma_1(L_w)\asymp 2^{-s},\qquad
+                 \sigma_2(L_w)\asymp 2^{-t},\qquad
+                 s\le t,\quad s,t\asymp n .
+\]
+Also sort by whether the ratio exceeds $T$, and if so by the
+chosen connection pair. Retain a class of $\nu$-mass at least
+inverse polynomial. If bounded ratios occur along a subsequence,
+observation 2 applies. Otherwise sample $f=PwQ$ from the
+conditional prefix law. Use $l$ independent such words as
+a regular block, of length $lN$ with $N=n+|P|+|Q|$.
+With probability $n^{-2}$ replace a whole block by an
+auxiliary word chosen uniformly from the family just constructed.
+The two exponents per block satisfy
+\begin{equation}\label{lyap}
+                 \chi_1=l s+O(1),\qquad \chi_2=l t+O(1).
+\end{equation}
+Indeed the norm upper bound and the lower bound on a direction
+of $J$ agree up to constant factors per regular word. Auxiliary
+blocks cost $O(n)$ with frequency $n^{-2}$. For the sum
+of exponents use the multiplicative absolute determinant.
+
+In a regular word retain the grid labels of the sampled
+point of $K$ at meshes $2^{-s}$ and $2^{-t}$. Given the
+exact remaining product $G$ starting with this word,
+\[
+           z=F_P^{-1}G(z_0)\in F_w K
+\]
+since $z_0\in K$. The coarse label has bounded ambiguity.
+For the fine label use a fixed direction $v$ in $J$:
+all later words preserve $J$, so by \eqref{cone} the line
+$L_P^{-1}L_G v$ differs from $e(w)$ by angle $O(2^{s-t})$.
+Thus the possible points lie in a known rectangle about $z$
+of length $O(2^{-s})$ and width $O(2^{-t})$. This allows
+$O(2^{t-s})$ fine labels. By \eqref{frost} the initial
+entropies of the two labels are at least $ds-o(n)$ and
+$dt-o(n)$, respectively.
+
+Apply the argument of Lemma~\ref{read} inside the successive
+regular blocks, conditioning first on the pattern and choices
+of the auxiliary blocks. The remaining data are independent
+and their conditional mutual information with the product is
+at most its unconditional entropy. Hence
+\[
+          h\ge l\max\{ds,\ dt-(t-s)\}-o(n).
+\]
+Together with \eqref{lyap} this gives dimension at least
+$d-o(1)$. Taking $d$ up to $\dimh K$ completes the proof of
+Theorem~\ref{main}.
+\hfill$\square$
+
+
+\section{Finite windows and continuity at zero}\label{window}
+
+For $0<\theta\le1$, allow covers by sets with diameters
+in $[\delta,\delta^\theta]$. The upper intermediate dimension
+$\overline d_\theta$ of \cite{FFK} is the infimum of $d$
+for which the least $d$-cost of such covers tends to zero as
+$\delta\downarrow0$; the lower one $\underline d_\theta$ uses
+a liminf. The same values result in any fixed equivalent norm
+or after a bi-Lipschitz change of coordinates, since a bounded
+change of the endpoint scales costs a bounded factor in the
+cover sums. One may enlarge sets that are too small and split
+sets that are too large into boundedly many sets.
+
+\begin{thm}\label{inter}
+For every system of Theorem~\ref{main}, as $\theta\downarrow0$,
+\[
+ \dimh K\ \le\ \underline d_\theta K\ \le\
+ \overline d_\theta K\ \le\ \dimh K+
+                   O_\Phi\big(1/\log(1/\theta)\big).
+\]
+\end{thm}
+
+\begin{proof}
+Fix sufficiently small $\theta>0$ and
+$0<d<\overline d_\theta K$. For arbitrarily large $L$ there
+is a probability $\nu$ on $K$ with
+\[
+       \nu(B(z,2^{-t}))\le C_{d,\theta}\,2^{-dt}
+                      \quad(\theta L\le t\le L).
+\]
+Indeed take scales $\delta=2^{-L}$ with allowed cost bounded
+below. Use half-open dyadic squares in the max metric at
+integer levels from $\lceil\theta L\rceil$ to $\lfloor L\rfloor$.
+Assign to each nonempty node the lesser of its $d$-cost and
+the sum of child capacities, using just its cost at a leaf;
+empty nodes have zero capacity. The top capacities sum to the
+cheapest tree cover cost, hence are bounded below in total.
+Send this mass down respecting all capacities, place each
+leaf mass at one point of $K$ there and normalize. A ball
+meets boundedly many squares at comparable scale.
+
+Take $L\to\infty$ with $d,\theta$ fixed. All $o(1)$ errors
+below refer to this limit; constants in the other error terms
+are independent of $d,\theta$. We shall find block measures of
+dimension at least $d-O_\Phi(1/\log(1/\theta))-o(1)$.
+The line and bounded-ratio cases use observation 2 at a
+single length $n\asymp L$ with all singular value costs
+inside the window, by taking $n/L$ small and fixed and
+then $\theta$ sufficiently small. The strongly irreducible
+nonconformal case already has equal Hausdorff and upper box
+dimensions by \cite[Theorem~1.2]{PR}. Work therefore in the
+coordinates of Section~\ref{coords}.
+
+Choose $0<c<C$ so both row costs at length $n$ lie in
+$[cn,Cn]$ for all large $n$. Write
+\[
+ n_0=\lceil 3\theta L/c\rceil,\quad
+ n_2=\lceil\sqrt\theta L\rceil,\quad
+ n_1=\lfloor L/(3C)\rfloor .
+\]
+We describe alternatives for each sampled address, selecting
+one resulting class of mass at least inverse polynomial in
+$L$, since lengths, costs and all bins used below have
+polynomially many choices.
+
+In a free triangular system, if a strict record higher than the
+fixed threshold of Section~\ref{record} occurs in $[n_0,n_1]$,
+use \eqref{rec} at this record. All the radii used there are
+in the window up to constant factors, so the proof is unchanged.
+On other addresses $M_n=O_\Phi(\theta L+1)$ for $n\le n_1$.
+Thus for $n\in[n_2,n_1]$ we have
+\[
+     |S_w|\le 2^{O_\Phi(\sqrt\theta)n+o(n)}
+\]
+in place of the linear bound. In the diagonal and monomial
+cases keep $S_w=0$.
+
+If $|A_n-B_n|\le C_1\sqrt\theta n$ for some $n\in[n_2,n_1]$,
+with $C_1$ sufficiently large and fixed, the norm and least
+singular value are both $2^{-A_n+O_\Phi(\sqrt\theta)n+o(n)}$.
+Use observation 2 with these bounds: take points separated
+by four times the common diameter upper bound, still at a
+radius in the window, and use the lower singular value
+bound for the new measure. The dimension loss is
+$O_\Phi(\sqrt\theta)+o(1)$.
+
+In the remaining alternative $B_n-A_n>C_1\sqrt\theta n$
+on the entire interval after possibly exchanging axes in
+the diagonal or monomial case. Indeed increments are bounded
+and in the free case the positive differences $A_n-B_n$ are
+bounded by $M_n$. For either coordinate, outside a set of
+$\nu$-mass $O(L2^{-\sqrt L})$, all integer scales
+$1\le k\le L$ satisfy $I(k,x)\le k+\sqrt L$ by the dyadic
+cell count of Section~\ref{slowx}. Discard both exceptional
+sets before the selection.
+
+Start at $k_0=\lceil2C n_2\rceil$. Given $k_j$ take the
+first $n$ with $A_n\ge k_j+C_0$ and set $k_{j+1}=\lceil B_n\rceil$.
+These increasing scales grow by a factor at most a fixed
+constant. Hence we may take $J_0\asymp_\Phi\log(1/\theta)$
+successive steps with all lengths in $[n_2,n_1]$: it suffices
+to keep $k_j+C_0\le c n_1$ before each step. Since
+$I(k_j,x)/k_j$ is between zero and two, on some step
+\[
+ \frac{I(k_{j+1},x)}{k_{j+1}}
+                \le\frac{I(k_j,x)}{k_j}+\frac{2}{J_0}.
+\]
+Use this $k=k_j$ and $n$ in Section~\ref{slowx}, binning
+as there. This proves \eqref{ij} with an additional error
+$O_\Phi(n/J_0)$ in the upper bound on $J$, by monotonicity
+and $A=k+O(1)$.
+
+The thin-strip proof now loses $O_\Phi(\sqrt\theta)n+o(n)$
+additional bits at two steps: in covering each fine horizontal
+interval by balls along the strip and in the ambiguity of
+the centered slope and height. In both cases the old
+polynomial factors are replaced by
+$2^{O_\Phi(\sqrt\theta)n+o(n)}$; for the product estimate
+the block ratios are still at most $1/2$ for large $L$,
+so the geometric series is uniform. All ball estimates are
+at the two available scales. Thus \eqref{hh} and the dimension
+calculation following it give the claimed loss. Taking
+$d\uparrow\overline d_\theta K$ finishes the proof.
+\end{proof}
+
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}\raggedright
+\bibitem{Ban} A.~Banaji, Self-affine sets with distinct lower
+and upper box dimensions, \arX{2612.11237}.
+\bibitem{DS} T.~Das and D.~Simmons, The Hausdorff and dynamical
+dimensions of self-affine sponges: a dimension gap result,
+\arX{1604.08166}.
+\bibitem{FFK} K.~J.~Falconer, J.~M.~Fraser and T.~Kempton,
+Intermediate dimensions, \href{https://doi.org/10.1007/s00209-019-02452-0}{Math. Z. 296 (2020), 813--830}.
+\bibitem{DD} A.~Hu, A finite-scale proof of the diagonal dimension
+formula, 2026, \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/diagonal-dimension}{paper and Lean proof}.
+\bibitem{OB} A.~Hu, A planar self-affine set without box dimension,
+companion manuscript, 2026.
+\bibitem{TR} A.~Hu, Triangular self-affine measures and the
+central coordinate, companion manuscript, 2026.
+\bibitem{SD} A.~Hu, Triangular self-affine measures with a slow
+or neutral invariant direction, companion manuscript, 2026.
+\bibitem{PR} A.~Hu, The dimension of strongly irreducible planar
+self-affine measures without separation, companion manuscript,
+2026.
+\end{thebibliography}
+\end{document}

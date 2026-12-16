@@ -1,0 +1,661 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Schubert data suffice in the subspace theorem for manifolds},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\alg}{\overline{\Q}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sch}{\operatorname{Sch}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ex}[1]{\textstyle\bigwedge^{#1}}
+\title{\vspace{-10mm}Schubert data suffice in the subspace theorem for manifolds}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}\maketitle\vspace{-6mm}
+
+\begin{abstract}
+We answer a question of Breuillard and de Saxc\'e: their subspace
+theorem for manifolds, including its strong parametric form, holds if
+the Schubert closure is defined over the algebraic numbers.
+The main step is a deterministic lower bound for the maximum covolume
+of a moving integral sublattice. A rational flag splits the moving
+spaces into pieces with no excess intersection with any fixed rational
+subspace. A second, real flag on each piece converts the problem to
+one algebraic matrix, to which the classical parametric subspace
+theorem applies. Only the second flags have to be algebraic.
+\end{abstract}
+
+\section{Statement}
+
+Let $M\subset\GL_d(\R)$ be nonempty. Following
+Breuillard and de Saxc\'e \cite[\S1.8]{BdS}, put
+\[
+ \Sch(M)=\bigcap\{\overline{B\sigma B}\,g:
+           M\subset\overline{B\sigma B}\,g\},
+\]
+where $B$ ranges over coordinate Borel subgroups, $\sigma$ over
+permutation matrices and $g$ over $\GL_d(\R)$; the bar means
+Zariski closure. Rational $g$ give the rational Schubert closure.
+An algebraic set defined over $\alg$ has equations with algebraic
+coefficients. Write $\lambda_j$ for successive minima in the
+Euclidean norm, and
+\[
+ a_t=\diag(e^{tA_1},\ldots,e^{tA_d}),\qquad A\in\R^d .
+\]
+For a real subspace $V$ and any matrix $D$ whose columns form a
+basis of $V$, let
+\begin{equation}\label{tau}
+ \tau(V)=\max\Big\{\sum_{j\in I}A_j:
+       \det (LD)_{I,*}\ne0\ \text{for some }L\in M,\quad |I|=\dim V\Big\}.
+\end{equation}
+We suppress $M,A$ from the notation. Use $\tau(0)=0$, and identify
+rational subspaces with their real spans when needed.
+Let $P$ be the greatest convex function on $[0,d]$ lying below
+all $(\dim V,\tau(V))$ for \emph{rational} $V$.
+
+\begin{thm}\label{main}
+Let $\phi:U\to\GL_d(\R)$ be real analytic on a connected open
+subset of a Euclidean space. Suppose $\Sch(M)$ is defined over
+$\alg$, where $M=\phi(U)$. Then for Lebesgue almost every $x\in U$
+and $L=\phi(x)$ the following hold.
+\begin{enumerate}
+\item For every $A\in\R^d$ and $1\le j\le d$,
+\[
+ \lim_{t\to\infty}t^{-1}\log\lambda_j(a_t L\Z^d)=P(j)-P(j-1).
+\]
+At every strict interior vertex $k$ of $P$ the first $k$ minima
+are attained, for all sufficiently large $t$, in the unique
+rational $k$-space $V$ with $\tau(V)=P(k)$: the minimizing vectors
+in the original lattice span $V$.
+\item There is a family of proper rational subspaces, determined
+by the rational Schubert closure and with size bounded solely in
+terms of $d$, such that for every $\eps>0$ all but finitely many
+$v\in\Z^d\setminus\{0\}$ satisfying
+\[
+                    \prod_{i=1}^d |(Lv)_i|\le\|v\|^{-\eps}
+\]
+belong to their union.
+\end{enumerate}
+\end{thm}
+
+These are the conclusions of \cite[Theorems 3 and 1]{BdS}. The
+question is posed on \href{https://ems.press/content/serial-article-files/48218?nt=1\#page=19}
+{p.~4291}, where the authors explain that algebraicity of the
+Pl\"ucker closure is sufficient and that the Schubert case over
+$\Q$ follows from their Proposition~2. The distinction is that over
+$\alg$ the slowest real subspaces need not be rational, whereas
+the sublattices whose covolumes must be bounded are rational.
+We use the algebraic \emph{singleton} case of \cite[Theorem 3]{BdS},
+a form of Schmidt's subspace theorem. We do not use its manifold case.
+
+Here is a simple illustration of the difference between the closures.
+In dimension two take rows $(1,\sqrt{2})$ and $(x,c)$ with $c>1$
+transcendental and $|x|<1/4$. The span of the direct sums of the
+first two exterior powers is not defined over $\alg$: the second
+diagonal entry is $c$ times the first. The Schubert closure only
+fixes the line of the first row, an algebraic but nonrational line.
+Indeed the only proper translates in dimension two prescribe a row
+line. The determinant or its linear relations with the entries need
+not be controlled by such data.
+
+\section{Flags and fields of definition}
+
+Call $M$ Pl\"ucker irreducible if its image under
+$L\mapsto\bigoplus_{k=1}^d\bigwedge^k L$ is not contained in a
+finite union of proper subspaces of its linear span. This holds
+for analytic $M$ as in Theorem~\ref{main}, by the identity theorem.
+In this section assume Pl\"ucker irreducibility. For any finite
+list of subspaces and row sets, there is a single $L\in M$ at which
+each corresponding rank is maximal: choose one witnessing minor
+apiece and avoid the kernels of the resulting linear functionals
+on the exterior-power representation. We call such an $L$ generic
+for the list.
+
+Reorder the rows so $A_1\ge\cdots\ge A_d$. Write $r_j(V)$ for
+the maximum rank of the first $j$ rows on $V$, $r_0=0$, and
+$I(V)=\{j:r_j(V)>r_{j-1}(V)\}$. By taking generic $L$,
+\begin{equation}\label{ranks}
+ \tau(V)=\sum_{j\in I(V)} A_j
+ = A_d\dim V+\sum_{j<d}(A_j-A_{j+1})r_j(V).
+\end{equation}
+In fact each row profile is bounded by this one, which is realized.
+Also $I(V)\subset I(W)$ for $V\subset W$: a new independent row
+on $V$ remains independent on $W$. The function $\tau$ is submodular,
+that is,
+\[
+ \tau(V)+\tau(W)\ge \tau(V\cap W)+\tau(V+W).
+\]
+For each rank in \eqref{ranks} use a common generic $L$ and the
+dimension inequality for images.
+
+\begin{lem}\label{sch}
+The ranks $r_j(V)$ are unchanged on replacing $M$ by $\Sch(M)$.
+For rational $V$ one may instead use the rational Schubert closure.
+\end{lem}
+\begin{proof}
+Take $B$ lower triangular in the chosen order. Choose $g$ taking $V$
+to the coordinate suffix of dimension $\dim V$, rationally if $V$
+is rational.
+The subset of invertible matrices whose first $j$ rows on this
+suffix have rank at most $r_j(V)$ is closed in $\GL_d$ and
+irreducible: before imposing invertibility, factor the indicated
+block through a space of dimension $r_j(V)$ and leave the other
+entries free. It is invariant under $B$ on the left and right.
+Since there are finitely many $B$-double cosets by triangular
+elimination, it is the closure of one of them. Its right translate
+by $g$ gives exactly the desired rank constraint and contains $M$.
+\end{proof}
+
+We recall briefly the slope formalism of \cite[\S1.3]{BdS}.
+For a finite-valued submodular function $f$ on the subspaces of
+a finite-dimensional space over a field, $f(0)=0$, start at $F=0$.
+From $F$ pass to the largest $G\supsetneq F$ minimizing
+\[
+                   (f(G)-f(F))/(\dim G-\dim F).
+\]
+The minimum is attained and minimizers are closed under sums,
+by submodularity and the dimension identity. The slopes strictly
+increase: an equal or smaller next slope contradicts maximality
+or minimality at the previous step. This gives a flag
+$0=F_0<\cdots<F_b$ with slopes $\ell_i$ and
+\begin{equation}\label{semi}
+ f(H)-f(F_{i-1})\ge\ell_i\dim(H/F_{i-1})
+              \qquad(F_{i-1}\subset H\subset F_i).
+\end{equation}
+The polygon joining the flag points is the greatest convex minorant.
+Indeed the increase of $f(V\cap F_i)$ over $f(V\cap F_{i-1})$
+is at least $f((V\cap F_i)+F_{i-1})-f(F_{i-1})$, bounded below
+by the slope times the dimension increase. Filling the first
+blocks first minimizes this sum. At any strict vertex equality
+forces $V$ to be the flag member.
+
+For fixed $A$, use the following condition:
+\begin{quote}
+\textbf{(F)} For every pair of rational spaces $D\subset E$,
+the flag of $\tau(H)-\tau(D)$ on the \emph{real} quotient $E/D$,
+with $H$ denoting the inverse image in $E$, is defined over
+$\R\cap\alg$ in rational coordinates.
+\end{quote}
+
+\begin{lem}\label{field}
+If $\Sch(M)$ is defined over $\alg$, condition \textbf{(F)} holds.
+Moreover, as $A$ varies there are only boundedly many rational
+flags of $\tau$, in terms of $d$ alone, and they are determined by
+the rational Schubert closure.
+\end{lem}
+\begin{proof}
+By Lemma~\ref{sch}, for variable real $H$ the level sets of every
+rank are definable over the real algebraic numbers. Indeed rank at
+least $r$ asks for the existence of a point of the Schubert closure
+where some minor does not vanish. Even for arbitrary real weights
+the comparisons of slopes between nested pairs of spaces require
+only a finite ordering table: the pivot subsets and the dimensions
+have finitely many possibilities. Thus each step on a rational
+interval is specified over the real algebraic numbers, inductively.
+By the elementary subfield property of real closed fields
+(Tarski's principle), a unique such subspace is algebraic; one can
+represent it by its orthogonal projector in the given coordinates.
+For the rational flag use the second part of Lemma~\ref{sch} and the
+same finite tables, allowing all row orders and all ties.
+\end{proof}
+
+\section{A moving lattice without excess concentration}
+
+We write $p_\Gamma$ for the exterior product of a basis of a
+sublattice $\Gamma$, defined up to sign. Primitivity is not required.
+For any linear isomorphism $T$, write $\vol(T\Gamma)=
+\|(\bigwedge^{\rank\Gamma}T)p_\Gamma\|$, the Euclidean covolume
+in its span, equal to one in rank zero.
+
+\begin{lem}\label{arith}
+Let $t_n\to+\infty$ and let $\Gamma_n\subset\Z^m$ have rank $k$,
+with rational span $U_n$ and $\rho=k/m$. Suppose for every
+\emph{fixed} rational $S\subset\Q^m$,
+\begin{equation}\label{noex}
+                \limsup_n\dim(U_n\cap S)\le\rho\dim S.
+\end{equation}
+If $h\in\GL_m(\R\cap\alg)$ and
+$h_t=\diag(e^{t\eta_1},\ldots,e^{t\eta_m})h$ for any real $\eta_j$,
+then
+\[
+ \liminf_n t_n^{-1}\log\vol(h_{t_n}\Gamma_n)
+                       \ \ge\ \rho\sum_{j=1}^m\eta_j .
+\]
+\end{lem}
+\begin{proof}
+Apply \cite[Theorem~3 for a singleton]{BdS} to $h$.
+The successive minima $l_{j,n}$ for $h_{t_n}\Z^m$ have limits
+$t_n^{-1}\log l_{j,n}\to\alpha_j$, in nondecreasing order.
+At each strict jump $\alpha_j<\alpha_{j+1}$ the first $j$ minimizing
+vectors span a fixed rational subspace in the original coordinates
+for all large $n$. By Minkowski's second theorem,
+$\sum\alpha_j=\sum\eta_j$.
+
+Take independent integer minimizing vectors $v_{1,n},\ldots,v_{m,n}$
+in this order. They span a sublattice of uniformly bounded index
+by the same theorem and Hadamard's inequality. The matrix with
+columns $h_{t_n}v_{j,n}/l_{j,n}$ has norm and inverse norm bounded,
+since its determinant in absolute value is bounded below.
+In the exterior basis of the $v_{j,n}$ the nonzero coordinates of
+$p_{\Gamma_n}$ are therefore at least a fixed constant in absolute
+value by bounded denominators.
+
+Choose one nonzero coordinate with index set $J_n$ by taking
+independent rows of the coordinates of a basis of $U_n$ from
+last to first. Then
+\[
+ |J_n\cap[1,j]|=\dim(U_n\cap\spanof(v_{1,n},\ldots,v_{j,n})).
+\]
+Indeed the complementary count is the rank of the projection
+onto the last $m-j$ coordinates. At every strict jump the displayed
+number is at most $\rho j$ eventually, by \eqref{noex}. Hence
+\[
+ \sum_{i\in J_n}\alpha_i
+ =k\alpha_m-\sum_{j<m}|J_n\cap[1,j]|(\alpha_{j+1}-\alpha_j)
+ \ \ge\ \rho\sum_j\alpha_j .
+\]
+The output covolume is at least a fixed multiple of
+$\prod_{j\in J_n}l_{j,n}$ by the conditioning and denominator
+bounds above. This proves the lemma.
+\end{proof}
+
+\section{A deterministic Schubert bound}
+
+\begin{thm}\label{det}
+Let $M$ be Pl\"ucker irreducible and assume \textbf{(F)} for $A$.
+For every $t_n\to+\infty$ and rank-$k$ sublattices $\Gamma_n\subset\Z^d$,
+\begin{equation}\label{target}
+ \liminf_{n\to\infty}t_n^{-1}\log
+           \sup_{L\in M}\vol(a_{t_n}L\Gamma_n)\ \ge\ P(k).
+\end{equation}
+In fact the supremum may be taken over any fixed finite subset
+spanning the same exterior-power representation as $M$.
+\end{thm}
+
+\begin{proof}
+We work along a subsequence realizing the lower limit, passing
+to further subsequences as necessary. Write $U_n$ for the rational
+span of $\Gamma_n$.
+
+\paragraph{The rational flag of intersections.}
+By countability we may arrange that
+$r(V)=\lim_n\dim(U_n\cap V)$ exists for every fixed rational $V$.
+This integer is eventually constant for each $V$, not uniformly.
+The function $r$ is supermodular, since
+$(U_n\cap V)+(U_n\cap W)\subset U_n\cap(V+W)$.
+Apply the flag construction to $-r$ over $\Q$ to obtain
+\[
+ 0=D_0<D_1<\cdots<D_s=\Q^d,\qquad
+ m_i=\dim(D_i/D_{i-1}),\quad
+ k_i=r(D_i)-r(D_{i-1}),\quad \rho_i=k_i/m_i .
+\]
+Here $1\ge\rho_1>\cdots>\rho_s\ge0$.
+Use a fixed integral basis adapted to this rational flag
+(successive intersections with $\Z^d$ are primitive).
+In $D_i/D_{i-1}$ let $\Gamma_{i,n}$ be the projection of
+$\Gamma_n\cap D_i$. This is a sublattice of $\Z^{m_i}$ of rank
+$k_i$ eventually. Its span satisfies \eqref{noex}: for a rational
+$S\subset D_i/D_{i-1}$ with inverse image $\widetilde S$, the
+intersection dimension tends to
+$r(\widetilde S)-r(D_{i-1})\le\rho_i\dim S$ by \eqref{semi}
+for $-r$. Write $p_{i,n}=p_{\Gamma_{i,n}}$.
+
+\paragraph{The real flags of expansion.}
+In each real quotient $D_i/D_{i-1}$ use the flag of
+$\tau(H)-\tau(D_{i-1})$. Write its members as
+$F_{i,a}/D_{i-1}$, with $F_{i,0}=D_{i-1}$ and
+$F_{i,b_i}=D_i$, and its slopes as
+$\ell_{i,1}<\cdots<\ell_{i,b_i}$. By \textbf{(F)} choose a real
+algebraic invertible $h_i$ sending this flag to the coordinate
+prefix flag $E_{i,a}$, whose successive coordinate blocks are
+denoted by $B_{i,a}$. Form
+\[
+ H_i(t)=\diag_{a}\big(e^{t\ell_{i,a}}\,\mathrm{Id}_{B_{i,a}}\big)h_i.
+\]
+By Lemma~\ref{arith},
+\begin{equation}\label{price}
+ \liminf_n t_n^{-1}\log\vol(H_i(t_n)\Gamma_{i,n})
+         \ge \rho_i(\tau(D_i)-\tau(D_{i-1})).
+\end{equation}
+
+After extraction, the normalized exterior vectors
+\[
+ q_{i,n}
+   =\frac{(\bigwedge^{k_i}H_i(t_n))p_{i,n}}
+           {\vol(H_i(t_n)\Gamma_{i,n})}
+ \ \longrightarrow\ q_i
+\]
+are convergent to unit simple vectors, representing spaces $W_i$.
+For each $a$ take the graded piece
+\[
+ Z_{i,a}=\operatorname{pr}_{B_{i,a}}(W_i\cap E_{i,a}).
+\]
+Let $T_{i,a}$ be the space between $F_{i,a-1}$ and $F_{i,a}$
+corresponding to $Z_{i,a}$ via the isomorphism on successive
+quotients induced by $h_i$. In particular
+\begin{equation}\label{onemin}
+  \tau(T_{i,a})-\tau(F_{i,a-1})\ge\ell_{i,a}\dim Z_{i,a}.
+\end{equation}
+In rank zero the corresponding space is zero and the exterior
+vector is a unit scalar.
+
+\paragraph{Comparing the two scales.}
+Only now choose one $L\in M$ generic for all the spaces $F_{i,a}$
+and $T_{i,a}$. They form a single nested flag. A fixed lower
+triangular row operation $R$ takes each image $LV$ in this flag
+to the coordinate span on $I(V)$. To see this, working up the
+flag, for every new pivot $j$ choose an image vector starting
+at row $j$ with entry one. This is possible by the rank jump;
+old vectors can be kept. The inverse of the resulting unit lower
+triangular matrix is the required $R$. Because the weights are
+nonincreasing, $\|a_t R a_t^{-1}\|=O(1)$ for $t\ge0$.
+
+Put $J_i=I(D_i)\setminus I(D_{i-1})$ and
+$J_{i,a}=I(F_{i,a})\setminus I(F_{i,a-1})$. Thus $J_i$ is partitioned
+into the $J_{i,a}$. Denote by $a_{J_i,t}$ the row restriction of
+the diagonal scaling and by $L_i:D_i/D_{i-1}\to\R^{J_i}$ the
+diagonal block of $RL$. Block order here and below is flag order;
+the actual row sets need not be consecutive.
+We have
+\begin{equation}\label{product}
+ \vol(a_{t_n}L\Gamma_n)\ \gg\
+                 \prod_i \vol(a_{J_i,t_n} L_i\Gamma_{i,n}).
+\end{equation}
+Indeed $R$ costs a bounded factor. Use a basis of $\Gamma_n$
+adapted to its intersections with the $D_i$. In the exterior
+product after the row operation keep only coordinates taking
+$k_i$ rows from $J_i$ for each $i$. Their minors factor into
+diagonal minors by block upper triangularity; summing squares
+gives the product bound.
+
+Within block $i$, the fixed map $C_i=L_i h_i^{-1}$ is block upper
+triangular from the $B_{i,a}$ to the $J_{i,a}$. We have
+\begin{equation}\label{scaling}
+ a_{J_i,t}L_i H_i(t)^{-1}
+    =\diag_{a,\ j\in J_{i,a}}\big(e^{t(A_j-\ell_{i,a})}\big)\, C_i(t),
+ \qquad C_i(t)_{ab}=e^{t(\ell_{i,a}-\ell_{i,b})}(C_i)_{ab}.
+\end{equation}
+Consequently $C_i(t)$ tends to its block diagonal part $C_i^0$.
+The action of its $a$-th diagonal block sends $Z_{i,a}$ onto
+the coordinate space indexed by
+$J'_{i,a}=I(T_{i,a})\setminus I(F_{i,a-1})$, by the choice of $R$.
+It follows that the minor indexed by $\bigcup_a J'_{i,a}$ is nonzero
+in $(\bigwedge^{k_i} C_i^0)q_i$: use a basis of $W_i$ adapted to
+$W_i\cap E_{i,a}$ and factor the minor as above. Its absolute
+value before the diagonal factor in \eqref{scaling} stays bounded
+below along $C_i(t_n),q_{i,n}$. The diagonal factor does not
+decrease this minor, since by \eqref{ranks} and \eqref{onemin}
+\[
+ \sum_{j\in J'_{i,a}}(A_j-\ell_{i,a})
+   =\tau(T_{i,a})-\tau(F_{i,a-1})-\ell_{i,a}\dim Z_{i,a}\ge0.
+\]
+Thus each factor on the right of \eqref{product} is bounded below
+by a fixed positive multiple of $\vol(H_i(t_n)\Gamma_{i,n})$.
+
+\paragraph{Summing the prices.}
+Equations \eqref{price} and \eqref{product} give the lower bound
+\[
+ \sum_i\rho_i(\tau(D_i)-\tau(D_{i-1}))
+  =\sum_i(\rho_i-\rho_{i+1})\tau(D_i)
+  \ \ge\ P(k),\qquad \rho_{s+1}=0 .
+\]
+Indeed, adding mass $1-\rho_1$ at zero gives a probability on
+the ranks with mean $\sum_i\rho_i m_i=k$, so this is convexity.
+The estimate was obtained at one fixed $L$ on the extracted
+subsequence. Its exterior action is a fixed linear combination of
+the actions of any spanning test family, so the same lower
+exponential bound holds for the maximum over that family.
+\end{proof}
+
+\section{From covolumes to minima}
+
+We give the metric step explicitly. This also isolates where
+analyticity enters. It is a marked-flag form of quantitative
+nondivergence as in \cite[\S\S1.4, 1.8]{BdS}. We keep the
+finite-scale polygon, without taking a limit first.
+
+Let $X$ be a compact set with probability $\nu$ of full support
+and $\Phi:X\to\GL_d(\R)$ continuous. For a rational space $V$
+write $\Gamma_V=V\cap\Z^d$. For $g\in\GL_d(\R)$ let
+\[
+ b_V(x)=\log\vol(g\Phi(x)\Gamma_V),\qquad
+ P_g=\text{greatest convex minorant of }(\dim V,\sup_X b_V).
+\]
+The rank-wise infima are finite, since $\Phi$ and its inverse
+are bounded. Use the functions
+\[
+                 f_V=b_V-P_g(\dim V).
+\]
+They have nonnegative supremum. At each $x$ they are submodular:
+the unnormalized covolumes satisfy
+\[
+ e^{b_{V\cap W}+b_{V+W}}\le e^{b_V+b_W}.
+\]
+Extend a basis of the intersection separately into bases for
+the two lattices and project off the intersection. Volume of the
+combined parallelepiped is at most the product of the two projected
+volumes, and saturating the sum can only reduce covolume.
+Convexity of $P_g$ gives the asserted submodularity after subtraction.
+
+\begin{prop}\label{tree}
+Suppose that for each fixed $\delta>0$, all large $n$ and every
+$g$ of condition number at most $e^n$, there is a finite rooted
+tree of cells, root $X$, children contained in their parent and
+covering it. Assume the following with constants uniform in $g,n$:
+\begin{enumerate}
+\item the sum of the $\nu$-masses of all cells is $e^{o(n)}$;
+\item on each cell $C$ and for every rational $V$,
+\[
+ \nu\{x\in C:f_V(x)<\sup_C f_V-\delta n\}
+                  \le e^{-c_\delta n}\nu(C)
+\]
+for some $c_\delta>0$, and each child has mass
+$>e^{-c_\delta n}\nu(C)$;
+\item each leaf has oscillation at most $1$ for every $f_V$.
+\end{enumerate}
+Then, writing $S_j(x)=\sum_{i\le j}\log\lambda_i(g\Phi(x)\Z^d)$,
+we have $S_j\le P_g(j)+O_d(1)$ everywhere. For every $\eps>0$,
+except on a set of mass $O_\eps(e^{-c_\eps n})$, simultaneously
+for all $j$,
+\[
+                          S_j(x)\ge P_g(j)-\eps n .
+\]
+\end{prop}
+\begin{proof}
+The upper bound at rank $j$ follows first with any $b_V(x)$
+of rank $j$ in place of $P_g(j)$, by Minkowski's second theorem
+on the restricted lattice. Then use convexity of the linearly
+interpolated $S_j$.
+
+Carry a chain of marked rational spaces down the tree, starting
+empty. At each cell $C$, as long as there is an unmarked space
+$F$ comparable with every mark and satisfying $\sup_C f_F\le0$,
+mark it. Each chain has length at most $d+1$. Every new mark
+has $\sup_C f_F\ge-\delta n$: at the root this follows by
+definition, and otherwise the supremum on the parent was positive
+by maximality there. It cannot drop more than $\delta n$ in one
+step by the second assumption.
+Discard the exceptional set of that assumption for each new
+mark on its cell. Their total mass is exponentially small by
+the first assumption. Along any surviving path to $x$ we now
+have $-2\delta n\le f_F(x)\le0$ for all marks.
+
+At the leaf every unmarked space comparable with the chain has
+positive supremum and hence value at least $-1$. For an arbitrary
+$V$ incomparable with a mark $F$, submodularity gives
+\[
+                 f_V(x)\ge f_{V\cap F}(x)+ f_{V+F}(x),
+\]
+since $f_F(x)\le0$. The first term needs only the marks below
+$F$ and the second only those above. Recurse on the two shorter
+chains, obtaining at most $d+2$ terms comparable with the full
+chain. Thus $f_V(x)\ge-(d+2)\max(1,2\delta n)$ for all $V$.
+The product of the first $j$ minima is at least the covolume
+of the saturated lattice spanned by the corresponding vectors.
+Taking $\delta$ small proves the proposition.
+\end{proof}
+
+\begin{lem}\label{analytic}
+On a compact cube $X$ contained in a connected open set $U$,
+with $\Phi$ real analytic on $U$ and normalized Lebesgue measure,
+the hypotheses of Proposition~\ref{tree} hold.
+\end{lem}
+\begin{proof}
+We give details for clarity. Let $\cA$ be the span of the minors
+of $\Phi$, as analytic functions, including the constant one.
+There are $C,\gamma>0$ such that, on every subcube $C_0\subset X$,
+every nonzero $F\in\cA$ satisfies
+\begin{equation}\label{good}
+ |\{x\in C_0:|F(x)|<u\sup_{C_0}|F|\}|
+           \le C u^\gamma |C_0| \qquad(0<u<1).
+\end{equation}
+Indeed, on a coefficient unit sphere in $\cA$, at each point of
+$X$ some derivative of order at most $l$ (possibly zero) is bounded
+away from zero, uniformly for suitable $l\ge1$, by analyticity,
+connectedness and compactness. Rescale each cube to a unit cube
+and divide by its supremum. The resulting family is precompact in
+$C^l$. To see this as the side $r$ tends to zero, the rescaled Taylor
+polynomial of degree $l$ at the centre has supremum at least
+$c r^l$ by equivalence of polynomial norms, while the rescaled
+remainder is $O(r^{l+1})$ in $C^l$. Thus every limit on shrinking
+cubes is a nonzero polynomial of degree at most $l$. On cubes with
+side bounded below, compactness follows directly, and again every
+limit has a nonzero jet through order $l$ at each point.
+On finitely many patches for each normalized function, with a
+uniform bound on their number, one directional derivative of order
+$j\le l$ is consequently bounded below in absolute value. This
+uses compactness of the family closure times the unit cube and
+open product neighbourhoods with convex spatial factors.
+For $j>0$ slice in that direction: on an interval where the small
+set has length $s>0$, take $j+1$ points of the set separated by
+$\gg_j s$. Divided differences give $s^j\ll u$; order zero is
+immediate. Integration proves \eqref{good}.
+
+For each exterior vector take a coordinate with largest supremum
+after applying $g\Phi$; it belongs to $\cA$ and its supremum
+is comparable to the supremum of the norm. Thus \eqref{good}
+gives the second assumption on the dyadic tree.
+Use depth $\lceil C_1 n\rceil$ for a sufficiently large constant:
+on every leaf
+\[
+ g\Phi(x)(g\Phi(y))^{-1}
+       =\mathrm{Id}+O(e^n\,2^{-\lceil C_1 n\rceil}),
+\]
+by the condition number bound and smoothness. This bounds the
+log-volume oscillations uniformly in $V$. The total cell mass is
+linear in the depth. A zero-dimensional parameter space is immediate.
+\end{proof}
+
+\section{Conclusion and scope}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Cover $U$ by countably many compact cubes as above.
+On any such cube with nonempty interior, the image has the same
+exterior span as $M$ by the identity theorem. For fixed $A$ take
+$g=a_t$. Theorem~\ref{det} gives
+\[
+ \inf_{\dim V=k}\sup_X b_V\ge tP(k)-o(t)
+\]
+for each $k$, by testing a sequence of near minimizers.
+Conversely, at a rational flag vertex take the fixed lattice of
+its flag member, whose supremum is at most $tP(k)+O(1)$ in
+logarithms, by \eqref{tau} and compactness. These bounds and
+convexity give $P_{a_t}/t\to P$ uniformly on $[0,d]$.
+Apply Proposition~\ref{tree} at integer $t$ with
+$n=\lceil(1+2\|A\|_\infty)t\rceil$. By Borel--Cantelli,
+$S_j/t\to P(j)$ almost surely. The same holds for real $t$
+by bounded changes between integers. Taking differences gives
+the asserted minima. A common full-measure set works for every
+$A$: use a countable dense set, since $t^{-1}\log\lambda_j$ is
+$1$-Lipschitz in $A$ for the supremum norm, and \eqref{tau}
+and the convex minorant make $P$ continuous in $A$.
+
+At a strict vertex $k$, Minkowski's second theorem on the
+fixed rank-$k$ flag lattice bounds its last log minimum by
+$tP(k)+O(1)-S_{k-1}$. The exponent is therefore at most the
+$k$-th slope, strictly below the next ambient slope. Its $k$
+independent vectors then span the entire space of the first $k$
+ambient minima, as required. The quantifier on sufficiently large
+$t$ here may depend on $L$ and $A$.
+
+For the product assertion take the penultimate members of all
+rational flags for weights of sum zero, including $0$ for a single
+block. This family is finite by Lemma~\ref{field}. If there were
+an unbounded sequence $v$ of solutions outside it, set $t=\log\|v\|$.
+Along a subsequence the ratios $t^{-1}\log |(Lv)_i|$ have limits
+in $[-\infty,1]$, of sum at most $-\eps$. Choose finite strict upper
+bounds $b_i$ on these limits still having negative sum. With
+$A_i=-b_i+d^{-1}\sum_j b_j$ the length $\|a_tLv\|$ decreases
+exponentially. But the last slope is nonnegative since the
+weights sum to zero. The minima and flag statements force every
+such $v$ into the penultimate member for large $t$, a contradiction.
+\end{proof}
+
+\paragraph{Other measures.}
+The deterministic theorem only uses \textbf{(F)}, not any findings
+about local measures. In particular the conclusion also holds for
+the good measures of \cite[Definition~4]{BdS} with Schubert closure
+of the support defined over $\alg$. We detail the local change
+to the proof. Work near a point of local goodness and full local
+Pl\"ucker closure; use $\Phi(L)=L$. On a sufficiently small ball
+about it the measure is doubling and the volume functions are
+uniformly good as in \eqref{good} with the measure in place of
+volume. Use a small closed root ball about the point, in a region
+where these estimates apply also to fixed dilates. Every such root
+has the full exterior span. Thus the finite-test conclusion of
+Theorem~\ref{det} on the whole support applies with tests in the root.
+To estimate the concentric ball of one quarter the radius one
+can use balls rather than cubes as test cells. Here are details
+to avoid a boundary issue with dyadic partitions.
+
+Rescale the root to radius one. Partition the inner ball by a
+dyadic grid of small fixed initial mesh $r_0$ and its refinements,
+retaining pieces meeting the support. For a grid cube of side $r$
+use as test cell a ball of radius $C r$ about a support point
+of its piece, intersected with the support. Choose $C$ at least
+twice the diameter of a unit cube, then $r_0$ small enough.
+Child test balls lie inside their parents and each has a fixed
+positive fraction of its parent's mass by doubling, including at
+the first step. At each depth their multiplicity is bounded by
+a dimensional constant. Run the marked-flag proof with these test
+balls; they need only cover the inner set along its grid paths,
+not the whole test ball of the parent. Goodness supplies the
+exponential exceptional bound and the diameter estimate gives the
+last assumption as before. The root estimates apply on each such
+inner ball; a countable subcover suffices.
+
+\paragraph{What the argument does not require.}
+In \eqref{target}, the space whose lattice is tested can have
+arbitrarily large height, and the testing set need not contain a
+single algebraic matrix. No comparison in both directions of the
+Pl\"ucker norms for $M$ and its Schubert closure has been used.
+Nor is a field-of-definition condition imposed on every limiting
+space $W_i$: these spaces are chosen \emph{after} applying the
+algebraic change of scale. We do not assert a corresponding result
+for arbitrary transcendental flags.
+
+\begin{thebibliography}{9}
+\bibitem{BdS}
+E. Breuillard and N. de Saxc\'e,
+\href{https://doi.org/10.4171/JEMS/1346}{A subspace theorem for manifolds},
+\emph{J. Eur. Math. Soc.} \textbf{26} (2024), 4273--4313.
+\href{https://arxiv.org/abs/2101.04055}{arXiv:2101.04055}.
+\end{thebibliography}
+\end{document}

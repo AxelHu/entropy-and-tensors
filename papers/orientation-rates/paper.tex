@@ -1,0 +1,587 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Which box-like systems attain the affinity dimension?},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\di}{\operatorname{diag}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\bP}{\mathbf P}
+\newcommand{\SL}{\mathrm{SL}_2(\R)}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\wh}{\widehat}
+\newcommand{\law}{\mathcal L}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\tail}{h_{\rm tail}}
+\newcommand{\rw}{h_{\rm RW}}
+\newcommand{\mn}{\underline}
+\newcommand{\sig}{\sigma}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\len}{\ell}
+\newcommand{\Lya}{\mathcal D}
+\newcommand{\dimb}{\overline{\dim}_{\mathrm B}}
+\newcommand{\dimh}{\dim_{\mathrm H}}
+\newcommand{\mb}{\mathbf b}
+\newcommand{\da}{\dim_{\mathrm{aff}}}
+\newcommand{\trp}{\mathsf T}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\title{\vspace{-11mm}Which box-like systems attain\\the affinity dimension?}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For proximal planar box-like systems with axis interchanges
+we characterize equality of Hausdorff and affinity dimensions
+up to dimension two. Test the equilibrium process with its two
+axes ordered, and record the exact affine maps on the plane
+and on each axis. Equality is equivalent to three inequalities
+on these entropy rates. In particular, if equality holds then
+the equilibrium measure has full dimension for the set.
+
+For a free projective system the results on coordinate
+projections and Hausdorff dimension of K\"aenm\"aki, Prokaj,
+Simon and Troscheit hold without exponential separation, a
+threshold on the affinity dimension or an open set condition.
+The two projected components have different dimensions strictly
+below the projection threshold. Conversely, even two full
+interval projections do not suffice for equality at the
+affinity dimension. We give a strongly separated example
+with an elementary covering proof. Whenever strict drop occurs
+below the affinity dimension $s\le2$, even the upper
+$\theta$-dimensions stay below $s$ by at least a positive
+constant times $1-\theta$.
+\end{abstract}
+
+\section{Results and scope}
+
+Consider a finite family $(F_i)$ of invertible affine
+contractions of $\R^2$, with attractor $K$. Use coordinates
+in which every linear part has one nonzero entry in each row
+and each column; assume at least one map interchanges the axes.
+Assume also that a product preserving both axes has entries of
+distinct absolute values. These are the proximal box-like
+systems with rotations of K\"aenm\"aki, Prokaj, Simon and
+Troscheit \cite{KPST}, including the case when every letter
+interchanges the axes. Fixed linear conjugacies are harmless;
+it suffices that products contract uniformly exponentially.
+A change of coordinates sending two unit axis vectors to the
+standard axes preserves the strict contraction of the individual
+row coefficients. Logs and entropies use base two.
+
+Write $s=\da K$ for the affinity dimension of the defining
+system, counted on \emph{words} and not capped at two. Let
+$\mu$ be its $s$-equilibrium state and $\pi$ the coding map.
+Dimension of a measure means Hausdorff dimension; the planar
+measures below are exact dimensional.
+Let $\chi\le\eta$ be the positive contraction exponents for
+$\mu$, i.e. the negatives of $\lambda_1,\lambda_2$ in
+\cite{KPST}. Let $H$ be its entropy rate. The notation $h$,
+$h_X$, $h_Y$ refers to the exact map entropy rates of its
+ordered Markov lift, specified in Section~\ref{lift}. The
+first is for the plane; the other two are for the slower and
+faster row respectively, retaining the change of axes. They
+are rates of discrete finite-word labels. No distances between
+distinct compositions enter their definition.
+
+\begin{thm}\label{eq}
+Suppose $s\le2$. The following are equivalent:
+\begin{enumerate}
+\item $\dimh K=s$;
+\item $\dimh\pi_*\mu=s$;
+\item the ordered rates satisfy
+\begin{equation}\label{criterion}
+        h=H,\qquad h_X\ge\min(s,1)\chi,\qquad
+                         h_Y\ge (s-1)_+\eta .
+\end{equation}
+\end{enumerate}
+In particular any strict dimension drop from $s$ has a
+finite entropy witness.
+\end{thm}
+
+\begin{thm}\label{freed}
+Assume that distinct finite words in the projective system
+of \cite[Sections~2.5--2.6]{KPST} define distinct similarities.
+Then
+\[
+                 \dimh\pi_*\mu=\dimh K=\min(s,2).
+\]
+Each coordinate projection of $\pi_*\mu$ has two
+exact-dimensional components of positive weight, with dimensions
+\[
+                  \min(1,H/\chi),\qquad \min(1,H/\eta).
+\]
+Strictly below $s=2-\chi/\eta$ these dimensions differ and
+the projection has two distinct almost sure local-dimension
+values on sets of positive measure. At and above this threshold
+it is exact dimensional of dimension one.
+\end{thm}
+
+This answers \cite[Question~1.4]{KPST} negatively and removes
+projective exponential separation in Theorem~A there, replacing
+it by the absence of projective exact overlaps. It removes
+conditions (1)--(3) from Theorem~B, including the upper
+range asked about in Section~1.5. In fact, injectivity is
+needed only for admissible paths of each fixed length and
+fixed endpoints. For the other direction raised there, we have:
+
+\begin{thm}\label{gap}
+There is a proximal box-like system with rotations satisfying
+strong separation, with both coordinate projections of its
+attractor equal to $[0,1]$, yet
+\[
+                         \dimh K<3/2<s<2.
+\]
+\end{thm}
+
+The lower bounds and measure dimensions in the first two
+theorems use the Markov theorem of \cite[Section~7]{AO}.
+The necessity in Theorem~\ref{eq} uses only Frostman bounds
+and entropy. The proof of Theorem~\ref{gap} in Section~\ref{example}
+is independent of all measure dimension formulas.
+
+
+\section{The ordered Markov lift}\label{lift}
+
+Number the coordinates $1,2$ and write $\bar r=3-r$.
+Let $\tau_i$ be the permutation such that
+\[
+     (F_i z)_r = a_{ri} z_{\tau_i(r)}+u_{ri}
+                    =:g_{ri}(z_{\tau_i(r)}).
+\]
+Use the graph with a directed edge $(r,i)$ from $r$ to
+$r'=\tau_i(r)$, including parallel edges. It is irreducible,
+possibly periodic. At state $r$ order the two coordinates as
+$r,\bar r$. Between these frames the edge map is diagonal:
+\[
+         (x,y)\longmapsto(g_{ri}(x),g_{\bar r i}(y)).
+\]
+The edge goes from the frame of the output to the frame of
+the input. Thus the first letter acts on the outside and the
+next state tracks the input coordinate used by the current row.
+The scalar maps on these edges are the projective generators
+in \cite{KPST}. Keeping the second coordinate instead is
+equivalent to starting on the other sheet of the graph.
+
+Put $A_{ri}=-\log|a_{ri}|$, $B_{ri}=A_{\bar r i}$.
+For an oriented word add the edge costs to obtain $A_w,B_w$.
+With
+\[
+ F_t(A,B)=
+ \begin{cases}
+       \min(t,1) A+(t-1)_+ B &0\le t\le 2,\\
+       t(A+B)/2 &t\ge 2 ,
+ \end{cases}
+\]
+write $w_t(r,i)=2^{-F_t(A_{ri},B_{ri})}$. Let
+$M_t(r,r')$ sum these weights over edges $r\to r'$.
+Denote its spectral radius by $\rho_t$. The affinity pressure
+is $\log\rho_t$: the singular value weight of a word of
+length $n$ is the maximum of the two oriented weights.
+Their sum, within a factor two, gives
+$\mathbf1^\trp M_t^n\mathbf1$ after summing over the words.
+Thus $\rho_s=1$. Strict contraction gives strict decrease;
+proximality and a swap require at least two letters, so $s>0$.
+
+Let $v>0$ be a right Perron vector at $s$, and use the
+stationary Markov law $P$ with edge probabilities
+\begin{equation}\label{mark}
+                 p_{ri}= w_s(r,i)\,v_{r'}/v_r .
+\end{equation}
+Write $\zeta$ for the stationary vertex law and
+$\chi=\E_P A_{ri},\ \eta=\E_P B_{ri}$. For any stationary
+edge process $Q$,
+\begin{equation}\label{gie}
+ h_{\mathrm{edge}}(Q)\le
+       -\E_Q\log p_{ri}= F_s(\E_Q A_{ri},\E_Q B_{ri})
+\end{equation}
+with equality exactly at $P$, by conditioning the next edge
+on the full past (including the current vertex) and using
+relative entropy. Irreducibility gives uniqueness, even
+without aperiodicity.
+
+For $s<2$ we have $\chi<\eta$. Indeed exchanging the two
+sheets preserves entropy and exchanges the two costs.
+Inequality \eqref{gie} for the exchanged law gives
+$\chi\le\eta$, since $P$ attains equality. Equality of the
+costs would force the same edge probabilities on both sheets.
+Taking products in \eqref{mark} around a cycle with $A_w\ne B_w$
+contradicts this. For $s\ge2$ the two edge weights are
+symmetric, the stationary vertex is uniform, and
+$\chi=\eta$. In all cases
+\begin{equation}\label{H}
+                       H=F_s(\chi,\eta).
+\end{equation}
+
+For clarity, the letter projection of $P$ is indeed $\mu$.
+Forgetting the initial sheet costs at most one bit in any
+word. The projected process is ergodic, and on a typical path
+the normalized row costs converge to $\chi,\eta$, so the two
+contraction exponents have these values. Thus \eqref{H}
+gives zero free energy deficit at pressure zero. Conversely,
+given any invariant letter process attaining that pressure,
+orient each $n$-word by its larger weight and average the
+successive edge windows over the word. Every limiting lift
+is stationary, projects to the original process and has
+average $F_s$ equal to the limiting mean negative log singular
+value weight per letter. Its entropy is the original entropy,
+since the sheet costs at most one bit. Thus \eqref{gie} forces
+this lift to be $P$. This also shows the formulas agree with
+the equilibrium convention in \cite{KPST}.
+
+Let $\cL_n,\cX_n,\cY_n$ record both endpoint vertices and,
+respectively, the exact composite diagonal affine map between
+the frames, its first scalar map, or its second scalar map.
+The normalized entropies under $P$ give
+\begin{equation}\label{rates}
+ h=\inf_n\frac{H_P(\cL_n)}n,\quad
+ h_X=\inf_n\frac{H_P(\cX_n)}n,\quad
+ h_Y=\inf_n\frac{H_P(\cY_n)}n .
+\end{equation}
+These are limits by stationarity and subadditivity. In
+particular $h_X,h_Y\le h\le H$ and $h\le h_X+h_Y$.
+
+
+\section{Dimension of the equilibrium process}\label{measure}
+
+The hypotheses of \cite[Section~7]{AO} hold: linear parts
+multiply diagonally in the ordered frames, so edge counts
+and endpoints give the linear products at entropy cost
+$O(\log n)$; and products are uniformly exponentially
+contracting. The only invariant families of lines are the
+two coordinate families. Indeed a proximal diagonal cycle
+forces a coordinate line at its base vertex, and all other
+vertices are connected to that one by invertible diagonal
+paths. For the scalar edge systems the same theorem simply
+takes the lesser of the scalar exact entropy rate and the
+mean contraction cost.
+
+It follows that the coding in each initial frame has an
+exact-dimensional law of dimension
+\begin{equation}\label{dm}
+ \frac x\chi+\frac{u-x}{\eta},\qquad
+ x=\min(h_X,\chi),\qquad
+ u=\min(h,\eta+h_X,\chi+h_Y,\chi+\eta).
+\end{equation}
+For unequal exponents the first quotient is the slowly
+contracting coordinate; for equal exponents the expression
+reduces to $u/\chi$. The endpoint costs are already included
+in \eqref{rates}. The two scalar dimensions are
+\begin{equation}\label{marg}
+                   \min(1,h_X/\chi),\qquad\min(1,h_Y/\eta).
+\end{equation}
+Return each initial frame to the original coordinate order
+and mix with the two vertex probabilities. The planar law
+$\pi_*\mu$ is exact dimensional with \eqref{dm}. Each
+coordinate projection is a mixture with the two dimensions
+in \eqref{marg}. At almost every point for a component, its
+local dimension is the local dimension of the mixture:
+the derivative of that component with respect to the mixture
+is positive and finite almost everywhere for the component,
+and one uses differentiation of measures on balls.
+
+For $s\le1$, \eqref{criterion} yields $x=u=H=s\chi$.
+For $1<s\le2$, it yields $x=\chi$ and $u=H=\chi+(s-1)\eta$.
+So (3) implies (2) in Theorem~\ref{eq}; (2) implies (1) by
+the singular value cover of the attractor.
+
+If distinct admissible paths of a given length and endpoints
+have distinct scalar maps on the first coordinate, then
+$h_X=H$. Applying the same fact on the exchanged sheet gives
+$h_Y=H$ and hence $h=H$. This applies in particular under
+projective freeness. For $s\le2$ use the implication just
+proved, and for $s>2$ use $H=s\chi$ and $\eta=\chi$ in
+\eqref{dm} to obtain dimension two. The dimensions in
+\eqref{marg} are now those stated in Theorem~\ref{freed}.
+For $s\le1$ the first is $s$ and the other strictly smaller;
+for $1<s<2$ the second is strictly below one exactly when
+$\chi+(s-1)\eta<\eta$. This proves Theorem~\ref{freed}.
+
+
+\section{Two resolutions force the ordered rates}\label{necessity}
+
+We prove a stronger converse using the intermediate dimensions
+of Falconer, Fraser and Kempton \cite{FFK}. For $0<\theta\le1$
+allow covers by sets of diameters in $[\delta,\delta^\theta]$.
+The upper $\theta$-dimension $\overline d_\theta$ is the
+infimum of exponents for which the infimum of the sums of
+powers of these diameters tends to zero as $\delta\downarrow0$.
+The lower version $\underline d_\theta$ uses a liminf.
+We use the max metric; any change of equivalent norm has
+no effect. In particular $\overline d_1$ is the upper box
+dimension and
+$\dimh K\le\underline d_\theta K\le\overline d_\theta K\le s$,
+the last inequality by the usual singular value cover.
+For that inequality one can stop words upon crossing the target
+scale by the larger singular value when $s\le1$, or by the
+smaller when $s>1$. The singular value weights of a stopping
+antichain have bounded sum since they are comparable to the
+letter cylinder probabilities obtained by summing
+\eqref{mark} over the two initial states.
+
+\begin{thm}\label{window}
+Suppose $s\le2$ and \eqref{criterion} fails. Then some $c>0$
+satisfies
+\[
+      \overline d_\theta K\le s-c(1-\theta)
+                                \quad(0<\theta<1).
+\]
+If $s\le1$ or $s=2$, then even $\overline d_1 K<s$.
+\end{thm}
+
+\begin{lem}\label{avg}
+Let $Q_n$ be arbitrary laws on oriented paths of length $n$,
+and let $Q$ be a subsequential limit of their averaged window
+laws. Then $Q$ is stationary and, for any of the three labels
+$\mathcal U$ in \eqref{rates} or for full paths,
+\[
+ \limsup_n n^{-1}H_{Q_n}(\mathcal U_n)
+            \le\inf_l l^{-1}H_Q(\mathcal U_l)
+\]
+along that subsequence. If $D(Q_n\Vert P_{[n]})=o(n)$, the
+only limiting law is $P$.
+\end{lem}
+\begin{proof}
+One may append any admissible infinite continuation to each
+path before averaging the $n$ shifts. Limits are stationary
+by telescoping. Split into blocks of fixed length $l$ with
+each of the $l$ offsets. The label is determined by the
+successive block labels and the two end fragments, the latter
+costing $O(l)$ bits. Sum the inequalities over offsets, use
+concavity of entropy on the list of $l$-window marginals
+and divide by $nl$. The finite-window entropy is continuous;
+take the limit and then the infimum. Under the divergence
+condition, \eqref{mark} and the full-path inequality force
+equality in \eqref{gie}, as the initial vertex costs $O(1)$.
+\end{proof}
+
+\paragraph{Window measures.}
+If $d<\overline d_\theta K$ with $0<\theta<1$, for arbitrarily
+large integers $L$ there are probability measures $\nu$ on
+$K$ satisfying
+\begin{equation}\label{frost}
+ \nu(B(z,2^{-t}))\le C\,2^{-dt}
+                    \quad(\theta L\le t\le L).
+\end{equation}
+The constant may depend on $d,\theta$ but not on $L$.
+Indeed take scales $\delta$ on which the allowed cover cost
+is bounded away from zero. Use half-open dyadic squares at
+integer depths from $\lceil-\theta\log\delta\rceil$ to
+$L=\lfloor-\log\delta\rfloor$. At each nonempty node assign
+capacity the lesser of its own $d$-cost and the sum of child
+capacities, using its own cost at the leaves. Empty nodes
+have capacity zero. The total top capacity is the least
+tree cover cost, hence bounded below. Send the top capacities
+down, respecting all child bounds, place leaf masses at points
+of $K$ in the leaves and normalize. A ball meets boundedly many
+squares of comparable size, giving \eqref{frost}. Bounded
+changes of scale at either end cost only a bounded factor.
+For $d<\overline d_1K$ the single-scale version follows from
+the uniform law on separated points.
+
+\paragraph{Stopping and pressure.}
+If the linear bound in Theorem~\ref{window} fails, take a
+sequence $0<\theta<1$ and
+$d<\overline d_\theta K$ with $s-d=o(1-\theta)$. Set
+$u=(1-\theta)L$, using a window law at such a large $L$
+that $u\to\infty$ and $\log(C+1)+\log L=o(u)$. For the
+assertion at $\theta=1$ argue instead from
+$\overline d_1 K=s$ using $d\uparrow s$, the single-scale
+law and $u=L$.
+
+Choose one address for each point of the finite support.
+If $s\le1$, stop at the first time the larger singular value
+falls to $2^{-L}$ or below. If $s>1$, use the smaller.
+Choose the initial sheet to give $A\le B$ at this time.
+Thus the stopped costs have $A=L+O(1)$ or $B=L+O(1)$,
+respectively, and the word length $n$ is comparable to $L$.
+Take $k=\lfloor c_0 u\rfloor$ with a small fixed $c_0>0$.
+Write $A',B'$ for the costs through $n-k$ on this same
+sheet. Pigeonhole the sheet, $n,A,B,A',B'$, at a loss of
+only $O(\log L)$ bits by recording edge counts. Use the
+conditional law $Q_n$ on this class, of mass at least
+inverse polynomial before conditioning.
+
+An exact full label confines the point to a rectangle of
+widths $O(2^{-A})$ and $O(2^{-B})$. In the first stopping
+rule use a ball of radius $O(2^{-A})$, in the second
+$O(2^{B-A})$ balls of radius $2^{-B}$. Since $s-d=o(u/L)$,
+\eqref{frost} gives
+\begin{equation}\label{joint}
+              H_{Q_n}(\cL_n)\ge F_s(A,B)-o(u).
+\end{equation}
+For $s>1$ a second-row label confines the point to the
+corresponding strip and gives
+$H_{Q_n}(\cY_n)\ge(s-1)B-o(u)$. The full path entropy
+dominates \eqref{joint}, while every path in the class has
+negative log probability $F_s(A,B)+O(1)$ under $P$ by
+\eqref{mark}. Consequently
+\begin{equation}\label{div}
+                    D(Q_n\Vert P_{[n]})=o(u).
+\end{equation}
+Lemma~\ref{avg} gives $A/n\to\chi,\ B/n\to\eta$, $h=H$ and
+the $h_Y$ condition. For $s=2$ the spread $B-A=o(n)$,
+so the first-row strip also gives
+$H_{Q_n}(\cX_n)\ge B-o(n)$ by using $O(2^{2B-A})$ balls
+of radius $2^{-B}$ in the bounded support. Hence $h_X\ge\chi$.
+
+\paragraph{A short terminal piece.}
+Suppose now $s<2$. We have $\chi<\eta$. By projection of
+\eqref{div} to the last $k$ letters with endpoint states,
+the divergence there is $o(k)$ against the stationary path
+law. Lemma~\ref{avg} applies to the terminal piece itself.
+Its first-row label has entropy at most $k h_X+o(k)$ and
+$A-A'=k\chi+o(k)$. In either case take $c_0$ small enough
+that $B'>A$ for large $L$, by the positive limiting spread
+and bounded costs. The full prefix through $n-k$ has entropy
+at most $F_s(A',B')+O(1)$ by comparison with \eqref{mark}.
+
+For $s\le1$, give this prefix and the first-row terminal
+label. Both coordinates are then known to precision $O(2^{-A})$.
+The lower bound from \eqref{frost} yields
+\[
+         sA-o(k)\le sA'+k h_X+o(k),
+\]
+so $h_X\ge s\chi$. This used only the single scale.
+For $1<s<2$ the window version is in force. Choose $c_0$
+also small enough that $B'\ge\theta L-O(1)$. The same data
+now determine the second coordinate to $O(2^{-B'})$ and
+the first to $O(2^{-A})$. Give $B'-A+O(1)$ more bits for
+the first coordinate. The lower bound at $B'$ is
+\[
+ sB'-o(k)
+    \le A'+(s-1)B'+k h_X+B'-A+o(k).
+\]
+Again $h_X\ge\chi$. We have forced \eqref{criterion} in
+every case. This proves Theorem~\ref{window}, hence also the
+remaining implication in Theorem~\ref{eq}. The finite witness
+assertion follows from the infima in \eqref{rates}.
+
+
+\section{A strongly separated counterexample with full projections}\label{example}
+
+Use sixteen maps
+\[
+    D_j(x,y)=((x+d_j)/4,(y+j)/16),\quad 0\le j<16,
+\]
+where the list of $d_j$ is seven repetitions of $2,0$
+followed by $3,1$. Add the map
+\[
+                    S(x,y)=(7/8,1/32)+2^{-8}(y,x).
+\]
+All images of the closed unit square are disjoint:
+neighboring rows differ by at least two in column index, and
+the small square lies strictly to the right of the occupied
+cell in the first row. The $D_j$ alone project onto both
+full intervals. The pressure matrix at $3/2$ has first
+diagonal entry $1$ and both off-diagonal entries positive,
+so $\rho_{3/2}>1$. The area sum is below one, so $s<2$.
+
+Here is a direct two-scale proof of $\dimh K<3/2$. Work in
+the maximum metric. At length $2m$ orient each word so that
+$A\le B$, choosing either orientation in a tie. Divide the
+words into classes according to their initial sheet, their
+first $m$ letters and the first-row scalar maps of their last
+$m$ letters. The sheet at each step is then determined, since
+$S$ is distinguishable from every $D_j$ on each sheet.
+In a class of multiplicity $M$, both total costs $A,B$ are
+fixed. We use the cheaper of two covers of the class.
+
+\begin{itemize}
+\item Separately covering each image by $2^{B-A}$ squares
+of side $2^{-B}$ costs $M 2^{-A-B/2}$ at exponent $3/2$.
+\item The first coordinate is known to depth $A\ge4m$.
+The second is known through at least the first $m$ letters.
+Hence one square of depth $L=\sum_{i=1}^m \min(4,B_i)$,
+where $B_i$ denotes the cost in the second row at step $i$,
+suffices. Its cost is $2^{-3L/2}$.
+\end{itemize}
+
+Bound the minimum by the geometric mean with weights $3/4$
+on the first cover and $1/4$ on the second. This price factors
+over positions; we may drop $A\le B$ when summing these
+positive products. For either incoming sheet the first $m$
+positions have one-step sum
+\[
+               16\cdot 2^{-9/2}+2^{-21/2}<0.713.
+\]
+Indeed the costs $(A_i,B_i)$ for $D_j$ are $(2,4)$ or
+$(4,2)$, giving the same weighted price. In the last $m$
+positions the one-step sum, including the $3/4$ power of
+the first-row multiplicity, is either
+\[
+  2(7/16)^{3/4}+2(1/16)^{3/4}+2^{-9}
+            \quad\text{or}\quad 16(1/32)^{3/4}+2^{-9}.
+\]
+Both are less than $4/3$. The total $3/2$-cost is at most
+$2(0.713\cdot 4/3)^m$. Since all the side lengths lie between
+$2^{-16m}$ and $2^{-2m}$, a small fixed decrease of the
+exponent leaves the total cost tending to zero. This proves
+Theorem~\ref{gap}.
+
+\paragraph{Size of the gap at the box endpoint.}
+In this example both box dimensions equal $s$. Indeed stop
+at the first shorter side of length at most $r$, orienting
+each word so $A\le B$. Each stopped image needs
+$\gtrsim 2^{-A}/r$ balls of radius $r$ because its longer
+projection is an interval. Distinct such images are separated
+by $\gtrsim r$ by strong separation and the least singular
+value at their common prefix. Thus each ball meets only
+boundedly many images. Summing the lower bounds gives
+$\gtrsim r^{-s}$ by \eqref{mark}, since $2^{-B}\asymp r$
+and the stopping weights sum to a quantity comparable to
+one. The reverse bound follows by covering the rectangles.
+
+In particular
+\[
+       s-\overline d_\theta K\asymp
+       s-\underline d_\theta K\asymp 1-\theta
+                    \qquad(\theta\uparrow1).
+\]
+The lower bounds on the gaps follow from Theorem~\ref{window}.
+For the other direction every allowed set of diameter $r$
+covers $O((r/\delta)^2)$ points of a $\delta$-separated
+set. Such sets with $\gtrsim\delta^{-s}$ points exist at
+every small scale. This gives
+$\underline d_\theta K\ge 2-(2-s)/\theta$ by comparing
+$r^2$ with $\delta^{\theta(2-t)}r^t$ for $t<2$.
+
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}\raggedright
+\bibitem{FFK} K.~J.~Falconer, J.~M.~Fraser and T.~Kempton,
+Intermediate dimensions, \href{https://doi.org/10.1007/s00209-019-02452-0}{Math. Z. 296 (2020), 813--830}.
+\bibitem{AO} A.~Hu, Exact overlaps for affine measures with
+zero linear entropy, 2026,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/affine-overlap}{manuscript}, Section~7.
+\bibitem{KPST} A.~K\"aenm\"aki, R.~D.~Prokaj, K.~Simon and
+S.~Troscheit, Hausdorff dimension of planar box-like self-affine
+sets with rotations, \arX{2611.09066}.
+\end{thebibliography}
+\end{document}

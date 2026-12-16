@@ -1,0 +1,633 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,hmargin=26mm,vmargin=25mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Positive quasi-lower dimension for smooth contracting systems},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\mn}{\mathfrak m}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\card}{\#}
+\newcommand{\qa}{\dim_{\rm qL}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-10mm}Positive quasi-lower dimension for smooth contracting systems}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}\maketitle\vspace{-6mm}
+
+\begin{abstract}
+Every non-singleton attractor of finitely many smooth bi-Lipschitz
+contractions of Euclidean space has positive quasi-lower dimension.
+No separation, conformality or domination is needed.
+This contrasts with ordinary lower dimension, which can vanish even
+for two rational diffeomorphisms in dimension three.
+We give a finite differentiability bound in terms of the two metric
+contraction rates. The proof estimates the total logarithmic
+scale lost when high derivatives dominate the oscillation.
+It also gives relative small-ball bounds for smooth observables
+on arbitrary symbolic cylinders, with applications to real-analytic
+observations.
+\end{abstract}
+
+\section{Results}
+
+Let $f_i$, $i\in I$, be a nonempty finite family of $C^h$ maps of
+$\R^d$, where $h$ is a positive integer or $\infty$, and suppose
+\begin{equation}\label{bounds}
+ e^{-B}|x-y|\le |f_i(x)-f_i(y)|\le e^{-A}|x-y|
+                 \qquad(0<A<B).
+\end{equation}
+Assume the compact attractor $K=\bigcup_i f_i K$ has more than one point.
+Write $N_\rho$ for covering number by closed balls of radius $\rho$.
+
+\begin{thm}\label{main}
+If $h=\infty$ there is $\beta>0$ such that for every $0<\theta<1$,
+\begin{equation}\label{lower}
+ N_\rho(K\cap B(x,R))\ \ge\ c_\theta(R/\rho)^\beta
+ \quad (x\in K,\ 0<\rho\le R^{1/\theta},\ 0<R<R_\theta).
+\end{equation}
+In fact each such local piece supports a probability $\nu_{x,R,\theta}$
+giving any radius-$\rho$ ball mass at most $C_\theta(\rho/R)^\beta$
+simultaneously for these $\rho$.
+\end{thm}
+
+Thus $\qa K>0$, where the quasi-lower dimension is the supremum of
+the exponents in \eqref{lower} valid for every fixed $\theta<1$.
+In particular every lower spectrum is positive with a common lower bound.
+For background on these dimensions see \cite{CCW,CF}.
+We also have a finite-order version.
+
+\begin{thm}\label{finite}
+There exists $C=C(A,B)$ such that \eqref{lower} and the probability
+assertion hold for all $0<\theta<1$ satisfying
+\[
+             1-\theta>C h^{-A/(B-A)} .
+\]
+The exponent $\beta>0$ may depend on the system but not on such
+$\theta$. We make no claim that this threshold is best possible.
+\end{thm}
+
+The restriction on the two scales matters.
+For comparison, uniform perfectness, equivalently positivity of
+ordinary lower dimension, is known for nontrivial self-affine sets
+\cite{XYS} and on the line for $C^{1,\alpha}$ systems \cite{RSY}.
+Fraser \cite[p.~4]{Fr} asks about the latter regularity in higher
+dimensions. The examples of \cite{stairs} give, at every fixed finite
+smoothness order, zero lower spectrum even on a range of fixed
+$\theta<1$; their metric bounds vary with the order. Two rational
+contractions in $\R^3$ already give zero ordinary lower dimension
+\cite{crater}. Their empty annuli must, by Theorem~\ref{main},
+have log-ratios negligible compared to log inverse radius.
+
+Here is another use of the same estimate. Denote by $[w]$ the cylinder
+of infinite addresses beginning with $w$, by $\pi:I^{\mathbb N}\to K$
+the coding map and by $f_w$ the corresponding composition, first letter
+outermost. Let $\mathbb P$ be \emph{any} law on addresses with
+\begin{equation}\label{prob}
+          \mathbb P([wi])\ge p_0\mathbb P([w])
+          \qquad(w\text{ finite},\ i\in I),\qquad p_0>0.
+\end{equation}
+No independence or invariance is assumed.
+
+\begin{thm}\label{analytic}
+Suppose all the contractions are real analytic.
+Let $\mathcal L$ be a finite-dimensional space of functions on $K$
+obtained by restricting globally real-analytic scalar functions.
+For each $\eps>0$ there exist $C,\gamma>0$ such that
+for all nonzero $F\in\mathcal L$, all words $w$, and
+$0<u\le e^{-\eps |w|}$,
+\begin{equation}\label{sup}
+ \mathbb P\left(|F\circ\pi|\le u\sup_{f_wK}|F|
+                  \ \middle|\ [w]\right)\le C u^\gamma .
+\end{equation}
+Constants may depend on $p_0$, the family and the system.
+Moreover there is a $\beta_*>0$, independent of $\mathcal L$, such that
+for any nonconstant globally real-analytic $F$ on $K$,
+every Borel set of positive $(F\circ\pi)_*\mathbb P$-measure
+has Hausdorff dimension at least $\beta_*$.
+\end{thm}
+
+The estimate is on \emph{symbolic} cylinders, not conditional
+probabilities in Euclidean balls. We prove a smooth finite-type
+version as well. Throughout, logarithms are natural.
+
+\section{A chart that detects finite jets}
+
+Use $s=\lfloor B/A\rfloor+1$, so $As>B$. We may assume $h\ge s+1$.
+A patch of $K$ means its intersection with a neighbourhood of one
+of its points.
+
+\begin{lem}\label{chart}
+Let $p$ be the least dimension of an embedded $C^s$ manifold
+containing a patch of $K$. There is such a patch in a manifold
+of class $C^h$, analytic for analytic systems. We can pass to a
+bi-Lipschitz image $E$ of $K$ in $\R^p$, with $C^h$ maps
+$\Phi,J$ on neighbourhoods giving inverse bijections $K\rightleftarrows E$.
+In these coordinates:
+\begin{enumerate}
+\item No patch of $E$ lies in a $C^s$ hypersurface. A $C^l$
+function zero on a patch of $E$ has all derivatives of orders
+through $l-s+1$ zero there when $l\ge s$.
+\item For $g_w=\Phi f_wJ$ and $z\in E$,
+\begin{equation}\label{chartbound}
+ C_0^{-1}e^{-B|w|}\le \mn(Dg_w(z))\le \|Dg_w(z)\|\le C_0 e^{-A|w|},
+\end{equation}
+where $\mn$ is minimum expansion. The same outer two bounds
+hold for distance ratios on $E$.
+\item For globally analytic systems $J$ can be taken analytic
+on a connected open neighbourhood of $E$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+We have $p\ge1$, since every point of $K$ lies in arbitrarily
+small injective copies of $K$. In the given patch take a periodic
+point $z$, fixed by a word $f$ of length $m$ sending $K$ into the
+patch. Such a word exists by shrinking along an address. Translate
+$z$ to the origin. On the space of Taylor polynomials at zero
+of degree at most $s$ and with zero constant term, let
+$L P$ be the order-$s$ truncation of $P\circ f$.
+This is invertible. The subspace of jets of $C^s$ functions vanishing
+on $K$ near zero is invariant, hence invariant also under $L^{-1}$.
+
+Fix $e^{-Am}<q<1$ and $c$ with $q^s<c<e^{-Bm}$, choosing $q$
+close enough to $e^{-Am}$. Project each of the $d-p$ local
+defining jets to the generalized spectral subspace $|\lambda|>c$,
+using the corresponding real spectral projection. This preserves
+the invariant subspace and the linear parts, since the action on
+linear parts is $Df(0)^*$ and its eigenvalues have modulus at least
+$e^{-Bm}$. For each projected jet $P$ put $P_n=L^{-n} P$.
+Its coefficients are $O(c^{-n})$. The functions $P_n\circ f^n$
+converge in $C^h$ on a small ball (for $h=\infty$, at each
+finite order). Indeed $P_{n+1}\circ f-P_n$ vanishes to order
+$s$ inclusive and has each available fixed $C^l$ norm $O_l(c^{-n})$.
+On that ball the derivatives of $f^n$ of each positive order
+$\le h$ are $O_l(q^n)$: use induction by the chain rule, with
+a linear coefficient strictly below $q$ at the top derivative
+and the remaining terms $O_l(q^{2n})$. Also $|f^n x|=O(q^n)$.
+By Taylor's formula and the chain rule the successive differences
+after composition with $f^n$ are $O_l(c^{-n}q^{(s+1)n})$ in
+$C^l$ for $l\le h$. In the analytic case the same zero-order
+bound on a small complex ball follows by holomorphic extension
+and contraction there, giving an analytic limit.
+
+Each limit has jet $P$ and vanishes on $K$ near zero.
+For the latter, represent a fixed basis of the invariant subspace
+by $C^s$ functions zero there. Taylor approximation gives
+$|P_n(f^n x)|=O(c^{-n}q^{sn})$ for $x$ in that patch.
+The independent linear parts now give the upgraded manifold
+by the implicit function theorem.
+
+Flatten the manifold on a small patch, precompose with a high
+iterate of $f$ sending all of $K$ into this patch and take the
+first $p$ coordinates to obtain $\Phi$. Include into the flattened
+plane, invert the chart and then invert that iterate to get $J$.
+These inversions exist: each original contraction is a global
+diffeomorphism by \eqref{bounds}, since its image is open and
+closed. In particular $J$ is defined on a connected small
+coordinate ball containing $E$. The maps are bi-Lipschitz on
+the compact sets by local bounds and compactness.
+
+A smaller $C^s$ patch of $E$ would give one for $K$ via $J$.
+Thus the first derivative assertion follows by the implicit
+function theorem, then the rest by repetition. The identity
+$Jg_w=f_wJ$ on $E$ can consequently be differentiated there.
+Since $DJ$ is uniformly injective on $E$, this proves
+\eqref{chartbound}; the metric version is immediate.
+\end{proof}
+
+We work in this chart. Compositions of $g_w$ agree on $E$ with
+the maps for concatenated words; on neighbourhoods we always use
+actual compositions of the chosen letters.
+
+\section{Logarithmic scale and the order of a jet}
+
+Choose a positive integer $k\ge2$ with $l=k+s\le h$.
+Use all words of a common sufficiently large length $m$ as letters.
+Write
+\[
+ a=m(1-1/k)A,\qquad b=m(1+1/k)B .
+\]
+We can suppose $a\ge1$. By \eqref{chartbound} the new letters
+$g$ have derivative norms strictly less than $e^{-a}$ and minimum
+expansions strictly greater than $e^{-b}$ on $E$.
+
+Consider any address with successive tails $z_t\in E$,
+so $z_t=g_{t+1}(z_{t+1})$. For a scalar or vector observable
+$F$ of class $C^l$ on a neighbourhood of $E$, consider on the closed
+unit ball
+\[
+ W_t(x)=F\circ g_1\circ\cdots\circ g_t(z_t+\delta x),
+ \quad M_t=\max_{1\le i\le l}\ \sup_{|x|\le1}\|D^i W_t(x)\|,
+ \quad J_{j,t}=\max_{1\le i\le j}\|D^i W_t(0)\|.
+\]
+Derivatives use the multilinear operator norm. Take $\delta>0$
+sufficiently small, independently of the address, within the
+domain of $F$. Then $W_{t+1}=W_t\circ T_t$, where
+\[
+ T_t(x)=\delta^{-1}\big(g_{t+1}(z_{t+1}+\delta x)-z_t\big).
+\]
+These maps fix zero, contract the unit ball and are uniformly close
+in $C^l$ to their linear parts as $\delta$ decreases.
+
+Suppose for some fixed $1\le j_0<k$ the initial $J_{j_0,0}$
+is positive. Put
+\[
+ L_t=-\log M_t,\quad u_t=L_{t+1}-L_t,\quad
+ D_{j,t}=\log(M_t/J_{j,t})\quad (j_0\le j\le k).
+\]
+For the identity observable $j_0=1$, $M_0=J_{1,0}=\delta$.
+We use the following inequalities:
+\begin{align}
+ u_t&\ge a,\qquad
+ J_{j,t+1}\ge e^{-bj}J_{j,t},\qquad
+ D_{j,t+1}-D_{j,t}\le bj-u_t, \label{basic}\\
+ D_{j,t}&\ge H\quad\Longrightarrow\quad u_t\ge a j.
+                                                        \label{high}
+\end{align}
+Here $H$ is a finite constant. For \eqref{basic}, compose
+derivatives with the contracting $T_t$, and central jets with its
+local inverse. The linear terms satisfy the strict inequalities
+with uniform slack; all other terms have arbitrarily small
+coefficients by choosing $\delta$ small, also for the inverse jets.
+This proves positivity at all times as well.
+For \eqref{high}, normalize $M_t$ to one. Write $q<e^{-a}$ for
+a common bound on $\|DT_t\|$ for all small enough $\delta$.
+In $D^i(W_t\circ T_t)$, terms other than the one using $i$
+first derivatives of $T_t$ are uniformly small. For $i>j$ the
+main term is at most $q^i$. For $1\le i\le j$ its norm is at most
+\[
+ q^i\left(e^{-H}\sum_{v=0}^{j-i}\frac{q^v}{v!}
+                  +\frac{q^{j+1-i}}{(j+1-i)!}\right)
+\]
+by Taylor expansion from zero. First take $\delta$ small, then
+$H$ large for the finitely many orders, to obtain \eqref{high}.
+
+The next estimate controls \emph{scale}, not just the number of
+times at which large orders are needed. It is important that its
+main coefficient is independent of $k$ and the choice of block length.
+
+\begin{lem}\label{budget}
+Assume \eqref{basic}--\eqref{high}, $D_{j_0,0}\le C_1$,
+$0\le D_{j+1,t}\le D_{j,t}$. There is a threshold $H_k$
+independent of $C_1$ and of the time horizon $N$, such that
+\begin{equation}\label{tail}
+ \sum_{\substack{0\le t<N\\ D_{k,t}\ge H_k}}u_t
+       \le C_2 k^{-A/(B-A)}aN+O(1).
+\end{equation}
+Here $C_2$ depends only on $A,B,j_0$, and the additive constant
+can depend on all fixed data, including $C_1$. If $C_1=0$ the
+additive constant can be taken to be zero.
+\end{lem}
+\begin{proof}
+Let $M=2k+3$. Choose thresholds $H_j$ with
+$H_{j_0}\ge\max(H,bk,1)$, $H_j=M H_{j-1}$.
+Work on times $0,\ldots,N-1$. Write
+\[
+ E_j=\{t:D_{j,t}\ge H_j\},\quad n_j=|E_j|,\qquad
+ P_j=a^{-1}\sum_{t\in E_j}u_t,\quad S_j=\sum_{i=j}^k n_i .
+\]
+The $E_j$ are nested. By \eqref{high} and summing \eqref{basic},
+\begin{equation}\label{sum}
+ (j-1)n_j+S_j\le P_j,\qquad
+ P_{j_0}\le (b/a)j_0 N+C_1/a.
+\end{equation}
+We claim, for $j>j_0$, that
+\begin{equation}\label{bill}
+ P_j\le D j n_{j-1}+O(1),\qquad D=(1+1/k)b/a.
+\end{equation}
+Take maximal runs in $\{D_{j,t}\ge H_{j-1}\}\subset E_{j-1}$
+which hit $E_j$. On such a run of length $h'$ starting at
+$t>0$, the initial value is at most $H_{j-1}+bj$, and
+$bj h'\ge H_j-H_{j-1}$ by the growth bound from time $t-1$.
+Summing \eqref{basic} over this run thus costs at most
+$bj h'+2H_{j-1}\le (1+1/k)bjh'$. A run starting at zero
+costs at most $bjh'+C_1$. This proves \eqref{bill}, with error
+zero if $C_1=0$.
+
+For clarity we give the endpoint exponent in solving this elementary
+recursion. Put $\alpha=1/(D-1)$, $\gamma=\alpha(1+\alpha)^2$ and
+\[
+     c_j=\alpha-\gamma/j,\qquad T_j=S_j+c_jn_j .
+\]
+For $j$ larger than a constant depending only on $A,B,j_0$ we
+have $c_{j-1}\ge0$. By \eqref{sum} and \eqref{bill},
+\begin{align*}
+ j(T_{j-1}-T_j)
+ &= (1+c_{j-1})j n_{j-1}-j c_j n_j \\
+ &\ge \left(\alpha-\frac{\gamma}{D(j-1)}\right)S_j
+       +\left(\gamma-\gamma/D-\alpha\right)n_j-O(1)\\
+ &\ge \left(\alpha-\frac{\gamma}{D(j-1)}\right)T_j-O(1),
+\end{align*}
+since $\gamma-\gamma/D-\alpha=\alpha^2$.
+The product of $1+\alpha/j-\gamma/(Dj(j-1))$ from such a fixed
+starting index through $i$ is bounded below by a constant times
+$i^\alpha$, by taking logarithms. The constants are uniform since
+$D$ stays in a compact subinterval of $(1,\infty)$.
+Thus $S_i\le C i^{-\alpha}N+O(1)$; the accumulated additive error
+is allowed to depend on $k$ and vanishes if $C_1=0$.
+Now $k n_{k-1}\le 3 S_{\lfloor k/2\rfloor}$ for large $k$.
+Use \eqref{bill} with $j=k$ and
+$\alpha=A/(B-A)+O_{A,B}(1/k)$. Bounded $k$ can be absorbed
+by \eqref{sum}.
+\end{proof}
+
+Call $t$ good if $D_{k,t}<H_k$. At a good time
+\begin{equation}\label{goodcap}
+                 a\le u_t\le bk+H_k
+\end{equation}
+by \eqref{basic}. The thresholds can be very large: only
+their independence of $N$ matters.
+
+\section{What is seen at a good time}
+
+\begin{lem}\label{visible}
+There is $c>0$ such that at every good time $t$:
+\begin{enumerate}
+\item Some $y\in E\cap B(z_t,\delta/2)$ satisfies
+\[
+ |F(g_1\cdots g_t y)-F(z_0)|\ge c M_t.
+\]
+A cylinder in the tail, of a fixed length $L$, lies in
+$B(z_t,\delta)$ and all its points satisfy this bound with $c/2$.
+\item For $V_t(y)=M_t^{-1}(F(g_1\cdots g_t y)-F(z_0))$,
+there is a tail cylinder $g_v E\subset B(z_t,\delta/2)$ of
+bounded length on which one scalar component of $V_t$ has
+derivative norm bounded below by a fixed positive constant.
+\end{enumerate}
+All constants may be chosen independently of the observable,
+provided the domain and the rescaling radius are fixed, and the
+output dimension is bounded.
+\end{lem}
+\begin{proof}
+The functions $(W_t-W_t(0))/M_t$ have all derivatives through
+order $l$ bounded by one, and one of the central derivatives through
+order $k$ has norm at least $e^{-H_k}$. Take limits in $C^{l-1}$
+on a smaller ball, with $z_t$ also convergent. If the first
+conclusion on points failed, the limiting function, in the
+unscaled input coordinate, would vanish on a patch of $E$ at
+the limiting centre. By Lemma~\ref{chart} its derivatives through
+order $k$ would vanish there, a contradiction. Uniform shrinkage
+of cylinders and the derivative bound give the rest of part 1.
+
+Likewise if all first derivatives on $E\cap B(z_t,\delta/4)$
+tended uniformly to zero, apply Lemma~\ref{chart} to the limiting
+first derivatives to reach the same contradiction. Hence one
+component has derivative norm bounded away from zero somewhere
+on this smaller patch. The second derivative bound and uniform
+shrinkage give part 2.
+\end{proof}
+
+We record a counting observation used twice below. Suppose
+$\mathcal B$ is a closed event on the full space of addresses
+beginning with a fixed prefix, with the induced conditional law.
+If on every address in $\mathcal B$ there are at least $m'$ times
+before $N$ at which the current prefix excludes some extension by
+$L$ letters from $\mathcal B$, then
+\begin{equation}\label{exclude}
+              \mathbb P(\mathcal B\mid\text{prefix})
+       \le \exp\big(-m' p^L/L\big),
+\end{equation}
+where $p$ is a lower bound for single-letter conditional probabilities
+and only times after the fixed prefix are counted. Indeed if the
+conditional probability is positive, condition further on
+$\mathcal B$. The relative entropy of the first $N+L$ letters
+against the original conditional law is at most minus the log
+probability of $\mathcal B$ by the log-sum inequality. For each
+offset modulo $L$, the chain rule on length-$L$ blocks bounds it
+below by the expected number of such exclusions at that offset
+times $-\log(1-p^L)\ge p^L$, since the conditional law on
+the block is supported outside an event of mass at least $p^L$.
+Sum over offsets. The exclusion is a property of the prefix, even
+when the way to find it uses a particular infinite continuation.
+
+\begin{prop}\label{absolute}
+Fix a compact neighbourhood of $E$ inside the chart, and $p_0>0$.
+There is a finite order $l_0=s+k_0$, depending only on $A,B$,
+and $\beta_*>0$, such that if $h\ge l_0$ then
+\begin{equation}\label{frost}
+      \mathbb P\big(|F(\Phi\pi)-y|\le u\big)\le C u^{\beta_*}
+             \qquad(y\in\R,\ 0<u<1)
+\end{equation}
+for scalar $C^{l_0}$ observables $F$ on this neighbourhood with
+bounded $C^{l_0}$ norm and with $\inf_E\|DF\|$ bounded away from zero.
+The exponent may depend on the system, neighbourhood and $p_0$
+but not on the two bounds for $F$; the constant may also depend
+on those bounds.
+\end{prop}
+\begin{proof}
+Use $j_0=1$ and take $k_0$ sufficiently large that the main
+coefficient $C_2 k_0^{-A/(B-A)}$ in \eqref{tail} is below $1/4$.
+Use the corresponding fixed macroletters and $\delta$.
+The initial $M_0$ and $J_{1,0}$ are bounded above and away from zero.
+For $V=\log(1/u)$ take $N=\lceil 2V/a\rceil$.
+The bad increments total at most $V/2+O(1)$, so at least
+$c' V-O(1)$ good times have $L_t\le 3V/4$: the increments must
+pass $3V/4$ and the good ones have the fixed bound \eqref{goodcap}.
+On any address giving a hit in \eqref{frost}, each such time
+excludes an entire extension from the event, by Lemma~\ref{visible}
+since $M_t\ge u^{3/4}$. Apply \eqref{exclude} with $p=p_0^m$
+for small $u$. None of the constants affecting the exponent
+use the initial bounds.
+\end{proof}
+
+\section{Positive quasi-lower dimension}
+
+\begin{proof}[Proof of Theorems~\ref{main} and \ref{finite}]
+Work first on $E$. Fix a large enough $k$ with $k+s\le h$ and
+$k\ge k_0$ as in Proposition~\ref{absolute}. Use the identity
+observable and $j_0=1$. Put $U=\log(1/R)$, $V=U/\theta$.
+Follow an arbitrary address at the centre up to
+$N=\lceil 2V/a\rceil$. For $U$ sufficiently large the total of
+the bad increments is at most $3 C_2 k^{-A/(B-A)} V$.
+If
+\begin{equation}\label{theta}
+                  1-\theta>12 C_2 k^{-A/(B-A)},
+\end{equation}
+this is less than $(V-U)/4$. There is then a good time $t<N$
+with $U\le L_t\le (V+U)/2$. Indeed this interval must be crossed,
+and at most one good increment starting below it can contribute
+to the crossing, by a bounded amount. Thus
+\[
+                  e^{-(V+U)/2}\le M_t\le R .
+\]
+
+At this time use the subcylinder from Lemma~\ref{visible}(2).
+Its image under the prefix lies inside the ball of radius $R$
+about $z_0$, by the unit-ball derivative bound. One scalar component
+of $V_t\circ g_v$ has derivative norm bounded below on all of $E$
+by \eqref{chartbound}. These compositions have uniformly bounded
+$C^{l_0}$ norms on a fixed neighbourhood of $E$ for this $k$
+and $\delta$: the words $v$ are of bounded length and their images
+remain inside the input ball with a margin. If this neighbourhood
+is smaller than the fixed one of Proposition~\ref{absolute},
+multiply by a fixed smooth cutoff equal to one near $E$ and
+extend by zero; the cost may depend on $k$.
+Use the uniform Bernoulli law on the original letters and push
+it forward under $\Phi\pi$, then under $g_v$ and the prefix.
+By \eqref{frost} the resulting probability assigns each ball of
+radius $\rho\le e^{-V}$ mass at most
+\[
+                 C_k(\rho/M_t)^{\beta_*}
+             \le C_k(\rho/R)^{\beta_*/2}.
+\]
+This is one probability for all these radii, and the exponent
+does not use $k$.
+
+The change back to $K$ only costs fixed factors. More explicitly
+take $R'=R/C$ in $E$ for a common bi-Lipschitz constant $C\ge1$,
+and allow $\rho'\le 2C\rho$ in the preceding argument (recentre
+at a point of the support if necessary). The bound
+on $\rho'/M_t$ changes just by a constant depending on $C,\theta$.
+This proves the probability assertion and hence \eqref{lower}.
+In the smooth case choose $k$ to meet \eqref{theta} for each
+$\theta$. For finite $h$ take $k=h-s$ and enlarge the constant in
+Theorem~\ref{finite} to absorb the bounded orders and this shift.
+\end{proof}
+
+\section{Relative decay on cylinders}
+
+Call a bounded family of scalar smooth functions on a fixed
+neighbourhood of $E$ of \emph{finite type} if
+\begin{equation}\label{type}
+    \inf_{F,\ z\in E}\ \max_{1\le j\le j_0}\|D^j F(z)\|>0
+\end{equation}
+for some $j_0$, where the infimum uses functions in the family.
+Boundedness here means bounded derivatives of each fixed order,
+including order zero.
+
+\begin{prop}\label{rel}
+For $h=\infty$ and any such family, for all $\eps>0$ there
+exist $C,\gamma>0$ such that
+\begin{equation}\label{relosc}
+ \mathbb P\left(
+ |F(\Phi\pi)-y|\le u\osc_{g_w E}F\ \middle|\ [w]\right)
+    \le C u^\gamma,\qquad 0<u\le e^{-\eps |w|},\quad y\in\R .
+\end{equation}
+Here $\osc$ is diameter of the image. Constants are uniform in
+$w,y,F$ and in $\mathbb P$ satisfying \eqref{prob}.
+\end{prop}
+
+\begin{proof}
+Choose $k>j_0$ large depending on $A,B,j_0,\eps$ and use the
+letters of length $m$ as before. We may suppose $w$ has length
+$mn$ in original letters: deleting the last incomplete block
+enlarges oscillation and costs a factor at most $p_0^{-m}$.
+Write $V=\log(1/u)$, so $an\le A V/\eps$.
+On any path extending $w$, set
+\[
+            N=n+\lceil 2V/a\rceil .
+\]
+The initial $M_0,J_{j_0,0}$ have fixed positive lower and finite
+upper bounds. Lemma~\ref{budget} bounds the total bad increments
+up to $N$ by
+\[
+     C_2 k^{-A/(B-A)}(A/\eps+2)V+O(1)\le V/4+O(1)
+\]
+by our choice of $k$.
+
+Choose a fixed $b_0$ so that every $b_0$-block cylinder in $E$
+has diameter smaller than $\delta/2$; set $t_0=\max(0,n-b_0)$.
+Then $\osc_{g_w E}F\le C M_{t_0}$. For $n\ge b_0$ this follows
+by using the last $b_0$ blocks to put all points inside the rescaled
+ball at $z_{t_0}$, and otherwise by the initial bounds.
+The increase in $L$ from $t_0$ to $N$ is at least $2V$.
+Hence $c' V-O(1)$ good times $t$ with $n\le t<N$ have
+$L_t-L_{t_0}\le V/2$, by \eqref{goodcap} and since only boundedly
+many times precede $n$ after $t_0$. For small $u$, at every such
+time Lemma~\ref{visible}(1) excludes an extension from the event
+in \eqref{relosc}: indeed $M_t\ge u^{1/2}M_{t_0}$.
+Use \eqref{exclude} conditional on $[w]$. In particular the proof
+also precludes zero oscillation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{analytic}]
+In the analytic chart of Lemma~\ref{chart} the restrictions of the
+functions in $\mathcal L$ are represented by $F\circ J$.
+Adjoin constants and choose a linear complement to the constants.
+Represent a basis by analytic functions on the connected chart.
+The unit coefficient sphere in this complement satisfies
+\eqref{type}: at each point some derivative of positive order
+is nonzero by analyticity and connectedness, and the sphere times
+$E$ is compact. The same applies when the functions are scaled
+by any common nonzero factor, after normalizing it out.
+Thus \eqref{relosc} holds for all nonconstant members, absorbing
+translations into $y$. If $u<1/2$ and the event of \eqref{sup}
+is nonempty, the oscillation is at least half the supremum, so
+\eqref{relosc} with $2u$ gives \eqref{sup}, using $\eps/2$ for
+$u\le 1/4$. Constants are immediate.
+
+Finally for a nonconstant analytic scalar observation in the chart,
+on a patch where a first derivative is nonzero, apply
+Proposition~\ref{absolute} to the composition with a cylinder
+contained there, conditionally on its prefix. This gives the same
+exponent $\beta_*$ with a constant depending on the cylinder.
+As in the preceding proof use a cutoff if necessary.
+The critical set has zero measure. Indeed at a critical point
+some derivative of order $j\ge2$ is nonzero, with all derivatives
+of positive orders below $j$ zero. A scalar partial derivative of
+order $j-1$ therefore vanishes and has nonzero gradient there.
+Apply the same argument to this function on cylinders inside
+the open set where its gradient is nonzero: its zero fibre has
+probability zero. There are just countably many derivatives and
+cylinders. The remaining full-measure set is covered by countably
+many cylinders with the stated Frostman bound for the original
+observation. A positive-measure Borel set has positive mass from
+one of these, giving the claimed Hausdorff dimension directly
+by covering.
+\end{proof}
+
+\paragraph{Scope.}
+In particular \eqref{sup} does not assert a uniform power law
+all the way up to fixed relative widths on arbitrarily deep
+cylinders. In the analytic example of \cite{crater}, such a claim
+would be false for the first coordinate. Indeed fix a gap in the
+range of $Q$ there with positive Bernoulli mass on either side.
+Amplify the gap by an arbitrary factor using the words of its
+Lemma~2.1, then prepend $G$, whose first coordinate is a multiple
+of $Q$. A fixed positive conditional mass lies at arbitrarily small
+relative widths. Our proof allows the good-time thresholds to depend
+on the relative logarithmic scale. No bound on the ratio of
+two consecutive cylinder diameters is assumed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CCW}
+H. Chen, Y. Du and C. Wei,
+\href{https://doi.org/10.1142/S0218348X17500347}{Quasi-lower dimension and quasi-Lipschitz mapping},
+\emph{Fractals} (2017).
+\bibitem{CF}
+H. Chen, M. Wu and Y. Chang,
+Lower Assouad-type dimensions of uniformly perfect sets in doubling
+metric spaces, \arX{1807.11629}.
+\bibitem{Fr}
+J. M. Fraser,
+\href{https://jonathan-fraser.github.io/homepage/Chapter17.pdf\#page=4}
+{Assouad dimension and fractal geometry: updates on open problems},
+8 January 2025.
+\bibitem{stairs}
+A. Hu,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/d099fbb6fa9abc7fa9b5beb80467a48765a21fa1/papers/staircase}
+{Attractors of lower dimension zero and a sharp pinching threshold},
+preprint (2026).
+\bibitem{crater}
+A. Hu,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/76e0411f06f9b114948f770a1f54bb3aed00e0d8/papers/analytic-craters}
+{Two rational contractions with lower dimension zero}, preprint (2026).
+\bibitem{RSY} H.-J. Ruan, Y.-S. Sun and Y.-C. Yin,
+\href{https://doi.org/10.1007/s11425-006-0433-x}
+{Uniform perfectness of the attractor of bi-Lipschitz IFS},
+Sci. China Ser. A \textbf{49} (2006), 433--438.
+\bibitem{XYS} F. Xie, Y. Yin and Y. Sun,
+\href{https://doi.org/10.1090/S0002-9939-03-06976-4}
+{Uniform perfectness of self-affine sets},
+Proc. Amer. Math. Soc. \textbf{131} (2003), 3053--3057.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,27 @@
+<!-- 128 arithmetic -->
+# Infinite Sidon sequences at the Ruzsa exponent in the integers and in the primes
+
+[Paper (PDF)](paper.pdf) • [LaTeX](paper.tex) · [Lean library](../../formal/SidonLog.lean) · [Audit](Audit.lean)
+
+We construct two computable infinite Sidon sets, with the following counting functions up to constant factors:
+
+- in the positive integers, $x^{\sqrt{2}-1}/(\log x)^{7\sqrt{2}-9}$;
+- entirely in the primes, $x^{\sqrt{2}-1}/(\log x)^{13\sqrt{2}-17}$.
+
+This improves on the prime lower exponent $2/5$ given in [MathOverflow question 518055](https://mathoverflow.net/questions/518055/on-sidon-sets-of-primes), but does **not** achieve the exponent $1/2-o(1)$ asked for in [Erdős problem 39](https://www.erdosproblems.com/39).
+
+In the second construction one translates whole levels and screens for prime values **before** deleting collisions. A single surviving point costs one logarithm but four surviving points give four powers of saving. A weighted multiplicative Fourier estimate controls the losses from exceptional spacings; a conditional expectation argument lets one select shifts in order while accounting for their cost to future levels.
+
+The proof uses the prime number theorem in arithmetic progressions (Siegel–Walfisz), not RH. No priority claim is made.
+
+## Verification
+
+**Selected results, not an end-to-end proof.** Lean verifies the single-stage deterministic choice in Section 5 for arbitrary finite families, with both risk thresholds, including zero tolerances. The sieve, character sums, infinite construction and growth bounds are manuscript arguments.
+
+From the repository root, with the pinned Mathlib cache:
+
+~~~sh
+lake build SidonLog
+lake env leanchecker --fresh SidonLog
+lake env lean -t0 -DwarningAsError=true papers/sidon-log/Audit.lean
+~~~

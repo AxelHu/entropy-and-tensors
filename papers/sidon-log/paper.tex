@@ -1,0 +1,491 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Infinite Sidon sequences at the Ruzsa exponent in the integers and in the primes},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\vp}{\nu_2}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\title{\vspace{-11mm}Infinite Sidon sequences at the Ruzsa exponent\\in the integers and in the primes}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}\maketitle\vspace{-6mm}
+\begin{abstract}
+We construct infinite Sidon sets of positive integers and of primes with
+counting functions of order $x^{\sqrt2-1}/(\log x)^b$, where
+$b=7\sqrt2-9$ and $b=13\sqrt2-17$, respectively. Both constructions
+are unconditional. We use one randomly dilated $2$-adic logarithm
+of indexing primes and a short congruence to mark the level.
+The second construction screens for prime values before removing
+collisions. An extra logarithmic cost in the number of surviving
+points gives four powers of saving in the number of surviving
+collisions, allowing a denser starting set.
+\end{abstract}
+
+\section{The estimates}
+A set $A$ is Sidon if two unordered pairs from it, allowing repetitions,
+never have the same sum. Write $A(x)=\#(A\cap[1,x])$,
+$\N=\{1,2,\dots\}$, and $\PP$ for the primes.
+
+\begin{thm}\label{thm:main}
+There are infinite Sidon sets $A\subset\N$ and $B\subset\PP$ with
+\[
+ A(x)\asymp\frac{x^{\sqrt2-1}}{(\log x)^{7\sqrt2-9}},
+ \qquad
+ B(x)\asymp\frac{x^{\sqrt2-1}}{(\log x)^{13\sqrt2-17}}.
+\]
+In both cases membership can be decided in time polynomial in the
+\emph{value} of the input.
+\end{thm}
+
+Ruzsa \cite{Ru} obtained the exponent $\sqrt2-1$ in the integers, with
+counting function $x^{\sqrt2-1+o(1)}$, and Cilleruelo \cite{Ci} gave
+an explicit construction with the same exponent. Our point is the
+logarithmic cost and the prime restriction, not a change in the main
+exponent. In particular this does not settle the question of attaining
+$x^{1/2-o(1)}$ throughout
+(\href{https://www.erdosproblems.com/39}{Erd\H{o}s problem 39}).
+For the primes, the question in \cite{Ye} includes a construction
+giving the lower exponent $2/5$. Our second logarithmic exponent
+is less than $1.385$, versus just under $1.900$ if one were to
+pay one extra logarithm on the first bound.
+
+Our starting points are the use of logarithms of primes in \cite{Ru}
+and of $p$-adic logarithms for the separation of pair sums in
+Cilleruelo--Ruzsa \cite[\S4]{CR}. We take ordinary integer
+representatives of compatible logarithms, without gaps to stop
+carries. A level marker ensures that unmatched lower levels are
+far apart. For matched levels we index candidate collisions
+\emph{injectively} by elements of a cyclic residue ring. This gives
+a concentration estimate even with weights from a second sieve.
+To impose primality we translate entire levels; finally we choose
+the translations in order, controlling their cost to future levels.
+
+Use logarithms to base two. Write $\sigma=0$ for the integer case and
+$\sigma=1$ for the prime case. Put
+\[
+ c=\sqrt2-1,\qquad \Gamma=3+2\sqrt2,\qquad
+ a=\frac{3(1+\sigma)}{\Gamma}.
+\]
+Constants in $\ll$ may be taken independent of the fixed rational
+number $\eta\in(0,1)$ below, with the starting level allowed to
+depend on it.
+
+\section{One logarithm and a level tag}
+
+Use sufficiently large levels $n\in8\N$. Put
+\[
+ P_n=\eta\,2^{cn}n^a,\qquad
+ \cP_n=\{p\text{ prime}:P_n\le p<2P_n,\ p\equiv5\bmod8\},
+ \qquad R_n=P_n/n^{1+\sigma}.
+\]
+The prime ranges are disjoint and $|\cP_n|\asymp P_n/n$ by the prime
+number theorem in progressions for modulus $8$. Integer rounding
+of $P_n$ is harmless.
+
+For $p\in\cP_n$ define $L(p)$ modulo $2^j$, $j\ge1$, by
+\[
+                      5^{L(p)}\equiv p\pmod {2^{j+2}} .
+\]
+These are unique compatible residues: $\vp(5^{2^i}-1)=i+2$ by induction,
+so $5$ generates all residues $1\bmod4$. Moreover $L(p)$ is odd.
+Choose $\alpha$ uniformly from the odd $2$-adic integers, i.e. choose
+its successive bits above the units bit independently and fairly.
+Let $M_n$ be the least power of $3$ at least $15n$ and let
+$r_n=3n+1$. Define
+\[
+ b_n(p)=\big[M_n^{-1}(\alpha L(p)-r_n)\big]_{2^n},\qquad
+ A_n(p)=r_n+M_n(2^{n+1}+b_n(p)+t_n),
+\]
+where brackets denote the least nonnegative residue, and $t_n$ is a
+level shift. It is zero for $\sigma=0$ and chosen from $0\le t_n<2^n$
+for $\sigma=1$. In particular
+\[
+ A_n(p)\equiv\alpha L(p)+M_n t_n\pmod {2^n},
+ \qquad A_n(p)\equiv r_n\pmod{M_n}.
+\]
+The numbers lie between $2M_n2^n$ and $4M_n2^n$, and are distinct
+by the level gaps and injectivity of the logarithm at this precision.
+Call a point live if $\sigma=0$ or if its value is prime.
+
+In an equality of two pair sums the largest level $n$ must occur
+on both sides by size. If all four levels equal $n$, reduction
+modulo $2^n$ and exponentiation give equality of the prime products
+modulo $2^{n+2}$, hence equality over the integers since
+$4P_n^2<2^{n+2}$. Unique factorization gives a trivial equality.
+Orient any nontrivial collision as
+\begin{equation}\label{eq:col}
+                A_n(p)-A_n(p')=A_m(q)-A_k(r),\qquad k\le m\le n ,
+\end{equation}
+with $p\ne p'$ on level $n$, and $q,r$ on levels $m,k$ respectively.
+Reduction modulo $M_k$ gives $m=k$ or $m\ge5k$.
+
+\paragraph{Unequal lower levels.}
+Fix the shifts arbitrarily, before sampling $\alpha$. Take $m\ge5k$. Given $\alpha$ modulo $2^k$, reduction of
+\eqref{eq:col} gives
+\begin{equation}\label{eq:low}
+ \alpha\big(L(p)-L(p')-L(q)+L(r)\big)\equiv M_m t_m-M_k t_k
+       \pmod {2^k}.
+\end{equation}
+For each $v=\vp(L(p)-L(p'))=\vp(p-p')-2$ there are
+$O(P_n^2/2^v)$ pairs $(p,p')$. Given them and $r$, condition
+\eqref{eq:low} determines $q$ modulo $2^{k+2}$, leaving
+$O(P_m/2^k)$ choices since $P_m\ge2^k$.
+At precision $2^m$ we must have
+\[
+ \alpha\big(L(q)+L(p')-L(p)\big)\equiv A_k(r)-M_m t_m\pmod{2^m}.
+\]
+The parenthesis is odd and the right side fixed, so this costs
+probability $2^{k-m}$. Given the bits through modulus $2^m$,
+the right side of \eqref{eq:col} is fixed. Reduction modulo $2^n$
+thus costs probability at most $2^{v+m-n}$. In total the expected
+number of these collisions at level $n$, live or not, is at most
+\begin{equation}\label{eq:away}
+ O(n^3)\max_{5k\le m\le n}P_n^2 P_m P_k\,2^{-n}
+ \le 2^{((3+1/5)c-1+o(1))n}.
+\end{equation}
+The exponent is strictly less than $c$. The argument also covers $m=n$.
+
+\section{Counting candidates on two levels}
+
+Now $k=m<n$. Write $P=P_n$, $Q=P_m$. We call $(p,p',q,r)$ a candidate if
+$p,p'\in\cP_n$, $q,r\in\cP_m$, $p\ne p'$, $q\ne r$, and
+\begin{equation}\label{eq:div}
+                         pr-p'q=2^{m+2}w
+\end{equation}
+for an integer $w$. Every collision is a candidate. Because the prime
+ranges are disjoint, $w\ne0$, so no candidates occur unless
+\begin{equation}\label{eq:transition}
+         2^m<PQ,\qquad
+         m\le\frac{cn+2a\log n+2\log\eta}{1-c}.
+\end{equation}
+Here and below weak inequalities may replace strict ones at no cost.
+
+\begin{lem}\label{lem:sieve}
+The number $K_{nm}$ of candidates satisfies
+\[
+             K_{nm}\ll P^2Q^2\,2^{-m}.
+\]
+For $m\ge n/4$ this can be multiplied by $n^{-4}$.
+\end{lem}
+
+\begin{proof}
+There are at most $2PQ\,2^{-m}$ possible nonzero $w$.
+For fixed $q,r,w$, the solutions $(p,p')$ lie in a length $O(P/Q)$
+interval of the integral progression with step $(q,r)$. This proves
+the first assertion. For the second, $Q$ and $H=P/Q$ are both
+exponentially large in $n$, by \eqref{eq:transition}. Counting the two
+smaller primes already saves a factor $n^2$. We include the short
+upper-bound sieve for the other two.
+
+Write the progression as $(p_0+qt,p'_0+rt)$.
+Each prime $\ell\nmid 2qrw$ forbids two distinct classes of $t$
+if it is small enough: these are the roots of the two linear forms,
+distinct by \eqref{eq:div}. Take $D=\lfloor H^{1/10}\rfloor$.
+Below, $d,e,s$ run over squarefree positive integers at most $D$
+coprime to $2qrw$. Put
+\[
+    g(d)=2^{\omega(d)}/d,\qquad
+    h(d)=\prod_{\ell\mid d}\frac{2}{\ell-2},\qquad G=\sum_d h(d)
+\]
+with $\omega$ the number of prime factors. Choose weights by
+\[
+       \sum_{d:s\mid d}\lambda_d g(d)=\mu(s)h(s)/G ,
+\]
+where $\mu$ is the M\"obius function. By inversion $\lambda_1=1$
+and $|\lambda_d|\le 1/g(d)\le d$. Count with the square of
+$\sum_{d\mid(p_0+qt)(p'_0+rt)}\lambda_d$, which is one for the
+prime pairs in question. On expanding, the total over the interval is
+\[
+ \ll H\sum_{d,e}\lambda_d\lambda_e g([d,e])+D^6
+   = H\sum_s\frac1{h(s)}
+      \Big(\sum_{d:s\mid d}\lambda_d g(d)\Big)^2+D^6
+   = H/G+D^6 .
+\]
+Indeed the error per pair before weighting is at most
+$2^{\omega([d,e])}\le D^2$, and the identity uses
+$1/g((d,e))=\sum_{s\mid(d,e)}1/h(s)$.
+
+To lower bound $G$, first take the unrestricted product over
+$\ell\le D^{1/C}$ not dividing $2qrw$, with factors $1+h(\ell)$.
+Under the resulting normalized weights the mean of $\log d$ is
+$\sum_{\ell} 2(\log\ell)/\ell\ll(\log D)/C$ by the elementary
+Chebyshev bound and partial summation. For a sufficiently large absolute
+$C$ at least half the product is retained in $G$. Since
+$1+h(\ell)\ge(1-1/\ell)^{-2}$ and the product of $(1-1/\ell)^{-1}$
+over primes up to $y$ is at least $\sum_{d\le y}1/d$, we get
+\[
+             G\gg n^2\prod_{\ell\mid w}(1-1/\ell)^2 .
+\]
+Removing $2,q,r$ here costs only an absolute factor.
+Finally $\prod_{\ell\mid w}(1-1/\ell)^{-2}$ has bounded mean over
+$1\le |w|\le V$, uniformly in $V\ge1$: expand into divisors and use
+$\prod_\ell(1+O(1/\ell^2))<\infty$. This proves the lemma.
+\end{proof}
+
+
+\section{A weighted concentration estimate}
+
+For a nonzero integer $d$ put
+$\HH(d)=\prod_{\ell\mid d}(1-1/\ell)^{-2}$, over prime divisors.
+An empty product is one. The weight will allow for the greater chance
+of simultaneously hitting primes at some spacings.
+
+\begin{lem}\label{lem:dilate}
+Let $\mathcal S$ be distinct residues modulo $2^n$, all of valuation
+less than $m$, $1\le m\le n$. Define
+\[
+ J_m(z)=\sum_{\substack{0<|d|\le2^m\\ d\equiv z\bmod 2^n}}\HH(d)^2,
+ \qquad X=\sum_{s\in\mathcal S}J_m(\alpha s).
+\]
+Then
+\[
+            \E X\ll2^{m-n}|\mathcal S|,\qquad
+            \operatorname{Var}X\ll n^{40}|\mathcal S|.
+\]
+\end{lem}
+\begin{proof}
+Split into valuations $v<m$. After division by $2^v$, the residues
+give a subset $S$ of the units $U$ modulo $D=2^{n-v}$. Its contribution
+counts the points of $\alpha S$ in the reduction of the odd integers
+$0<|x|\le2^{m-v}$, with multiplicities and weights $\HH(2^v x)^2$.
+The factor from $2$ is bounded. For odd $x$ write
+\[
+ \HH(x)^2=\sum_{r\mid x} g(r),\quad
+ g(r)=\mu^2(r)\prod_{\ell\mid r}\big((1-1/\ell)^{-4}-1\big)
+           \le 16^{\omega(r)}/r.
+\]
+Thus $\sum_r g(r)/r\ll1$ and $\sum_{r\le 2^n}g(r)\ll n^{16}$
+for positive odd $r$, the latter by comparison with the $16$-fold
+divisor function divided by $r$. The weight sum is $O(2^{m-v})$,
+giving the expectation bound.
+
+For any nontrivial multiplicative character $\chi$ on $U$, the
+unweighted character sum over the odd members of an interval is
+$O(n\sqrt D)$. Indeed reduce to the conductor $d$, discard complete
+periods and expand in additive characters. At conductor $d$ the
+additive Fourier sums of the primitive character extended by zero
+are zero at even frequencies (use multiplication by $1+d/2$),
+and all have absolute value $\sqrt d$ at odd frequencies by changing
+variables and applying Parseval. The sum of absolute values of the
+normalized Fourier coefficients of an interval of length at most $d$
+is $O(1+\log d)$ by the geometric sum bound. The same estimate
+applies on odd multiples of any fixed odd $r$, by pulling out
+$\chi(r)$. The weighted character sum is therefore $O(n^{17}\sqrt D)$.
+
+Write $I$ for the resulting weight function on $U$. With unnormalized
+multiplicative Fourier transforms, the variance for this valuation is
+\[
+ \frac1{|U|^2}\sum_{\chi\ne1}|\widehat{1_S}(\chi)|^2
+             |\widehat I(\chi)|^2\ll n^{34}|S|.
+\]
+Apply Cauchy--Schwarz over the valuations.
+\end{proof}
+
+For every candidate $(p,p',q,r)$ on levels $n>m$ use the residue
+\[
+                   M_n^{-1}\big(L(p)-L(p')\big)\pmod{2^n}.
+\]
+These residues are distinct as the \emph{quadruple} varies. A residue
+determines $p/p'$ modulo $2^{n+2}$, hence over $\mathbb Q$, since
+products of two possible primes are less than $2^{n+2}$. This recovers
+$p,p'$. Equation~\eqref{eq:div} then determines $q/r$ modulo $2^{m+2}$
+and similarly recovers $q,r$. All valuations are less than $m$,
+since otherwise $q\equiv r\bmod2^{m+2}$. Let $X_{nm}$ be the
+corresponding $X$ from Lemma~\ref{lem:dilate}. In a collision
+the common difference $\Delta$ equals $M_n(b_n(p)-b_n(p'))$, and
+$|\Delta|<M_m2^m$. Consequently the sum of $\HH(\Delta)^2$ over
+all such collisions is $O(X_{nm})$, since $M_n$ is a power of three.
+These differences and collisions are independent of the shifts.
+
+We also apply Lemma~\ref{lem:dilate} with $m=n$ to the residues of
+all ordered pairs $p\ne p'$ on level $n$, again distinct. Denote the
+result by $X_{nn}$. Write $H_n=|\cP_n|$. In particular
+\begin{equation}\label{eq:full}
+ \sum_{p\ne p'}\HH(A_n(p)-A_n(p'))^2\ll X_{nn},
+ \qquad \E X_{nn}\ll H_n^2 .
+\end{equation}
+
+Choose the shifts temporarily independently and uniformly from
+their full ranges. Let $F_n(\alpha)$ be the shift-average number of
+\emph{all} collisions on level $n$ with $m\ne k$ or with $m=k<n/4$.
+By \eqref{eq:away} and the first bounds of Lemmas~\ref{lem:sieve}
+and \ref{lem:dilate},
+\[
+ \E_\alpha F_n\ll 2^{((3+1/5)c-1+o(1))n}
+                     +2^{((5/2)c-1+o(1))n}.
+\]
+For $n/4\le m<n$ we have
+$K_{nm}\le2^{(2c+(2c-1)/4+o(1))n}$, giving an exponential saving
+over $2^{2cn}$ in the variance of $X_{nm}$. Hence for some fixed
+$b>0$, outside events in $\alpha$ of probability at most $2^{-bn}$
+at each sufficiently large $n$, we have
+\begin{equation}\label{eq:reg}
+ F_n\le2^{(c-b)n},\quad X_{nn}\le\E X_{nn}+H_n^2,\quad
+ X_{nm}\le\E X_{nm}+2^{(c-b)n}\quad(n/4\le m<n).
+\end{equation}
+Indeed use Markov for the first inequality and Chebyshev for the
+others, then decrease $b$ if necessary. Fix $\alpha$ for which
+\eqref{eq:reg} holds from some level on, dropping earlier levels.
+This only decreases collision counts.
+
+\section{Screening and choosing the shifts}
+
+\begin{lem}\label{lem:shifts}
+On each remaining level, a positive absolute fraction of the shifts
+keep at least $\kappa R_n$ points live, for a fixed $\kappa>0$.
+Under the uniform distribution on these good shifts, two specified
+distinct points of difference $\Delta$ are both live with probability
+$\ll n^{-2\sigma}\HH(\Delta)$.
+\end{lem}
+
+\begin{proof}
+For $\sigma=0$ this is immediate. For $\sigma=1$ the progression
+of each point as $t_n$ varies has modulus $M_n\asymp n$ and unit
+residue $r_n$. It has $2^n$ terms and lies at height $\asymp n2^n$.
+The Siegel--Walfisz theorem \cite{SW} gives probability $\asymp1/n$
+of primality under the full uniform distribution, uniformly in $p$.
+Thus the number $V$ of live points has $\E V\asymp R_n$.
+
+For two points the same upper-bound sieve as in
+Lemma~\ref{lem:sieve}, now on $2^n$ shifts and omitting primes
+dividing $2M_n\Delta$, gives joint probability
+$\ll n^{-2}\HH(\Delta)$. Indeed every other sieving prime
+forbids two distinct residues and the factor from $2M_n$ is bounded.
+By \eqref{eq:full} and \eqref{eq:reg}, $\E V^2\ll R_n+H_n^2/n^2
+\ll R_n^2$. Cauchy--Schwarz gives the claimed positive proportion.
+Conditioning on good shifts therefore costs only an absolute factor.
+\end{proof}
+
+Now take independent uniform good shifts as a reference law.
+For each $i=(n,m,k)$ admissible in \eqref{eq:col}, let $Y_i$
+be the number of collisions of these levels, divided by $R_n$,
+counting only live collisions if $k=m$, and counting all collisions
+if $k\ne m$. Exclude the impossible case $n=m=k$. Each $Y_i$
+depends on at most two shifts: $t_m,t_n$ if $k=m$, and $t_m,t_k$
+if $k\ne m$, since the top shift cancels from the left side of
+\eqref{eq:col} and in the latter case we need not check primality.
+Put $b_i=(\E Y_i)^{1/3}$. When $k\ne m$ or $k=m<n/4$,
+\eqref{eq:reg} gives $b_i\le 2^{-b'n}$ for some absolute $b'>0$:
+conditioning costs a constant since only two shifts occur. For $k=m\ge n/4$, each candidate
+collision uses two distinct pairs on independent levels. Hence
+by Lemma~\ref{lem:shifts} and the weighted bounds,
+\begin{align*}
+ \E Y_i&\ll n^{-4\sigma}X_{nm}/R_n\\
+ &\ll 2^{-b'n}+
+ \frac{P_n^2 P_m^2}{2^n n^{4+4\sigma} R_n}.
+\end{align*}
+Decrease $b'$ as needed. Define
+\[
+              m_*(n)=\frac{cn+2a\log n+2\log\eta}{1-c}.
+\]
+By \eqref{eq:transition} there are no such collisions for $m>m_*(n)$.
+For $m\le m_*(n)$ the last fraction is at most
+\begin{align*}
+ &2^{-2c(m_*(n)-m)}\eta^{3+4c/(1-c)}
+ n^{a(3+4c/(1-c))-3-3\sigma}\,2^{(c+2c^2/(1-c)-1)n}\\
+ &\hspace{30mm}=2^{-2c(m_*(n)-m)}\eta^\Gamma.
+\end{align*}
+Thus for any given $\varepsilon>0$ we can choose $\eta$ small and
+the initial level large so that
+\begin{equation}\label{eq:degree}
+             \sum_{i:\,j\in\{n,m,k\}} b_i<\varepsilon
+                   \qquad\text{for every level }j .
+\end{equation}
+For $m=k$ in the transition range the sum is geometric at fixed
+$n$ and also at fixed $m$, since the increments of $m_*(n)$
+are bounded below by a positive constant. Exponentially small
+errors allow polynomially many triples.
+
+Choose good shifts in increasing order of levels. For each $i$, when
+choosing the first of its two shifts, require the conditional
+expectation of $Y_i$ given that choice to be at most $b_i^2$.
+When choosing the second, require $Y_i\le b_i$. Each test rules
+out at most a fraction $b_i$ of the available good shifts, by Markov
+and the earlier test; a zero expectation is automatic. By
+\eqref{eq:degree} all tests can be met simultaneously at each step.
+This argument uses no independence between tests. Taking
+$\varepsilon<\min(1,\kappa/2)$, the total number of live collisions
+at any largest level $n$ is now less than $\kappa R_n/2$.
+
+Delete the first term of each live collision in \eqref{eq:col}
+from its largest level. This leaves a Sidon set with at least
+$\kappa R_n/2$ points per level. Keep just $\lfloor\kappa R_n/2\rfloor$
+of them at each level. Since successive heights are comparable to
+$n2^n$ with bounded ratios, the resulting counting function has order
+\[
+              R_n\asymp 2^{cn}n^{a-1-\sigma}
+                  \asymp\frac{x^c}{(\log x)^{1+\sigma+c-a}}
+                   \qquad(x\asymp n2^n).
+\]
+The two choices of $\sigma$ give the exponents stated in the theorem.
+
+\section{Effectivity}
+The construction gives a single computable set in each case, rather
+than just good finite sets of unbounded size. Here are details on
+the infinite choices.
+
+First take $P_n$ to be the integer part of a rational approximation
+to $\eta 2^{cn}n^a$ of absolute error at most one. All bounds remain
+valid up to absolute factors and bounded rounding shifts of $m_*(n)$.
+Approximations can be computed in $2^{O(n)}$ bit operations by the
+convergent series for logarithm and exponential, with $O(n)$ bits
+of precision and suitable guard bits. Take $\kappa,b$ rational,
+round the exponential thresholds in \eqref{eq:reg} upwards using the
+same approximation convention and adding two. The expectations in
+\eqref{eq:reg} are rational and can be computed by finite enumeration.
+Indeed even products of all denominators encountered there have at
+most $2^{O(n)}$ bits. Failure at $n$ is determined by the first $n$
+bits and can be tested in $2^{O(n)}$ time by brute force.
+
+Fix the first tested level so that the union of the failure events
+beyond it has probability less than $1/4$. Given $j$ fixed bits, under
+either choice of the next bit, the tail of this union at levels beyond
+$C(j+1)$ has conditional probability at most
+$2^{j+1}\sum_{n>C(j+1)}2^{-bn}<2^{-j-4}$, with $C$ sufficiently
+large. Choose the next bit minimizing the conditional probability of
+the \emph{finite} union through this cutoff. The true conditional
+probability increases by at most $2^{-j-4}$ and never reaches one.
+Thus the limiting bits avoid every failure, since each event depends
+on a finite prefix. This takes $2^{O(n)}$ time through bit $n$.
+
+For the shifts, choose the first good value passing the tests.
+At level $j$ we need check only triples with $n\le C'j$, for
+a sufficiently large constant $C'$. Indeed if $n>C'j$ a test involving
+$j$ can only be in the exponentially small range, with
+$b_i<2^{-j}$. The rejected fraction is then smaller than the mass
+of any one available good shift. All other tests can be made by
+finite enumeration, with exact comparisons by cubing. This takes
+$2^{O(j)}$ time, including generating any needed bits of $\alpha$.
+Deletion and the final thinning on level $n$ require only data
+through level $n$; later deletions do not alter it. The fixed
+constants and initial cutoffs can be hard-coded. No practical
+numerical efficiency is intended.
+\qed
+\begin{thebibliography}{9}
+\bibitem{Ci} J. Cilleruelo,
+\href{https://doi.org/10.1016/j.aim.2014.01.011}{Infinite Sidon sequences},
+\emph{Adv. Math.} \textbf{255} (2014), 474--486.
+\bibitem{CR} J. Cilleruelo and I. Z. Ruzsa,
+\href{https://acta.bibl.u-szeged.hu/16046/}{Real and $p$-adic Sidon sequences},
+\emph{Acta Sci. Math. (Szeged)} \textbf{70} (2004), 505--510.
+\bibitem{Ru} I. Z. Ruzsa,
+\href{https://doi.org/10.1006/jnth.1997.2192}{An infinite Sidon sequence},
+\emph{J. Number Theory} \textbf{68} (1998), 63--71.
+\bibitem{SW} K. S. Kedlaya,
+\href{https://kskedlaya.org/ant/chap-errorbounds2.html}{Error bounds
+for primes in arithmetic progressions},
+\emph{Notes on analytic number theory}, Siegel--Walfisz theorem.
+\bibitem{Ye} tianyi\_ye,
+\href{https://mathoverflow.net/questions/518055/on-sidon-sets-of-primes}{On Sidon sets of primes},
+MathOverflow question 518055, 2026.
+\end{thebibliography}
+\end{document}

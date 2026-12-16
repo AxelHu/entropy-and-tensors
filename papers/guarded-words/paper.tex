@@ -1,0 +1,874 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Guarded words and low-order dimensions of self-similar measures},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\dimh}{\dim_{\mathrm H}}
+\newcommand{\boxdim}{\dim_{\mathrm B}}
+\newcommand{\bF}{\mathcal F}
+\newcommand{\law}{\mathcal L}
+\newcommand{\card}{\#}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\title{\vspace{-10mm}Guarded words and low-order dimensions\\ of self-similar measures}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}\maketitle\vspace{-5mm}
+\begin{abstract}
+For a self-similar measure we prove a variational formula for
+$L^q$ dimensions at $0\le q<1$, including overlaps, unequal
+contractions and arbitrary rotations. For virtually abelian
+rotations we can optimize the exact composition rates of
+arbitrary ergodic processes, with a finite frame variable.
+The key step is to append and prepend short fixed words to
+typical pieces. A product formula then makes every prescribed
+finite collection of exact observations decodable across
+arbitrary concatenations. We use a function field in the
+transcendental case. On the line the dimension of the attractor
+is the pressure root counting distinct maps, capped at one.
+When that root is at most one, all the low-order dimensions
+are the corresponding exact word rates per contraction time.
+\end{abstract}
+
+\section{Results}
+
+Use base-two logarithms. Let $E$ be a finite-dimensional real
+Euclidean space and let
+\[
+ f_a(x)=b_a+r_a U_ax,\qquad a\in\A,\quad U_a\in O(E),\quad 0<r_a<1,
+\]
+be a nonempty finite system. We work in the affine span of the
+attractor $X$ and put $d=\dim E$. In the separate line statement
+we retain the original line, even for a singleton attractor,
+so that absolute ratios are still read from the maps.
+For a word $w$ compose from
+left to right, with the first letter outermost:
+\[
+ f_w(x)=B_w+r_w U_w x,\qquad T_w=-\log r_w.
+\]
+Let $\rho$ be a strictly positive probability vector, $\rho(w)$
+the product probability and $\mu$ the coding law of independent
+$\rho$ letters. For $0\le q<1$ put
+\[
+ c=\frac{q}{1-q},\qquad
+ H_q(P)=\frac1{1-q}\log\sum_{x:P(x)>0} P(x)^q,\qquad
+ D_q(\mu)=\lim_{t\to\infty}\frac{H_q([Y]_t)}t ,
+ \quad Y\sim\mu ,
+\]
+where $[x]_t=\lfloor 2^t x\rfloor$ in fixed orthonormal
+coordinates. Use $H$ for Shannon entropy and $\KL$ for
+relative entropy. The limit is part of our assertions.
+At $q=0$ the answer is both $\dimh X$ and $\boxdim X$.
+
+\paragraph{The line.}
+For a shift-invariant ergodic law $\sigma$ on $\A^{\Z}$
+write $W_n$ for the first $n$ letters from time zero, and set
+\[
+ h=h(\sigma)=\lim_n H_\sigma(W_n)/n,\qquad
+ \chi=\E_\sigma T_{W_1},\qquad
+ I=-h-\E_\sigma\log\rho(W_1),\qquad
+ R=\lim_n H_\sigma(f_{W_n})/n .
+\]
+The map is an \emph{exact} observation. All these rates exist
+by subadditivity or additivity.
+
+\begin{thm}\label{line}
+For any finite system on the line, of either sign,
+\begin{equation}\label{lineq}
+ D_q(\mu)=\sup_{\sigma\ {\rm ergodic}}
+     \left\{\min\left(1,\frac{R(\sigma)}{\chi(\sigma)}\right)
+                      -c\frac{I(\sigma)}{\chi(\sigma)}\right\}.
+\end{equation}
+For distinct length-$n$ maps $g$, let $p_n(g)$ be the total
+$\rho$-probability of their representations at length $n$,
+and $r_g$ the absolute ratio. Let $s_q$ be the unique zero
+in $s$ of
+\begin{equation}\label{roots}
+ \lim_{n\to\infty}\frac1n
+    \log\sum_{g} p_n(g)^q r_g^{(1-q)s}.
+\end{equation}
+Then $\dimh X=\boxdim X=\min(1,s_0)$.
+If $s_0\le1$ then $D_q(\mu)=s_q$ for every $0\le q<1$.
+In all cases $s_q$ is the exact order-$q$ entropy rate of
+the compositions stopped at contraction time $t$, per unit $t$.
+\end{thm}
+
+In particular one does not first check freeness, nor choose
+a subsystem and discard the rest of the addresses.
+In the supercritical case the cap in \eqref{lineq} is
+\emph{inside} the optimization. We do not claim that it
+can be put outside it.
+
+\paragraph{Arbitrary rotations.}
+Let $K$ be the closed group generated by all $U_a$.
+An invariant subspace means a linear $K$-invariant subspace.
+Write $f^V$ for the induced affine map on $E/V$, identified
+with $V^\perp$, when this is defined. A finite prefix code is
+a finite set of nonempty words, none a proper prefix of another.
+A probability law $Q$ on a code is called admissible if the
+rotations of its support generate $K$ as a closed group and
+the attractor of its support affinely spans $E$. There is no
+completeness condition. For independent samples $w_i\sim Q$ put
+\[
+ \chi_Q=\E_Q T_w,\quad
+ I_Q=\sum_{w:Q(w)>0}Q(w)\log\frac{Q(w)}{\rho(w)},\quad
+ R_V(Q)=\lim_m\frac{H(f_{w_1\cdots w_m}^V)}m .
+\]
+The word weights $\rho(w)$ have sum at most one; $I_Q$ is
+nonnegative.
+
+\begin{thm}\label{general}
+For all rotations,
+\begin{equation}\label{blocks}
+ D_q(\mu)=\sup_{Q\ {\rm admissible}}
+ \left\{\min_{V\ {\rm invariant}}\left(\dim V+
+             \frac{R_V(Q)}{\chi_Q}\right)-c\frac{I_Q}{\chi_Q}\right\}.
+\end{equation}
+For $|\A|\ge2$ one can restrict to a law on words of one
+length and one letter count vector followed by an independent
+tag of length one or two, with the same tag distribution for
+all choices of the law.
+\end{thm}
+
+\paragraph{A finite frame and arbitrary ergodic laws.}
+Suppose now that $K$ has an abelian closed normal subgroup $H_0$
+of finite index, as is always the case in dimensions one and two.
+Use the finite graph whose vertices are the cosets $e$ in
+$K/H_0$, with edges $e\xrightarrow{a}e'=eU_a$. Choose
+representative orthogonal frames $O_e$, with $O_1=1$ at the
+identity vertex. On the edge $z=(e,a)$ use the map
+\[
+                g_z=O_e f_a O_{e'}^{-1}.
+\]
+These maps have commuting orthogonal parts in $H_0$. For a
+stationary ergodic edge process $\sigma$ respecting the graph,
+write $Z_n$ for the $n$-edge word, with underlying letter
+word $W_n$. Use $h,\chi,I$ as on the line, noting that specifying
+the starting vertex costs only a constant. For a linear
+$H_0$-invariant $V$, put
+\[
+              R_V(\sigma)=\lim_n H_\sigma(g_{Z_n}^V)/n .
+\]
+This limit exists by subadditivity; including both endpoint
+vertices does not affect it.
+
+\begin{thm}\label{erg}
+For virtually abelian rotations,
+\begin{equation}\label{ergo}
+ D_q(\mu)=\sup_{\sigma\ {\rm ergodic}}
+ \left\{\inf_{V\ H_0\text{-invariant}}\left(\dim V+
+             \frac{R_V(\sigma)}{\chi(\sigma)}\right)
+                       -c\frac{I(\sigma)}{\chi(\sigma)}\right\}.
+\end{equation}
+In particular for commuting rotations one can use the original
+letters and $H_0=K$ without any frame.
+\end{thm}
+
+The point of \eqref{ergo} is the unrestricted dependence of the
+letters in its right hand side. It is \emph{not} an assertion
+that each such process itself projects to the dimension
+inside the braces before subtraction. We realize its bounds
+by new measures on the original attractor.
+
+\paragraph{Inputs.}
+We use the exact-overlap dimension theorem for an independent
+similarity system spanning its ambient space \cite{SD}:
+its coding measure is exact dimensional of dimension the
+minimum in \eqref{blocks}, with the invariant subspaces of
+that system. This also holds in each invariant quotient by
+applying the theorem there. On the line one can instead use
+Kittle--Kogler \cite{KK} or the independent proof \cite{O}.
+The finite quotient realization in \S\ref{mix} below follows
+the method of \cite[\S\S9--10]{RA}; see also \cite{PA}.
+The new ingredient for that argument is a way to get
+\emph{exact} splitting at the requested quotients while
+allowing arbitrary changes of the signs of the local drifts
+between the different letters. No bound on the separation of
+two unequal maps at the physical place is used.
+
+\section{Comparing codes with spatial entropy}\label{codes}
+
+All word translations are uniformly bounded, as are the
+infinite coding points. Changing a variable by $O(2^{-t})$
+changes its entropy on the $t$-grid by $O(1)$: each label
+permits boundedly many labels in the other description.
+This holds for $H_q$ as well, by splitting and regrouping
+the masses. A bounded change of resolution, an arbitrary
+translation and a rotation also cost only $O(1)$.
+The constants in what follows may depend on the original
+system. For a compactly supported exact dimensional law of
+dimension $s$, grid Shannon entropy divided by $t$ tends
+to $s$. Indeed a cell is contained in a ball of comparable
+radius, and such a ball meets boundedly many neighbours.
+The mean log ratio of the mass of this union to that of the
+cell is bounded by Jensen. The cell information divided by
+$t$ is uniformly integrable as $t\to\infty$, since the number
+of cells is $O(2^{dt})$.
+
+For a finite probability $P$ and finite label $Z$, the Gibbs
+identity is
+\begin{equation}\label{gibbs}
+ H_q(Z_*P)=\max_{Q\ll P}
+       \{H_Q(Z)-c\KL(Q\Vert P)\}.
+\end{equation}
+One keeps the reference conditionals on each fibre and gives
+the labels masses proportional to the $q$-th powers of their
+positive masses. The same lower bound for any trial $Q$
+on a subset holds when unused outcomes are included in
+the reference probability.
+
+\begin{lem}\label{lower}
+For any finite prefix law $Q$ whose independent coding
+law is exact dimensional of dimension $s(Q)$,
+\[
+         \liminf_{t\to\infty}\frac{H_q([Y]_t)}t
+               \ \ge\ s(Q)-c I_Q/\chi_Q .
+\]
+\end{lem}
+\begin{proof}
+Use independent code draws, stopping at the first cumulative
+time at least $t$. This is a prefix code in the original
+letters. The mean number of draws is $t/\chi_Q+O_Q(1)$
+by bounded overshoot and Wald's identity. The expected
+log likelihood ratio to the original cylinder weights is
+this mean times $I_Q$, by the same identity. Continue with
+the original independent letters. The resulting measure
+on strings has exactly this divergence to the original law,
+and its coding differs from continuing the code draws by
+$O(2^{-t})$. Apply \eqref{gibbs} to the grid label, using
+the data processing inequality for the divergence.
+\end{proof}
+
+Here and later use the following entropy estimate. For a
+block law $Q$ on a finite code and a subspace $V$ preserved
+by its orthogonal parts, let $\pi_V$ denote the orthogonal
+projection onto $V^\perp$. Put
+\[
+ A_V(Q)=\E_{T\sim Q}\overline H_T(\pi_V B\mid T)-C_d .
+\]
+Here a summand at $T=t$ is the entropy of
+$\lfloor 2^t\pi_V B+u\rfloor$ given $T=t$, averaged over
+$u\in[0,1]^d$, keeping all ambient coordinates. The constant
+$C_d$ also allows for the uniform bound on translations.
+Before time normalization this is superadditive:
+\begin{equation}\label{super}
+            A_V(Q_1 Q_2)\ge A_V(Q_1)+A_V(Q_2)
+\end{equation}
+for independent concatenation and $C_d$ large enough.
+Indeed give the individual times $t,u$ besides their sum,
+which can only decrease the left entropy. The fine label
+of $\pi_V(B_1+r_1U_1B_2)$ at $t+u$ determines a $t$-label
+of $\pi_V B_1$ up to bounded ambiguity. Given the entire
+first block, the fine label reads $\pi_V B_2$ at $u$ up
+to bounded cost because $U_1$ is orthogonal and preserves
+$V$. Apply the chain rule. Grid averaging makes $A_V$
+continuous in $V$ on each Grassmannian, by bounded convergence
+away from the null set of shifts giving a boundary.
+
+Whenever the projected independent law is exact dimensional,
+its dimension equals
+\begin{equation}\label{gridlim}
+          s_V(Q)=\sup_{m\ge1}\frac{A_V(Q^m)}{m\chi_Q}.
+\end{equation}
+Indeed the right hand side is a limit by \eqref{super}.
+The total time of $m$ draws differs from $m\chi_Q$ by $o(m)$
+in mean absolute value and costs $O_Q(\log(m+1))$ bits by
+counts. Replace the translation by the infinite point first, at the
+random precision. Then replace that precision by $m\chi_Q$,
+at cost $o(m)$ by bounded subdivision, and drop the time
+label at its entropy cost.
+This proves the claim. Even without exact dimensionality
+the same argument bounds the right side from above by
+$\dim V'-\dim V+R_{V'}(Q)/\chi_Q$ for any preserved
+$V'\supseteq V$: give the exact map on $E/V'$ and pay
+$(\dim V'-\dim V)T+O(1)$ for the remaining bounded coordinates.
+Here $R_{V'}$ uses the same independent block definition.
+
+\paragraph{Proof of Theorem~\ref{general}.}
+The lower bound follows from Lemma~\ref{lower} and \cite{SD}.
+For the upper bound stop the original letters on first crossing
+$t$. The stopping word $w$ has length $O(t)$ and $T_w=t+O(1)$.
+Use \eqref{gibbs} with label $[B_w]_t$. Reveal the length and
+count vector, with at most $O(\log(t+1))$ entropy cost.
+Conditioning the optimizing law on this type increases its
+mean divergence to the \emph{unconditioned} reference by
+the entropy of the type, by the chain rule. Some type therefore
+gives a law $Q_0$ with
+\begin{equation}\label{type}
+       H_{Q_0}([B]_t)-c I_{Q_0}
+           \ge H_q([Y]_t)-O_q(\log(t+1)).
+\end{equation}
+
+Suppose $|\A|\ge2$ and choose $a\in\A$. Use the complete
+tag code $\cC=(\A\setminus\{a\})\cup a\A$ with its original
+weights and append an independent tag to $Q_0$, obtaining $Q$.
+The group generated by the affine differences $f_u^{-1}f_v$
+for tags contains all the $f_x$: use first
+$f_{ax}^{-1}f_{ay}=f_x^{-1}f_y$ and then for $b\ne a$ use
+$f_b^{-1}f_{ax}=(f_b^{-1}f_a)f_x$.
+Fixing one allowed first word, the same differences occur
+among the new code maps. A common invariant affine subspace
+is carried onto itself by each map and hence preserved by
+the differences. Thus the new system spans $E$, and the
+analogous argument with orthogonal parts gives $K$.
+The tag adds no divergence and only bounded time.
+By \eqref{gridlim} its dimension is at least
+$(H_{Q_0}([B]_t)-O(1))/\chi_Q$, since the tag moves the
+translation by $O(2^{-t})$ and conditioning on tag costs
+at most a constant. Together with \eqref{type} this gives
+the upper bound. One letter gives a point and is immediate.
+At order zero the cell count computes box dimension since
+closures of occupied cells cover the support; the same
+code approximation from below by exact dimensional laws
+supported on $X$ gives equality with Hausdorff dimension.
+\hfill$\square$
+
+\paragraph{The upper bound in Theorem~\ref{erg}.}
+The finite graph is strongly connected: a positive semigroup
+in a finite group contains the inverses of its generators.
+For each word of the type in \eqref{type}, from the root
+(vertex $1$) record the final vertex at bounded additional cost
+if necessary, and take one conditional law as before.
+Append a common bounded word returning to the root.
+This gives a fixed-length law $Q$ of loops, with one time
+$T=t+O(1)$ and $I_Q=I_{Q_0}+O(1)$.
+On a root loop the framed map is the original one.
+By \eqref{super} and the exact upper estimate following
+\eqref{gridlim},
+\[
+       H_{Q_0}([B]_t)-O(1)
+           \le T\dim V+R_V(Q)
+\]
+for every $H_0$-invariant $V$. Here the constant is uniform.
+Use independent copies of these loops with a uniformly chosen
+phase in the fixed word length $n$. The resulting edge process
+is stationary ergodic: its $n$-step shift on each phase is a
+Bernoulli process and the shift cycles the phases.
+Its rates $\chi,I,R_V$ are $T,I_Q,R_V(Q)$ divided by $n$.
+For exact entropy one gives the phase and at most two
+incomplete boundary loops, at bounded cost for fixed $Q$;
+their maps are invertible so the interior composition
+can be read back. The same boundary comparison works for
+letter entropy. Now use \eqref{type} and let $t\to\infty$.
+This direction has not used commutativity.
+
+\section{Guarding typical words}\label{guards}
+
+Fix an ergodic edge law $\sigma$, with edge frequencies $p_z$.
+We may suppose $d>0$. We first arrange a fixed finite tag code
+of loops at the root. Every word can be closed to such a loop
+by a bounded appendage. Hence the fixed points of loop maps
+are dense in $X$, by closing arbitrarily long address prefixes.
+A finite list of loops suffices to give full affine span.
+The closed group of the loop rotations is $H_0$, and one can
+use finitely many loops here too. Indeed choose the vertex
+representatives to be rotations of fixed paths from the root,
+using the empty word there. This changes all framed observations
+by known transformations at the two endpoints when the changes
+of frame lie in $H_0$, so rates are unaffected. Each edge
+rotation $O_e U_a O_{e'}^{-1}$ is a ratio of two loop rotations
+by using the same closing word. These finitely many ratios
+generate all loop rotations, and the latter are dense in $H_0$:
+the closed semigroup of the original rotations is $K$ by
+compactness, and $H_0$ is open in $K$.
+
+Decompose the finite list into first returns to the root.
+This gives a finite prefix alphabet of loops whose affine
+maps have full span and whose rotations generate $H_0$.
+In positive dimension at least two of them are necessary.
+Apply the tag construction in \S\ref{codes} to that alphabet,
+using any fixed strictly positive weights. Write $\cC_0$ for
+this finite prefix code of loop tags. Whenever a block system
+consists of root loops and ends with a free choice of such
+a tag, the group of its rotations is $H_0$ and its affine
+span is $E$, by the same difference argument.
+
+\subsection*{Scalar components and the product formula}
+
+Simultaneous unitary diagonalization of the commuting orthogonal
+group $H_0$ splits $E$ into finitely many real character spaces
+and complex character spaces, combining equal characters and
+pairing conjugates. On a real component the action is a sign;
+on a complex one it is multiplication by a unit complex
+scalar. Every invariant subspace splits accordingly and is
+complex linear on each component of the latter kind. Indeed
+complexify and use the common eigenspace decomposition also
+on the invariant subspace, then take real forms. We use only
+the finitely many resulting components, called slots.
+
+In each slot the edge multipliers are nonzero real or complex
+numbers $\lambda_z$ with modulus $r_a$. Make the following
+auxiliary scalar change of coordinates at the vertices.
+If $d_e$ is the product of multipliers along a fixed path from
+the root to $e$, with $d_1=1$, multiply the coordinate at
+$e$ by $d_e$. The new multipliers are
+\[
+                        l_z=d_e\lambda_z/d_{e'} .
+\]
+Each is a ratio of products around root loops by closing the
+two paths as before. Thus the field $F=\Q(l_z:z\text{ an edge})$
+is generated by root loop products. This adjustment does not
+change a root-loop translation or multiplier and it commutes
+with passage to the invariant quotients. For arbitrary paths
+it gives only fixed changes of coordinates at the endpoints.
+The mean of $\log |l_z|$ in the physical embedding is
+$-\chi$, by stationarity. The fields and scalar changes here
+may differ between slots.
+
+We use the following elementary form of the product formula.
+In a number field use all places with the usual weights.
+If $F$ is not a number field, take a transcendental loop
+product $t$ and extend it to a transcendence basis; let $k$
+be generated over $\Q$ by the remaining basis elements.
+Then $F$ is a finite extension of $k(t)$. Use all irreducible
+polynomial places of $k(t)$ and the place at infinity, trivial
+on $k$, with their extensions to $F$. In either case write
+$v(x)$ for an additive order (negative log absolute value)
+at a place and $a_v>0$ for its weight, so that
+\[
+                 \sum_v a_v v(x)=0\qquad(0\ne x\in F).
+\]
+Only finitely many terms are nonzero for any $x$.
+For clarity, on $k(t)$ this just counts degrees of the
+numerator and denominator, including infinity. On passing
+to a finite extension one can sum the base formula for
+the field norm: at each base place factor the norm as the
+product over embeddings into an algebraic closure of the
+completed base, with its extended absolute value. Group
+equal orders with multiplicity. An element and its inverse
+are integral outside finitely many places by their equations.
+The same norm argument over $\Q$ gives the number field
+version. All function field places and all finite number field
+places are non-archimedean.
+
+Use the finite set $S$ of places where at least one $l_z$
+has nonzero order, including also all archimedean places
+in the number field case. Write
+\[
+             \beta_v=\sum_z p_z v(l_z) \qquad (v\in S).
+\]
+If any $\beta_v$ is nonzero, at least one is positive.
+In a number field the physical place already has positive
+drift. In a function field with all drifts zero there is
+still a root loop of nonzero order somewhere, by the choice
+of $t$.
+
+\subsection*{One common guard}
+
+Choose one fixed nonempty root loop $G$, writing $g_v$ for
+the order of its multiplier divided by its length in the
+slot concerned. Require $g_v>0$ for each $\beta_v>0$ and,
+in each all-zero slot, $g_v>0$ at some place. To see existence,
+the frequency vectors of root loops approximate $p$ by
+closing long typical paths at both ends. For each all-zero
+slot choose a loop whose vector of orders is nonzero.
+A convex combination of these loop frequencies with a
+vector close to $p$, still arbitrarily close to $p$, avoids
+the finitely many proper linear vanishing conditions:
+none contains the whole convex hull. Approximate the combination
+by concatenations in the given time proportions, using here
+\emph{letter length} as time. The product formula gives the
+desired positive order in each all-zero slot.
+
+In each slot let $S_+$ be all the positive drift places,
+or, in the all-zero case, one place with $g_v>0$.
+Let $P_n$ be a power of $G$ of length $\tau n+O(1)$, for
+a fixed small $\tau>0$. Choose $\delta>0$ sufficiently small
+after $\tau$. Call an $n$-edge word $w$ typical if at every
+prefix of length $j\le n$ the count of every edge $z$
+differs from $jp_z$ by at most $\delta n$. Its probability
+tends to one by the ergodic theorem. Group such words by
+their two endpoint vertices and count vectors. Thus the
+linear part of each group is fixed, by commutativity.
+Surround a member by
+\begin{equation}\label{guard}
+                  P_n\,u_e\,w\,v_{e'}\,P_n\,b ,
+                  \qquad b\in\cC_0 ,
+\end{equation}
+where $u_e,v_{e'}$ are fixed bounded paths to and from the
+endpoints. This is a word over the original letters, read
+from the root.
+
+\begin{lem}[Simultaneous splitting]\label{split}
+For any finite list of $H_0$-invariant subspaces, there is
+$n_0$ such that the following holds. Concatenate any finite
+number of pieces \eqref{guard}, with arbitrary lengths
+$n\ge n_0$, groups and tags specified separately for each
+piece. For each listed $V$, the exact map on $E/V$ of the
+concatenation determines the entire list of exact framed
+maps $g_w^V$ of the unguarded words.
+\end{lem}
+
+\begin{proof}
+Fix $V$ and one slot of its quotient. Express all the
+vertex-adjusted edge translations in this quotient slot
+in a basis of their vector span over $F$. This is a
+finite list of digits with coordinates in $F$, whether
+or not the translations or the subspace had algebraic
+coordinates. Equality can be tested separately in each
+basis coordinate.
+
+If two lists differed, remove the common quotient maps of
+all earlier pieces and the common leading path $P_nu_e$ by
+invertibility. In a suitable slot and basis coordinate
+the translation difference $\Delta$ of the first differing
+$w$ is nonzero. In each place of $S$ it satisfies
+\begin{equation}\label{base}
+        v(\Delta)\ge n\min(0,\beta_v)
+                  -C\delta n-O_V(\log(n+1)).
+\end{equation}
+Indeed every multiplier prefix has order $j\beta_v+O(\delta n)$,
+and each digit has bounded size. At an archimedean place
+allow the number of terms in the sum. Outside $S$ the
+same argument gives a fixed summable lower bound independent
+of $n$, since all multipliers are units and there are only
+finitely many digit coordinates.
+
+At $v\in S_+$ there is a stronger estimate. In \emph{each}
+later piece of length parameter $m$, its leading power and
+connector followed by the translation difference of the raw
+word contribute at order at least
+\[
+            \tau m g_v-C\delta m-O_V(\log(m+1)).
+\]
+There is no other difference within that piece because the
+linear parts are fixed. Its total multiplier, including
+the tag, has order at least
+$m\beta_v+2\tau m g_v-C\delta m-O(1)$.
+Take $\delta$ small, then $n_0$ large. Both lower bounds
+are at least one. Thus the difference of the entire remaining
+tail of pieces is bounded in absolute value uniformly even
+at an archimedean place, by geometric summation.
+For cancellation of the initial $\Delta$ this gives
+\begin{equation}\label{better}
+        v(\Delta)\ge n\beta_v+\tau n g_v-C\delta n-O_V(1),
+                        \qquad v\in S_+ ,
+\end{equation}
+using the multiplier of the raw word, its closing path,
+the trailing power and the tag. This is the reason for
+using \emph{two} powers: the next piece can be arbitrarily
+long compared with the current one.
+
+Now sum \eqref{base} and its improvement \eqref{better}
+with the place weights, using the latter on $S_+$.
+The drift terms sum to zero. The extra
+$\tau n\sum_{S_+}a_v g_v$ is strictly positive and dominates
+the errors for the stated choices. This contradicts the
+product formula. All constants multiplying $\delta$ used
+only the edge multipliers, not $V$; increasing $n_0$ covers
+the finitely many requested subspaces.
+\end{proof}
+
+\section{From finitely many observations to all quotients}\label{mix}
+
+Retain $\sigma$ and put
+\[
+             L=\inf_{V}\left(\dim V+R_V(\sigma)/\chi\right).
+\]
+Here and below $V$ is $H_0$-invariant. A candidate $Q$ is
+a finite independent concatenation of pieces \eqref{guard},
+each using a fixed group and parameter $n$, with an independent
+tag of the fixed law. The distribution inside a group may be
+chosen freely. These are prefix codes, as the untagged portion
+of each piece has known length and the tag code is prefix-free.
+The schedules of lengths and groups are deterministic.
+All candidates have rotation group $H_0$ and span $E$ by the
+tag at the end. For a prescribed finite list of stable tests
+$\bF$, only allow lengths $n\ge n_0(\bF)$ in
+Lemma~\ref{split}, taking the thresholds nondecreasing under
+inclusion of lists. Repetitions and independent concatenations
+preserve the restrictions. Write
+\[
+ F_V(Q)=\dim V+\frac{R_V(Q)}{\chi_Q},\qquad
+ G_V(Q)=\dim V+s_V(Q),\qquad
+ J(Q)=I_Q/\chi_Q .
+\]
+These functions are uniformly bounded: letter times are
+bounded below and the negative log reference weight is
+bounded by a constant times the length.
+The independent dimension theorem applied in each quotient
+gives
+\begin{equation}\label{expand}
+ G_V(Q)=\min_{W\supseteq V}F_W(Q)
+       =\min\left(F_V(Q),\ \inf_{W\supsetneq V}G_W(Q)\right).
+\end{equation}
+Indeed the candidate rotations generate $H_0$ and invariant
+subspaces in the quotient lift to exactly these $W$.
+
+\begin{lem}\label{finite}
+Given $\eps>0$, choose $\tau$ and then $\delta$ sufficiently
+small. For every finite list $\bF$ and every lower cutoff on
+piece lengths, one candidate obeying these restrictions satisfies
+\[
+            F_V(Q)>L-\eps\quad(V\in\bF),\qquad
+            J(Q)<I(\sigma)/\chi+\eps .
+\]
+\end{lem}
+\begin{proof}
+Take a sufficiently large $n$ and the law of a typical
+$n$-edge word conditioned on typicality. Average over its
+groups with the conditional group probabilities. For each
+fixed $V$, the mean within-group entropy of the exact
+observation is at least $nR_V(\sigma)-o(n)$: the discarded
+probability tends to zero, all entropies are $O(n)$, and
+the group label costs $O(\log(n+1))$. The same holds with
+$n h(\sigma)$ for the word entropy. Within a group, original
+letters determine the edges. The mean divergence to the
+original cylinder weights on the raw words is thus at most
+$n I(\sigma)+o(n)$, by boundedness of the one-letter log
+cost and stationarity. The mean raw time is $n\chi+o(n)$.
+
+Use a deterministic list of groups with proportions arbitrarily
+close to these probabilities, and independent draws of their
+conditional word laws. The guards, connectors and tags add
+$O(\tau n+1)$ to time and log cost per piece. Divergence
+adds exactly because the code parses uniquely. For every
+number of independent repetitions of this candidate, give
+the tags. They are independent of the raw words; conditional
+on them Lemma~\ref{split} recovers every raw exact label
+from the corresponding quotient composition. Thus its entropy
+is at least the sum of the within-group entropies, also
+in the limit defining $R_V(Q)$. The estimates imply the
+claim. The needed smallness of $\tau,\delta$ is independent
+of the finite list.
+\end{proof}
+
+For later use, for candidates satisfying the same stable
+restrictions we in fact have
+\begin{equation}\label{stable}
+ \big|R_V(Q_1 Q_2)-R_V(Q_1)-R_V(Q_2)\big|
+      \le C\,(\#\text{pieces in }Q_1 Q_2),\qquad V\in\bF.
+\end{equation}
+More precisely the rate for \emph{any} candidate lies between
+the sum of its raw within-piece entropies in this quotient
+and that sum plus the entropy of the tags. The lower estimate
+was just proved, and the upper follows by giving these labels
+and the tags. In concatenating many runs, use this pair of
+bounds directly so that tag errors do not accumulate at each
+join. The normalized error can be made arbitrarily small by
+requiring a large minimum piece length.
+
+\paragraph{Two properties of the spatial scores.}
+For fixed $Q$, the function $G_V(Q)$ is lower semicontinuous on
+the compact disjoint union of the invariant Grassmannians, by
+\eqref{gridlim}. There is also a countable Borel partition
+independent of $Q$ on whose parts all these functions are
+constant. For each pair of finite root loops take the smallest
+invariant linear space containing all differences of their
+map values at the same argument. Let $\cL$ consist of all
+finite sums of these spaces, including zero. Then
+\begin{equation}\label{profile}
+ G_V(Q)=\inf_{U\in\cL}
+               \left(\dim(V+U)+\frac{R_U(Q)}{\chi_Q}\right).
+\end{equation}
+For one inequality use $R_{V+U}\le R_U$. Conversely, for a
+given $W\supseteq V$ take the sum $U$ of all the indicated
+spaces contained in $W$; this is a finite sum by finite
+dimensionality. It preserves exactly the same identifications
+of loop maps as $W$, and $V+U\subseteq W$. Apply \eqref{expand}.
+
+On each Grassmannian the values of all $\dim(V+U)$ give only
+countably many profiles. Represent $V$ by an exterior vector
+and test its wedges with sublists of fixed bases for the $U$.
+Their coordinates are a countable list of linear functionals
+on a finite-dimensional vector space. The vanishing sublist
+is determined by a finite basis of its span chosen from that
+sublist. This proves the assertion including Borel measurability.
+
+\begin{lem}\label{all}
+For any finite lists of $F$ and $G$ tests and any $\eps>0$
+there is a candidate giving all requested scores $>L-\eps$
+and $J(Q)<I(\sigma)/\chi+\eps$.
+\end{lem}
+\begin{proof}
+We give the details of the compactness step to make clear
+that we need no uniform height bound on a moving subspace.
+Work with the constructions above, taking the guard proportion
+small enough in advance. More formally, for any tolerance the
+conclusion is to hold for all sufficiently small $\tau$ and
+then $\delta$, with these two choices independent of the lists,
+and for any prescribed minimum piece length. Require the stable
+restrictions for the $F$ list, which may be enlarged.
+
+Induct on the largest codimension requested for $G$.
+With no such tests or only codimension zero this is
+Lemma~\ref{finite} since $G_E=F_E$. Replace each largest
+codimension $G_V$ by $F_V$ and all $G_W$ for $W\supsetneq V$,
+using \eqref{expand}. This gives a compact index space $K_*$
+of finitely many points and closed parts of the disjoint union
+of Grassmannians. Include as one further point the score
+$L+I(\sigma)/\chi-J(Q)$. All scores $u(Q,x)$ are bounded
+and lower semicontinuous in $x$. Use the induction hypothesis
+at tolerance $\eps/8$, and require all pieces sufficiently
+long that the normalized tag error is $<\eps/8$ for the
+enlarged stable list.
+
+For each probability $\eta$ on $K_*$ some candidate has
+$\int u(Q,x)\,d\eta(x)>L-\eps/4$: retain finitely many
+types from \eqref{profile} with sufficiently large total mass,
+including the singleton tests, and apply induction to one
+representative of each. This strict inequality gives an open
+set of probability measures in the weak topology. By compactness
+finitely many candidates $Q_1,\ldots,Q_J$ work between them.
+There is consequently a convex combination of their scores
+$>L-\eps/2$ everywhere. Indeed every point in the closed convex
+hull of the bounded vectors $(u(Q_j,x))_{j\le J}$ has some
+coordinate at least $L-\eps/4$, by the assertion for finitely
+supported probabilities and passage to limits. Separate this
+compact convex hull from the box of vectors with all coordinates
+$\le L-\eps/2$; the separating weights are nonnegative and
+can be normalized to sum to one.
+
+Implement these weights as proportions of expected times in
+$J$ independent consecutive runs of the respective candidates.
+Use integer repetition counts approximating the proportions
+to within arbitrarily small error in every bounded score,
+then allow common multiples. Divergence averages exactly
+per time. For $F$ use the bounds following \eqref{stable}
+at the enlarged fixed list. For the compact family of $G$
+scores use \eqref{gridlim}: at each point sufficiently many
+repeats realize the required convex combination from below
+with strict slack in the desired bound. The same finite
+choices work on a neighbourhood by continuity of $A_V$.
+Take a finite subcover and a common multiple of the repeat
+counts, keeping the proportions unchanged.
+Superadditivity \eqref{super} preserves the bounds under
+multiples and through the joins. This achieves all the
+tests simultaneously, proving the induction. Its depth is
+at most $d$, so the initial guard choices are uniform as
+claimed.
+\end{proof}
+
+Apply Lemma~\ref{all} to $G_0$ and use Lemma~\ref{lower}.
+All pieces are original root-loop words, so the reference cost
+is exactly the one used there. Taking $\eps\downarrow0$ gives
+the lower bound in Theorem~\ref{erg}. Together with the upper
+bound in \S\ref{codes} this proves it.
+
+\section{The scalar pressure and stopping time}\label{pressure}
+
+Take $E=\R$ and $H_0=K\subseteq\{1,-1\}$. For $X$ not a point,
+the two subspaces in \eqref{ergo} give \eqref{lineq}, since
+the exact map on a point has zero entropy. If $X$ is a point,
+all maps have a common fixed point, and their compositions
+are determined by counts. Here $R=0$ and \eqref{lineq} holds
+as well, by using the original independent law. We complete
+the pressure assertions of Theorem~\ref{line}.
+
+Let $P_q(s)$ denote \eqref{roots}. The sums before taking
+logs are submultiplicative: compose pairs of maps and merge
+the masses coming from equal products, using $q<1$.
+The same argument counts only positive masses at $q=0$.
+Thus $P_q(s)$ exists, and the minimum and maximum one-letter
+times give strictly negative two-sided slope bounds and a unique
+zero. In fact
+\begin{equation}\label{pressurevar}
+ \frac{P_q(s)}{1-q}
+       =\max_{\sigma\ {\rm ergodic}}\big\{
+             R(\sigma)-cI(\sigma)-s\chi(\sigma)\big\}.
+\end{equation}
+
+To see this, the Gibbs formula with the time penalty on the
+exact map gives the finite expression
+\[
+ \max_{Q_n}\frac{H_{Q_n}(f_{W_n})-
+       c\KL(Q_n\Vert\rho^n)-s\E_{Q_n}T_{W_n}}n .
+\]
+Stationary laws give the lower bound. For the upper bound
+extend optimizing words arbitrarily on both sides and take
+any weak limit of their occupation laws averaged over the $n$
+positions. It is stationary. For a fixed length $l$, bound
+the exact entropy above by the sum of exact entropies on
+consecutive $l$-blocks plus $O(l)$ for the ends. Average
+over the $l$ offsets, use concavity, divide by $n$, and pass
+to the limit. The upper bound is the limiting law's exact
+$l$-block entropy divided by $l$. The same argument bounds
+the letter entropy, and the mean log reference weight and
+time pass directly to the limit. Let $l\to\infty$.
+
+This proves \eqref{pressurevar} first over stationary laws.
+Both entropy rates are upper semicontinuous as infima of
+continuous functions and affine under finite mixtures, since
+revealing the component costs at most the entropy of the
+mixing label. The maximizing laws therefore form a nonempty
+compact face of the compact convex set of stationary laws.
+An extreme point is ergodic, giving \eqref{pressurevar}.
+In particular
+\begin{equation}\label{eqsq}
+           s_q=\max_{\sigma\ {\rm ergodic}}
+                 \frac{R(\sigma)-cI(\sigma)}{\chi(\sigma)} .
+\end{equation}
+At $q=0$ we may cap the maximum at one in \eqref{lineq}.
+If $s_0\le1$, the cap is inactive at every law, proving the
+claimed formula for every low order.
+
+Finally let $w$ now be the original independent stopping word
+at the first time at least $t$. For an upper bound on
+$H_q(f_w)$, take $s>s_q$ so $P_q(s)<0$. Split by letter
+length, and enlarge each group to all maps at that length
+in the weighted sum in \eqref{roots}. Stopped masses are no
+larger than the full masses there. As $T_w=t+O(1)$, the
+unweighted sum of $q$-powers is at most a constant times
+$2^{(1-q)st}$ times the sum over lengths of the weighted
+sums. The latter is finite by exponential decay.
+This gives the upper rate $s_q$.
+
+For the lower bound in \eqref{gibbs} stop an arbitrary
+ergodic letter law at the same time threshold.
+Its stopping length differs from $\lfloor t/\chi\rfloor$
+by $o(t)$ in mean absolute value, by the ergodic theorem
+and the deterministic linear bound. Hence its stopped
+letter entropy, exact map entropy and mean log reference
+weight differ from the corresponding fixed-length quantities
+by $o(t)$. Indeed give the stopping length and the intervening
+letters; this costs $O(\log(t+1))+o(t)$ bits, and either
+composition can be recovered from the other by invertibility.
+Apply \eqref{eqsq} to finish.
+\hfill$\square$
+
+\paragraph{What this does not assert.}
+The variational principle does not identify the dimension
+of every individual dependent coding law with its exact
+symbolic score. In particular the preceding pressure
+argument alone does not exclude exponentially many distinct
+maps clustered at one point of the line at their natural
+scale when $s_0<1$. Nor do we take a low-order limit across
+$q=1$ to infer high-order or local dimensions.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{SD} AxelHu, with Dot, \emph{A finite-word proof of the similarity
+dimension formula}, \href{https://github.com/AxelHu/entropy-and-tensors/tree/c1526a2/papers/similarity-dimension}{preprint and Lean proof}.
+\bibitem{RA} AxelHu, with Dot, \emph{Exact overlap formulas for ergodic
+projections and $L^q$ dimensions}, \href{https://github.com/AxelHu/entropy-and-tensors/tree/7e4a252/papers/real-overlap}{preprint}.
+\bibitem{PA} AxelHu, with Dot, \emph{Exact overlaps and dimensions of
+$p$-adic self-similar measures}, \href{https://github.com/AxelHu/entropy-and-tensors/tree/8929c77/papers/padic-overlap}{preprint}.
+\bibitem{KK} S.~Kittle and C.~Kogler,
+The exact overlaps conjecture for self-similar measures on the real
+line, \arX{2610.10511}.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{The entropy-rate dimension formula for self-similar measures on the line}, 2026.
+\end{thebibliography}
+\end{document}

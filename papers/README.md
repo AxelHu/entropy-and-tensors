@@ -30,21 +30,40 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 86 | [Parabolic layers in triangular self-affine systems](parabolic-layers/) | [PDF](parabolic-layers/paper.pdf) · [TeX](parabolic-layers/paper.tex) · [Lean](../formal/ParabolicLayers.lean) |
 | 88 | [Triangular self-affine measures and the central coordinate](triangular-rates/) | [PDF](triangular-rates/paper.pdf) · [TeX](triangular-rates/paper.tex) · [Lean](../formal/TriangularRates.lean) |
 | 90 | [Triangular self-affine measures with a slow or neutral invariant direction](slow-direction/) | [PDF](slow-direction/paper.pdf) · [TeX](slow-direction/paper.tex) · [Lean](../formal/SlowDirection.lean) |
+| 92 | [An entropy test for Furstenberg measures without separation](projective-renewal/) | [PDF](projective-renewal/paper.pdf) · [TeX](projective-renewal/paper.tex) · [Lean](../formal/ProjectiveRenewal.lean) |
+| 94 | [The dimension of strongly irreducible planar self-affine measures without separation](plane-renewal/) | [PDF](plane-renewal/paper.pdf) · [TeX](plane-renewal/paper.tex) · [Lean](../formal/PlaneRenewal.lean) |
 | 96 | [A planar self-affine set without box dimension](oscillating-box/) | [PDF](oscillating-box/paper.pdf) · [TeX](oscillating-box/paper.tex) · [Lean](../formal/OscillatingBox.lean) |
+| 98 | [There is no planar self-affine dimension gap](planar-variational/) | [PDF](planar-variational/paper.pdf) · [TeX](planar-variational/paper.tex) · [Lean](../formal/PlanarVariational.lean) |
 | 99 | [Box dimension in the plane under the open set condition](peak-pressure/) | [PDF](peak-pressure/paper.pdf) · [TeX](peak-pressure/paper.tex) · [Lean](../formal/PeakPressure.lean) |
+| 100 | [Which box-like systems attain the affinity dimension?](orientation-rates/) | [PDF](orientation-rates/paper.pdf) · [TeX](orientation-rates/paper.tex) · [Lean](../formal/OrientationRates.lean) |
 | 101 | [An arithmetic threshold for full Assouad spectrum](arithmetic-cloud/) | [PDF](arithmetic-cloud/paper.pdf) · [TeX](arithmetic-cloud/paper.tex) · [Lean](../formal/ArithmeticCloud.lean) |
 | 103 | [A compact set with no extremal measure for the lower dimension](anticipation/) | [PDF](anticipation/paper.pdf) · [TeX](anticipation/paper.tex) · [Lean](../formal/Anticipation.lean) |
 | 104 | [Self-similar sets with small box dimension and full quasi-Assouad dimension](rotation-clouds/) | [PDF](rotation-clouds/paper.pdf) · [TeX](rotation-clouds/paper.tex) · [Lean](../formal/RotationClouds.lean) |
 | 105 | [Pinned distance sets of small Assouad dimension](pruned-pins/) | [PDF](pruned-pins/paper.pdf) · [TeX](pruned-pins/paper.tex) · [Lean](../formal/PrunedPins.lean) |
 | 106 | [A triangle with full quasi-Assouad dimension and terminal amplification](triangle-clouds/) | [PDF](triangle-clouds/paper.pdf) · [TeX](triangle-clouds/paper.tex) · [Lean](../formal/TriangleClouds.lean) |
 | 107 | [Prescribing the Assouad dimensions of projections and distance sets](assigned-gaps/) | [PDF](assigned-gaps/paper.pdf) · [TeX](assigned-gaps/paper.tex) · [Lean](../formal/AssignedGaps.lean) |
+| 108 | [Delayed digits and the spectra of free self-similar sets](delay-spectrum/) | [PDF](delay-spectrum/paper.pdf) · [TeX](delay-spectrum/paper.tex) · [Lean](../formal/DelaySpectrum.lean) |
 | 109 | [A sharp simultaneous restriction theorem for Assouad dimension](pruning/) | [PDF](pruning/paper.pdf) · [TeX](pruning/paper.tex) · [Lean](../formal/Pruning.lean) |
 | 110 | [Sharp projection spectra on regular planar sets](spectrum-projections/) | [PDF](spectrum-projections/paper.pdf) · [TeX](spectrum-projections/paper.tex) · [Lean](../formal/SlopeClouds.lean) |
 | 111 | [Attractors of lower dimension zero and a sharp pinching threshold](staircase/) | [PDF](staircase/paper.pdf) · [TeX](staircase/paper.tex) · [Lean](../formal/Staircase.lean) |
+| 112 | [Clustering, rotations and quasi-Assouad dimension](cluster-pressure/) | [PDF](cluster-pressure/paper.pdf) · [TeX](cluster-pressure/paper.tex) · [Lean](../formal/ClusterPressure.lean) |
 | 113 | [Two rational contractions with lower dimension zero](analytic-craters/) | [PDF](analytic-craters/paper.pdf) · [TeX](analytic-craters/paper.tex) · [Lean](../formal/PowerCrust.lean) |
+| 114 | [Guarded words and low-order dimensions of self-similar measures](guarded-words/) | [PDF](guarded-words/paper.pdf) · [TeX](guarded-words/paper.tex) · [Lean](../formal/GuardedWords.lean) |
 | 115 | [A planar real-analytic attractor of lower dimension zero](sparse-markers/) | [PDF](sparse-markers/paper.pdf) · [TeX](sparse-markers/paper.tex) · [Lean](../formal/SparseMarkers.lean) |
+| 116 | [Exact overlap rates with a dependent clock](dependent-clock/) | [PDF](dependent-clock/paper.pdf) · [TeX](dependent-clock/paper.tex) · [Lean](../formal/DependentClock.lean) |
 | 117 | [Quantitative continuation and thickness of analytic attractors](analytic-thickness/) | [PDF](analytic-thickness/paper.pdf) · [TeX](analytic-thickness/paper.tex) · [Lean](../formal/AnalyticThickness.lean) |
+| 118 | [Positive quasi-lower dimension for smooth contracting systems](smooth-scales/) | [PDF](smooth-scales/paper.pdf) · [TeX](smooth-scales/paper.tex) · [Lean](../formal/SmoothScales.lean) |
 | 119 | [Small values on rare cylinders of analytic attractors](rare-cylinders/) | [PDF](rare-cylinders/paper.pdf) · [TeX](rare-cylinders/paper.tex) · [Lean](../formal/RareCylinders.lean) |
+
+## Diophantine approximation and additive number theory
+
+| No. | Paper and verification notes | Files |
+| ---: | --- | --- |
+| 120 | [Schubert data suffice in the subspace theorem for manifolds](schubert-flags/) | [PDF](schubert-flags/paper.pdf) · [TeX](schubert-flags/paper.tex) · [Lean](../formal/SchubertFlags.lean) |
+| 122 | [Extremality is not inherited from the Schubert hull](nilpotent-hull/) | [PDF](nilpotent-hull/paper.pdf) · [TeX](nilpotent-hull/paper.tex) · [Lean](../formal/NilpotentHull.lean) |
+| 124 | [Diophantine approximation on self-affine and analytic attractors](symbolic-minima/) | [PDF](symbolic-minima/paper.pdf) · [TeX](symbolic-minima/paper.tex) · [Lean](../formal/SymbolicMinima.lean) |
+| 126 | [Badly approximable points beyond dynamical dimension](sparse-switches/) | [PDF](sparse-switches/paper.pdf) · [TeX](sparse-switches/paper.tex) · [Lean](../formal/SparseSwitches.lean) |
+| 128 | [Infinite Sidon sequences at the Ruzsa exponent in the integers and in the primes](sidon-log/) | [PDF](sidon-log/paper.pdf) · [TeX](sidon-log/paper.tex) · [Lean](../formal/SidonLog.lean) |
 
 ## Ingleton and finite groups
 

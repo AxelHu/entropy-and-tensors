@@ -1,0 +1,614 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Delayed digits and the spectra of free self-similar sets},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\di}{\operatorname{diag}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\bP}{\mathbf P}
+\newcommand{\SL}{\mathrm{SL}_2(\R)}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\wh}{\widehat}
+\newcommand{\law}{\mathcal L}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\tail}{h_{\rm tail}}
+\newcommand{\rw}{h_{\rm RW}}
+\newcommand{\mn}{\underline}
+\newcommand{\sig}{\sigma}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\len}{\ell}
+\newcommand{\Lya}{\mathcal D}
+\newcommand{\dimb}{\overline{\dim}_{\mathrm B}}
+\newcommand{\dimh}{\dim_{\mathrm H}}
+\newcommand{\mb}{\mathbf b}
+\newcommand{\boxdim}{\dim_{\rm B}}
+\newcommand{\qa}{\dim_{\rm qA}}
+\newcommand{\asa}{\dim_{\rm A}^{\theta}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\I}{\mathsf I}
+\newcommand{\card}{\#}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\ii}{\mathsf i}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\yy}{\mathsf y}
+\newcommand{\jj}{\mathsf j}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\qad}{\dim_{\mathrm{qA}}}
+\newcommand{\F}{\mathcal F}
+\title{\vspace{-10mm}Delayed digits and the spectra of\\ free self-similar sets}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}\maketitle\vspace{-5mm}
+\begin{abstract}
+In a one-parameter family of planar homotheties every irrational
+parameter gives a free semigroup with the same similarity,
+Hausdorff and box dimension. Nevertheless the quasi-Assouad
+dimension is strictly larger for every such parameter, and is
+two for every parameter of finite irrationality exponent.
+For sparse base expansions we compute it instead from the
+number of comparable digit delays. Within a single fixed family
+there can be arbitrarily many values, with the integer base chosen in advance. We give complete Assouad spectra both for
+almost every parameter and for arbitrarily rapidly growing delays.
+\end{abstract}
+
+\section{One integer base}
+
+Fix integers $H\ge2$ and $B\ge64H^2$. Write $[M]=\{0,\dots,M-1\}$,
+and let $\lambda\in(0,1)$ be irrational. Our set $K=K_\lambda$
+is the attractor of the maps
+\begin{equation}\label{maps}
+ (x,y)\longmapsto B^{-1}(x+i+\lambda j,y+v)
+ \quad\begin{cases}
+ v=0,\quad i\in[B],\ j\in[H],\\
+ v=1,\dots,B-1,\quad i\in H[H],\ j=0 .
+ \end{cases}
+\end{equation}
+Thus digits in row zero allow a second horizontal input, and all
+other rows have just the $H$ evenly spaced horizontal digits.
+Put
+\[
+ L=(2B-1)H,\quad D=\log_B L,\quad h=\log_B H,
+\qquad p_0=B/(2B-1),
+\]\[
+ f(p)=-p\log_B p-(1-p)\log_B(1-p)+(1-p)\log_B(B-1)
+\]
+with the continuous endpoint convention.
+For integers $Q\ge1$ define
+\[
+ C_Q=\left\{\sum_{i\ge1}d_i B^{-i}:d_i\in[Q]\right\},\qquad
+ K_Q^+=K+(C_Q\times\{0\}),\qquad D_Q=\boxdim K_Q^+ .
+\]
+We will see that $D_Q$ does not depend on the irrational parameter.
+
+\begin{thm}\label{main}
+For every irrational $\lambda\in(0,1)$ the maps \eqref{maps}
+generate a free semigroup and
+\[
+       \dimh K=\boxdim K=D<\qa K .
+\]
+The gap has a positive lower bound depending only on $B,H$.
+For every parameter of finite irrationality exponent, $\qa K=2$.
+For Lebesgue-almost every parameter, simultaneously for $0<\theta<1$,
+\begin{equation}\label{generic}
+ \asa K=\max_{0\le p\le1}
+       \left(f(p)+\min\{1,p+h/(1-\theta)\}\right).
+\end{equation}
+The right side is an upper bound for every parameter.
+\end{thm}
+
+The maximum in \eqref{generic} is achieved at
+$1-h/(1-\theta)$ clipped into $[1/B,B/(2B-1)]$:
+$f$ is maximized at the left endpoint and $f(p)+p$ at the right.
+The spectrum reaches two at $\theta=1-h/(1-1/B)$.
+
+\begin{thm}\label{delays}
+Let $\lambda=\sum_j B^{-N_j}$, for positive integers $N_j$
+increasing with $\liminf N_{j+1}/N_j>1$. Define the delay count
+\[
+ k=\lim_{A\to\infty}\limsup_{n\to\infty}
+                   \#\{j:n\le N_j\le An\}.
+\]
+If $k$ is finite, $\qa K=D_{1+k(H-1)}$; if $k=\infty$,
+$\qa K=2$. A fixed choice of $H,B$ can yield at least $M$
+different values as $\lambda$ varies, for any prescribed $M$.
+
+If $N_{j+1}/N_j\to\infty$ (equivalently $k=1$), then for
+all $0<\theta<1$,
+\begin{align}
+ \asa K&= D+(D_H-D)\min\{1,\theta/(1-\theta)\},\label{fast}\\
+ D_H&=\log_B\Lambda,\qquad
+ (\Lambda-L')(\Lambda-H)=H(H-1)(B-1),\notag\\&\hspace{2em}
+ L'=BH+(B-1)H^2,\quad\Lambda>L'.\label{root}
+\end{align}
+In particular $D<D_H<2$.
+\end{thm}
+
+For instance $H=2$, $B=256$ gives $D\approx 1.24965$ and
+$D_H\approx1.32269$. All parameters specified by the lacunary expansions in Theorem~\ref{delays}
+are irrational by the unbounded gaps in a nonterminating
+base expansion. No exact overlap is involved in the change of
+spectrum. The distinction between box and quasi-Assouad dimensions
+for self-similar sets is the subject of
+\cite[Question 17.5.3]{Fr}. The simpler free triangle in \cite{TC}
+already gives a negative answer in the plane, but the present
+systems let us see how arithmetic controls the excess.
+Nothing here answers the corresponding question on the line.
+
+We count by squares of side $r$, allowing arbitrary positions.
+Changing all radii by fixed factors has no effect on dimensions,
+by bounded subdivision and recentering.
+At outer radius $B^{-n}$ and inner radius $B^{-n-m}$, write
+$M(n,m)$ for the maximum local covering number. Then
+\[
+ \asa K=\limsup_{n\to\infty}\frac{\log_B M(n,m)}{m},
+ \quad m=\lceil n(1/\theta-1)\rceil,\qquad
+ \qa K=\lim_{\delta\downarrow0}\limsup_{\substack{n\to\infty\\m\ge\delta n}}
+                  \frac{\log_B M(n,m)}m .
+\]
+Rounding logarithmic scales justifies these formulas, with an
+arbitrarily small change of $\delta$ in the second.
+Entropy uses base $B$ unless specified.
+
+\section{Exact labels and global dimension}\label{sec:labels}
+
+A word of length $n$ has translation
+$B^{-n}(I+\lambda J,V)$, where $I,J,V$ are the integer
+base-$B$ readings of the corresponding digit strings, first
+letter most significant. The ratio determines $n$, then the two coordinates and
+irrationality give all three integers, hence the word.
+For $K_Q^+$ add an independent digit from $[Q]$ to each
+$i$ in \eqref{maps}, allowing carries. For a vertical string $v$
+of length $n$, let $G_n(v;Q)$ be the set of distinct pairs
+$(I,J)$ so obtained, with $I$ now the reading after addition.
+
+We use the similarity measure formula \cite[Theorem 1.1]{SD}:
+for iid maps of common ratio $B^{-a}$ spanning the plane, with
+no rotations, their measure has dimension
+\[
+ \min\left\{2,\frac{h_0}{a},1+\inf_{\pi}\frac{h_\pi}{a}\right\},
+\]
+where $\pi$ traverses nonzero linear functionals, $h_0$ is the
+entropy rate of the exact compositions and $h_\pi$ that of
+their exact projected translations. This is the only dimension
+formula used here. For example, in any fixed homogeneous system,
+if the whole composition can be read from a projection together
+with the vertical reading, then $h_\pi\ge h_0-h_y$.
+
+\begin{lem}\label{clip}
+For every integer $Q\ge1$,
+\begin{equation}\label{count}
+ \dimh K_Q^+=D_Q=
+ \lim_{n\to\infty}\frac1n\log_B
+ \sum_{v\in[B]^n}\min\{B^n,|G_n(v;Q)|\}.
+\end{equation}
+\end{lem}
+\begin{proof}
+At resolution $B^{-n}$ group by vertical string.
+Each group costs at most a constant times its number of exact
+pairs, and at most $O_Q(B^n)$ by boundedness.
+For the lower bound choose the indicated number of pairs per
+string, each represented by one word. Prepend $c$ zero digits
+in both coordinates, with $c$ fixed depending only on $Q,B,H$
+so that $I,J,V<B^{n+c}$. Then concatenations of these longer
+words are free by uniqueness of integer block readings. Their
+system spans the plane: one row has two different horizontal
+positions and another row is present.
+Take the uniform law; let $h_0$ be the logarithm of the sum
+in \eqref{count}. We have $h_y\le n$ and $h_0-h_y\le n$ by
+the number of choices per row. For every projection with
+nonzero horizontal coefficient, $h_\pi\ge h_0-h_y$.
+The measure formula therefore gives $h_0/(n+c)$, since
+$h_0\le2n$. The attractor of the subsystem lies in $K_Q^+$.
+Taking lower and upper limits proves all claims.
+\end{proof}
+
+Under the uniform law on \eqref{maps} itself, row zero has
+probability $p_0=B/(2B-1)$, and the conditional entropy given
+the row is $p_0+h<1$. Thus $h_y=D-p_0-h\le1$ and the same
+argument gives dimension $D$ for this law. The $L^n$ cylinders
+give the matching global upper bound.
+Writing $(X,Y)$ for a sample, at binary resolution $2^{-m}$
+we have, in bits,
+\begin{equation}\label{grids}
+ H([X]_m,[Y]_m)=Dm+o(m),\qquad H([Y]_m)=h_y m+O(1),
+ \qquad [x]_m=\lfloor2^m x\rfloor.
+\end{equation}
+The lower entropy bound follows also directly from the
+almost sure ball dimension in \cite{SD} by Fatou's lemma,
+and the second estimate is integer base coding up to bounded
+grid ambiguity.
+
+\section{The strict gap for every irrational}
+
+The following two finite entropy facts from \cite[Lemmas 3.1
+and 4.1]{TC} are used together. We state the combination to
+specify how much uniformity is needed. Suppose $A$ is uniform on
+at least $2^{an}$ points of $[0,1)$ separated by $2^{-Cn}$,
+where $a>0$, $C\ge1$ are fixed.
+Let $r$ be uniform on $\{0,\dots,\lceil(C+2)n/\log_2 B\rceil-1\}$
+independently, $P=(r,\lfloor B^r A\rfloor)$ and
+$Z=B^rA-\lfloor B^r A\rfloor$. For $m=\lfloor an/4\rfloor$,
+any independent finite random variable $W$ on the line with
+$H([W]_m)<(1-\eps)m$ in bits satisfies
+\begin{equation}\label{increment}
+ H([W+Z]_m\mid P)\ge H([W]_m)+\gamma m
+\end{equation}
+for all sufficiently large $n$, with $\gamma>0$ depending only on
+$a,C,B,\eps$. The age $r$ is a padding length, not an extra
+symbol in the system.
+
+For infinitely many coprime approximants $a'/q$ we have
+$|\lambda-a'/q|<q^{-2}$ by the pigeonhole principle.
+Take $B^n\le q<B^{n+1}$. Use all $n$-digit $J$ with digits in $[H]$.
+They are less than $q/2$, so the fractional parts
+$A=\{\lambda J\}$ are mutually at distance at least
+$1/(2q)$ on the circle. (The braces denote fractional part, and
+$J$ is uniform.) These are available inside a single normalized
+unit interval: take the old vertical string all zero and
+$I=B^n-1-\lfloor\lambda J\rfloor$.
+Follow it by $r$ zero maps, then an arbitrary tail from $K$.
+After scaling by $B^{n+r}$ and removing a translation determined
+by $P$, we have the conditional distribution of
+\begin{equation}\label{payload}
+                 (X+Z,Y)\quad\text{given }P
+\end{equation}
+in a box of bounded size, with the tail independent of $(A,r)$.
+
+Take $a=\log_2 H$ and $C$ sufficiently large. Apply
+\eqref{increment} conditionally on $[Y]_m$, replacing $X$ by
+$W=2^{-m}[X]_m$ to make the support finite. This replacement
+changes output entropy by at most a bit. By \eqref{grids},
+the mean conditional input entropy is $(p_0+h)m+o(m)$, so
+a fixed positive fraction of the conditional laws satisfy the
+hypothesis with a fixed $\eps>0$. On the rest, conditioning
+also on $Z$ shows the entropy decreases by at most a bit.
+Consequently for some fixed $\eta>0$,
+\[
+ H([X+Z]_m,[Y]_m\mid P)\ge (D+\eta)m
+\]
+for large $n$ in this sequence. Fix a value of $P$ attaining
+at least this much. The corresponding copy of \eqref{payload}
+needs $\gtrsim 2^{(D+\eta)m}$ balls at relative scale $2^{-m}$.
+Since $r=O(n)$ and $m\asymp n$, this gives the uniform strict
+gap claimed in Theorem~\ref{main}.
+
+If $\lambda$ has finite irrationality exponent, the row-zero
+translations at length $n$ are exponentially separated for all
+large $n$, since the nonzero differences have form
+$B^{-n}(I+\lambda J)$ with $|I|,|J|\le B^n$.
+There are $(BH)^n$ such translations. Thus the horizontal line
+carries terminal variation at every sufficiently large length in
+the sense of \cite[Theorem 2.1]{TC}. The quotient is the entire
+vertical unit interval, and that theorem gives $\qa K=2$.
+
+\section{The spectrum for typical parameters}\label{sec:almost}
+
+Scale an outer square by $B^n$. It sees $O(1)$ old vertical
+integers $V$, since the vertical tail lies in $[0,1]$.
+For each, at most $H^n$ old $J$'s occur and for a fixed $J$
+only $O(1)$ integer choices of $I$ can meet the square.
+A further vertical string of length $m$ with $pm$ zeros has
+$B^{m(p+h)}$ horizontal choices. It is in a strip of height
+$B^{-m}$, hence at most $O(B^m)$ squares are needed regardless
+of multiplicities. There are at most $B^{m f(p)}$ such strings,
+by the binomial theorem. This proves the upper bound
+\begin{equation}\label{eq:crude}
+ M(n,m)\lesssim (m+1)
+      \max_{0\le p\le1} B^{m f(p)}
+                   \min\{B^m,H^n B^{m(p+h)}\}
+\end{equation}
+and the upper side of \eqref{generic}.
+
+For the reverse bound fix a rational $p\in[0,1]$.
+Use vertical $m$-strings in which every suffix of length $\ell$
+has $p\ell+O(m^{2/3})$ zeros. We can take $B^{m f(p)+o(m)}$
+such strings: use the product law with row-zero probability $p$
+and all other rows equally likely. The maximal inequality for
+partial sums of independent centred indicators, read backwards,
+gives probability tending to one, and the weight of each allowed
+string is $B^{-m f(p)+o(m)}$ on the support. At the endpoints
+one may use just the supported strings.
+
+Use the old vertical all-zero string and align $I$ as in
+\eqref{payload}, now without padding. In normalized coordinates
+(after removal of a fixed translation and scaling by $B^n$)
+take the next $m$ letters with these vertical strings and all
+their allowed horizontal choices, followed by the zero tail.
+This is a bounded region. Multiply coordinates further by $B^m$.
+Within one new vertical row the horizontal coordinate modulo
+$B^m$ is
+\begin{equation}\label{phase}
+ I'+\lambda(J B^m+J')\pmod {B^m},
+\end{equation}
+where $I',J'$ are the new readings.
+Using circular distance can only increase the count of close pairs.
+
+Average over $\lambda\in(0,1)$. We claim that per labelled point
+the expected number of labels in its row at circular distance
+at most two is at most
+\begin{equation}\label{eq:pairs}
+ B^{o(m)}\big(1+ H^n B^{m(p+h-1)}\big).
+\end{equation}
+Here are the details.
+\begin{itemize}
+\item If the old $J$ differs then the absolute slope difference
+in \eqref{phase} is at least $B^m/2$, since
+$0\le J'\le (H-1) B^m/(B-1)$. The probability is $O(B^{-m})$
+by counting periods. There are at most
+$H^n B^{m(p+h)+o(m)}$ options.
+\item Suppose old $J$ agrees, and $J'$ first differs in the
+digit of weight $B^\ell$, reading from the most significant end.
+The difference is comparable to $B^\ell$ (constants may depend
+on $B,H$). Hence the probability is $O(B^{-\ell})$.
+Moreover $I'$ must be within circular distance $O(B^\ell)$
+of the given integer, allowing $O(1)$ prefixes above that
+digit. Positions at or below it give at most
+$B^{\ell(p+h)+o(m)}$ choices of $(I',J')$ by the suffix
+condition. Summing over $\ell$ contributes at most
+$B^{o(m)}(1+B^{m(p+h-1)})$.
+\item If both $J,J'$ agree, there are only $O(1)$ nearby
+integer readings $I'$.
+\end{itemize}
+This proves \eqref{eq:pairs}, with logarithmic losses in the
+exponent bounded by $O(m^{2/3}+\log(m+1))$.
+
+Sum over all rows. For almost every parameter the actual number
+of ordered close pairs within rows is at most $B^{m^{3/4}}$
+times this upper estimate times the number of labels, eventually
+for all comparable $n,m$, by Markov's inequality and
+Borel--Cantelli (take countably many comparison constants).
+Each row has $H^n B^{m(p+h)+o(m)}$ labels. Cauchy--Schwarz on
+unit grid squares, keeping the integer vertical rows separate,
+gives the covering lower bound
+\[
+ B^{m f(p)-o(m)}\min\{B^m,H^n B^{m(p+h)}\}.
+\]
+Indeed unit squares in a half-open grid group only labels from
+one row, and each ball of bounded radius meets boundedly many
+squares. The normalized outer region also costs only a fixed
+number of unit squares before the second scaling.
+Intersect the full measure sets over rational $p$. Maximization
+by continuity gives \eqref{generic} simultaneously for all
+$\theta$, since every fixed $\theta$ uses comparable $n,m$.
+
+\section{The number of delays}\label{sec:delay}
+
+Take the lacunary expansion of Theorem~\ref{delays}. In an outer
+square normalized by $B^n$, the past contributes fractional
+horizontal shifts
+\[
+        \left\{\sum_j B^{-N_j} J\right\},\qquad
+        J=\sum_{i=0}^{n-1} d_i B^i,\quad d_i\in[H],
+\]
+besides a bounded number of integer shifts relative to the square
+and a bounded number of vertical integers. A summand of date $N$
+places digit $d_i$ in position $N-i$ after the radix point,
+if that position is positive. Thus earlier positions contribute
+only integers.
+
+Suppose first that $k$ is finite. Fix $\delta>0$ and
+$m\ge\delta n$. For $0<\eps<1$, dates $N_j<\eps m$ contribute
+at most $O(B^{\eps m})$ possibilities modulo one, all together,
+by a common denominator. Dates after $n+m$ contribute
+$O(B^{-m})$ in total. The intervening dates are at most $k$ in
+number for large $n$, by their bounded ratio.
+Each contributes modulo one a truncated element of $C_H$.
+The sum of $k$ such digit sets is $C_{1+k(H-1)}$, since integer
+digits add to the entire indicated range independently in each
+place. Modulo one introduces at most a fixed number of additional
+integer translations. The normalized inner cover therefore costs
+\[
+ O(B^{\eps m})\, B^{m D_{1+k(H-1)}+o(m)}.
+\]
+Taking $\eps$ down to zero proves the upper bound.
+
+For the lower bound choose any fixed $l\le k$ (any positive
+integer if $k=\infty$). Infinitely often there are $l$ consecutive
+dates in $[n/A,n]$ for some fixed $A$, ending with date $n$.
+All these dates, and the distances to either neighbour of each,
+are at least a fixed fraction of $n$ for large $n$.
+Take $m=\lfloor cn\rfloor$ for a fixed sufficiently small $c>0$,
+so that all those quantities exceed $2m$. For each selected date
+$N$ use the digit positions
+\[
+                          i=N-m,\ldots,N-1
+\]
+of $J$ independently, setting all other digits to zero.
+At its own date each such group gives the first $m$ digits
+of a copy of $C_H$. At earlier dates it is integral, and its
+contribution at later dates totals $O(B^{-m})$.
+Thus \emph{before} reducing modulo one we get, up to integers
+and errors $O(B^{-m})$, all of $C_{1+l(H-1)}$.
+All these $J$'s occur in the all-zero old row. Use the same
+alignment of $I$ as in Section~3 and let the tail range over $K$.
+Consequently $K_{1+l(H-1)}^+$ is within $O(B^{-m})$ of a
+bounded number of translates of the normalized local set, and
+\[
+                   M(n,m)\gtrsim B^{mD_{1+l(H-1)}-o(m)} .
+\]
+Here and below a bounded normalized region may be covered by
+a bounded number of outer balls, as in Section~\ref{sec:almost}.
+For $k=\infty$ take $1+l(H-1)\ge B$. Then $C_{1+l(H-1)}$
+contains $[0,1]$ and $K$ contains the vertical unit segment,
+so the sum has dimension two. This proves the delay-count rule.
+
+\subsection*{Many values}
+Take $H=2$ and let $Q=l+1$, $1\le l\le M$. For $B$ large
+enough depending on $M$, a nonzero row in $K_Q^+$ has
+$R_Q=H(H-1)+Q$ consecutive horizontal digits. Row zero has
+$(B+Q-1)H$ pairs. We have
+\begin{equation}\label{eq:many}
+ \log_B\big(BH+(B-1)R_Q\big)\le D_Q
+   \le\log_B\big((B+Q-1)H+(B-1)R_Q\big).
+\end{equation}
+The upper bound counts maps. For the lower, restrict row zero to
+$i\in[B]$ and all $j\in[H]$. All integer digits of this restricted
+system are less than $B$ so the words are free. Under its uniform
+law the conditional entropy given the row is
+$\xi\log_B(BH)+(1-\xi)\log_B R_Q$, with
+$\xi=BH/(BH+(B-1)R_Q)$. This is less than one for large $B$
+since its limit is $H/(H+R_Q)$. Section~\ref{sec:labels}
+gives the lower bound. The intervals in \eqref{eq:many} are
+disjoint for large $B$. To realize delay count $l$ take clusters
+of $l$ successive doublings, counting the initial date as the
+first member, separated by successive ratios tending to infinity.
+
+\section{A single active delay}\label{sec:one}
+
+We first compute exact label growth for $K_H^+$.
+Set $g_n=\sum_{v\in[B]^n}|G_n(v;H)|$, including $g_0=1$.
+The horizontal integer digits after addition range over
+$0,\ldots,B+H-2$ in row zero and $0,\ldots,H^2-1$
+in nonzero rows. A run of $r$ zeros at the start contributes
+a consecutive interval of
+\[
+ V_r=B^r+(H-1)\frac{B^r-1}{B-1}
+\]
+integer readings. A nonzero row followed by $r$ zeros
+similarly contributes
+\[
+ W_r=H^2 B^r+(H-1)\frac{B^r-1}{B-1}
+\]
+readings. These formulas follow by adjoining digits:
+row zero has at least $B$ consecutive digits, so there is
+no gap in these integer intervals. Since $W_r<B^{r+1}$,
+the latter pieces concatenate injectively from the right;
+an initial longer interval causes no ambiguity. Independently
+the second reading contributes $H^r$ possibilities per run.
+Consequently
+\begin{align*}
+ \sum_{n\ge0}g_n z^n
+ &=\frac{\sum_{r\ge0} H^r V_r z^r}
+ {1-(B-1)z\sum_{r\ge0}H^r W_r z^r}\\
+ &=\frac{1+H(H-2)z}
+ {(1-L'z)(1-Hz)-H(H-1)(B-1)z^2}.
+\end{align*}
+The larger characteristic root is the $\Lambda$ of
+\eqref{root}; the other root is positive and smaller, and
+there is no cancellation at $1/\Lambda$. Thus
+$g_n\asymp\Lambda^n$.
+
+\paragraph{No loss from clipping in the exponent.}
+Take all $g_n$ distinct labels with equal weights, with the
+constant guard of Lemma~\ref{clip}. Let $p$ denote the expected
+proportion of zero rows and for the next estimates use base-two
+logarithms. The per-letter lower bound $g_n\ge(L')^n$ follows
+by ignoring the extra digits in row zero. On the other hand,
+recording the row-zero pattern and then a fixed representative
+gives, for $U=(B+H-1)H$ and $W=(B-1)H^2$,
+\[
+ \log L'\le \frac1n\log g_n\le
+             1+p\log U+(1-p)\log W.
+\]
+Here $W>U$ and $L'>2\sqrt{UW}$ since
+$(BH-W)^2>4H(H-1)W$ under $B\ge64H^2$.
+Hence $p<1/2$, and also
+$p\log H\le1+\log(1+H/(B-1))<2$
+by $L'>W$. The entropy per letter given the vertical
+reading is at most
+\begin{align*}
+ 2\log H+p\log((B+H-1)/H)
+ &\le 2\log H+\tfrac12\log(B/H^2)+2+\tfrac12\\
+ &<\log B .
+\end{align*}
+As in Lemma~\ref{clip}, the uniform law now gives dimension
+$\log_B g_n/(n+c)$. This proves $D_H=\log_B\Lambda$ and
+\eqref{root}. We have $\Lambda>L'>L$ and $\Lambda<B^2$,
+the last also following from $g_1=U+W<B^2$ and
+$g_n\le g_1^n$.
+
+\paragraph{Upper bound at a fixed ratio of scales.}
+Suppose $N_{j+1}/N_j\to\infty$ and $m/n\to b\in(0,\infty)$.
+Let $N$ be the last date not exceeding $n+m$.
+All previous dates together contribute only $B^{o(m)}$
+possibilities modulo one, since their common denominator is
+$B^{o(m)}$; later dates are negligible at scale $B^{-m}$.
+The single date $N$ places the old digits in the consecutive
+positions
+\[
+ (N-n)_++1,\ldots,\min\{N,m\}
+\]
+within the next $m$ digits, an interval of length
+$l\le\min(n,m)$. In this interval enlarge the new digits to
+those of $K_H^+$. On either side use those of $K$ itself.
+There are at most $L^{m-l}g_l$ resulting exact readings,
+since concatenating pieces cannot increase their number.
+Allowing a bounded number of integer shifts and $O(B^{-m})$
+errors as in Section~\ref{sec:delay},
+\[
+                  M(n,m)\lesssim B^{o(m)} L^{m-l}\Lambda^l .
+\]
+This gives the upper bound in \eqref{fast}.
+
+\paragraph{Lower bound.}
+Take $n=N_j$, $m=\lceil n(1/\theta-1)\rceil$ and
+$l=\min(n-N_{j-1},m)$.
+Let the old $J$ use its digits of weights
+$B^{n-l},\ldots,B^{n-1}$ freely with the remaining digits zero.
+Earlier dates give integers, later ones give $o(B^{-m})$.
+The shifts at date $n$ are exactly the length-$l$ truncations
+of $C_H$. After alignment of $I$ and bounded translation,
+the normalized outer region therefore approximates to $O(B^{-l})$
+all of $K_H^+$, allowing a bounded number of its integer translates.
+It contains at least $B^{D_H l-o(l)}$ points mutually separated by
+$C B^{-l}$ for any fixed sufficiently large $C$, by packing
+$K_H^+$ and taking one of the bounded number of translates.
+At each such point keep the old word and a length-$l$ prefix
+of its tail. The resulting copy of $K$ has diameter
+$O(B^{-l})$ and at scale $B^{-m}$ costs
+$B^{D(m-l)-o(m)}$ squares, also when $m-l=o(m)$.
+Choose $C$ large enough to add these costs. Since
+$l=\min(n,m)+o(m)$, this proves \eqref{fast}.
+
+\section*{Scope}
+The dimension formula invoked in Section~\ref{sec:labels} has a
+separate end-to-end Lean proof. The parameter-dependent growth,
+spectrum estimates and delay count here are manuscript arguments.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}\raggedright
+\bibitem{Fr}
+J.~M.~Fraser, \emph{Assouad Dimension and Fractal Geometry},
+Cambridge University Press,
+\href{https://jonathan-fraser.github.io/homepage/Chapter17.pdf}{updated Chapter~17}.
+\bibitem{SD}
+A.~Hu, \emph{A finite-word proof of the similarity dimension
+formula}, \href{https://github.com/AxelHu/entropy-and-tensors/tree/main/papers/similarity-dimension}{paper and formal proof}.
+\bibitem{TC}
+A.~Hu, \emph{A triangle with full quasi-Assouad dimension
+and terminal amplification}, companion preprint.
+\end{thebibliography}
+\end{document}

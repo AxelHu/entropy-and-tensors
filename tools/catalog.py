@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FORMAL, PAPERS = ROOT/'formal', ROOT/'papers'
 TOPICS = {
     'entropy': 'Entropy, codes and secret sharing',
+    'arithmetic': 'Diophantine approximation and additive number theory',
     'groups': 'Ingleton and finite groups',
     'tpp': 'Triple products and character bounds',
     'tensors': 'Graph tensors, catalysts and isometry',

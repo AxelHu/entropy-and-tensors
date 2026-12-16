@@ -1,0 +1,732 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Diophantine approximation on self-affine and analytic attractors},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\alg}{\overline{\Q}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sch}{\operatorname{Sch}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ex}[1]{\textstyle\bigwedge^{#1}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\p}{\mathbb P}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\dimh}{\dim_{\mathrm H}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\title{\vspace{-10mm}Diophantine approximation on self-affine and analytic attractors}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}\maketitle\vspace{-6mm}
+
+\begin{abstract}
+For every nonplanar self-affine attractor of invertible contractions,
+almost every point under any positive Bernoulli law is strongly
+extremal. We prove a logarithmic multiplicative lower bound, also
+with a prescribed analytic shift. No separation, irreducibility or
+independence is needed; it suffices that the conditional letter
+probabilities stay bounded away from zero. Our main estimate controls
+all successive minima of analytic matrix observations under arbitrary
+changes of scale. The deviations from a deterministic polygon have
+exponential tails, uniformly in the change of scale. The resulting
+exponent statements also hold for nonlinear analytic contractions.
+We give full Hausdorff dimension consequences for planar self-affine
+sets and for Bara\'nski sponges, without requiring a maximizing
+invariant measure.
+\end{abstract}
+
+\section{Results}
+
+Fix a nonempty finite family $f_i:\R^d\to\R^d$, $i\in I$,
+of real analytic maps with
+\begin{equation}\label{lip}
+ e^{-B}|x-y|\le |f_i(x)-f_i(y)|\le e^{-A}|x-y|
+                              \qquad (0<A<B).
+\end{equation}
+Let $K$ be the compact attractor and $\pi:I^{\mathbb N}\to K$
+the coding map, with the first letter outermost. In the self-affine
+case the $f_i$ are affine, with no restriction on the linear parts
+other than \eqref{lip}. Use the image measure $\mu=\pi_*\p$
+of any probability satisfying
+\begin{equation}\label{symbols}
+          \p[wi]\ge p_0\p[w]\quad(w\text{ a finite word},\ i\in I),
+                           \qquad p_0>0 .
+\end{equation}
+Here $[w]$ denotes the address cylinder. We make no assumption on
+overlaps or the doubling properties of $\mu$.
+
+For a matrix $Y\in\Mat_{m,n}(\R)$, a shift $b\in\R^m$ and
+$q\in\Z^n\setminus\{0\}$ put
+\[
+ H(q)=\prod_{j=1}^n\max(1,|q_j|),\qquad
+ E_b(Y,q)=\prod_{i=1}^m\dd((Yq+b)_i,\Z).
+\]
+Call $Y$ strongly extremal at $b$ if for every $\epsilon>0$,
+\[
+       E_b(Y,q)>H(q)^{-1-\epsilon}
+                         \qquad\text{for all sufficiently large }H(q).
+\]
+Without a shift specified we mean $b=0$.
+
+\begin{thm}\label{vec}
+Suppose $K$ is not contained in an affine hyperplane. Regard
+$x\in K$ as a column or as a row. For any prescribed real
+analytic shift $b=b(x)$, the matrix $x$ is strongly extremal
+at $b(x)$ for $\mu$-almost every $x$. For self-affine $K$
+there is $C<\infty$ such that almost surely
+\begin{equation}\label{log}
+      E_{b(x)}(x,q)>H(q)^{-1}(\log H(q))^{-C}
+                         \qquad(H(q)\text{ sufficiently large}).
+\end{equation}
+\end{thm}
+
+Here and below observations are real analytic on $\R^d$. A prescribed countable family of
+shifts is allowed, not a common exceptional set for all shifts.
+The unshifted theorem addresses the self-affine direction raised
+in \cite[p.~3 of the preprint]{DFSU}. Instead of comparing
+Euclidean balls with eccentric cylinders, we work throughout on
+the address tree. In particular the proof does not establish
+quasi-decay on Euclidean balls.
+
+\begin{thm}\label{dim}
+For a nonplanar self-affine $K$ the conclusions of
+Theorem~\ref{vec} hold on a set of full Hausdorff dimension
+in each of the following cases:
+\begin{enumerate}
+\item $d=2$;
+\item $K$ is a Bara\'nski sponge, in any dimension.
+\end{enumerate}
+Here the exponent in \eqref{log} may depend on the point.
+The second case needs neither a coordinate ordering nor the
+irreducibility condition for winning intersections in \cite{switch}.
+The first uses the planar variational construction of \cite{plane}.
+\end{thm}
+
+We next give the underlying metric theorem. Fix
+$\Phi:\R^d\to\Mat_{D,D}(\R)$ analytic and invertible on $K$.
+For $g\in\GL_D(\R)$ and rational $V\subset\R^D$ define
+\[
+ B_V(x)=\log\vol\big(g\Phi(x)(V\cap\Z^D)\big).
+\]
+Volume means covolume in the span, with value one at rank zero.
+Write $P_g$ for the greatest convex minorant of the points
+$(\dim V,\sup_K B_V)$ on $[0,D]$.
+For the successive minima $\lambda_i$ of $g\Phi(x)\Z^D$
+with respect to the Euclidean ball put
+$S_j(x,g)=\sum_{i=1}^j\log\lambda_i$.
+
+\begin{thm}\label{min}
+For every $(g,x)\in\GL_D(\R)\times K$,
+\[
+                 S_j(x,g)\le P_g(j)+O_D(1)\qquad(1\le j\le D).
+\]
+If the contractions are affine, for all $g$ and $z\ge0$,
+\begin{equation}\label{tail}
+      \mu\{\max_j(P_g(j)-S_j(x,g))>z\}\le C e^{-c z}.
+\end{equation}
+For analytic contractions satisfying \eqref{lip}, the same estimate
+holds for every fixed $\epsilon>0$ when
+$z\ge\epsilon\log\cond(g)$, with constants allowed to depend on
+$\epsilon$. Here $\cond(g)=\|g\|\,\|g^{-1}\|$.
+\end{thm}
+
+Only finite exterior data matter: write
+$\cE(L)=\bigoplus_{j=1}^D\ex j L$. The polygon changes by a
+bounded amount, uniform in $g$, on replacing $\Phi(K)$ by
+another compact set of invertible matrices with the same
+$\cE$-span. We give applications to multiplicative approximation
+and to the subspace theorem in Sections~\ref{matrix}--\ref{subspace}.
+
+\section{Analytic tests on cylinders}\label{scalar}
+
+Throughout let $\cL$ be a fixed finite-dimensional space of
+restrictions of analytic functions to $K$. We use the supremum
+norm on restrictions. The following compactness property is
+special to affine contractions.
+
+\begin{lem}\label{compact}
+For a self-affine $K$, the functions
+\[
+       \frac{F\circ f_w}{\|F\circ f_w\|_K},\qquad
+                0\ne F\in\cL,\quad w\text{ any word},
+\]
+are well-defined and precompact in $C(K)$. Every limit along
+words with lengths tending to infinity is the restriction of a
+polynomial of bounded degree. None of the functions in the
+closure vanishes identically on a cylinder image $f_v K$.
+\end{lem}
+
+\begin{proof}
+A singleton is immediate. Use the minimal analytic chart
+construction \cite[Lemma 2.1]{smooth}. We recall the details
+needed here. Take the least $p$ for which some relatively open
+nonempty patch of $K$ is contained in a $p$-dimensional analytic
+submanifold. Apply a fixed word taking $K$ into this patch and
+flatten the manifold. The first $p$ coordinates give an analytic
+map $\psi$ on a neighborhood of $K$, taking $K$ bijectively to
+a compact $E\subset\R^p$. Its inverse on $E$ is the restriction
+of an analytic embedding $J$ on a connected ball containing $E$,
+by undoing the chart and the word. Here one first uses a small
+chart and takes the word image sufficiently small; the original
+maps have global analytic inverses by \eqref{lip} and the inverse
+function theorem (the image is open and closed).
+
+No analytic hypersurface contains a patch of $E$, by minimality
+and the embedding. Hence an analytic function vanishing on a
+patch vanishes near it: its first derivatives vanish there by
+the implicit function theorem; repeat for all derivatives.
+Consequently restrictions to $K$ determine the analytic germs in
+this chart, and vanishing on any cylinder forces vanishing on all
+of $K$ by connectedness. Indeed $g_w=\psi f_w J$ is locally
+invertible on $E$ since $Jg_w=f_w J$ there and hence as germs.
+A function zero on $f_w K$ thus gives a zero germ on the chart.
+
+Choose analytic representatives linearly on $\cL$ and normalize
+$\|F\|_K=1$. At every point of $E$ a jet through a fixed order
+$k$ of $FJ$, including the value, has norm bounded below by a
+positive constant. This follows from uniqueness and compactness
+of the unit sphere times $E$. Fix $z\in E$. When the maps are
+affine, the inverse germ of $g_w$ at $g_w z$ is
+$\psi f_w^{-1}J$ by the same identities. Its derivatives of
+order $h=1,\ldots,k$ are $O(e^{Bh|w|})$, by the chain rule.
+Thus the jet through order $k$ of $F f_w J$ at $z$ has norm
+at least $c e^{-Bk|w|}$, by composing with that inverse.
+
+Fix $l\ge k$ with $(l+1)A>Bk$. Take the Taylor polynomial
+of $F$ at $f_w Jz$ through order $l$ and compose it with $f_w$.
+The result $Q_w$ is a polynomial of degree at most $l$ with
+\[
+   \|F f_w-Q_w\|_K\ll e^{-A(l+1)|w|},\qquad
+   \|Q_w\|_K\gg e^{-Bk|w|}.
+\]
+For the second inequality, $Q_w J$ has exactly the same jet
+through order $k$ at $z$ as $F f_w J$, and taking such a jet
+is a bounded linear map on the finite-dimensional space of
+polynomial restrictions, by germ uniqueness. Normalize and use
+compactness in this polynomial space. Bounded word lengths give
+compact families directly. The cylinder assertion follows from
+the same uniqueness for analytic functions and polynomials.
+\end{proof}
+
+\begin{lem}\label{good}
+If the contractions are affine there exist $C,c>0$ such that
+for all words $w$, all nonzero $F\in\cL$ and $0<u<1$,
+\begin{align}
+  \p\{ |F\circ\pi|\le u\|F\|_{f_w K}\mid [w]\}
+        &\le C u^c,\label{power}\\
+  \|F\|_{f_{wi}K}&\ge c\|F\|_{f_w K}\qquad(i\in I).\label{child}
+\end{align}
+For analytic contractions \eqref{power} holds whenever
+$u\le e^{-\epsilon |w|}$, for each fixed $\epsilon>0$.
+\end{lem}
+
+\begin{proof}
+In the affine case compactness and nonvanishing give
+\eqref{child}. By equicontinuity, at every prefix there is
+a continuation of fixed length $h$ on whose entire image the
+absolute value is at least half the prefix supremum. Its
+conditional probability is at least $p_0^h$. Starting from $w$,
+test disjoint consecutive blocks of length $h$ until the lower
+bound from \eqref{child} on the current supremum is less than
+$3u$ times the initial one. The event in \eqref{power} must
+miss at least $c'\log(1/u)-O(1)$ such opportunities, proving
+the bound. The analytic assertion is \cite[Theorem 1.3]{smooth}.
+\end{proof}
+
+\paragraph{Inserted choices.}
+In the affine case \eqref{power} still holds, conditional on
+every positive prefix, if at bounded gaps there are prescribed
+blocks of length $h$ in which every continuation has conditional
+probability at least some $p_1>0$ at the start of the block.
+Outside those blocks the law is arbitrary. Indeed there are
+still linearly many opportunities and \eqref{child} is deterministic.
+We use this observation for a fixed finite-dimensional space
+of tests, choosing $h$ accordingly.
+
+\section{A uniform tail for the polygon}
+
+\begin{proof}[Proof of Theorem~\ref{min}]
+The upper bound follows by applying Minkowski's second theorem on
+each restricted lattice and taking the convex minorant, since
+the successive log minima are the slopes of a convex polygon.
+For the lower bound we give the short marked-flag argument from
+\cite[Proposition 5.1]{sch}, keeping track of the mass actually
+charged. Set
+\[
+             U_V(x)=B_V(x)-P_g(\dim V).
+\]
+Each $U_V$ has nonnegative supremum and the functions are
+pointwise submodular:
+\begin{equation}\label{sm}
+        U_{V\cap W}+U_{V+W}\le U_V+U_W .
+\end{equation}
+Indeed extend an integral basis of the intersection lattice
+into bases for the two spaces and project off the intersection.
+Combined volume is at most the product of the projected volumes,
+and saturating the sum only reduces its covolume. Now use
+convexity of $P_g$.
+
+Take $\cL$ to be the span of all minors of $\Phi$, including
+one. The exponential of $B_V$ is the norm of a vector of
+functions in $\cL$ by the exterior power formula. Apply
+Lemma~\ref{good} to a component of largest supremum on each
+cylinder. For $z$ large and $t=z/(3(D+2))$,
+\begin{equation}\label{level}
+   \p\{U_V\circ\pi<\sup_{f_wK} U_V-t\mid[w]\}
+                           \le C e^{-ct},
+\end{equation}
+uniformly for affine systems. In particular the supremum
+drops by at most $t$ from parent to child, also on branches
+of mass zero under the inserted-choice variant, by
+\eqref{child}. For analytic systems use only the tree to
+depth $N=\lceil C_1(1+\log\cond(g))\rceil$ with $C_1$
+sufficiently large. Then $z\ge\eps\log\cond(g)$ suffices
+for \eqref{level}, with constants depending on $\eps$,
+by the last part of Lemma~\ref{good}. The same drop bound
+follows by \eqref{symbols}. At depth $N$ the oscillations
+of all $U_V$ are at most one: on this cylinder
+\[
+        g\Phi(x)(g\Phi(y))^{-1}
+            =\mathrm{Id}+O(\cond(g)e^{-AN}),
+\]
+so the exterior norms change by bounded factors close to one.
+We may stop at the same depth in the affine case.
+
+Carry a chain of marked rational spaces down the tree, initially
+empty. At each node enlarge it as long as there is an unmarked
+space comparable by inclusion with every mark and having
+$\sup_{f_w K} U_V\le0$. Each new mark has supremum at least
+$-t$, since it was eligible for comparison at the parent
+and was not marked there. At the root use nonnegativity of
+the supremum. Discard the exceptional set of \eqref{level}
+for each \emph{new} mark. Their total discarded probability
+is $O(e^{-ct})$ with no depth factor: along any path at most
+$D+1$ new marks are created, counting all levels together.
+
+For a surviving address all its marks satisfy $-2t\le U_V\le0$
+at its image. Unmarked spaces comparable with all marks have
+$U_V\ge-1$ at the leaf. Split any other $V$ across an incomparable
+mark $W$ using \eqref{sm} and $U_W\le0$:
+\[
+                    U_V\ge U_{V\cap W}+U_{V+W}.
+\]
+The first term can be incomparable only with earlier members
+of the chain in inclusion order, the second only with later
+ones. Recursive splitting therefore gives at most $D+2$
+terms, so $U_V\ge-(D+2)\max(1,2t)$ simultaneously for every
+$V$. The product of the first $j$ minima dominates the
+covolume on the saturated span of vectors realizing those
+minima. This proves the result, enlarging constants at bounded $z$.
+\end{proof}
+
+For every compact family $M\subset\GL_D(\R)$ the corresponding
+$P_g$ is determined up to $O_M(1)$ by any finite spanning
+subfamily of its $\cE$-image. In fact, expressing a new
+$\cE(L)$ in a fixed basis from this image costs a bounded
+factor by compactness. Each tested exterior vector is linear
+in $\cE(L)$, so the same comparison applies to the log
+suprema and their convex minorant. In particular, if just
+one matrix $L$ has $\cE(L)$ in the span for $\Phi(K)$, then
+\begin{equation}\label{point}
+        \sum_{i\le j}\log\lambda_i(gL\Z^D)
+                              \le P_g(j)+O_L(1)
+\end{equation}
+by the same upper bound.
+
+\section{Systems of linear forms}\label{matrix}
+
+Let $Y:\R^d\to\Mat_{m,n}(\R)$ be analytic. Take $D=m+n$,
+\[
+  \Phi=u_Y=\begin{pmatrix}I_m&Y\\0&I_n\end{pmatrix},\qquad
+  g=\diag(e^{t_1},\ldots,e^{t_m},e^{-s_1},\ldots,e^{-s_n}),
+\]
+where $t_i,s_j\ge0$ and $\sum_i t_i=\sum_j s_j=T$.
+The \emph{exterior envelope} consists of all $Y_*$ with
+$\cE(u_{Y_*})$ in the span of $\cE(u_{Y(K)})$.
+Consider the following two hypotheses:
+\begin{enumerate}
+\item[(E)] the exterior envelope contains a strongly extremal matrix;
+\item[(W)] for every real $m$-plane $V\subset\R^{m+n}$ there is
+an $x\in K$ such that $(I_m\ \ Y(x))$ is injective on $V$.
+\end{enumerate}
+Condition (W) is a transversality form of weak non-planarity
+\cite{BKM}: writing a basis of $V$ as columns of
+$\binom{B}{A}$ gives the determinant test $\det(B+Y(x)A)$.
+We use these hypotheses only as sufficient conditions.
+
+\begin{thm}\label{forms}
+Under either (E) or (W), $Y(x)$ is strongly extremal for
+$\mu$-almost every $x$. If each row of $Y(K)$ affinely spans
+$\R^n$ (meaning the set of values of that row spans affinely),
+the statement also holds at every prescribed analytic shift
+$b(x)$. Under (W), the latter spanning property is automatic,
+and for affine contractions one has the logarithmic estimate
+\eqref{log} with $Y(x)$ in place of $x$.
+\end{thm}
+
+\begin{proof}
+We first bound $P_g(1)$.
+Under (E), \eqref{point} gives $P_g(1)\ge-o(T)$ uniformly
+as $T\to\infty$. Otherwise the witness $Y_*$ would have
+arbitrarily large $T$ with a nonzero lattice vector of norm
+$\le e^{-\delta T}$ for a fixed $\delta>0$. Its integer
+input $q$ is nonzero, $H(q)\le e^T$ and
+$E_0(Y_*,q)\le e^{-(1+m\delta)T}$. Bounded $q$ along a
+subsequence forces an exact integer image for a fixed nonzero
+$q$, whose multiples also contradict strong extremality.
+
+Under (W) one has the stronger $P_g(1)\ge-O(1)$.
+For a $k$-plane with $k\le m$, extend it to an $m$-plane:
+a unit simple vector representing it has, for suitable $x$,
+a nonzero coordinate after applying $\ex k u_{Y(x)}$ using
+only top rows. For $k\ge m$ use an $m$-plane inside it: there
+is a nonzero coordinate using all top rows and $k-m$ other
+rows, by extension of independent rows. In either case the
+largest absolute value allowed, optimized over $x$ and the
+permitted row sets, is uniformly positive by compactness of
+the unit simple vectors. These coordinates cannot decrease
+in absolute value under $\ex k g$. Integral nonzero exterior
+vectors have norm at least one, proving the bound at all
+ranks. Failure of the row condition would give an identically
+zero determinant by replacing one standard column of
+$\binom{I_m}{0}$ by $\binom{-c e_i}{q}$ when $Y_i q=c$ with
+$q\ne0$ (replace column $i$). Thus (W) implies that condition.
+
+\paragraph{Homogeneous estimate.}
+For large integer $N$ consider the event
+\begin{equation}\label{hom}
+ \exists q\ne0:\quad H(q)\le e^N,\qquad
+                    E_0(Y(x),q)\le H(q)^{-1} e^{-z}.
+\end{equation}
+Its probability is at most $C N^C e^{-c z}$ for
+$z=\delta N$ with any fixed $0<\delta\le1$ under either
+hypothesis, and for all $1\le z\le N$ under (W) in the
+affine case.
+
+Indeed put $v=z/(4(m+n+1)^2)$, and consider $v$ sufficiently
+large. By pigeonholing multiples modulo one, there is an
+integer $1\le a\le\lceil e^v\rceil^m$ making every error for
+$q'=a q$ at most $e^{-v}$. With $h=\log H(q)$, we have
+\[
+ \log H(q')\le h+mn(v+\log 2),\qquad
+ -\log E_0(Y(x),q')\ge h+z-m^2(v+\log 2).
+\]
+The second estimate uses $\dd(ay,\Z)\le a\dd(y,\Z)$.
+Set $s_j=\log\max(1,|q'_j|)+v$. We may then distribute
+$T=\sum_j s_j$ into nonnegative numbers $t_i$ with
+\[
+                 t_i\le-\log\dd((Y(x)q')_i,\Z)-v,
+\]
+allowing infinite upper bounds. Hence $\lambda_1\le\sqrt D e^{-v}$
+for one of the displayed diagonal matrices with $T=O(N)$.
+Up to a bounded factor in length we may use a fixed unit net
+of $O(N^{m+n})$ choices of exponents within the cone. The
+polygon lower bounds and Theorem~\ref{min} now prove the
+probability estimate. In the linear regime $T\ge nv$,
+so the $o(T)$ error is uniformly negligible compared to $v$.
+Bounded $v$ needs no argument.
+
+\paragraph{Shifts.}
+Assume the row condition. In the shell $N-1<\log H(q)\le N$
+we claim the same estimate with $E_b$ in place of $E_0$.
+We use a cylinder version of the intersection and contraction
+argument for inhomogeneous transference (compare \cite[\S6]{BKM}).
+
+Group the inputs by the integer parts of
+$\log\max(1,|q_j|)$. For the errors choose nearest integers
+$p_i$ and let $l_i$ be the integer part of
+$-\log|Y_i(x)q+b_i(x)-p_i|$, capped at $2N$, with the cap
+used at zero. Keep the active rows $J$ with $l_i\ge z/(8m)$.
+For sufficiently large $z\le N$ the event forces
+\[
+                   \sum_{i\in J} l_i\ge N+3z/4.
+\]
+There are only polynomially many height and error patterns.
+Fix one pattern. A label consists of $q$ and the integers
+$p_i$ on the active rows. For each label stop on the first
+cylinders on which
+\begin{equation}\label{stop}
+       \sup_{f_wK}|Y_i q+b_i-p_i|\le e^{-l_i+z/(16m)}
+                             \qquad(i\in J).
+\end{equation}
+The root cannot qualify for large $N$: each row has oscillation
+at least $c|q|-O(1)$ by the row condition. Every address in
+the event stops by depth $C_1 N$, by \eqref{lip}, the bounded
+derivatives on compact sets and $|q|\ll e^N$.
+
+At the parent some row failed \eqref{stop}. Thus on the
+stopped cylinder the supremum for that row is at least
+$e^{-l_i+z/(32m)}$. In the affine case use \eqref{child};
+in the analytic case use \eqref{power} at the parent and
+\eqref{symbols}, with fixed $z/N>0$. Thus the actual event
+for this label has conditional probability $O(e^{-c z})$
+by \eqref{power}, used for the span of the entries of $Y$, the
+components of $b$, and the constant function.
+
+Two nested or equal stopping cylinders with distinct labels
+force a homogeneous event throughout the smaller one. Indeed
+if the inputs agree so must the active integers since the
+right sides in \eqref{stop} are $<1/2$. Otherwise their
+difference $q''$ has $H(q'')\le C e^N$ by the common
+coordinate height pattern, and
+\[
+ E_0(Y,q'')\le \prod_{i\in J}2 e^{-l_i+z/(16m)}
+                  \le C e^{-N-11z/16}.
+\]
+This is covered by \eqref{hom} at $N+O(1)$ and a loss
+parameter at least $z/2$ for large $z$ (use a fixed smaller
+linear fraction in the linear regime). Off that exceptional
+set it suffices to consider maximal stopping cylinders and
+one label apiece, since equal cylinders with conflicting
+labels are entirely exceptional. These maximal cylinders
+are disjoint in address space. Sum their conditional bounds,
+then sum over the polynomially many patterns. This proves
+the shifted estimate.
+
+In either regime the resulting bounds are summable in $N$
+on taking $z=\delta N$, or $z=C_2\log N$ with $C_2$ large
+in the logarithmic case. Borel--Cantelli and a harmless
+increase of the logarithmic exponent give the assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{vec}]
+For a single column or row, $\det(B+Y A)$ in (W) is affine
+linear in the entries of $Y$, and is not the zero polynomial:
+one may complement the column space of $B|_{\ker A}$ by
+choosing $Y$ on $\operatorname{im} A$. Nonplanarity suffices.
+\end{proof}
+
+\section{Retaining dimension}
+
+\begin{proof}[Proof of Theorem~\ref{dim}: sponges]
+Recall that here each letter acts by a product of contracting
+similarities of $[0,1]$ into itself. In each coordinate distinct
+base symbols have disjoint open interval images; any nonempty
+set of allowed tuples may be used.
+
+Choose $s<\dimh K$, $s>0$, and lift an $s$-Frostman measure
+to addresses, for example by taking first addresses in lexicographic
+order. Fix $h$ large enough for the inserted-choice version of
+Lemma~\ref{good} on all tests in the proof of
+Theorem~\ref{vec}, including the shift. After each $M$ original
+letters insert an independent uniform word of length $h$.
+Thus \eqref{tail} and the subsequent arguments apply testing on
+the \emph{original} $K$, whether or not the new law has full
+support. Only the conditional test bounds and deterministic
+child comparisons were used.
+
+For clarity, here is the dimension cost of insertion as in
+\cite{switch}. At radius $R<1$ read the first coordinate
+prefix of contracted length at most $R$ separately on each
+axis. The resulting product boxes have disjoint interiors and
+side lengths comparable to $R$, so any $R$-ball meets only
+boundedly many. On each axis we have read $O(1+\log(1/R))$
+symbols. Removing the insertions leaves a specified original
+coordinate prefix; its interval length is at most
+$C R^{1-C'/M}$ since each deletion of at most $h$ symbols
+increases length by at most a fixed factor. Thus the original
+Frostman bound gives every resulting address cell probability
+$O(R^{s(1-C'/M)})$. Any full-measure set for the new law has
+dimension at least $s(1-C'/M)$. Let $M\to\infty$ and then
+$s\to\dimh K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dim}: the plane]
+We spell out the small refinement of the planar variational
+construction \cite[\S\S2--6]{plane} needed here: when $K$
+spans the plane, the independent block laws approximating its
+dimension can be taken on finite word families whose own
+attractors span the plane. We do not need all blocks to have
+the same length. This refinement concerns the construction,
+not an assertion that dimension is continuous under changes
+of weights.
+
+For some fixed $h$ and all $z\in K$, the points $f_v z$
+with $|v|=h$ span the plane. Indeed they form a uniformly
+fine net for large $h$, and one can fix a noncollinear triple
+in $K$. More generally one can replace $z$ by a different
+point of $K$ for each $v$. Thus, for any selected prefix
+$w$, it suffices to include all continuations $v$ of length
+$h$ in its block, allowing any further suffix depending on $v$.
+Apply $f_w^{-1}$ to see this, using invertibility. We check
+the dimension estimates of \cite{plane} in turn.
+\begin{enumerate}
+\item In the separated, nearly equal scale construction of
+\cite[\S2, observation 2]{plane}, append an independent uniform
+$h$-letter suffix to every selected word. Conditional on a
+fixed sequence of suffixes, the separation proof is unchanged:
+at a first differing selected word the original gap still
+applies, and each preceding block has least singular value
+at least the old bound times a fixed positive constant.
+Thus the same lower mass exponent is obtained up to $o(1)$.
+This covers also the line case in the coordinates after
+a quadratic conjugacy, if it occurs, working on that line
+and returning to the original coordinates for the spanning test.
+The conjugacy is bi-Lipschitz on the compact sets in question.
+\item In the triangular cases of \cite[\S\S3--5]{plane},
+for a free system take the full-support suffix length there
+to be $h$ or $h+1$, with the total length odd and $h\ge2$.
+The guard argument uses only these two properties. In diagonal
+coordinates simply append a full-support $h$-letter suffix.
+For a monomial system (each matrix permutes the two axes up to
+scaling), append this suffix and then, if needed, a fixed
+swapping letter to make the completed matrix diagonal.
+In each case the two log diagonal costs change by $O(1)$.
+The record and thin-strip labels are still read from the initial
+sampled word of length $n$: the tails in the translation
+estimates stay bounded, and in the sloping case the suffix
+has bounded slope and ratio. Thus when the recorded costs
+satisfy $B-A>\sqrt n$, the slope of any completed continuation
+is still $O(n)$ by geometric summation of the ratios
+$O(2^{-\sqrt n})$ in the base-two notation of \cite{plane}.
+All label ambiguities remain polynomial, so the entropy bounds
+and dimension formulas there have the same limiting values.
+\item In the strongly irreducible, unbounded normalized case
+of \cite[\S6]{plane}, no change is needed in the cone
+construction. The auxiliary words already have no common
+fixed point and preserve no common direction, precluding a
+point or line as affine hull. The alternative of bounded
+singular value ratios uses the first case above.
+\end{enumerate}
+All these finite families consist of actual words, regardless
+of any preliminary change of coordinates. Omit any zero weights
+and apply Theorem~\ref{vec} to each resulting affine system
+in the original coordinates. The almost sure conclusions give
+the asserted full dimension by taking a sequence approaching
+$\dimh K$.
+\end{proof}
+
+\section{Transfer to the subspace theorem}\label{subspace}
+
+Here is a more general consequence of Theorem~\ref{min}.
+For $t\in\R^D$ write $a(t)=\diag(e^{t_1},\ldots,e^{t_D})$.
+Almost surely, simultaneously for all $1\le j\le D$,
+\begin{equation}\label{uniform}
+  \sup_{\|t\|_\infty\le N}
+       |S_j(x,a(t))-P_{a(t)}(j)|
+  =\begin{cases}
+          O(\log N)&\text{for affine contractions},\\
+          o(N)&\text{for analytic contractions}.
+    \end{cases}
+\end{equation}
+Indeed use Borel--Cantelli on an integer grid, first for
+each rational positive tolerance in the analytic case.
+Both terms are $D$-Lipschitz in $t$ for the supremum norm.
+The same estimates hold for any prescribed collections of
+matrices $g$ of condition number $\le e^{O(N)}$ with
+polynomial cardinality, or with cardinality $e^{o(N)}$
+for the $o(N)$ estimate.
+
+In particular the entire log-minima profiles for two such
+systems with identical exterior spans agree up to $o(N)$
+on full-measure sets, with no field assumption. They can
+also be compared to Lebesgue measure on an analytic parameter
+cube. Indeed take the chart $J$ of Section~\ref{scalar} and
+restrict $\Phi J$ to a sufficiently small closed cube about
+a point of $E$ on which it is invertible as a matrix. Its
+exterior span agrees by analytic uniqueness in both directions;
+on this cube \cite[Lemma 5.2 and Proposition 5.1]{sch}
+give the corresponding $o(N)$ estimate. For a singleton use
+a constant parametrization.
+
+To state the arithmetic consequence let $\mathcal M=\Phi(K)$
+and suppose its Schubert closure, the intersection of the
+right translates of coordinate Schubert varieties containing
+$\mathcal M$ as in \cite[\S1.8]{BdS}, is defined over
+$\overline{\Q}$. For $A\in\R^D$ and a rational $k$-plane $V$
+with basis matrix $P_V$, define
+\[
+ \tau_A(V)=
+   \max\Big\{\sum_{i\in J}A_i:\ |J|=k,\
+     \det(L P_V)_{J,*}\ne0\ \text{for some }L\in\mathcal M\Big\},
+\]
+and let $P_A^\infty$ be the greatest convex minorant of these
+$(k,\tau_A(V))$, including $(0,0)$.
+
+\begin{cor}
+For $\mu$-almost every $x$ the following hold.
+\begin{enumerate}
+\item For all $A$ the limits of $r^{-1}\log\lambda_j$
+for $a(rA)\Phi(x)\Z^D$, $r\to+\infty$, are the slopes of
+$P_A^\infty$ in increasing order. At each strict vertex $k$
+the first $k$ integer minimizing vectors eventually span
+the unique rational $k$-plane $V$ with $\tau_A(V)=P_A^\infty(k)$.
+\item A fixed finite family of proper rational subspaces,
+depending only on the rational Schubert closure of $\mathcal M$,
+contains, for every $\epsilon>0$, all but finitely many
+$v\in\Z^D\setminus\{0\}$ with
+$\prod_i|(\Phi(x)v)_i|\le\|v\|^{-\epsilon}$.
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+The cube above and $\mathcal M$ have the same exterior span,
+so the defining rank tests of all Schubert translates agree:
+each rectangular rank condition is the vanishing of linear
+functionals on exterior powers. The same holds for the
+rational closure and all $\tau_A$. The cube satisfies the
+conclusions of \cite[Theorem 1.1]{sch}. Thus \eqref{uniform}
+transfers its slopes. At a strict vertex apply Minkowski's
+second theorem to the fixed lattice $V\cap\Z^D$. Its log
+covolume is at most $r\tau_A(V)+O(1)$, so its last log
+minimum has upper rate at most the $k$th slope, strictly
+below the next ambient rate. This transfers the span assertion.
+The product conclusion now follows exactly as in
+\cite[\S6]{sch}: use the finitely many penultimate rational
+flag members for zero-sum weights. Any unbounded sequence of
+solutions outside them has, after taking a subsequence,
+component log rates relative to $\log\|v\|$ admitting finite
+strict upper bounds $b_i$ with negative sum. For
+$A_i=-b_i+D^{-1}\sum b_j$ the scaled lengths are exponentially
+small, while the last slope is nonnegative. Hence these vectors
+must lie in the penultimate flag member, a contradiction.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BKM}
+V. Beresnevich, D. Kleinbock and G. Margulis,
+\href{https://doi.org/10.5802/jtnb.890}
+{Non-planarity and metric Diophantine approximation for systems
+of linear forms}, \emph{J. Th\'eor. Nombres Bordeaux}
+\textbf{27} (2015), 1--31.
+\bibitem{BdS}
+E. Breuillard and N. de Saxc\'e,
+\href{https://doi.org/10.4171/JEMS/1346}{A subspace theorem
+for manifolds}, \emph{J. Eur. Math. Soc.} \textbf{26}
+(2024), 4273--4313.
+\bibitem{DFSU}
+T. Das, L. Fishman, D. Simmons and M. Urba\'nski,
+\href{https://arxiv.org/abs/1508.05592}{Extremality and
+dynamically defined measures, part II: Measures from conformal
+dynamical systems}.
+\bibitem{plane} A. Hu, There is no planar self-affine dimension
+gap, companion manuscript (2026).
+\bibitem{smooth} A. Hu, Positive quasi-lower dimension for
+smooth contracting systems, companion manuscript (2026).
+\bibitem{sch} A. Hu, Schubert data suffice in the subspace
+theorem for manifolds, companion manuscript (2026).
+\bibitem{switch} A. Hu, Badly approximable points beyond
+dynamical dimension, companion manuscript (2026).
+\end{thebibliography}
+\end{document}
