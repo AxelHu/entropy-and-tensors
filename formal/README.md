@@ -103,3 +103,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [107](../papers/assigned-gaps/) | [`AssignedGaps`](AssignedGaps.lean) | [17 modules](AssignedGaps/) | — | — |
 | [109](../papers/pruning/) | [`Pruning`](Pruning.lean) | [35 modules](Pruning/) | — | — |
 | [111](../papers/staircase/) | [`Staircase`](Staircase.lean) | [13 modules](Staircase/) | — | — |
+| [113](../papers/analytic-craters/) | [`PowerCrust`](PowerCrust.lean) | [13 modules](PowerCrust/) | — | — |

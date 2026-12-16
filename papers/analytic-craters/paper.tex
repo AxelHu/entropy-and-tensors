@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Two rational contractions with lower dimension zero},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\low}{\dim_{\mathrm L}}
+\newcommand{\ass}{\dim_{\mathrm A}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ub}{\overline{\dim}_{\mathrm B}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+\newcommand{\bad}{\mathcal P}
+\newcommand{\spec}{\dim_{\mathrm A}^{\theta}}
+\title{\vspace{-8mm}Two rational contractions with lower dimension zero}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\mn}{\mathfrak m}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct two real-analytic, globally bi-Lipschitz strict
+contractions of three-space with a non-singleton, strongly separated
+attractor of lower dimension zero. The maps and their inverses are
+rational functions over the rationals, without real poles, and the
+Jacobians are positive constants. The mechanism is repeated approximate
+squaring of a scalar observable. A third coordinate records the word
+and prevents other branches from filling the resulting gaps.
+\end{abstract}
+
+\section{The example}
+
+A compact set $K$ with more than one point is uniformly perfect if
+some $c>0$ gives a point of $K$ at distance in $[cR,R]$ from each
+$x\in K$, for every sufficiently small $R>0$. Failure implies lower
+dimension zero: the points in such a ball can, for arbitrarily small
+$c$, be covered by a single ball of radius $cR$. This violates every
+positive power lower bound in the ratio $1/c$.
+
+Non-singleton self-affine sets are uniformly perfect \cite{XYS}.
+On the line, $C^{1,\alpha}$ bi-Lipschitz contractions still suffice
+for this conclusion \cite{RSY}. Fraser's Bonus question 2
+\cite[p.~4]{Fr} asks about higher dimensions. The planar
+counterexamples in \cite{stairs} work for every prescribed finite
+differentiability order, but use shelves on which the nonlinear
+part is constant. Those shelves exclude analyticity. Here we give
+a different construction.
+
+\begin{thm}\label{thm}
+Put $p=1/4$ and
+\[
+ \phi(x)=\frac{x^2}{1+x^2},\qquad Q(x,y,z)=\phi(x)+y .
+\]
+The two maps
+\begin{align*}
+ F(x,y,z)&=(p^2x,p^8y,p^3z),\\
+ G(x,y,z)&=\big(p^2 Q(x,y,z),\ p-p^2x,\ p+p^3z\big)
+\end{align*}
+are global bi-Lipschitz real-analytic contracting diffeomorphisms
+of $\R^3$. Their attractor $K$ satisfies
+\[
+ F(K)\cap G(K)=\varnothing,\qquad \low K=0.
+\]
+In particular $K$ is not uniformly perfect.
+\end{thm}
+
+One can add any number of extra coordinates multiplied by $p^3$.
+We use the maximum norm until the last step, writing $X,Y,Z$ for
+the coordinate functions. Since $|\phi'|\le1$, both Lipschitz
+constants are at most $1/8$. For $G$ one recovers $x$ from the
+second output, then $y$ from the first. Thus the inverses are also
+rational and have Lipschitz constants at most $p^{-8}$. The
+determinants are $p^{13}$ and $p^7$, respectively. In Euclidean
+distance the bounds $1/4$ and $131072$ suffice.
+
+Both maps preserve $[0,1]^3$. The third coordinates of their images
+of the cube differ by at least $1/8$, proving separation. In particular
+$K$ is nontrivial, and $0\in K$ by the fixed point of $F$.
+
+\section{Amplifying a gap}
+
+All words are written in composition order, the outermost letter
+first. For any $\eps>0$ we can find $0<a<b\le\eps$ with
+\begin{equation}\label{gap}
+ Q(K)\cap(a,b)=\varnothing .
+\end{equation}
+Indeed the $2^n$ cylinders of length $n$ have $Q$-images of diameter
+at most $2\cdot 8^{-n}$, so $Q(K)$ is compact of length zero.
+We require no control over how short the interval $(a,b)$ is.
+
+Put $V_k=F^kG$. Then
+\begin{align}
+ X(V_k v)&=p^{2(k+1)}Q(v),\qquad
+ 0\le Y(V_k v)\le p^{8k},\label{coord}\\
+ \frac{Q(V_k v)}{p^{4(k+1)}}&=
+ \frac{Q(v)^2}{1+p^{4(k+1)}Q(v)^2}
+      +p^{4k-4}\big(p-p^2 X(v)\big)
+       \longrightarrow Q(v)^2 \label{zoom}
+\end{align}
+uniformly for $v\in K$.
+
+\begin{lem}\label{boost}
+Given \eqref{gap} with $b\le1$ and any $\eta>0$, there exist a
+word $W$ of some length $\ell$ and $0<u\le p^{4\ell}b$ such that
+for $v\in K$,
+\begin{align*}
+ Q(v)\le a&\implies Q(Wv)\le\eta u,\\
+ Q(v)\ge b&\implies Q(Wv)\ge u .
+\end{align*}
+\end{lem}
+
+\begin{proof}
+Start with the identity, $u=b$ and ratio $s=a/b$.
+Fix $a/b<c<1$. If the current ratio is $s\le a/b$,
+choose $0<\delta<u^2$ sufficiently small that
+\[
+ (su)^2+\delta\le sc(u^2-\delta).
+\]
+This is possible since $s<c$. Prepend $V_k$ with the uniform error
+in \eqref{zoom} at most $\delta$. Nonnegativity of $Q$ on $K$
+gives the desired estimates with ratio $sc$ and
+$u'=p^{4(k+1)}(u^2-\delta)\le p^{4(k+1)}u$.
+A finite number of steps suffices.
+\end{proof}
+
+\section{Matching the address scale}
+
+The third coordinate gives two observations.
+First, for a word $P$ of length $N$ write $D=p^{3N}$. Then
+\begin{equation}\label{tag}
+ Z(Pv)-Z(P0)=D Z(v),\qquad
+ w\in K,\ |Z(w)-Z(P0)|<D\ \Longrightarrow\ w\in P(K).
+\end{equation}
+Indeed a first disagreement after $j<N$ letters gives separation
+at least $p^{3j}/8>D$. Second, for $v\in K$ and any integer $n\ge1$,
+\begin{equation}\label{small}
+ Q(v)\le p^{8n+4}\quad\Longrightarrow\quad Z(v)\le p^{3n}.
+\end{equation}
+In fact $Y(v)\le Q(v)$, and a $G$ after only $j<n$ initial $F$'s
+gives $Y(v)\ge p^{8j}(p-p^2)>p^{8n+4}$. Thus $v\in F^n(K)$.
+
+Fix $n\ge1$, take a gap with $b\le p^{8n+4}$, and apply
+Lemma~\ref{boost} with $\eta=p^{n+1}$. Choose the integer $k$
+for which
+\[
+ p^{3\ell+k+1}\le u<p^{3\ell+k}.
+\]
+The bound $u\le p^{4\ell+8n+4}$ implies $k\ge\ell+8n+3$.
+Put $P=V_k W$, $N=k+1+\ell$ and $D=p^{3N}$. The choice gives
+\[
+ D\le p^{2(k+1)}u<4D.
+\]
+Hence if $Q(v)\ge b$ then $X(Pv)\ge D$. If $Q(v)\le a$ then,
+by \eqref{coord}, \eqref{tag} and \eqref{small},
+\[
+ 0\le X(Pv)\le p^nD,\qquad
+ 0\le Y(Pv)\le p^{8k}\le p^nD,\qquad
+ |Z(Pv)-Z(P0)|\le p^{3n}D.
+\]
+In particular $v=0$ lies on this side of the gap.
+
+Take $w\in K$ at Euclidean distance at most $D/4$ from $P0$.
+By \eqref{tag} write $w=Pv$ for $v\in K$.
+The high side is impossible by the $X$ coordinate, and on the low side
+the distance is at most $2p^nD$. Thus the closed ball of radius $D/4$
+meets $K$ only in an open ball of radius $4p^nD$ with the same
+centre. Since $N\ge n$, both the outer radius and the ratio of the
+radii tend to zero (inner divided by outer). This proves
+Theorem~\ref{thm}.
+
+\paragraph{Scope.}
+The length in Lemma~\ref{boost} can depend on the original gap.
+We do not claim gaps on any prescribed power scale, or a planar
+analytic example. The third coordinate here serves only as an address
+test; the gap amplification itself is a planar operation.
+
+\paragraph{Verification.}
+The accompanying Lean library \texttt{PowerCrust} proves the example
+from the explicit formulas through the failure of every positive
+lower covering estimate. The standalone \texttt{Statement.lean}
+uses only Mathlib notation, with the Euclidean distance written out.
+Analyticity, surjectivity and the two metric bounds are formalized;
+the additional observations on the rational inverses and determinants
+follow directly from the displayed maps.
+
+\begin{thebibliography}{9}
+\bibitem{Fr} J.~M. Fraser,
+\href{https://jonathan-fraser.github.io/homepage/Chapter17.pdf}
+{Assouad dimension and fractal geometry: updates on open problems},
+8 January 2025, p.~4.
+\bibitem{stairs} A. Hu,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/d099fbb6fa9abc7fa9b5beb80467a48765a21fa1/papers/staircase}
+{Attractors of lower dimension zero and a sharp pinching threshold},
+preprint (2026).
+\bibitem{RSY} H.-J. Ruan, Y.-S. Sun and Y.-C. Yin,
+\href{https://doi.org/10.1007/s11425-006-0433-x}
+{Uniform perfectness of the attractor of bi-Lipschitz IFS},
+Sci. China Ser. A \textbf{49} (2006), 433--438.
+\bibitem{XYS} F. Xie, Y. Yin and Y. Sun,
+\href{https://doi.org/10.1090/S0002-9939-03-06976-4}
+{Uniform perfectness of self-affine sets},
+Proc. Amer. Math. Soc. \textbf{131} (2003), 3053--3057.
+\end{thebibliography}
+\end{document}

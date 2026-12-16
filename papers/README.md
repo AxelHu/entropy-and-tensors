@@ -33,6 +33,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 107 | [Prescribing the Assouad dimensions of projections and distance sets](assigned-gaps/) | [PDF](assigned-gaps/paper.pdf) · [TeX](assigned-gaps/paper.tex) · [Lean](../formal/AssignedGaps.lean) |
 | 109 | [A sharp simultaneous restriction theorem for Assouad dimension](pruning/) | [PDF](pruning/paper.pdf) · [TeX](pruning/paper.tex) · [Lean](../formal/Pruning.lean) |
 | 111 | [Attractors of lower dimension zero and a sharp pinching threshold](staircase/) | [PDF](staircase/paper.pdf) · [TeX](staircase/paper.tex) · [Lean](../formal/Staircase.lean) |
+| 113 | [Two rational contractions with lower dimension zero](analytic-craters/) | [PDF](analytic-craters/paper.pdf) · [TeX](analytic-craters/paper.tex) · [Lean](../formal/PowerCrust.lean) |
 
 ## Ingleton and finite groups
 
