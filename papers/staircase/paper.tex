@@ -1,0 +1,427 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Attractors of lower dimension zero and a sharp pinching threshold},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\low}{\dim_{\mathrm L}}
+\newcommand{\ass}{\dim_{\mathrm A}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ub}{\overline{\dim}_{\mathrm B}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+\newcommand{\bad}{\mathcal P}
+\newcommand{\spec}{\dim_{\mathrm A}^{\theta}}
+\title{\vspace{-8mm}Attractors of lower dimension zero and a sharp pinching threshold}
+\author{Axel Hu\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\mn}{\mathfrak m}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two globally bi-Lipschitz, strictly contracting $C^{1,1}$ diffeomorphisms
+of the plane have a nontrivial, strongly separated attractor of lower
+dimension zero. Both derivatives are constant diagonal matrices on the
+attractor. We also give such examples of each prescribed finite order
+of smoothness. This answers Fraser's Bonus question 2 negatively.
+For $C^{1,\alpha}$ maps in arbitrary dimension we prove that a strict
+derivative pinching condition guarantees positive lower dimension, with
+no separation assumption. The threshold is sharp: even with global
+Euclidean lower and upper Lipschitz bounds $r^{1+\alpha}$ and $r$,
+respectively, uniform perfectness can fail.
+\end{abstract}
+
+\section{The problem and the results}
+
+Write $K$ for the unique nonempty compact set with
+$K=\bigcup_i f_i(K)$ for a finite family of bi-Lipschitz contractions
+of $\R^d$. Let $N_\rho$ count radius-$\rho$ balls in a minimal cover.
+We use the lower dimension
+\[
+ \low K=\sup\{s\ge0:\ \exists c,R_0>0\quad
+ N_\rho(K\cap B(x,R))\ge c(R/\rho)^s
+ \quad(x\in K,\ 0<\rho<R<R_0)\}.
+\]
+The lower spectrum $\low^\theta$ uses only $\rho=R^{1/\theta}$,
+$0<\theta<1$. For a non-singleton compact set, positive lower
+dimension is equivalent to uniform perfectness: for some $\eta>0$
+and all small $R$, each $x\in K$ has another point at distance
+between $\eta R$ and $R$. Indeed, this condition gives two separated
+subballs with centres on $K$ and radii a fixed proportion of $R$
+inside every such ball (apply it at $R/2$), so iteration gives a power
+lower bound. Conversely, arbitrarily large empty annulus ratios
+violate every such bound.
+
+Nontrivial self-affine sets are uniformly perfect \cite{XYS}.
+Ruan, Sun and Yin \cite{RSY} proved this for $C^{1,\alpha}$ bi-Lipschitz
+systems on the line, $0<\alpha\le1$, but showed that $C^1$ does not
+suffice. In the update to Question 17.5.5, Fraser \cite[p.~4]{Fr}
+asks whether $C^{1,\alpha}$ suffices in higher dimensions.
+
+\begin{thm}\label{negative}
+There are two $C^{1,1}$ diffeomorphisms of $\R^2$, both globally
+bi-Lipschitz contractions, with disjoint first-level pieces and
+$\low K=0$. On $K$ their derivatives are constant, respectively
+$\operatorname{diag}(r,r^3)$ and $\operatorname{diag}(r^3,r)$,
+where $r=1/16$. The same example has $\low^\theta K=0$ for
+$3/4\le\theta<1$.
+\end{thm}
+
+The construction works in any $d\ge2$ by adding coordinates multiplied
+by $r^3$. For any integer $k\ge1$ and any $\theta_0>0$ there is also
+a $C^{k,1}$ example with $\low^\theta K=0$ for $\theta_0\le\theta<1$;
+see Section~\ref{finite}. Each statement about $C^{k,1}$ concerns a
+\emph{fixed finite} $k$.
+
+For a linear map $A$ let $\mn(A)=\inf_{|v|=1}|Av|$.
+Write $f_w$ for a word in the maps, outermost letter first.
+
+\begin{thm}\label{positive}
+Let $0<\alpha\le 1$. For a $C^{1,\alpha}$ system in $\R^d$ with
+non-singleton attractor $K$, suppose that, for some $n\ge1$,
+\begin{equation}\label{pinch}
+ \sup_{|w|=n,\ x\in K}\frac{\|Df_w(x)\|^{1+\alpha}}
+                             {\mn(Df_w(x))}<1 .
+\end{equation}
+Then $\low K>0$. In particular this holds if every map has upper
+Lipschitz bound $r<1$ and lower Lipschitz bound $b>r^{1+\alpha}$.
+\end{thm}
+
+\begin{thm}\label{critical}
+For every $0<\alpha\le1$, with $r=1/16$ and $b=r^{1+\alpha}$,
+there exist two $C^{1,\alpha}$ diffeomorphisms of the plane satisfying
+\[
+ b|x-y|\le |f_i(x)-f_i(y)|\le r|x-y|\qquad(x,y\in\R^2)
+\]
+with disjoint first-level pieces and $\low K=0$.
+\end{thm}
+
+In Theorem~\ref{negative} the obstruction is an exponentially large
+ratio of gap to diameter. At the critical exponent an accumulation
+over many scales gives an unbounded ratio even though no single
+scale gives an exponentially large gain.
+
+\section{A staircase invisible in the derivatives}\label{basic}
+
+Fix $r=1/16$, $b=r^3$ and put
+\[
+ A=(-\infty,0]\cup[1,\infty)\cup
+       \bigcup_{j\ge0}[r^j/2,r^j],\qquad
+ h(y)=\int_0^y\dist(t,A)\,dt.
+\]
+The derivative is $1$-Lipschitz, takes values in $[0,1]$ and vanishes
+on the indicated shelves. For $y\ge0$ we have $0\le h(y)\le y^2$ and
+\begin{equation}\label{stairs}
+ h(y)=h(r^j)\ge r^{2j}/64\qquad(r^j/2\le y\le r^j).
+\end{equation}
+For the last bound integrate on $[r^j/4,3r^j/8]$, where the distance
+is at least $r^j/8$.
+
+Take the two maps
+\begin{equation}\label{maps}
+ F(x,y)=(rx,1-b+by),\qquad
+ G(x,y)=(1-b+bx-r^2h(y),ry).
+\end{equation}
+They are global $C^{1,1}$ diffeomorphisms by triangular substitution.
+In the maximum norm their Lipschitz constants are at most $1/8$ and
+those of the inverses at most $8192$, directly from $|h'|\le1$.
+Thus even $1/4$ and $16384$ suffice in Euclidean distance. Both maps
+preserve the unit square, with $x\le r$ on its first image and
+$x\ge1/2$ on the second. In particular the attractor is strongly
+separated and nontrivial. It is the disjoint union of
+$G^jFK$, $j\ge0$, and the fixed point $(1,0)$ of $G$. Each $G^jFK$
+is on shelf $j$ in the $y$ coordinate, proving the derivative
+assertion.
+
+For $z=(x,y)$ write $u(z)=1-x$. We claim
+\begin{equation}\label{band}
+ u(G^j z)\le 2r^{2j}\quad(z\in K),\qquad
+ u(G^j z)\ge r^{2j}/64\quad(z\in FK).
+\end{equation}
+Indeed, $u(Gz)=b u(z)+r^2 h(y)$. The upper bound follows by induction
+using $2b+r^2\le2r^2$; for the lower bound use \eqref{stairs}
+at the preceding step, with $u(z)\ge1-r$ at step zero.
+The $x$ projection of $G^n FK$ is thus at distance at least
+$r^{2n}/128$ from that of the rest of $K$: later runs have
+$u\le2r^{2(n+1)}$, and earlier runs have $u\ge4r^{2n}$.
+
+Now consider $C_n=F^nG^nFK$. The outer $F$'s multiply this gap
+by $r^n$. An earlier exit from the $F$ run gives an even larger
+horizontal gap by the separation of the first-level strips.
+However, the shear in \eqref{maps} translates every point of a
+given shelf by the same amount. Therefore each step along the $G$
+run multiplies the horizontal width by $b$ and the vertical width
+by $r$, and we obtain
+\[
+ \dist(C_n,K\setminus C_n)\ge r^{3n}/128,
+ \qquad \diam C_n\le 2r^{4n}.
+\]
+For a centre in $C_n$ use radius $R=r^{3n}/256$. There are no
+other pieces in the ball, so uniform perfectness fails. At every
+$\theta\ge3/4$ with $\theta<1$, resolution
+$R^{1/\theta}\ge R^{4/3}$ needs only a bounded number of balls.
+This proves Theorem~\ref{negative}.
+
+\section{Higher finite regularity}\label{finite}
+
+Fix an integer $k\ge1$ and choose a nonzero nonnegative smooth function
+$\psi$ supported in $(1/4,3/8)$ with $\|\psi\|_\infty\le1$.
+Let $c=\int\psi$ and take $0<r\le1/16$ so small that
+$2r^{k+1}<c/2$. Use $b=r^D$ for an integer $D\ge k+2$.
+In \eqref{maps} replace the factor $r^2$ by $r^{k+1}$ and put
+\[
+ h(0)=0,\qquad h'(y)=\sum_{j\ge0} r^{kj}\psi(y/r^j).
+\]
+The summands have disjoint supports. Derivatives of $h'$ through
+order $k-1$ extend continuously by zero across the origin by the
+scaling bounds $O(r^{(k-i)j})$ for order $i$. The last derivative
+is Lipschitz, since its derivative off zero is uniformly bounded.
+Thus $h\in C^{k,1}$, and all derivatives of orders $1$ through $k$
+of $h$ vanish on the shelves and at zero.
+The plateau value on shelf $j$ is now
+$c r^{(k+1)j}/(1-r^{k+1})$.
+
+The maps are still globally bi-Lipschitz strict contractions by
+triangularity and $\|h'\|_\infty\le1$. The same recursion gives
+\[
+ c r^{(k+1)j}\le u(G^j z)\le 2r^{(k+1)j}\qquad(z\in FK).
+\]
+Here the upper bound uses $c/(1-r^{k+1})<1$ and
+$b/r^{k+1}\le r$. Thus $C_n$ has gap at least
+$(c/2)r^{(k+2)n}$ and diameter at most $2r^{(D+1)n}$.
+Choosing $(k+2)/(D+1)\le\theta_0$ proves the assertion.
+
+\section{Strict pinching}\label{strict}
+
+\begin{proof}[Proof of Theorem~\ref{positive}]
+We use inverse derivative normalization on a chart of minimal
+dimension. This last qualification matters: an invertible normalized
+limit might otherwise map the observed set into a hyperplane.
+
+\smallskip\noindent\textit{A chart.}
+Let $p$ be the smallest dimension of a $C^{1,\alpha}$ embedded
+submanifold containing $K$ locally near \emph{some} point of $K$.
+One has $p\ge 1$: every point is in arbitrarily small injective
+images of the non-singleton $K$. Take a chart in such a neighbourhood.
+There is a word $v$ sending all of $K$ into this neighbourhood,
+since the cylinders through the chosen point shrink to it.
+Composing $f_v$ with the flattening chart and projecting to the
+first $p$ coordinates gives a $C^{1,\alpha}$ map $\Phi$ on a
+neighbourhood of $K$. Its restriction to $K$ is bi-Lipschitz onto
+$E=\Phi(K)$, with inverse the restriction of a $C^{1,\alpha}$ map
+$J$ on a neighbourhood of $E$ (include into the flattened plane
+and invert the chart and $f_v$). These assertions use only local
+inverse bounds and compactness. No relative neighbourhood in $E$ of
+any of its points lies in a $C^{1,\alpha}$ hypersurface, since $J$
+would give a lower-dimensional patch of $K$. Consequently any
+$C^{1,\alpha}$ function vanishing on $E$ has zero derivative there,
+by the implicit function theorem.
+
+For each word let $g_w=\Phi f_w J$, on a neighbourhood of $E$.
+The restrictions to $E$ compose in word order. On $E$,
+\[
+ DJ(g_w z)Dg_w(z)=Df_w(Jz)DJ(z)
+\]
+since $Jg_w=f_wJ$ there, using the preceding observation componentwise.
+In particular the derivative norm of $g_w$ is bounded above by a
+fixed multiple of that of $f_w$, and its minimum expansion below by
+a fixed positive multiple of that of $f_w$, at corresponding points.
+By submultiplicativity of the quotient in \eqref{pinch}, we may pass
+to a common large multiple of the given word length and regard those
+words as letters. Denoting the associated maps by $g_i$, we have,
+uniformly on $E$,
+\[
+ \|Dg_i\|<1,\qquad
+ \|Dg_i\|^{1+\alpha}/\mn(Dg_i)<1.
+\]
+We can and do require also that $g_i|_E$ contract by a common
+factor $<1$, using that $\Phi|_K$ is bi-Lipschitz. Below $g_w$
+denotes actual composition of these new maps on their neighbourhoods,
+not just their restrictions.
+
+\smallskip\noindent\textit{Normalization.}
+Choose $\delta>0$ so small that, writing
+$B_i(z)=\sup_{|x-z|\le\delta}\|Dg_i(x)\|$ and
+$d_i(z)=\mn(Dg_i(z))$, we have
+\[
+ B_i(z)\le\lambda<1,\qquad B_i(z)^{1+\alpha}/d_i(z)\le q<1
+ \qquad (z\in E).
+\]
+All maps are defined on these balls, with a common derivative
+H\"older bound. For $z\in E$, define $B_w(z),d_w(z)$
+\emph{as products} of the corresponding factors along the orbit,
+applying the rightmost map first. Thus on $\overline B(z,\delta)$
+we have $\|Dg_w\|\le B_w(z)$ and at $z$,
+$\|Dg_w(z)^{-1}\|\le d_w(z)^{-1}$. Also
+\begin{equation}\label{distortion}
+ [Dg_w]_{\alpha,\overline B(z,\delta)}\le C B_w(z),
+ \qquad |g_w(x)-g_w(z)|\le C B_w(z) \quad(x\in E).
+\end{equation}
+For the first bound the chain rule, on prepending $i$, increases
+the seminorm divided by the product by at most $C B_w(z)^\alpha$:
+use the uniform positive lower bound for the single factors.
+Sum a geometric series. For the second, the first fixed number of
+steps puts all of $E$ within $\delta$ of the current base point
+because the restrictions contract. Those finitely many factors
+cost a bounded constant.
+
+Consider
+\[
+ L_{w,z}(x)=Dg_w(z)^{-1}\big(g_w(x)-g_w(z)\big).
+\]
+These maps are uniformly bounded on $E$ and bounded in $C^{1,\alpha}$
+on $\overline B(z,\delta)$. Indeed on prepending a letter $i$ the
+difference $L_{iw,z}-L_{w,z}$ is the first-order Taylor remainder
+of $g_i$ at $g_w(z)$ evaluated at $g_w(x)$, multiplied by
+$Dg_w(z)^{-1}Dg_i(g_w(z))^{-1}$. Its sup norm on either domain is
+at most $C B_w(z)^{1+\alpha}/d_w(z)\le C q^{|w|}$, by
+\eqref{distortion}; on $E$ pairs farther apart than $\delta$
+are harmless by compactness. The derivative of the remainder
+before normalization is
+\[
+ [Dg_i(g_w(x))-Dg_i(g_w(z))]Dg_w(x),
+\]
+whose sup norm and $\alpha$-H\"older seminorm on the ball are
+$O(B_w(z)^{1+\alpha})$, again by \eqref{distortion}. Summation
+proves the asserted bounds.
+
+\smallskip\noindent\textit{No collapsing child.}
+For each letter $i$ fix $z_i\in g_i(E)$. We have
+$\diam g_w(E)\le C\|Dg_w(z_i)\|$ for every word $w$. We claim
+$\diam g_w g_i(E)\ge c_i\|Dg_w(z_i)\|$ for a constant $c_i>0$.
+Otherwise pass to a sequence on which the latter ratio tends to
+zero and on which $Dg_w(z_i)/\|Dg_w(z_i)\|$ converges to a
+norm-one matrix $P$. Pass further so $L_{w,z_i}$ converges in
+$C^1$ on the ball to $L$; the limit is $C^{1,\alpha}$ and
+$DL(z_i)=I$. Then $PL$ vanishes on $g_i(E)$ in this ball.
+A nonzero row gives, after composition with $g_i$, a function
+vanishing locally on $E$ but having nonzero derivative at a
+preimage of $z_i$. This is impossible.
+
+Thus every child has at least a fixed fraction of its parent's
+diameter. Follow cylinders containing an arbitrary point until
+the diameter first drops below $R$. The selected cylinder provides
+a point at distance at least a constant times $R$ from the given
+point. This proves uniform perfectness of $E$, hence also of $K$.
+\end{proof}
+
+\section{The critical example}\label{endpoint}
+
+\begin{proof}[Proof of Theorem~\ref{critical}]
+Fix $r=1/16$, $0<\alpha\le1$, $b=r^{1+\alpha}$ and retain the
+set $A$ of Section~\ref{basic}. Define
+\[
+ h(y)=\int_0^y \dist(t,A)^\alpha\,dt,\qquad
+ S(t)=\frac{|t|^{2\alpha}}{1+|t|^{2\alpha}},\qquad
+ P(y)=\int_0^y S(t)\,dt.
+\]
+Here $h(r^j)=h(1)b^j$ by scaling the gaps, and $h(1)>0$.
+Retain $F(x,y)=(rx,1-b+by)$ and, for sufficiently small $\eps>0$,
+use
+\begin{equation}\label{criticalmap}
+ G(x,y)=\big(1+(b+\eps S(\sigma))(x-1)-\eps h(y),\
+                     ry-\eps P(y)\big),
+ \quad \sigma=\sqrt{(x-1)^2+y^2}.
+\end{equation}
+The two terms involving $S$ allow the shear while respecting
+\emph{both} Euclidean Lipschitz bounds exactly.
+
+These maps are $C^{1,\alpha}$. In particular the term
+$(x-1) S(\sigma)$ has derivative $O(\sigma^{2\alpha})$
+near $(1,0)$, with second derivatives $O(\sigma^{2\alpha-1})$
+off that point. This gives the required H\"older bound by comparing
+the distance between two arguments to half their larger radius;
+away from the origin in these translated coordinates the derivatives
+of orders one and two are bounded.
+
+Write $DG=\left(\begin{smallmatrix}a&e\\0&d\end{smallmatrix}\right)$.
+Then
+\[
+ b+\eps S(\sigma)\le a\le b+3\eps,\quad
+ d=r-\eps S(y),\qquad |e|\le C\eps\sqrt{S(y)} .
+\]
+Indeed the contribution from $S(\sigma)$ to $e$ is bounded by
+$2\eps S(\sigma)|y|/\sigma\le C\eps\sqrt{S(y)}$, considering
+$\sigma\le1$ and $\sigma>1$ separately, and
+$|h'|\le\min(1,|y|^\alpha)$. Since $S(\sigma)\ge S(y)$, for
+small enough $\eps$ both inequalities
+\[
+ (a^2-b^2)(d^2-b^2)\ge b^2e^2,\qquad
+ (r^2-a^2)(r^2-d^2)\ge r^2e^2
+\]
+hold: the left sides are at least constant multiples of
+$\eps S(y)$, the right sides $O(\eps^2 S(y))$. These are the
+determinant tests for $b^2 I\le DG^\top DG\le r^2 I$, the first
+diagonal tests following from $b\le a\le r$ (if $a=b$, then $e=0$).
+The map is a global diffeomorphism by solving first for $y$ and
+then $x$, using the positive lower bounds on the corresponding
+derivatives. Integrate the derivative bounds for the map and
+its inverse to obtain the global metric inequalities.
+
+The unit square and the separated strips of Section~\ref{basic}
+still work for small $\eps$. Starting at $(x_0,y_0)\in FK$ write
+$(x_j,y_j)=G^j(x_0,y_0)$ and $u_j=1-x_j$. Then
+\[
+ \frac12 r^j\le y_j\le r^j,
+ \qquad
+ \sqrt{u_j^2+y_j^2}\le 2r^j .
+\]
+For the first estimate, $0\le P(y)\le y^{1+2\alpha}$ for $y\ge0$,
+so $y_j/r^j$ is bounded below by
+$(1-b)\prod_{\ell\ge0}(1-(\eps/r) r^{2\alpha\ell})>1/2$
+for small $\eps$. The second estimate follows by contraction
+towards $(1,0)$. Setting $v_j=u_j/b^j$ gives
+\[
+ v_{j+1}=(1+O(r^{2\alpha j}))v_j+\eps h(1)/b .
+\]
+The product of the multipliers is bounded, so $v_j=O(j+1)$.
+The errors are then summable, giving the uniform asymptotic
+\[
+ u_j=b^j\big(cj+O(1)\big),\qquad c=\eps h(1)/b>0 .
+\]
+Thus the horizontal width of $G^nFK$ is $O(b^n)$, whereas the
+horizontal distance to all other pieces is $\gtrsim n b^n$ for
+large $n$. Indeed the enclosing intervals are eventually disjoint
+and geometrically decreasing, and each of the finitely many
+initial ones can be replaced by its actual range, bounded away
+from zero in $u$. After applying $F^n$ the diameter is
+$O((rb)^n)$ and the gap at least a constant times $n(rb)^n$,
+including the earlier exits from the $F$ run as before.
+This rules out uniform perfectness.
+\end{proof}
+
+\paragraph{Verification and scope.}
+The accompanying Lean library \texttt{Staircase} proves the explicit
+$C^{1,1}$ counterexample, through the failure of \emph{every} positive
+lower covering estimate, including existence, uniqueness, strong
+separation and the derivative identities on $K$. An independent
+statement uses only Mathlib notation and explicit Euclidean distances.
+The spectrum consequence, higher regularity variants and the two
+threshold theorems are manuscript arguments. The planar constructions
+here have finite smoothness.
+
+\begin{thebibliography}{9}
+\bibitem{Fr} J.~M. Fraser,
+\href{https://jonathan-fraser.github.io/homepage/Chapter17.pdf}
+{Assouad dimension and fractal geometry: updates on open problems},
+8 January 2025, p.~4.
+\bibitem{RSY} H.-J. Ruan, Y.-S. Sun and Y.-C. Yin,
+\href{https://doi.org/10.1007/s11425-006-0433-x}
+{Uniform perfectness of the attractor of bi-Lipschitz IFS},
+Sci. China Ser. A \textbf{49} (2006), 433--438.
+\bibitem{XYS} F. Xie, Y. Yin and Y. Sun,
+\href{https://doi.org/10.1090/S0002-9939-03-06976-4}
+{Uniform perfectness of self-affine sets},
+Proc. Amer. Math. Soc. \textbf{131} (2003), 3053--3057.
+\end{thebibliography}
+\end{document}

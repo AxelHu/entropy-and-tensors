@@ -102,3 +102,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [105](../papers/pruned-pins/) | [`PrunedPins`](PrunedPins.lean) | [9 modules](PrunedPins/) | — | — |
 | [107](../papers/assigned-gaps/) | [`AssignedGaps`](AssignedGaps.lean) | [17 modules](AssignedGaps/) | — | — |
 | [109](../papers/pruning/) | [`Pruning`](Pruning.lean) | [35 modules](Pruning/) | — | — |
+| [111](../papers/staircase/) | [`Staircase`](Staircase.lean) | [13 modules](Staircase/) | — | — |
