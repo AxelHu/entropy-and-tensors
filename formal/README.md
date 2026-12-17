@@ -100,7 +100,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [92](../papers/projective-renewal/) | [`ProjectiveRenewal`](ProjectiveRenewal.lean) | [single file](ProjectiveRenewal.lean) | — | [72](../papers/similarity-overlap/) |
 | [93](../papers/reuleaux-gaps/) | [`ReuleauxGaps`](ReuleauxGaps.lean) | [22 modules](ReuleauxGaps/) | — | — |
 | [94](../papers/plane-renewal/) | [`PlaneRenewal`](PlaneRenewal.lean) | [single file](PlaneRenewal.lean) | — | — |
-| [95](../papers/plane-diameter/) | [`PlaneDiameter`](PlaneDiameter.lean) | [54 modules](PlaneDiameter/) | [SteinerMatching](SteinerMatching.lean) | — |
+| [95](../papers/plane-diameter/) | [`PlaneDiameter`](PlaneDiameter.lean) | [60 modules](PlaneDiameter/) | [SteinerMatching](SteinerMatching.lean) | — |
 | [96](../papers/oscillating-box/) | [`OscillatingBox`](OscillatingBox.lean) | [27 modules](OscillatingBox/) | — | — |
 | [97](../papers/slit-rendezvous/) | [`SlitRendezvous`](SlitRendezvous.lean) | [20 modules](SlitRendezvous/) | — | [93](../papers/reuleaux-gaps/), [95](../papers/plane-diameter/) |
 | [98](../papers/planar-variational/) | [`PlanarVariational`](PlanarVariational.lean) | [single file](PlanarVariational.lean) | — | [70](../papers/diagonal-dimension/) |

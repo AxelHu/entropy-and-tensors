@@ -43,7 +43,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 62 do throwError "unexpected count: {m}"
+  unless m == 68 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, paper {own} declarations / {ownTs} proof constants; {audit.axioms}"
 
 #print axioms PlaneDiameter.main
@@ -66,3 +66,8 @@ run_cmd do
 #print axioms PlaneDiameter.price_node
 #print axioms PlaneDiameter.UpperTest.bound
 #print axioms PlaneDiameter.LowerTest.bound
+
+#print axioms PlaneDiameter.lower_test_certified
+#print axioms PlaneDiameter.tables_iff_upper
+
+#print axioms PlaneDiameter.conic_price_lower

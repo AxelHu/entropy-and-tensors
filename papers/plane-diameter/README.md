@@ -27,18 +27,17 @@ left over.
 
 ## Verification
 
-The result combines Lean, an external finite computation and a short
-rounding argument. It is **not** an end-to-end Lean check of the
-numerical tables.
+The lower reference comparison is now proved in Lean. The 292 upper comparisons still combine an external finite computation with the paper’s rounding argument. Accordingly, Finch’s full conjecture is **not** claimed as an end-to-end Lean result.
 
 * The [statement](Statement.lean) uses Euclidean distance and the
   supremum over Borel probability measures. The example body's
   compactness, convexity, width and diameter are unconditional.
   Maximality, the circumradius estimate and constant-width uniqueness
-  take one hypothesis: [Tables](../../formal/PlaneDiameter/Tables.lean).
+  take one hypothesis: the upper portion of [Tables](../../formal/PlaneDiameter/Tables.lean). The lower portion is now supplied by [the conic certificate](../../formal/PlaneDiameter/ConicLower.lean).
   Lean proves the geometric reduction, interpolations, measure
   approximation, signed quadratic upper bound and error propagation.
   It reuses the negative-type proof from [Steiner matching](../steiner-matching/).
+* The lower witness has 216 points on the **exact** three circular arcs. In coordinates `z=x/√3+iy`, both 120° rotation and squared distance are rational. Seventy-two integer charge values, one two-unit mass correction, and kernel reduction verify the complete 216 × 216 lower distance matrix and weighted sum. No Python, NumPy, trusted native decision tactic or trigonometric rounding is needed for this part. It certifies a value at least 0.667527611795835…, above the target 0.6675276 even after the error allowance.
 * [Table.lean](../../formal/PlaneDiameter/Table.lean) spells out the
   integer charges, matrix accuracy and row tests required. Run
   [diameter.py](diameter.py) with NumPy installed. The floating-point
