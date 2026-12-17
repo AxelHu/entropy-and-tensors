@@ -91,7 +91,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [83](../papers/steiner-matching/) | [`SteinerMatching`](SteinerMatching.lean) | [55 modules](SteinerMatching/) | — | — |
 | [84](../papers/clock-projections/) | [`ClockProjections`](ClockProjections.lean) | [12 modules](ClockProjections/) | — | — |
 | [85](../papers/star-ratio/) | [`StarRatio`](StarRatio.lean) | [20 modules](StarRatio/) | — | — |
-| [86](../papers/parabolic-layers/) | [`ParabolicLayers`](ParabolicLayers.lean) | [21 modules](ParabolicLayers/) | [DiagonalDimension](DiagonalDimension.lean) | — |
+| [86](../papers/parabolic-layers/) | [`ParabolicLayers`](ParabolicLayers.lean) | [23 modules](ParabolicLayers/) | [DiagonalDimension](DiagonalDimension.lean) | — |
 | [87](../papers/planar-star/) | [`PlanarStar`](PlanarStar.lean) | [56 modules](PlanarStar/) | [StarRatio](StarRatio.lean) | — |
 | [88](../papers/triangular-rates/) | [`TriangularRates`](TriangularRates.lean) | [7 modules](TriangularRates/) | — | [68](../papers/affine-overlap/) |
 | [89](../papers/polygon-star/) | [`PolygonStar`](PolygonStar.lean) | [42 modules](PolygonStar/) | [PlanarStar](PlanarStar.lean) | — |
