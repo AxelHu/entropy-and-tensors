@@ -27,8 +27,13 @@ a planar counterexample.
 The explicit planar counterexample is proved **end to end** in Lean.
 [Statement.lean](Statement.lean) states the result in Mathlib notation
 using Euclidean distances and quantifying directly over proposed
-covering inequalities. The spectrum consequence, higher regularity
-versions and the sharp threshold are paper arguments.
+covering inequalities. The full negative Theorem 1.1 now also includes
+the same example's zero lower spectrum at every $3/4\leq\theta<1$,
+including the endpoint. [Spectrum](../../formal/Staircase/Spectrum.lean)
+fixes a finite net in a rescaled Euclidean ball and uses the prescribed
+resolution $R^{1/\theta}$, rather than choosing the two radii independently.
+The higher-regularity variants and the two pinching theorems are still
+manuscript arguments. The PDF's formal-scope paragraph predates this addition.
 
 From the repository root:
 
@@ -39,7 +44,7 @@ lake env lean -t0 -DwarningAsError=true papers/staircase/Audit.lean
 lake env leanchecker --fresh -v Staircase
 ```
 
-All 14 modules passed a clean build and kernel replay, including a
-separate fresh replay. The audit covers 126 local declarations,
-including 94 proof constants. Only the three standard Lean axioms
-were found.
+The expanded proof and independent statement compile. The axiom audit covers
+15 local modules, 134 declarations including 101 proof constants; only the
+three standard Lean axioms were found. The separate replay command above
+rechecks proof terms in a fresh kernel.

@@ -43,7 +43,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 14 do throwError "unexpected count: {m}"
+  unless m == 15 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, paper {own} declarations / {ownTs} proof constants; {audit.axioms}"
 
 #print axioms Staircase.stair_deriv
@@ -71,3 +71,5 @@ run_cmd do
 #print axioms Staircase.regular_maps
 #print axioms Staircase.diagonal
 #print axioms Staircase.onto
+
+#print axioms Staircase.lower_spectrum_fails

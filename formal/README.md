@@ -115,7 +115,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [108](../papers/delay-spectrum/) | [`DelaySpectrum`](DelaySpectrum.lean) | [single file](DelaySpectrum.lean) | — | [74](../papers/similarity-dimension/) |
 | [109](../papers/pruning/) | [`Pruning`](Pruning.lean) | [35 modules](Pruning/) | — | — |
 | [110](../papers/spectrum-projections/) | [`SlopeClouds`](SlopeClouds.lean) | [18 modules](SlopeClouds/) | — | — |
-| [111](../papers/staircase/) | [`Staircase`](Staircase.lean) | [13 modules](Staircase/) | — | — |
+| [111](../papers/staircase/) | [`Staircase`](Staircase.lean) | [14 modules](Staircase/) | — | — |
 | [112](../papers/cluster-pressure/) | [`ClusterPressure`](ClusterPressure.lean) | [single file](ClusterPressure.lean) | — | — |
 | [113](../papers/analytic-craters/) | [`PowerCrust`](PowerCrust.lean) | [13 modules](PowerCrust/) | — | — |
 | [114](../papers/guarded-words/) | [`GuardedWords`](GuardedWords.lean) | [single file](GuardedWords.lean) | — | — |
