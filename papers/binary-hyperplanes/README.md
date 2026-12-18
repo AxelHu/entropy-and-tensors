@@ -37,13 +37,20 @@ division tensors satisfying the hypotheses and giving identical tests
 are equal. [FourCellStatement.lean](FourCellStatement.lean) also verifies
 the four ordered-representation counts with prescribed input bits and
 the existence of solutions for every pair of prescribed bits, in §1.
-The Reed–Muller distance proposition in §5 remains a manuscript argument.
+[SyndromeStatement.lean](SyndromeStatement.lean) verifies two separate
+parts of §5: equality of second-order syndromes is exactly equality
+modulo multilinear degree at most N−3, and the labelled simplex points
+give the claimed moments. This does not yet prove the Reed–Muller
+distance proposition: the determinant moments, alternating
+factorization, distinctness of the witness and sharp weight bound
+remain separate steps.
 
 ```sh
 lake build BinaryHyperplanes
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/Statement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/ReconstructionStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/FourCellStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/SyndromeStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/Audit.lean
 lake env leanchecker --fresh -v BinaryHyperplanes
 ```

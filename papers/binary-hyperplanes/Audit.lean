@@ -43,7 +43,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 19 do throwError "unexpected count: {m}"
+  unless m == 20 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, paper {own} declarations / {ownTs} proof constants; {audit.axioms}"
 
 #print axioms BinaryHyperplanes.parity
@@ -69,3 +69,7 @@ run_cmd do
 
 #print axioms BinaryHyperplanes.FourCells.four_cell_counts
 #print axioms BinaryHyperplanes.FourCells.all_prescribed_bits
+
+#print axioms BinaryHyperplanes.Syndrome.reed_muller_iff_zero_syndrome
+#print axioms BinaryHyperplanes.Syndrome.same_syndrome_iff
+#print axioms BinaryHyperplanes.Syndrome.simplex_moments

@@ -1,3 +1,4 @@
+import BinaryHyperplanes.Syndrome
 import BinaryHyperplanes.FourCells
 import BinaryHyperplanes.Reconstruction
 import BinaryHyperplanes.Cubic
