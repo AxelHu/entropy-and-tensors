@@ -38,13 +38,18 @@ budget in expectation and the resulting arbitrarily late deterministic
 prefix lower bound for any probability law on proper arrays with measurable
 cost. The same statement file gives convergence of the prefix ratio
 under an eventual optimal ceiling up to an additive constant. This is
-the first assertion of the stability proposition; the finer birth-time
-rules and bilinear application remain manuscript arguments.
+the convergence assertion. [BirthStatement.lean](BirthStatement.lean)
+checks the full optimal-prefix stability proposition, including both
+birth-time rules up to $o(N^2)$ exceptions. Each sufficiently late
+violation spends an explicit positive multiple of the inverse square
+of its larger endpoint in the original prefix certificate. The
+bilinear application is developed in a separate companion.
 
 ```sh
 lake build PrefixColours
 lake env lean -t0 -DwarningAsError=true papers/prefix-colours/Statement.lean
 lake env lean -t0 -DwarningAsError=true papers/prefix-colours/ExpectationStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/prefix-colours/BirthStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/prefix-colours/Audit.lean
 lake env leanchecker --fresh -v PrefixColours
 ```
