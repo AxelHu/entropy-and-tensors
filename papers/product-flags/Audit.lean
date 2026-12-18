@@ -43,7 +43,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 15 do throwError "unexpected count: {m}"
+  unless m == 16 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, paper {own} declarations / {ownTs} proof constants; {audit.axioms}"
 
 #print axioms ProductFlags.transfer
@@ -64,3 +64,7 @@ run_cmd do
 #print axioms ProductFlags.group_example
 #print axioms ProductFlags.linear_example
 #print axioms ProductFlags.attains
+
+#print axioms ProductFlags.Asymptotic.discrete_mean_eventual
+#print axioms ProductFlags.Asymptotic.discrete_frequency_eventual
+#print axioms ProductFlags.Asymptotic.discrete_dyadic_limits

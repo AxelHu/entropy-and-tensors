@@ -29,16 +29,20 @@ it does **not** give an upper bound on arbitrary Sidon sequences.
 the two sharp finite inequalities (the integrals written as exact sums).
 `.set_flag` and `.space_flag` give attaining infinite flags, the latter
 in the algebraic closure of every prime field. The library also checks the
-closed forms for their costs. The passage to limiting densities, equality
-classification, stability, extra factors and Sidon discussion are paper arguments.
+closed forms for their costs. [AsymptoticStatement.lean](AsymptoticStatement.lean)
+checks the limiting upper harmonic frequency and lower discrete mean,
+including both limits for the dyadic attaining profile. The sums start
+at size two (a size-one term divided by log N vanishes). The separate
+equality classification, stability, extra factors and Sidon discussion
+are paper arguments.
 
 ```sh
 lake build ProductFlags
 lake env lean -t0 -DwarningAsError=true papers/product-flags/Statement.lean
+lake env lean -t0 -DwarningAsError=true papers/product-flags/AsymptoticStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/product-flags/Audit.lean
 lake env leanchecker --fresh -v ProductFlags
 ```
 
-All 15 modules passed a clean build and individual kernel replay.
-The audit covers 142 declarations, including 119 proof constants,
-with only the three standard Lean axioms.
+The standalone audit traverses all local declarations and accepts only
+the three standard Lean axioms.
