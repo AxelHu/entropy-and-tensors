@@ -16,7 +16,17 @@ The proof uses the prime number theorem in arithmetic progressions (Siegel–Wal
 
 ## Verification
 
-**Selected results, not an end-to-end proof.** Lean verifies the single-stage deterministic choice in Section 5 for arbitrary finite families, with both risk thresholds, including zero tolerances. The sieve, character sums, infinite construction and growth bounds are manuscript arguments.
+**Selected results, not an end-to-end proof.** Lean verifies the single-stage deterministic choice in Section 5 for arbitrary finite families, with both risk thresholds, including zero tolerances. It now proves existence of a single sequence of good shifts meeting
+both tests at every scale, from the expected risks and the incident
+budget. The budget may control an infinite collection of tests because
+only finitely many failed tests would be needed to exclude a finite set
+of candidate shifts. It also checks the choice of prescribed layer sizes
+after deleting collision witnesses, and that their union is infinite
+and Sidon. The finite compatible base-five logarithms in Section 2
+are checked, including the exact order, uniqueness, reduction and
+oddness. The analytic bounds producing the input risks, the sieve and
+character-sum estimates, realization of the layer data, full growth and
+effective complexity remain manuscript arguments.
 
 From the repository root, with the pinned Mathlib cache:
 

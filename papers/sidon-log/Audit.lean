@@ -43,9 +43,17 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 1 do throwError "unexpected count: {m}"
+  unless m == 5 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, paper {own} declarations / {ownTs} proof constants; {audit.axioms}"
 
 #print axioms SidonLog.markov
 #print axioms SidonLog.select_shift
 #print axioms SidonLog.two_thresholds
+
+#print axioms SidonLog.Global.select_all
+#print axioms SidonLog.Global.Data.choose_global
+#print axioms SidonLog.Delete.infinite_after_deleting
+#print axioms SidonLog.TwoAdic.order_five
+#print axioms SidonLog.TwoAdic.exists_unique_log
+#print axioms SidonLog.TwoAdic.reduction
+#print axioms SidonLog.TwoAdic.log_odd
