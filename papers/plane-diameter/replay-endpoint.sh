@@ -4,6 +4,7 @@ export PATH=$HOME/.elan/bin:$PATH
 r="${FINCH_ENDPOINT_ROOT:-$PWD/.lake/finch-endpoint}"
 export FINCH_SHARDS_ROOT="${FINCH_SHARDS_ROOT:-$PWD/.lake/finch-shards}"
 export FINCH_COMPILE_JOBS="${FINCH_COMPILE_JOBS:-3}"
+export FINCH_AGGREGATE_VMEM_KIB="${FINCH_AGGREGATE_VMEM_KIB:-50331648}"
 export r
 python3 papers/plane-diameter/assemble-checks.py "$r"
 lake env bash -c '
@@ -13,10 +14,12 @@ mkdir -p "$r/build/FinchVerified/Ordinary" "$r/logs"
 compile() (
   local m=$1 f="$r/src/FinchVerified/$1.lean" b="$r/build/FinchVerified/$1.olean"
   local log="$r/logs/${1//\//_}"
+  local vmem=12582912
+  case "$m" in AllCases|Main) vmem="$FINCH_AGGREGATE_VMEM_KIB";; esac
   exec {lock}>"$log.lock"
   flock "$lock"
   test -s "$b" && test "$b" -nt "$f" && test -f "$log.ok" && return 0
-  if (ulimit -v 12582912; /usr/bin/time -f "elapsed %e max-KiB %M" nice -n 14 lean -j1 -s 65536 -t0 -DwarningAsError=true --root="$r/src" -o "$b.tmp" "$f") >"$log" 2>&1; then
+  if (ulimit -v "$vmem"; /usr/bin/time -f "elapsed %e max-KiB %M" nice -n 14 lean -j1 -s 65536 -t0 -DwarningAsError=true --root="$r/src" -o "$b.tmp" "$f") >"$log" 2>&1; then
     mv "$b.tmp" "$b"; touch "$log.ok"; printf "compiled %s\n" "$m"
   else
     tail -30 "$log"; printf "failed %s\n" "$m"; return 1
