@@ -27,7 +27,7 @@ left over.
 
 ## Verification
 
-The lower reference comparison is now proved in Lean. For the upper side, the executable integer grid and row checker have a Lean proof of soundness for the exact real-labelled panels, and 290 of the 292 comparisons are kernel checked: [the exact comparison at n=25](UpperSample.lean) and [the other integer certificates](upper-cases/). The reduction from a general mesh point to one of exactly 292 sorted triples is now formalized: rotating or reflecting all the real marks carries both the panel subdivision and the upper bound. The other 2 cases still require kernel-checked acceptance certificates. Accordingly, Finch’s full conjecture is **not** claimed as an end-to-end Lean result.
+The lower reference comparison is now proved in Lean. For the upper side, the executable integer grid and row checker have a Lean proof of soundness for the exact real-labelled panels, and 292 of the 292 comparisons are kernel checked: [the exact comparison at n=25](UpperSample.lean) and [the other integer certificates](upper-cases/). The reduction from a general mesh point to one of exactly 292 sorted triples is now formalized: rotating or reflecting all the real marks carries both the panel subdivision and the upper bound. Each of the 292 comparisons has passed a kernel proof on its own. The importable aggregate replay is still in progress, so the combined end-to-end theorem is not yet marked as replayed.
 
 * The [statement](Statement.lean) uses Euclidean distance and the
   supremum over Borel probability measures. The example body's
@@ -51,7 +51,7 @@ The lower reference comparison is now proved in Lean. For the upper side, the ex
   checks that integer acceptance of the 292 enumerated cases gives the
   full `Tables` hypothesis already used by the main proof. All 292
   candidates passed a separate exact integer **runtime diagnostic**;
-  this is not a kernel proof of the remaining cases. The optional
+  this separate diagnostic is not the kernel acceptance check reported above. The optional
   `certify_upper` tactic generates literal distances as proposals and
   has the kernel check both the rounded grid and the square-root
   inequalities; it does not use `native_decide`.

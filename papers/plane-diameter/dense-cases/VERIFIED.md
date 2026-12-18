@@ -15,3 +15,5 @@
 - n=5, sorted triple (1,1,1): all 327 grid points in 12 tiles, 11 distance blocks, exact signed fee and all original row comparisons. The final theorem `upperCheck 5 grid weights = true` uses only the three standard axioms.
 - n=4, sorted triple (1,1,0): all 401 grid points in 15 tiles, 16 distance blocks, exact signed fee and all original row comparisons. The final theorem `upperCheck 4 grid weights = true` uses only the three standard axioms.
 - n=4, sorted triple (2,0,0): all 401 grid points in 14 tiles, 16 distance blocks, exact signed fee and all original row comparisons. The final theorem `upperCheck 4 grid weights = true` uses only the three standard axioms.
+- n=3, sorted triple (1,1,0): all 532 grid points in 18 tiles, 27 distance blocks, exact signed fee and all original row comparisons. The final theorem `upperCheck 3 grid weights = true` uses only the three standard axioms.
+- n=3, sorted triple (2,0,0): all 531 grid points in 17 tiles, 27 distance blocks, exact signed fee and all original row comparisons. The final theorem `upperCheck 3 grid weights = true` uses only the three standard axioms.
