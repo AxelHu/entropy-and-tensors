@@ -91,6 +91,7 @@ end FinchVerified
 ''')
 write('Main', '''import FinchVerified.AllCases
 import PlaneDiameter.CompactLaw
+import PlaneDiameter.Hausdorff
 import PlaneDiameter.Tables
 
 noncomputable section
@@ -124,6 +125,15 @@ theorem equal_price_iff_support {X : Set ℂ} (hc : IsCompact X) (hn : X.Nonempt
         energy μ = price reuleaux ∧ μ.support ⊆ aligned c d '' X :=
   PlaneDiameter.CompactLaw.equal_price_iff_support (PlaneDiameter.Tables.tests tables) hc hn hd
 
+theorem hausdorff_stability {X : Set ℂ}
+    (h : ∀ x∈X, ∀ y∈X, dist x y ≤ 1) (hw : WidthOne X)
+    (hc : IsCompact X) (hv : Convex ℝ X) :
+    ∃ c d, Metric.hausdorffDist (aligned c d '' X) reuleaux ≤
+      6000*(price reuleaux-price X) :=
+  PlaneDiameter.Hausdorff.width_one_hausdorff_stability
+    (PlaneDiameter.Tables.tests tables) h hw hc hv
+
+#print axioms hausdorff_stability
 #print axioms maximum
 #print axioms equal_price_iff_support
 #print axioms circumradius_stability
