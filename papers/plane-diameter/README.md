@@ -27,13 +27,17 @@ left over.
 
 ## Verification
 
-The lower reference comparison is now proved in Lean. For the upper side, the executable integer grid and row checker have a Lean proof of soundness for the exact real-labelled panels, and 292 of the 292 comparisons are kernel checked: [the exact comparison at n=25](UpperSample.lean) and [the other integer certificates](upper-cases/). The reduction from a general mesh point to one of exactly 292 sorted triples is now formalized: rotating or reflecting all the real marks carries both the panel subdivision and the upper bound. Each of the 292 comparisons has passed a kernel proof on its own. The importable aggregate replay is still in progress, so the combined end-to-end theorem is not yet marked as replayed.
+The lower reference comparison is now proved in Lean. For the upper side, the executable integer grid and row checker have a Lean proof of soundness for the exact real-labelled panels, and 292 of the 292 comparisons are kernel checked: [the exact comparison at n=25](UpperSample.lean) and [the other integer certificates](upper-cases/). The reduction from a general mesh point to one of exactly 292 sorted triples is now formalized: rotating or reflecting all the real marks carries both the panel subdivision and the upper bound. All 292 original comparisons now import into the single replayed endpoint. The six final declarations are kernel checked and do not assume an accepted numerical table.
 
 * The [statement](Statement.lean) uses Euclidean distance and the
   supremum over Borel probability measures. The example body's
   compactness, convexity, width and diameter are unconditional.
-  Maximality, the circumradius estimate and constant-width uniqueness
-  take one hypothesis: the upper portion of [Tables](../../formal/PlaneDiameter/Tables.lean). The lower portion is now supplied by [the conic certificate](../../formal/PlaneDiameter/ConicLower.lean).
+  The statements in that file expose the upper-table input used by each
+  modular proof. The generated `FinchVerified.Main` module discharges it
+  via the complete exact case enumeration, and proves maximality,
+  the circumradius and Hausdorff estimates, and constant-width
+  uniqueness without a numerical hypothesis. The lower portion is
+  supplied by [the conic certificate](../../formal/PlaneDiameter/ConicLower.lean).
   Lean proves the geometric reduction, interpolations, measure
   approximation, signed quadratic upper bound and error propagation.
   It reuses the negative-type proof from [Steiner matching](../steiner-matching/).
@@ -106,6 +110,9 @@ bash papers/plane-diameter/replay-endpoint.sh final
 ```
 
 The organizer provides no trusted proof assumptions. A missing certificate
-causes the final build to fail; until it succeeds the theorem is not
-counted as end-to-end. These are computationally substantial replays;
+causes the final build to fail. The aggregate `FinchVerified.complete`
+has no axioms, and `FinchVerified.tables` and the six endpoint declarations
+use only standard foundational Lean axioms. The endpoint includes the
+support criterion in terms of the unique maximizing reference law, not an
+explicit formula for the maximizing charge. These are substantial replays;
 use a fresh output directory for cold builds.
