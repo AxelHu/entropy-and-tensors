@@ -37,11 +37,12 @@ theorem {name}_checked : {name}_sums = {name}_points.map (fastRow signed) := by
 pts=' ++ '.join(f'{x}_points' for x in groups)
 sums=' ++ '.join(f'{x}_sums' for x in groups)
 correct=', '.join(f'{x}_checked' for x in groups)
+map_append = 'List.map_append, ' if len(groups)>1 else ''
 out('RowResults',groups,f'''def allPoints : List Coord := {pts}
 def allSums : List Int := {sums}
 theorem points_coverage : allPoints = points := by decide +kernel
 theorem sums_sound : allSums = allPoints.map (fastRow signed) := by
-  simp only [allSums, allPoints, List.map_append, {correct}]
+  simp only [allSums, allPoints, {map_append}{correct}]
 ''')
 out('RowFee',['RowResults'],f'''
 def fixedFee : Int := {fee}
@@ -66,10 +67,12 @@ for start in range(0,len(groups),5):
  scans='\n'.join(f'theorem scan_{x} : {x}_sums.all (rowOK {n} fixedFee) = true := by decide +kernel' for x in subset)
  out(name,['RowFee'],scans)
 checks=','.join('scan_'+x for x in groups)
+split_all='List.all_append,' if len(groups)>1 else ''
+join_all=',Bool.and_self' if len(groups)>1 else ''
 out('RowFinal',scan_parts,f'''
 theorem row_scan : allSums.toArray.all (rowOK {n} fixedFee) = true := by
   rw [← Array.all_toList,List.toList_toArray]
-  simp only [allSums,List.all_append,{checks},Bool.and_self]
+  simp only [allSums,{split_all}{checks}{join_all}]
 theorem size_ok : (points.toArray.size == weights.size) = true := by
   rw [List.size_toArray]
   decide +kernel
