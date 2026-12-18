@@ -32,19 +32,25 @@ the same example's zero lower spectrum at every $3/4\leq\theta<1$,
 including the endpoint. [Spectrum](../../formal/Staircase/Spectrum.lean)
 fixes a finite net in a rescaled Euclidean ball and uses the prescribed
 resolution $R^{1/\theta}$, rather than choosing the two radii independently.
-The higher-regularity variants and the two pinching theorems are still
-manuscript arguments. The PDF's formal-scope paragraph predates this addition.
+[CriticalEstimateStatement.lean](CriticalEstimateStatement.lean) checks
+the critical example's two exact Euclidean matrix bounds and uniform
+resonant iteration/adjacent-shelf gap, from the stated derivative margins
+and a common geometric majorant on the iteration defects. It does not
+construct or verify the actual critical maps, the derivative and orbit
+estimates for them, or the resulting attractor statement. The full
+higher-regularity variants and the two pinching theorems remain manuscript
+arguments. The PDF's formal-scope paragraph predates these additions.
 
 From the repository root:
 
 ```sh
 lake build Staircase
 lake env lean -t0 -DwarningAsError=true papers/staircase/Statement.lean
+lake env lean -t0 -DwarningAsError=true papers/staircase/CriticalEstimateStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/staircase/Audit.lean
 lake env leanchecker --fresh -v Staircase
 ```
 
-The expanded proof and independent statement compile. The axiom audit covers
-15 local modules, 134 declarations including 101 proof constants; only the
-three standard Lean axioms were found. The separate replay command above
+The expanded proof and independent statement compile. The standalone audit traverses all local declarations and permits only the
+three standard Lean axioms. The separate replay command above
 rechecks proof terms in a fresh kernel.
