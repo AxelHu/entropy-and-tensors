@@ -16,6 +16,7 @@ for i,proof in enumerate(blocks):
     local=[x for x in re.findall(r'Tile\d_\d+',proof) if x not in []]
     local=list(dict.fromkeys(local))
     if len(local)<2: proof=proof.replace('[List.map_append, ','[')
+    if not local: proof=proof.replace('rw [h]\n  simp only [List.map_nil]','rw [h]; simp only [List.map_nil]')
     (d/f'JoinPanel{i}.lean').write_text('import '+ns+'.GridCore\n'+''.join('import '+ns+'.'+x+'\n' for x in local)
         +header[header.index('namespace '):]+proof+'\nend '+ns+'\n')
     tiles.append(' ++ '.join(x+'.expected' for x in local) if local else '[]')

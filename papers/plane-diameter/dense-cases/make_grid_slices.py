@@ -13,7 +13,7 @@ def lst(xs): return '['+','.join(map(str,xs))+']'
 def pts(xs): return lst(f'({x},{y})' for x,y in xs)
 write('GridCore',f'''import {ns}.Data
 namespace {ns}
-open PlaneDiameter.UpperGridData PlaneDiameter.UpperRecurrence PlaneDiameter.UpperDistanceCert
+open PlaneDiameter.UpperGridData PlaneDiameter.UpperRecurrence PlaneDiameter.UpperDistanceCert PlaneDiameter.UpperTaylor PlaneDiameter.UpperCoordinates
 def vertex (j : Fin 3) (outer : Bool) (i : Nat) : Coord :=
   let m := gridWidth {n}
   let k := sortedTriple {a} {b} {c}
