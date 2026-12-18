@@ -55,9 +55,13 @@ The lower reference comparison is now proved in Lean. For the upper side, the ex
   `certify_upper` tactic generates literal distances as proposals and
   has the kernel check both the rounded grid and the square-root
   inequalities; it does not use `native_decide`.
-* The equality description for arbitrary compact sets via the support
-  of the maximizing measure, and the Hausdorff consequence, are
-  paper arguments.
+* [Compact law attainment](../../formal/PlaneDiameter/CompactLaw.lean)
+  checks that the energy is attained on every nonempty compact set.
+  Given the finite upper table, equality holds exactly when some rigid
+  alignment lies inside the Reuleaux triangle and contains the support
+  of a maximizing probability on that triangle. This formulation does
+  not assert uniqueness of the maximizing probability. That uniqueness
+  and the Hausdorff consequence are still paper arguments.
 
 Run from the repository root:
 
@@ -79,3 +83,22 @@ lake env lean --run papers/plane-diameter/UpperDiagnostic.lean /tmp/finch-upper.
 ```
 
 The dense n=1 and n=2 comparisons are replayable via the [sharded exact certificate](dense-cases/README.md); [completed dense cases](dense-cases/VERIFIED.md). The checked endpoint is the same original Boolean comparison.
+
+
+The [full-table proof organizer](assemble-checks.py) generates a Lean
+check of equality between the literal coverage list and the original
+292 sorted rows. The coverage check already passes in the kernel. To
+complete a fresh replay of the endpoint, compile the dense and ordinary
+row certificates before asking Lean to assemble their proofs:
+
+```sh
+lake build PlaneDiameter +PlaneDiameter.CompactLaw
+bash papers/plane-diameter/dense-cases/run-all.sh
+bash papers/plane-diameter/replay-endpoint.sh compile-ordinary
+bash papers/plane-diameter/replay-endpoint.sh final
+```
+
+The organizer provides no trusted proof assumptions. A missing certificate
+causes the final build to fail; until it succeeds the theorem is not
+counted as end-to-end. These are computationally substantial replays;
+use a fresh output directory for cold builds.

@@ -6,7 +6,7 @@ n,a,b,c,block=map(int,sys.argv[1:])
 mod=f'N{n:02d}_{a}_{b}_{c}'
 d=root/'src'/'FinchShards'/mod
 d.mkdir(parents=True,exist_ok=False)
-grid=json.load(open(root/f'grid-{n:02d}.json'))
+grid=json.load(open(root/f'grid-{mod}.json'))
 weights=next(row[4] for row in map(json.loads,open(os.environ['FINCH_SHARDS_WEIGHTS'])) if row[:4]==[n,a,b,c])
 assert len(grid)==len(weights)>0
 def lst(xs): return '['+','.join(map(str,xs))+']'

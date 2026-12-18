@@ -4,8 +4,8 @@ root=pathlib.Path(os.environ['FINCH_SHARDS_ROOT'])
 n,a,b,c,block=map(int,sys.argv[1:])
 mod=f'N{n:02d}_{a}_{b}_{c}'
 d=root/'src'/'FinchShards'/mod
-grid=json.load(open(root/f'grid-{n:02d}.json'))
-parts=json.load(open(root/f'parts-{n:02d}.json'))
+grid=json.load(open(root/f'grid-{mod}.json'))
+parts=json.load(open(root/f'parts-{mod}.json'))
 assert len(parts)==6 and sum(parts)==len(grid)
 ns='FinchShards.'+mod
 def write(name,s): (d/(name+'.lean')).write_text(s)
