@@ -29,14 +29,20 @@ bounds, the uniqueness of the encoded representative and its two
 congruences, and the early collision tests in Section 2 are also
 checked. These tests eliminate nontrivial same-level collisions,
 force the largest level onto both sides, and force unequal lower
-levels to differ by a factor of at least five. The analytic bounds producing the input risks, the sieve and
-character-sum estimates, realization of the layer data, full growth and
-effective complexity remain manuscript arguments.
+levels to differ by a factor of at least five. Lean now also checks
+the matched-level candidate congruence, its size cutoff, the injective
+marker-residue index and the strict valuation cutoff. Given realized
+encoded layers of the prescribed sizes, [GrowthStatement.lean](GrowthStatement.lean)
+derives both logarithmic exponents and the two-sided count for every
+sufficiently large cutoff. The sieve, character-sum estimates, analytic
+bounds producing the input risks, realization and complexity remain
+manuscript arguments.
 
 From the repository root, with the pinned Mathlib cache:
 
 ~~~sh
 lake build SidonLog
+lake env lean -t0 -DwarningAsError=true papers/sidon-log/GrowthStatement.lean
 lake env leanchecker --fresh SidonLog
 lake env lean -t0 -DwarningAsError=true papers/sidon-log/Audit.lean
 ~~~

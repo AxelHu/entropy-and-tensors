@@ -132,4 +132,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [125](../papers/channel-flags/) | [`ChannelFlags`](ChannelFlags.lean) | [14 modules](ChannelFlags/) | [ProductFlags](ProductFlags.lean) | [123](../papers/product-flags/) |
 | [126](../papers/sparse-switches/) | [`SparseSwitches`](SparseSwitches.lean) | [single file](SparseSwitches.lean) | — | — |
 | [127](../papers/binary-hyperplanes/) | [`BinaryHyperplanes`](BinaryHyperplanes.lean) | [16 modules](BinaryHyperplanes/) | — | — |
-| [128](../papers/sidon-log/) | [`SidonLog`](SidonLog.lean) | [5 modules](SidonLog/) | — | — |
+| [128](../papers/sidon-log/) | [`SidonLog`](SidonLog.lean) | [7 modules](SidonLog/) | — | — |
