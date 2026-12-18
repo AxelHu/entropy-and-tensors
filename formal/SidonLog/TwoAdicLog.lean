@@ -72,7 +72,7 @@ private theorem power_mod_four (a : ℕ) : 5^a%4=1 := by
     5^a%4 = (5%4)^a%4 := Nat.pow_mod 5 a 4
     _ = 1 := by simp
 
-private theorem exponent_mod (j a b : ℕ) :
+theorem exponent_mod (j a b : ℕ) :
     5^a ≡ 5^b [MOD 2^(j+2)] ↔ a ≡ b [MOD 2^j] := by
   let u : (ZMod (2^(j+2)))ˣ := ZMod.unitOfCoprime 5 ((by decide : Nat.Coprime 5 2).pow_right _)
   have he : (u^a=u^b) ↔ 5^a ≡ 5^b [MOD 2^(j+2)] := by

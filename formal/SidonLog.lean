@@ -1,3 +1,4 @@
+import SidonLog.LevelTests
 import SidonLog.Selection
 import SidonLog.GlobalChoices
 import SidonLog.Delete

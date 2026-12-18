@@ -24,7 +24,12 @@ of candidate shifts. It also checks the choice of prescribed layer sizes
 after deleting collision witnesses, and that their union is infinite
 and Sidon. The finite compatible base-five logarithms in Section 2
 are checked, including the exact order, uniqueness, reduction and
-oddness. The analytic bounds producing the input risks, the sieve and
+oddness. The least powers of three, their size and divisibility
+bounds, the uniqueness of the encoded representative and its two
+congruences, and the early collision tests in Section 2 are also
+checked. These tests eliminate nontrivial same-level collisions,
+force the largest level onto both sides, and force unequal lower
+levels to differ by a factor of at least five. The analytic bounds producing the input risks, the sieve and
 character-sum estimates, realization of the layer data, full growth and
 effective complexity remain manuscript arguments.
 
