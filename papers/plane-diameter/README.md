@@ -27,7 +27,7 @@ left over.
 
 ## Verification
 
-The lower reference comparison is now proved in Lean. For the upper side, the executable integer grid and row checker have a Lean proof of soundness for the exact real-labelled panels, and three of the 292 comparisons are kernel checked: [the exact comparison at \(n=25\)](UpperSample.lean), and the two executable certificates at \(n=28\), [\((5,5,4)\)](upper-cases/Case28_05_05_04.lean) and [\((6,4,4)\)](upper-cases/Case28_06_04_04.lean). The reduction from a general mesh point to one of exactly 292 sorted triples is now formalized: rotating or reflecting all the real marks carries both the panel subdivision and the upper bound. The other 289 cases still require kernel-checked acceptance certificates. Accordingly, Finch’s full conjecture is **not** claimed as an end-to-end Lean result.
+The lower reference comparison is now proved in Lean. For the upper side, the executable integer grid and row checker have a Lean proof of soundness for the exact real-labelled panels, and 14 of the 292 comparisons are kernel checked: [the exact comparison at n=25](UpperSample.lean) and [the other integer certificates](upper-cases/). The reduction from a general mesh point to one of exactly 292 sorted triples is now formalized: rotating or reflecting all the real marks carries both the panel subdivision and the upper bound. The other 278 cases still require kernel-checked acceptance certificates. Accordingly, Finch’s full conjecture is **not** claimed as an end-to-end Lean result.
 
 * The [statement](Statement.lean) uses Euclidean distance and the
   supremum over Borel probability measures. The example body's
@@ -49,7 +49,12 @@ The lower reference comparison is now proved in Lean. For the upper side, the ex
   (including collapsed arcs), and the implication from a successful
   integer check to the actual upper bound. [UpperStatement](UpperStatement.lean)
   checks that integer acceptance of the 292 enumerated cases gives the
-  full `Tables` hypothesis already used by the main proof.
+  full `Tables` hypothesis already used by the main proof. All 292
+  candidates passed a separate exact integer **runtime diagnostic**;
+  this is not a kernel proof of the remaining cases. The optional
+  `certify_upper` tactic generates literal distances as proposals and
+  has the kernel check both the rounded grid and the square-root
+  inequalities; it does not use `native_decide`.
 * The equality description for arbitrary compact sets via the support
   of the maximizing measure, and the Hausdorff consequence, are
   paper arguments.
@@ -64,4 +69,11 @@ lake env lean -t0 -DwarningAsError=true papers/plane-diameter/UpperSample.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/UpperStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/Audit.lean
 lake env leanchecker --fresh -v PlaneDiameter
+```
+
+To rerun the exact integer diagnostic independently of the kernel proof:
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 papers/plane-diameter/propose_upper.py > /tmp/finch-upper.jsonl
+lake env lean --run papers/plane-diameter/UpperDiagnostic.lean /tmp/finch-upper.jsonl
 ```

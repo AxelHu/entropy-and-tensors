@@ -1,3 +1,4 @@
+import PlaneDiameter.UpperRecurrence
 import PlaneDiameter.UpperDistanceCert
 import PlaneDiameter.UpperGlobal
 import PlaneDiameter.ConicLower
