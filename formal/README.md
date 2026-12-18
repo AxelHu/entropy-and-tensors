@@ -131,5 +131,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [124](../papers/symbolic-minima/) | [`SymbolicMinima`](SymbolicMinima.lean) | [single file](SymbolicMinima.lean) | — | — |
 | [125](../papers/channel-flags/) | [`ChannelFlags`](ChannelFlags.lean) | [14 modules](ChannelFlags/) | [ProductFlags](ProductFlags.lean) | [123](../papers/product-flags/) |
 | [126](../papers/sparse-switches/) | [`SparseSwitches`](SparseSwitches.lean) | [single file](SparseSwitches.lean) | — | — |
-| [127](../papers/binary-hyperplanes/) | [`BinaryHyperplanes`](BinaryHyperplanes.lean) | [19 modules](BinaryHyperplanes/) | — | — |
+| [127](../papers/binary-hyperplanes/) | [`BinaryHyperplanes`](BinaryHyperplanes.lean) | [21 modules](BinaryHyperplanes/) | — | — |
 | [128](../papers/sidon-log/) | [`SidonLog`](SidonLog.lean) | [single file](SidonLog.lean) | — | — |

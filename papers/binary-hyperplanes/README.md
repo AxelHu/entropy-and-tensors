@@ -51,9 +51,12 @@ lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/Statement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/ReconstructionStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/FourCellStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/SyndromeStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/WeightStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/Audit.lean
 lake env leanchecker --fresh -v BinaryHyperplanes
 ```
 
 The standalone audit traverses the dependencies of every local
 declaration and permits only the three standard Lean axioms.
+
+[WeightStatement.lean](WeightStatement.lean) checks the determinant's parity and the diagonal and transverse syndrome identities, and the rank-plus-two support lower bound for a positive even-rank second-moment matrix. The simplex points are distinct given independent directions. The alternating Gram factorization and its link to exact distance are not asserted by this companion.

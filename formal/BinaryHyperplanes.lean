@@ -1,3 +1,5 @@
+import BinaryHyperplanes.DeterminantSyndrome
+import BinaryHyperplanes.SyndromeWeight
 import BinaryHyperplanes.Syndrome
 import BinaryHyperplanes.FourCells
 import BinaryHyperplanes.Reconstruction
