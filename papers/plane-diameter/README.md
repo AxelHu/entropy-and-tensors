@@ -27,7 +27,7 @@ left over.
 
 ## Verification
 
-The lower reference comparison is now proved in Lean. For the upper side, the executable integer grid and row checker have a Lean proof of soundness for the exact real-labelled panels, and 288 of the 292 comparisons are kernel checked: [the exact comparison at n=25](UpperSample.lean) and [the other integer certificates](upper-cases/). The reduction from a general mesh point to one of exactly 292 sorted triples is now formalized: rotating or reflecting all the real marks carries both the panel subdivision and the upper bound. The other 4 cases still require kernel-checked acceptance certificates. Accordingly, Finch’s full conjecture is **not** claimed as an end-to-end Lean result.
+The lower reference comparison is now proved in Lean. For the upper side, the executable integer grid and row checker have a Lean proof of soundness for the exact real-labelled panels, and 290 of the 292 comparisons are kernel checked: [the exact comparison at n=25](UpperSample.lean) and [the other integer certificates](upper-cases/). The reduction from a general mesh point to one of exactly 292 sorted triples is now formalized: rotating or reflecting all the real marks carries both the panel subdivision and the upper bound. The other 2 cases still require kernel-checked acceptance certificates. Accordingly, Finch’s full conjecture is **not** claimed as an end-to-end Lean result.
 
 * The [statement](Statement.lean) uses Euclidean distance and the
   supremum over Borel probability measures. The example body's
@@ -59,19 +59,26 @@ The lower reference comparison is now proved in Lean. For the upper side, the ex
   checks that the energy is attained on every nonempty compact set.
   Given the finite upper table, equality holds exactly when some rigid
   alignment lies inside the Reuleaux triangle and contains the support
-  of a maximizing probability on that triangle. This formulation does
-  not assert uniqueness of the maximizing probability. That uniqueness remains a paper argument. The [Hausdorff estimate](../../formal/PlaneDiameter/Hausdorff.lean) is proved from the table separately: each arc is traced with speed at most one in the gap parameter; constant width and convexity give the reverse inclusion at the same distance. The resulting stability constant is 6000.
+  of a maximizing probability on that triangle. The separate
+  [unique-law proof](../../formal/PlaneDiameter/UniqueLaw.lean) shows
+  that the maximizing law is unique on any nonempty compact set.
+  The signed energy comparison is an average of squares of
+  one-dimensional distribution differences, and Fourier uniqueness
+  identifies the law in the zero case. The equality description now
+  names the unique maximizing charge of the reference triangle.
+  The [Hausdorff estimate](../../formal/PlaneDiameter/Hausdorff.lean) is proved from the table separately: each arc is traced with speed at most one in the gap parameter; constant width and convexity give the reverse inclusion at the same distance. The resulting stability constant is 6000.
 
 Run from the repository root:
 
 ```sh
 OPENBLAS_NUM_THREADS=1 python3 papers/plane-diameter/diameter.py
-lake build PlaneDiameter +PlaneDiameter.CompactLaw +PlaneDiameter.Hausdorff
+lake build PlaneDiameter +PlaneDiameter.CompactLaw +PlaneDiameter.Hausdorff +PlaneDiameter.UniqueLaw
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/Statement.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/UpperSample.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/UpperStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/Audit.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/HausdorffAudit.lean
+lake env lean -t0 -DwarningAsError=true papers/plane-diameter/UniqueLawAudit.lean
 lake env leanchecker --fresh -v PlaneDiameter
 ```
 
@@ -92,7 +99,7 @@ complete a fresh replay of the endpoint, compile the dense and ordinary
 row certificates before asking Lean to assemble their proofs:
 
 ```sh
-lake build PlaneDiameter +PlaneDiameter.CompactLaw +PlaneDiameter.Hausdorff
+lake build PlaneDiameter +PlaneDiameter.CompactLaw +PlaneDiameter.Hausdorff +PlaneDiameter.UniqueLaw
 bash papers/plane-diameter/dense-cases/run-all.sh
 bash papers/plane-diameter/replay-endpoint.sh compile-ordinary
 bash papers/plane-diameter/replay-endpoint.sh final

@@ -1,0 +1,36 @@
+import PlaneDiameter.UniqueLaw
+
+#print axioms PlaneDiameter.UniqueLaw.cut_measurable
+#print axioms PlaneDiameter.UniqueLaw.cut_nonneg
+#print axioms PlaneDiameter.UniqueLaw.cut_le_one
+#print axioms PlaneDiameter.UniqueLaw.sq_cut
+#print axioms PlaneDiameter.UniqueLaw.cut_sep
+#print axioms PlaneDiameter.UniqueLaw.cut_integral
+#print axioms PlaneDiameter.UniqueLaw.cut_integrable
+#print axioms PlaneDiameter.UniqueLaw.cut_dist
+#print axioms PlaneDiameter.UniqueLaw.projected_cut
+#print axioms PlaneDiameter.UniqueLaw.crossR_cdf
+#print axioms PlaneDiameter.UniqueLaw.cdf_ae_injective
+#print axioms PlaneDiameter.UniqueLaw.cdf_comparison_integrable
+#print axioms PlaneDiameter.UniqueLaw.cdf_discrepancy
+#print axioms PlaneDiameter.UniqueLaw.cdf_eq_zero_below
+#print axioms PlaneDiameter.UniqueLaw.cdf_eq_one_above
+#print axioms PlaneDiameter.UniqueLaw.crossR_eq_iff
+#print axioms PlaneDiameter.UniqueLaw.projection_cross_map
+#print axioms PlaneDiameter.UniqueLaw.weight_eq_zero_outside
+#print axioms PlaneDiameter.UniqueLaw.direction_distance
+#print axioms PlaneDiameter.UniqueLaw.cross_radial
+#print axioms PlaneDiameter.UniqueLaw.projection_bound
+#print axioms PlaneDiameter.UniqueLaw.charFun_projection
+#print axioms PlaneDiameter.UniqueLaw.projection_ae_injective
+#print axioms PlaneDiameter.UniqueLaw.cross_strict
+#print axioms PlaneDiameter.UniqueLaw.compact_common_radius
+#print axioms PlaneDiameter.UniqueLaw.cross_integrable
+#print axioms PlaneDiameter.UniqueLaw.cross_comm
+#print axioms PlaneDiameter.UniqueLaw.mid_ae
+#print axioms PlaneDiameter.UniqueLaw.energy_mid
+#print axioms PlaneDiameter.UniqueLaw.unique_maximizer
+#print axioms PlaneDiameter.UniqueLaw.unique_reference_maximizer
+#print axioms PlaneDiameter.UniqueLaw.equal_price_iff_unique_support
+#print axioms PlaneDiameter.UniqueLaw.referenceLaw_spec
+#print axioms PlaneDiameter.UniqueLaw.equal_price_iff_reference_support
