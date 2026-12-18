@@ -37,13 +37,15 @@ division tensors satisfying the hypotheses and giving identical tests
 are equal. [FourCellStatement.lean](FourCellStatement.lean) also verifies
 the four ordered-representation counts with prescribed input bits and
 the existence of solutions for every pair of prescribed bits, in §1.
-[SyndromeStatement.lean](SyndromeStatement.lean) verifies two separate
-parts of §5: equality of second-order syndromes is exactly equality
-modulo multilinear degree at most N−3, and the labelled simplex points
-give the claimed moments. This does not yet prove the Reed–Muller
-distance proposition: the determinant moments, alternating
-factorization, distinctness of the witness and sharp weight bound
-remain separate steps.
+[DistanceStatement.lean](DistanceStatement.lean) verifies the exact
+Reed–Muller distance proposition in §5 under the original restriction
+hypotheses. It gives the actual diagonal/transverse coordinate chart,
+a polynomial attaining the Hamming distance, and the matching lower
+bound for every polynomial of order at most $N-3$. The proof combines
+[SyndromeStatement.lean](SyndromeStatement.lean), the determinant moments
+and support bound in [WeightStatement.lean](WeightStatement.lean), and
+an explicit alternating elimination that keeps track of rank and the
+independence of the simplex columns.
 
 ```sh
 lake build BinaryHyperplanes
@@ -52,11 +54,10 @@ lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/Reconstruction
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/FourCellStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/SyndromeStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/WeightStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/DistanceStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/Audit.lean
 lake env leanchecker --fresh -v BinaryHyperplanes
 ```
 
 The standalone audit traverses the dependencies of every local
 declaration and permits only the three standard Lean axioms.
-
-[WeightStatement.lean](WeightStatement.lean) checks the determinant's parity and the diagonal and transverse syndrome identities, and the rank-plus-two support lower bound for a positive even-rank second-moment matrix. The simplex points are distinct given independent directions. The alternating Gram factorization and its link to exact distance are not asserted by this companion.

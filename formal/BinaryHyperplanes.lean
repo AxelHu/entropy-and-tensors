@@ -1,3 +1,4 @@
+import BinaryHyperplanes.ExactDistance
 import BinaryHyperplanes.DeterminantSyndrome
 import BinaryHyperplanes.SyndromeWeight
 import BinaryHyperplanes.Syndrome
