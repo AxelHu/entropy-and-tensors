@@ -20,7 +20,7 @@ compile() (
   flock 9
   test -s "$r/build/$path.olean" && test -f "$r/logs/$mod/$name.ok" && return 0
   rm -f "$r/build/$path.tmp.olean"
-  if (ulimit -v 12582912; /usr/bin/time -f "elapsed %e max-KiB %M" nice -n 12 lean -s 65536 -t0 -DwarningAsError=true --root="$r/src" -o "$r/build/$path.tmp.olean" "$r/src/$path.lean") >"$r/logs/$mod/$name.log" 2>&1; then
+  if (ulimit -v 12582912; /usr/bin/time -f "elapsed %e max-KiB %M" nice -n 12 lean -j 1 -s 65536 -t0 -DwarningAsError=true --root="$r/src" -o "$r/build/$path.tmp.olean" "$r/src/$path.lean") >"$r/logs/$mod/$name.log" 2>&1; then
     mv "$r/build/$path.tmp.olean" "$r/build/$path.olean"
     touch "$r/logs/$mod/$name.ok"
     printf "%s checked\n" "$path"

@@ -21,10 +21,16 @@ bash "$d/prepare.sh" 2
 bash "$d/run.sh" N02_1_0_0 gridtiles 0
 bash "$d/run.sh" N02_1_0_0 0 66
 bash "$d/run.sh" N02_1_0_0 all 0
+bash "$d/prepare.sh" 1
+bash "$d/run.sh" N01_1_0_0 gridtiles 0
+bash "$d/run.sh" N01_1_0_0 0 197
+bash "$d/run.sh" N01_1_0_0 all 0
 ~~~
 
 Row ranges accept an exclusive end, can run separately, and skip a file
 only after its prior Lean invocation succeeded. Delete the build and log
 folders under the chosen root for a cold check. Inspect `FinalCertificate.log`,
 which prints the final theorem's axioms. The larger case `n=1` has 197
-distance row chunks of eight rows each.
+distance row chunks of eight rows each. Its final row scans are grouped
+into bounded-size modules; all groups and the single final comparison
+are checked by Lean. See [the completed checks](VERIFIED.md).

@@ -56,10 +56,17 @@ src=src.replace('theorem fee_exact : signedFee allSums.toArray weights = fixedFe
   rw [FinchShards.signedFee_zip _ _ (by decide +kernel)]
   decide +kernel""")
 fee_file.write_text(src)
-scans='\n'.join(f'theorem scan_{x} : {x}_sums.all (rowOK {n} fixedFee) = true := by decide +kernel' for x in groups)
+# Elaborate a handful of decision procedures per module. A single command
+# with all scans inflated Lean's queued stack/address-space requirement.
+scan_parts=[]
+for start in range(0,len(groups),5):
+ subset=groups[start:start+5]
+ name=f'RowScan{start//5:02}'
+ scan_parts.append(name)
+ scans='\n'.join(f'theorem scan_{x} : {x}_sums.all (rowOK {n} fixedFee) = true := by decide +kernel' for x in subset)
+ out(name,['RowFee'],scans)
 checks=','.join('scan_'+x for x in groups)
-out('RowFinal',['RowFee'],f'''
-{scans}
+out('RowFinal',scan_parts,f'''
 theorem row_scan : allSums.toArray.all (rowOK {n} fixedFee) = true := by
   rw [← Array.all_toList,List.toList_toArray]
   simp only [allSums,List.all_append,{checks},Bool.and_self]
@@ -83,4 +90,4 @@ theorem passed : upperCheck {n} grid weights = true := by
   simpa only [List.toList_toArray, signed] using h
 #print axioms passed
 ''')
-(r/f'{mod}.rowjoins').write_text('\n'.join(groups+['RowResults','RowFee','RowFinal','FinalCertificate'])+'\n')
+(r/f'{mod}.rowjoins').write_text('\n'.join(groups+['RowResults','RowFee']+scan_parts+['RowFinal','FinalCertificate'])+'\n')
