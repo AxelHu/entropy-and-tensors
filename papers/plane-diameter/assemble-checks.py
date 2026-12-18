@@ -91,6 +91,7 @@ end FinchVerified
 ''')
 write('Main', '''import FinchVerified.AllCases
 import PlaneDiameter.CompactLaw
+import PlaneDiameter.Tables
 
 noncomputable section
 namespace FinchVerified
@@ -100,7 +101,7 @@ open PlaneDiameter Set
 without a numerical or certificate hypothesis. -/
 theorem maximum {X : Set ℂ} (hn : X.Nonempty)
     (h : ∀ x∈X, ∀ y∈X, dist x y ≤ 1) : price X ≤ price reuleaux :=
-  PlaneDiameter.maximum tables.tests hn h
+  PlaneDiameter.maximum (PlaneDiameter.Tables.tests tables) hn h
 
 theorem circumradius_stability {X : Set ℂ}
     (h : ∀ x∈X, ∀ y∈X, dist x y ≤ 1)
@@ -108,20 +109,20 @@ theorem circumradius_stability {X : Set ℂ}
     ∃ c r, MinDisk X c r ∧ (1/2 ≤ r ∧ r ≤ 1/Real.sqrt 3) ∧
       price X ≤ price reuleaux - defect r/6000 ∧
       price reuleaux - defect r/6000 ≤ price reuleaux - 3/1000*(1/Real.sqrt 3 - r) :=
-  PlaneDiameter.main tables.tests h hd
+  PlaneDiameter.main (PlaneDiameter.Tables.tests tables) h hd
 
 theorem unique_constant_width {X : Set ℂ}
     (h : ∀ x∈X, ∀ y∈X, dist x y ≤ 1) (hw : WidthOne X)
     (hc : IsCompact X) (hv : Convex ℝ X) (he : price X = price reuleaux) :
     ∃ c a, aligned c a '' X = reuleaux :=
-  PlaneDiameter.unique tables.tests h hw hc hv he
+  PlaneDiameter.unique (PlaneDiameter.Tables.tests tables) h hw hc hv he
 
 theorem equal_price_iff_support {X : Set ℂ} (hc : IsCompact X) (hn : X.Nonempty)
     (hd : ∀ x∈X, ∀ y∈X, dist x y ≤ 1) :
     price X = price reuleaux ↔ ∃ c d, aligned c d '' X ⊆ reuleaux ∧
       ∃ μ : MeasureTheory.Measure ℂ, MeasureTheory.IsProbabilityMeasure μ ∧
         energy μ = price reuleaux ∧ μ.support ⊆ aligned c d '' X :=
-  PlaneDiameter.CompactLaw.equal_price_iff_support tables.tests hc hn hd
+  PlaneDiameter.CompactLaw.equal_price_iff_support (PlaneDiameter.Tables.tests tables) hc hn hd
 
 #print axioms maximum
 #print axioms equal_price_iff_support
