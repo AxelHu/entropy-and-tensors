@@ -27,7 +27,7 @@ left over.
 
 ## Verification
 
-The lower reference comparison is now proved in Lean. For the upper side, the executable integer grid and row checker have a Lean proof of soundness for the exact real-labelled panels, and one of the 292 comparisons is [instantiated and kernel checked](UpperSample.lean). The other 291 comparisons and the reduction from arbitrary orderings of the three parameters to the sorted cases are not yet discharged in Lean. Accordingly, Finch’s full conjecture is **not** claimed as an end-to-end Lean result.
+The lower reference comparison is now proved in Lean. For the upper side, the executable integer grid and row checker have a Lean proof of soundness for the exact real-labelled panels, and three of the 292 comparisons are kernel checked: [the exact comparison at \(n=25\)](UpperSample.lean), and the two executable certificates at \(n=28\), [\((5,5,4)\)](upper-cases/Case28_05_05_04.lean) and [\((6,4,4)\)](upper-cases/Case28_06_04_04.lean). The reduction from a general mesh point to one of exactly 292 sorted triples is now formalized: rotating or reflecting all the real marks carries both the panel subdivision and the upper bound. The other 289 cases still require kernel-checked acceptance certificates. Accordingly, Finch’s full conjecture is **not** claimed as an end-to-end Lean result.
 
 * The [statement](Statement.lean) uses Euclidean distance and the
   supremum over Borel probability measures. The example body's
@@ -47,8 +47,9 @@ The lower reference comparison is now proved in Lean. For the upper side, the ex
   [UpperAssembly](../../formal/PlaneDiameter/UpperAssembly.lean) now
   proves the Taylor and rounding enclosures, the endpoint identifications
   (including collapsed arcs), and the implication from a successful
-  integer check to the actual upper bound. The manuscript supplies the
-  symmetry reduction.
+  integer check to the actual upper bound. [UpperStatement](UpperStatement.lean)
+  checks that integer acceptance of the 292 enumerated cases gives the
+  full `Tables` hypothesis already used by the main proof.
 * The equality description for arbitrary compact sets via the support
   of the maximizing measure, and the Hausdorff consequence, are
   paper arguments.
@@ -60,6 +61,7 @@ OPENBLAS_NUM_THREADS=1 python3 papers/plane-diameter/diameter.py
 lake build PlaneDiameter
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/Statement.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/UpperSample.lean
+lake env lean -t0 -DwarningAsError=true papers/plane-diameter/UpperStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/Audit.lean
 lake env leanchecker --fresh -v PlaneDiameter
 ```
