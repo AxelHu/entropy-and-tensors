@@ -27,7 +27,7 @@ left over.
 
 ## Verification
 
-The lower reference comparison is now proved in Lean. The 292 upper comparisons still combine an external finite computation with the paper’s rounding argument. Accordingly, Finch’s full conjecture is **not** claimed as an end-to-end Lean result.
+The lower reference comparison is now proved in Lean. For the upper side, the executable integer grid and row checker have a Lean proof of soundness for the exact real-labelled panels, and one of the 292 comparisons is [instantiated and kernel checked](UpperSample.lean). The other 291 comparisons and the reduction from arbitrary orderings of the three parameters to the sorted cases are not yet discharged in Lean. Accordingly, Finch’s full conjecture is **not** claimed as an end-to-end Lean result.
 
 * The [statement](Statement.lean) uses Euclidean distance and the
   supremum over Borel probability measures. The example body's
@@ -44,8 +44,11 @@ The lower reference comparison is now proved in Lean. The 292 upper comparisons 
   solve only proposes charges. Acceptance of the lower bound and
   all 292 upper bounds (up to symmetry) uses integers and rational
   comparisons, with strict slack greater than $10^{-7}$.
-  The manuscript justifies the Taylor enclosures, the endpoint
-  identifications and symmetry reduction.
+  [UpperAssembly](../../formal/PlaneDiameter/UpperAssembly.lean) now
+  proves the Taylor and rounding enclosures, the endpoint identifications
+  (including collapsed arcs), and the implication from a successful
+  integer check to the actual upper bound. The manuscript supplies the
+  symmetry reduction.
 * The equality description for arbitrary compact sets via the support
   of the maximizing measure, and the Hausdorff consequence, are
   paper arguments.
@@ -56,6 +59,7 @@ Run from the repository root:
 OPENBLAS_NUM_THREADS=1 python3 papers/plane-diameter/diameter.py
 lake build PlaneDiameter
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/Statement.lean
+lake env lean -t0 -DwarningAsError=true papers/plane-diameter/UpperSample.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/Audit.lean
 lake env leanchecker --fresh -v PlaneDiameter
 ```
