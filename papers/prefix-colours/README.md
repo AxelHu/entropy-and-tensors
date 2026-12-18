@@ -39,12 +39,18 @@ prefix lower bound for any probability law on proper arrays with measurable
 cost. The same statement file gives convergence of the prefix ratio
 under an eventual optimal ceiling up to an additive constant. This is
 the first assertion of the stability proposition; the finer birth-time
-rules and bilinear application remain manuscript arguments.
+rules remain manuscript arguments. [BilinearStatement.lean](BilinearStatement.lean)
+proves the sparse quotient obstruction: each pass loses no more
+directions per line than the kernel dimension, and a positive proportion
+of off-diagonal products has at least two nonzero output coordinates.
+The quantified version covers arbitrary adapted independent input lists
+and arbitrary choices of the quotient basis.
 
 ```sh
 lake build PrefixColours
 lake env lean -t0 -DwarningAsError=true papers/prefix-colours/Statement.lean
 lake env lean -t0 -DwarningAsError=true papers/prefix-colours/ExpectationStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/prefix-colours/BilinearStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/prefix-colours/Audit.lean
 lake env leanchecker --fresh -v PrefixColours
 ```
