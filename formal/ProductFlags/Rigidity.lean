@@ -86,8 +86,8 @@ theorem plateau_exact {a b D : ℝ} (ap : 0<a) (ab : a<b) (hD : 2*a≤D) (bD : b
     exact ⟨(div_eq_iff ap.ne').mpr u,(div_eq_iff ap.ne').mpr v⟩
 
 
-private theorem last_plateau {d : ℕ→ℕ} (h : Schedule d) {N : ℕ} (hn : 1<N) :
-    ∃ a D, 1≤a ∧ a<N ∧ 2*a≤D ∧ N≤D ∧ ∀ i∈Ico a N,d i=D := by
+theorem last_maximal_plateau {d : ℕ→ℕ} (h : Schedule d) {N : ℕ} (hn : 1<N) :
+    ∃ a D, 1≤a ∧ a<N ∧ 2*a≤D ∧ N≤D ∧ (∀ i∈Ico a N,d i=D) ∧ (a=1 ∨ d (a-1)≠D) := by
   classical
   let D := d (N-1)
   let P := fun a : ℕ => 1≤a ∧ ∀ i∈Ico a N,d i=D
@@ -100,26 +100,31 @@ private theorem last_plateau {d : ℕ→ℕ} (h : Schedule d) {N : ℕ} (hn : 1<
   obtain ⟨ha,eq⟩ := Nat.find_spec hp
   have han : a<N := (Nat.find_min' hp pre).trans_lt (by omega)
   have hb : N≤D := (show N=(N-1)+1 by omega) ▸ h.space (N-1)
+  have key (ne : a≠1) : d (a-1)≠D := by
+    intro hm
+    have prev : P (a-1) := by
+      refine ⟨by omega,?_⟩
+      intro i hi
+      obtain ⟨hi,hj⟩ := mem_Ico.mp hi
+      by_cases ei : i=a-1
+      · exact ei.symm ▸ hm
+      · exact eq i (mem_Ico.mpr ⟨by omega,hj⟩)
+    exact (show a-1<a by omega).not_ge (Nat.find_min' hp prev)
   have hd : 2*a≤D := by
     by_cases e : a=1
     · omega
-    have key : d (a-1)≠D := by
-      intro hm
-      have prev : P (a-1) := by
-        refine ⟨by omega,?_⟩
-        intro i hi
-        obtain ⟨hi,hj⟩ := mem_Ico.mp hi
-        by_cases ei : i=a-1
-        · exact ei.symm ▸ hm
-        · exact eq i (mem_Ico.mpr ⟨by omega,hj⟩)
-      exact (show a-1<a by omega).not_ge (Nat.find_min' hp prev)
     have ed := eq a (mem_Ico.mpr ⟨le_rfl,han⟩)
     have ep : a-1+1=a := by omega
-    have ej := h.jump (a-1) (by rw [ep,ed]; exact key)
+    have ej := h.jump (a-1) (by rw [ep,ed]; exact key e)
     rwa [ep,ed] at ej
+  exact ⟨a,D,ha,han,hd,hb,eq,em _ |>.imp id key⟩
+
+private theorem last_plateau {d : ℕ→ℕ} (h : Schedule d) {N : ℕ} (hn : 1<N) :
+    ∃ a D, 1≤a ∧ a<N ∧ 2*a≤D ∧ N≤D ∧ ∀ i∈Ico a N,d i=D := by
+  obtain ⟨a,D,ha,han,hd,hb,eq,_⟩ := last_maximal_plateau h hn
   exact ⟨a,D,ha,han,hd,hb,eq⟩
 
-private theorem integrated_plateau {d : ℕ→ℕ} {a b D : ℕ}
+theorem integrated_plateau {d : ℕ→ℕ} {a b D : ℕ}
     (ap : 1≤a) (ab : a≤b) (h : ∀ j∈Ico a b,d j=D) :
     integrated d b=integrated d a + D*(1/(a:ℝ)-1/(b:ℝ)) := by
   unfold integrated

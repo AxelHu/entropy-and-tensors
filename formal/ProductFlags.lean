@@ -1,3 +1,6 @@
+import ProductFlags.Chains
+import ProductFlags.StabilityGap
+import ProductFlags.FieldGraph
 import ProductFlags.Rigidity
 import ProductFlags.Asymptotic
 import ProductFlags.Results

@@ -41,6 +41,7 @@ lake build ProductFlags
 lake env lean -t0 -DwarningAsError=true papers/product-flags/Statement.lean
 lake env lean -t0 -DwarningAsError=true papers/product-flags/AsymptoticStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/product-flags/RigidityStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/product-flags/StabilityStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/product-flags/Audit.lean
 lake env leanchecker --fresh -v ProductFlags
 ```
@@ -48,4 +49,9 @@ lake env leanchecker --fresh -v ProductFlags
 The standalone audit traverses all local declarations and accepts only
 the three standard Lean axioms.
 
-[RigidityStatement.lean](RigidityStatement.lean) proves that equality with the logarithmic lower envelope forces a dyadic cutoff and the unique block profile, together with the normalized subgroup step of the group classification. The quantitative stability estimates are not formalized here.
+[RigidityStatement.lean](RigidityStatement.lean) proves that equality with the logarithmic lower envelope forces a dyadic cutoff and the unique block profile, together with the normalized subgroup step.
+[StabilityStatement.lean](StabilityStatement.lean) proves the full
+classification under fixed translations, for both groups and division rings,
+as well as the near-optimal stability statement with true maximal plateaus.
+The source also verifies that field square graphs are Sidon and their squares
+span the product space by polarization.
