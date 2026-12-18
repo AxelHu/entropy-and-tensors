@@ -27,7 +27,7 @@ left over.
 
 ## Verification
 
-The lower reference comparison is now proved in Lean. For the upper side, the executable integer grid and row checker have a Lean proof of soundness for the exact real-labelled panels, and 136 of the 292 comparisons are kernel checked: [the exact comparison at n=25](UpperSample.lean) and [the other integer certificates](upper-cases/). The reduction from a general mesh point to one of exactly 292 sorted triples is now formalized: rotating or reflecting all the real marks carries both the panel subdivision and the upper bound. The other 156 cases still require kernel-checked acceptance certificates. Accordingly, Finch’s full conjecture is **not** claimed as an end-to-end Lean result.
+The lower reference comparison is now proved in Lean. For the upper side, the executable integer grid and row checker have a Lean proof of soundness for the exact real-labelled panels, and 137 of the 292 comparisons are kernel checked: [the exact comparison at n=25](UpperSample.lean) and [the other integer certificates](upper-cases/). The reduction from a general mesh point to one of exactly 292 sorted triples is now formalized: rotating or reflecting all the real marks carries both the panel subdivision and the upper bound. The other 155 cases still require kernel-checked acceptance certificates. Accordingly, Finch’s full conjecture is **not** claimed as an end-to-end Lean result.
 
 * The [statement](Statement.lean) uses Euclidean distance and the
   supremum over Borel probability measures. The example body's
@@ -77,3 +77,5 @@ To rerun the exact integer diagnostic independently of the kernel proof:
 OPENBLAS_NUM_THREADS=1 python3 papers/plane-diameter/propose_upper.py > /tmp/finch-upper.jsonl
 lake env lean --run papers/plane-diameter/UpperDiagnostic.lean /tmp/finch-upper.jsonl
 ```
+
+The dense n=2 comparison is replayable via the [sharded exact certificate](dense-cases/README.md); [completed dense cases](dense-cases/VERIFIED.md). The checked endpoint is the same original Boolean comparison.
