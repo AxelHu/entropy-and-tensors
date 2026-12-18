@@ -30,16 +30,20 @@ reconstruction of a normalized multiplication from singularity tests.
 surjectivity, the projection obstruction and the three-dimensional
 counterexample in Mathlib notation. The library also proves the
 intrinsic version under the two rank conditions in §2, and the parity
-identity in §3. The four-cell reformulation and the coding and
-reconstruction results in §§5–6 are manuscript arguments.
+identity in §3. [ReconstructionStatement.lean](ReconstructionStatement.lean)
+verifies the complete reconstruction proposition in §6: the nonsingularity
+tests are the components of a single bijection, and two normalized
+division tensors satisfying the hypotheses and giving identical tests
+are equal. The four-cell reformulation and the Reed–Muller distance
+proposition in §5 remain manuscript arguments.
 
 ```sh
 lake build BinaryHyperplanes
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/Statement.lean
+lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/ReconstructionStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/Audit.lean
 lake env leanchecker --fresh -v BinaryHyperplanes
 ```
 
-All 17 modules passed a clean build and individual kernel replay.
-The audit covers 121 local declarations, including 94 proof constants,
-with only the three standard Lean axioms.
+The standalone audit traverses the dependencies of every local
+declaration and permits only the three standard Lean axioms.
