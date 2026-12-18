@@ -34,13 +34,16 @@ identity in §3. [ReconstructionStatement.lean](ReconstructionStatement.lean)
 verifies the complete reconstruction proposition in §6: the nonsingularity
 tests are the components of a single bijection, and two normalized
 division tensors satisfying the hypotheses and giving identical tests
-are equal. The four-cell reformulation and the Reed–Muller distance
-proposition in §5 remain manuscript arguments.
+are equal. [FourCellStatement.lean](FourCellStatement.lean) also verifies
+the four ordered-representation counts with prescribed input bits and
+the existence of solutions for every pair of prescribed bits, in §1.
+The Reed–Muller distance proposition in §5 remains a manuscript argument.
 
 ```sh
 lake build BinaryHyperplanes
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/Statement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/ReconstructionStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/FourCellStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/Audit.lean
 lake env leanchecker --fresh -v BinaryHyperplanes
 ```
