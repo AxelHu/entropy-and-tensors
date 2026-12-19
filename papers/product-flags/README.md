@@ -29,16 +29,30 @@ it does **not** give an upper bound on arbitrary Sidon sequences.
 the two sharp finite inequalities (the integrals written as exact sums).
 `.set_flag` and `.space_flag` give attaining infinite flags, the latter
 in the algebraic closure of every prime field. The library also checks the
-closed forms for their costs. The passage to limiting densities, equality
-classification, stability, extra factors and Sidon discussion are paper arguments.
+closed forms for their costs. [AsymptoticStatement.lean](AsymptoticStatement.lean)
+checks the limiting upper harmonic frequency and lower discrete mean,
+including both limits for the dyadic attaining profile. The sums start
+at size two (a size-one term divided by log N vanishes). The integral interpretation, extra factors and the storage-exponent
+application remain manuscript arguments. The formal-scope paragraph in
+the PDF predates the supplementary proofs below.
 
 ```sh
 lake build ProductFlags
 lake env lean -t0 -DwarningAsError=true papers/product-flags/Statement.lean
+lake env lean -t0 -DwarningAsError=true papers/product-flags/AsymptoticStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/product-flags/RigidityStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/product-flags/StabilityStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/product-flags/Audit.lean
 lake env leanchecker --fresh -v ProductFlags
 ```
 
-All 15 modules passed a clean build and individual kernel replay.
-The audit covers 142 declarations, including 119 proof constants,
-with only the three standard Lean axioms.
+The standalone audit traverses all local declarations and accepts only
+the three standard Lean axioms.
+
+[RigidityStatement.lean](RigidityStatement.lean) proves that equality with the logarithmic lower envelope forces a dyadic cutoff and the unique block profile, together with the normalized subgroup step.
+[StabilityStatement.lean](StabilityStatement.lean) proves the full
+classification under fixed translations, for both groups and division rings,
+as well as the near-optimal stability statement with true maximal plateaus.
+For fields of characteristic different from two,
+[FieldGraph.lean](../../formal/ProductFlags/FieldGraph.lean) verifies that the
+square graph is Sidon and that squares span the product space.

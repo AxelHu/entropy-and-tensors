@@ -41,7 +41,7 @@ lake env lean -t0 -DwarningAsError=true papers/channel-flags/Audit.lean
 lake env leanchecker --fresh -v ChannelFlags
 ```
 
-All 15 modules and all 15 dependencies from `ProductFlags` passed a
-clean build and individual kernel replay. The audit covers 297 local
-declarations, including 229 proof constants, with only the three standard
-Lean axioms. Of these, 155 declarations and 110 proof constants are new here.
+The audit covers 15 modules from `ChannelFlags` and 20 from
+`ProductFlags`. It checks 479 local declarations, including 378 proof
+constants, using only the three standard Lean axioms. Of these,
+155 declarations and 110 proof constants belong to `ChannelFlags`.

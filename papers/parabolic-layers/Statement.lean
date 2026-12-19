@@ -60,6 +60,22 @@ theorem example_check :
       min (1:ℝ) (3/2) = 1 ∧ 3/2 < capped :=
   ParabolicLayers.witness
 
+/-- The *same* invariant eight-map probability giving the dimension gap assigns
+zero measure to every proper real algebraic curve (not just to each quadratic).
+Here `Polynomial (Polynomial ℝ)` is ℝ[x][y], so evaluates every bivariate polynomial. -/
+theorem algebraic_witness_check :
+    ∃ ν : Measure V, IsProbabilityMeasure ν ∧
+      ν = Measure.sum (fun d => ENNReal.ofReal (1/8) • ν.map (F d)) ∧
+      exactDimension (ν.map Prod.fst) 1 ∧ exactDimension ν (3/2) ∧
+      3/2 < capped ∧
+      ∀ P : Polynomial (Polynomial ℝ), P ≠ 0 →
+        ν {p | (P.map (Polynomial.evalRingHom p.1)).eval p.2 = 0} = 0 := by
+  refine ⟨ParabolicLayers.μ, ParabolicLayers.prob, ParabolicLayers.fixed,
+    ParabolicLayers.projection_dimension, ParabolicLayers.plane_dimension, ?_,
+    ParabolicLayers.algebraic_curve_null⟩
+  change (3/2 : ℝ) < ParabolicLayers.prediction ParabolicLayers.H (Real.log 2) (Real.log 4)
+  rw [ParabolicLayers.predicted.2.2.2]; norm_num
+
 theorem direction_check (d : Letter) (x : V) :
     ((1, 2*(F d x).1) : V) = (2:ℝ) • A d (1, 2*x.1) :=
   ParabolicLayers.covariant d x
@@ -90,6 +106,7 @@ theorem field_check {I : Type*} [Nonempty I] {a b c u v : I → ℝ}
       ∀ i, b i=(a i)^2 ∧ c i=a i*(t/w)*u i+a i*(1-a i)*(r/w) :=
   ParabolicLayers.rigidity ha ha' hb he hf p q w t s r
 
+#print axioms algebraic_witness_check
 #print axioms field_check
 #print axioms example_check
 #print axioms direction_check

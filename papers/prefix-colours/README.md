@@ -33,16 +33,34 @@ arbitrary Sidon sets.
 * `PrefixColourTests.density`: the finite lower bound on the number of holes.
 
 The library also proves the weighted prefix and annulus inequalities.
-The additional stability statement, expectation argument and
-bilinear application are proved in the paper, not in Lean.
+[ExpectationStatement.lean](ExpectationStatement.lean) verifies the finite
+budget in expectation and the resulting arbitrarily late deterministic
+prefix lower bound for any probability law on proper arrays with measurable
+cost. The same statement file gives convergence of the prefix ratio
+under an eventual optimal ceiling up to an additive constant. This is
+the convergence assertion. [BirthStatement.lean](BirthStatement.lean)
+checks the full optimal-prefix stability proposition, including both
+birth-time rules up to $o(N^2)$ exceptions. Each sufficiently late
+violation spends an explicit positive multiple of the inverse square
+of its larger endpoint in the original prefix certificate.
+
+[BilinearStatement.lean](BilinearStatement.lean)
+proves the sparse quotient obstruction: each pass loses no more
+directions per line than the kernel dimension, and a positive proportion
+of off-diagonal products has at least two nonzero output coordinates.
+The uniform version chooses the density and cutoff from the dimension
+profile before the prefix size, input and output spaces, adapted independent
+input lists, quotient and quotient basis. These data may vary with the prefix.
 
 ```sh
 lake build PrefixColours
 lake env lean -t0 -DwarningAsError=true papers/prefix-colours/Statement.lean
+lake env lean -t0 -DwarningAsError=true papers/prefix-colours/ExpectationStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/prefix-colours/BirthStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/prefix-colours/BilinearStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/prefix-colours/Audit.lean
 lake env leanchecker --fresh -v PrefixColours
 ```
 
-All 13 modules passed a clean build and individual kernel replay.
-The audit covers 229 declarations, including 198 proof constants,
-with only the three standard Lean axioms.
+The audit traverses all local declarations and allows only the three
+standard Lean axioms.

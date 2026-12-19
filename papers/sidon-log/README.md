@@ -16,12 +16,34 @@ The proof uses the prime number theorem in arithmetic progressions (Siegel–Wal
 
 ## Verification
 
-**Selected results, not an end-to-end proof.** Lean verifies the single-stage deterministic choice in Section 5 for arbitrary finite families, with both risk thresholds, including zero tolerances. The sieve, character sums, infinite construction and growth bounds are manuscript arguments.
+**Selected results, not an end-to-end proof.** Lean verifies the single-stage deterministic choice in Section 5 for arbitrary finite families, with both risk thresholds, including zero tolerances. It now proves existence of a single sequence of good shifts meeting
+both tests at every scale, from the expected risks and the incident
+budget. The budget may control an infinite collection of tests because
+only finitely many failed tests would be needed to exclude a finite set
+of candidate shifts. It also checks the choice of prescribed layer sizes
+after deleting collision witnesses, and that their union is infinite
+and Sidon. The finite compatible base-five logarithms in Section 2
+are checked, including the exact order, uniqueness, reduction and
+oddness. The least powers of three, their size and divisibility
+bounds, the uniqueness of the encoded representative and its two
+congruences, and the early collision tests in Section 2 are also
+checked. These tests eliminate nontrivial same-level collisions,
+force the largest level onto both sides, and force unequal lower
+levels to differ by a factor of at least five. Lean now also checks
+the matched-level candidate congruence, its size cutoff, the injective
+marker-residue index and the strict valuation cutoff. Given realized
+encoded layers of the prescribed sizes, [GrowthStatement.lean](GrowthStatement.lean)
+derives both logarithmic exponents and the two-sided count for every
+sufficiently large cutoff. The sieve, character-sum estimates, analytic
+bounds producing the input risks, realization and complexity remain
+manuscript arguments.
 
 From the repository root, with the pinned Mathlib cache:
 
 ~~~sh
 lake build SidonLog
+lake env lean -t0 -DwarningAsError=true papers/sidon-log/LogStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/sidon-log/GrowthStatement.lean
 lake env leanchecker --fresh SidonLog
 lake env lean -t0 -DwarningAsError=true papers/sidon-log/Audit.lean
 ~~~
