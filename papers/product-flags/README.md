@@ -32,9 +32,9 @@ in the algebraic closure of every prime field. The library also checks the
 closed forms for their costs. [AsymptoticStatement.lean](AsymptoticStatement.lean)
 checks the limiting upper harmonic frequency and lower discrete mean,
 including both limits for the dyadic attaining profile. The sums start
-at size two (a size-one term divided by log N vanishes). The separate
-equality classification, stability, extra factors and Sidon discussion
-are paper arguments.
+at size two (a size-one term divided by log N vanishes). The integral interpretation, extra factors and the storage-exponent
+application remain manuscript arguments. The formal-scope paragraph in
+the PDF predates the supplementary proofs below.
 
 ```sh
 lake build ProductFlags
@@ -53,5 +53,6 @@ the three standard Lean axioms.
 [StabilityStatement.lean](StabilityStatement.lean) proves the full
 classification under fixed translations, for both groups and division rings,
 as well as the near-optimal stability statement with true maximal plateaus.
-The source also verifies that field square graphs are Sidon and their squares
-span the product space by polarization.
+For fields of characteristic different from two,
+[FieldGraph.lean](../../formal/ProductFlags/FieldGraph.lean) verifies that the
+square graph is Sidon and that squares span the product space.
