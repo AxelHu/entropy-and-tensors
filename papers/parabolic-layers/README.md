@@ -44,9 +44,17 @@ formula outside this class.
 - [Rigidity](../../formal/ParabolicLayers/Rigidity.lean) and
   [Field](../../formal/ParabolicLayers/Field.lean) classify the affine
   fields and verify the coordinate change.
-- The measure-zero assertion for *all* algebraic curves, the
-  non-uniform variant, and the comparison to left-invariant
-  Riemannian distances are paper arguments.
+- [Algebraic curves](../../formal/ParabolicLayers/AlgebraicCurves.lean) proves
+  that this **same measure gives zero mass to the zero set of every nonzero
+  real bivariate polynomial**, not just that no quadratic supports it. As in
+  the paper, almost every vertical fibre is finite. At word length $n$, after
+  fixing the middle binary stream and the tail, there are $2^n$ distinct
+  abscissae and $2^n$ distinct ordinates per abscissa. Exceptional columns
+  are roots of the leading coefficient; counting roots in the other columns
+  bounds the fraction of hits by $(\deg_y P+\deg_x\operatorname{lc}_y P)2^{-n}$.
+- The non-uniform variant and the comparison to left-invariant Riemannian
+  distances remain paper arguments. The paper PDF's formal-scope paragraph
+  describes the original release, before this supplementary proof.
 
 From the repository root, with Lean and Mathlib 4.29.0:
 
@@ -58,9 +66,9 @@ lake env lean -t0 -DwarningAsError=true papers/parabolic-layers/Audit.lean
 lake env leanchecker --fresh -v ParabolicLayers
 ```
 
-The independent file spells out five statements with no project
-definitions in their types. The audit checks the 204 local modules in
-the import closure (2,062 declarations including 1,572 proof constants),
+The independent file spells out six statements with no project
+definitions in their types. The audit checks the 206 local modules in
+the import closure (2,071 declarations including 1,579 proof constants),
 rejecting unsafe declarations, local axioms and dependencies on axioms
 other than `propext`, `Classical.choice` and `Quot.sound`. It also
-prints the axiom dependencies of 25 selected entry points.
+prints the axiom dependencies of 26 selected entry points.

@@ -30,16 +30,34 @@ reconstruction of a normalized multiplication from singularity tests.
 surjectivity, the projection obstruction and the three-dimensional
 counterexample in Mathlib notation. The library also proves the
 intrinsic version under the two rank conditions in §2, and the parity
-identity in §3. The four-cell reformulation and the coding and
-reconstruction results in §§5–6 are manuscript arguments.
+identity in §3. [ReconstructionStatement.lean](ReconstructionStatement.lean)
+verifies the complete reconstruction proposition in §6: the nonsingularity
+tests are the components of a single bijection, and two normalized
+division tensors satisfying the hypotheses and giving identical tests
+are equal. [FourCellStatement.lean](FourCellStatement.lean) also verifies
+the four ordered-representation counts with prescribed input bits and
+the existence of solutions for every pair of prescribed bits, in §1.
+[DistanceStatement.lean](DistanceStatement.lean) verifies the exact
+Reed–Muller distance proposition in §5 under the original restriction
+hypotheses. It gives the actual diagonal/transverse coordinate chart,
+a polynomial attaining the Hamming distance, and the matching lower
+bound for every polynomial of order at most $N-3$. The proof combines
+[SyndromeStatement.lean](SyndromeStatement.lean), the determinant moments
+and support bound in [WeightStatement.lean](WeightStatement.lean), and
+an explicit alternating elimination that keeps track of rank and the
+independence of the simplex columns.
 
 ```sh
 lake build BinaryHyperplanes
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/Statement.lean
+lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/ReconstructionStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/FourCellStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/SyndromeStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/WeightStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/DistanceStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/binary-hyperplanes/Audit.lean
 lake env leanchecker --fresh -v BinaryHyperplanes
 ```
 
-All 17 modules passed a clean build and individual kernel replay.
-The audit covers 121 local declarations, including 94 proof constants,
-with only the three standard Lean axioms.
+The standalone audit traverses the dependencies of every local
+declaration and permits only the three standard Lean axioms.
