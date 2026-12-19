@@ -27,19 +27,30 @@ a planar counterexample.
 The explicit planar counterexample is proved **end to end** in Lean.
 [Statement.lean](Statement.lean) states the result in Mathlib notation
 using Euclidean distances and quantifying directly over proposed
-covering inequalities. The spectrum consequence, higher regularity
-versions and the sharp threshold are paper arguments.
+covering inequalities. The full negative Theorem 1.1 now also includes
+the same example's zero lower spectrum at every $3/4\leq\theta<1$,
+including the endpoint. [Spectrum](../../formal/Staircase/Spectrum.lean)
+fixes a finite net in a rescaled Euclidean ball and uses the prescribed
+resolution $R^{1/\theta}$, rather than choosing the two radii independently.
+[CriticalEstimateStatement.lean](CriticalEstimateStatement.lean) checks
+the critical example's two exact Euclidean matrix bounds and uniform
+resonant iteration/adjacent-shelf gap, from the stated derivative margins
+and a common geometric majorant on the iteration defects. It does not
+construct or verify the actual critical maps, the derivative and orbit
+estimates for them, or the resulting attractor statement. The full
+higher-regularity variants and the two pinching theorems remain manuscript
+arguments. The PDF's formal-scope paragraph predates these additions.
 
 From the repository root:
 
 ```sh
 lake build Staircase
 lake env lean -t0 -DwarningAsError=true papers/staircase/Statement.lean
+lake env lean -t0 -DwarningAsError=true papers/staircase/CriticalEstimateStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/staircase/Audit.lean
 lake env leanchecker --fresh -v Staircase
 ```
 
-All 14 modules passed a clean build and kernel replay, including a
-separate fresh replay. The audit covers 126 local declarations,
-including 94 proof constants. Only the three standard Lean axioms
-were found.
+The expanded proof and independent statement compile. The standalone audit traverses all local declarations and permits only the
+three standard Lean axioms. The separate replay command above
+rechecks proof terms in a fresh kernel.
