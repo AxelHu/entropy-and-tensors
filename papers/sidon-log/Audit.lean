@@ -43,9 +43,33 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 1 do throwError "unexpected count: {m}"
+  unless m == 8 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, paper {own} declarations / {ownTs} proof constants; {audit.axioms}"
 
 #print axioms SidonLog.markov
 #print axioms SidonLog.select_shift
 #print axioms SidonLog.two_thresholds
+
+#print axioms SidonLog.Global.select_all
+#print axioms SidonLog.Global.Data.choose_global
+#print axioms SidonLog.Delete.infinite_after_deleting
+#print axioms SidonLog.TwoAdic.order_five
+#print axioms SidonLog.TwoAdic.exists_unique_log
+#print axioms SidonLog.TwoAdic.reduction
+#print axioms SidonLog.TwoAdic.log_odd
+
+#print axioms SidonLog.LevelTests.same_level
+#print axioms SidonLog.LevelTests.marker_upper
+#print axioms SidonLog.LevelTests.five_to_one
+#print axioms SidonLog.LevelTests.earlier_two_lt
+#print axioms SidonLog.LevelTests.tagged_representative
+#print axioms SidonLog.LevelTests.level_congruence
+#print axioms SidonLog.LevelTests.shifted_congruence
+#print axioms SidonLog.Candidates.candidate_of_collision
+#print axioms SidonLog.Candidates.candidate_threshold
+#print axioms SidonLog.Candidates.markerKey_eq_iff
+#print axioms SidonLog.Candidates.index_injective
+#print axioms SidonLog.Candidates.shallow_key
+#print axioms SidonLog.Growth.count_encoded
+#print axioms SidonLog.Growth.logPrice_zero
+#print axioms SidonLog.Growth.logPrice_one
