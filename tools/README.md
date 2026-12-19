@@ -58,8 +58,9 @@ These are auxiliary examples, not Lean dependencies. For instance:
 ## Indexes
 
 `python3 tools/catalog.py` (Python 3.11+) validates the two generated indexes,
-paper files, local links and reachability of Lean modules. It does not
-compile proofs or test external URLs. Use `--write` to regenerate the
+paper files, local links and reachability of Lean modules from the library
+entry points and standalone Lean files under `papers/`. It does not compile
+proofs or test external URLs. Use `--write` to regenerate the
 [paper index](../papers/README.md) and [proof map](../formal/README.md).
 
 A new paper gets a directory under `papers/` containing `paper.pdf`,

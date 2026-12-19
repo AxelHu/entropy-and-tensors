@@ -51,16 +51,23 @@ def proof_dependencies():
     check(ROOT/config.get('srcDir', '.') == FORMAL, 'unexpected source root')
     check({p.stem for p in FORMAL.glob('*.lean')} == libs, 'entry-point mismatch')
     paths = {module(p): p for p in FORMAL.rglob('*.lean')}
+
+    def local_imports(path):
+        for dep in re.findall(r'^\s*(?:public\s+)?import\s+([\w.]+)', path.read_text(), re.M):
+            if library(dep) in libs:
+                check(dep in paths, f'{path.relative_to(ROOT)}: no source for {dep}')
+                yield dep
+
     graph, cross = defaultdict(set), defaultdict(set)
     for mod, path in paths.items():
-        for dep in re.findall(r'^\s*(?:public\s+)?import\s+([\w.]+)', path.read_text(), re.M):
-            if library(dep) not in libs:
-                continue
-            check(dep in paths, f'{mod}: no source for {dep}')
+        for dep in local_imports(path):
             graph[mod].add(dep)
             if library(dep) != library(mod):
                 cross[library(mod)].add(library(dep))
     pending = set(libs)
+    # Standalone audits and certificates can import optional modules directly.
+    for path in PAPERS.rglob('*.lean'):
+        pending.update(local_imports(path))
     done = set()
     while pending:
         mod = pending.pop()

@@ -76,11 +76,12 @@ Run from the repository root:
 
 ```sh
 OPENBLAS_NUM_THREADS=1 python3 papers/plane-diameter/diameter.py
-lake build PlaneDiameter +PlaneDiameter.CompactLaw +PlaneDiameter.Hausdorff +PlaneDiameter.UniqueLaw
+lake build PlaneDiameter +PlaneDiameter.CompactLaw +PlaneDiameter.Hausdorff +PlaneDiameter.UniqueLaw +PlaneDiameter.UpperKernelTactic
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/Statement.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/UpperSample.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/UpperStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/Audit.lean
+lake env lean -t0 -DwarningAsError=true papers/plane-diameter/CompactLawAudit.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/HausdorffAudit.lean
 lake env lean -t0 -DwarningAsError=true papers/plane-diameter/UniqueLawAudit.lean
 lake env leanchecker --fresh -v PlaneDiameter
@@ -103,7 +104,7 @@ complete a fresh replay of the endpoint, compile the dense and ordinary
 row certificates before asking Lean to assemble their proofs:
 
 ```sh
-lake build PlaneDiameter +PlaneDiameter.CompactLaw +PlaneDiameter.Hausdorff +PlaneDiameter.UniqueLaw
+lake build PlaneDiameter +PlaneDiameter.CompactLaw +PlaneDiameter.Hausdorff +PlaneDiameter.UniqueLaw +PlaneDiameter.UpperKernelTactic
 bash papers/plane-diameter/dense-cases/run-all.sh
 bash papers/plane-diameter/replay-endpoint.sh compile-ordinary
 bash papers/plane-diameter/replay-endpoint.sh final
