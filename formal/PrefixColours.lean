@@ -1,3 +1,4 @@
+import PrefixColours.Bilinear
 import PrefixColours.PriceSlack
 import PrefixColours.Stability
 import PrefixColours.Expectation

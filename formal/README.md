@@ -125,7 +125,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [118](../papers/smooth-scales/) | [`SmoothScales`](SmoothScales.lean) | [single file](SmoothScales.lean) | — | — |
 | [119](../papers/rare-cylinders/) | [`RareCylinders`](RareCylinders.lean) | [11 modules](RareCylinders/) | — | — |
 | [120](../papers/schubert-flags/) | [`SchubertFlags`](SchubertFlags.lean) | [single file](SchubertFlags.lean) | — | — |
-| [121](../papers/prefix-colours/) | [`PrefixColours`](PrefixColours.lean) | [15 modules](PrefixColours/) | — | — |
+| [121](../papers/prefix-colours/) | [`PrefixColours`](PrefixColours.lean) | [16 modules](PrefixColours/) | — | — |
 | [122](../papers/nilpotent-hull/) | [`NilpotentHull`](NilpotentHull.lean) | [single file](NilpotentHull.lean) | — | — |
 | [123](../papers/product-flags/) | [`ProductFlags`](ProductFlags.lean) | [14 modules](ProductFlags/) | — | [121](../papers/prefix-colours/) |
 | [124](../papers/symbolic-minima/) | [`SymbolicMinima`](SymbolicMinima.lean) | [single file](SymbolicMinima.lean) | — | — |

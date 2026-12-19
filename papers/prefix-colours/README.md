@@ -42,14 +42,22 @@ the convergence assertion. [BirthStatement.lean](BirthStatement.lean)
 checks the full optimal-prefix stability proposition, including both
 birth-time rules up to $o(N^2)$ exceptions. Each sufficiently late
 violation spends an explicit positive multiple of the inverse square
-of its larger endpoint in the original prefix certificate. The
-bilinear application is developed in a separate companion.
+of its larger endpoint in the original prefix certificate.
+
+[BilinearStatement.lean](BilinearStatement.lean)
+proves the sparse quotient obstruction: each pass loses no more
+directions per line than the kernel dimension, and a positive proportion
+of off-diagonal products has at least two nonzero output coordinates.
+The uniform version chooses the density and cutoff from the dimension
+profile before the prefix size, input and output spaces, adapted independent
+input lists, quotient and quotient basis. These data may vary with the prefix.
 
 ```sh
 lake build PrefixColours
 lake env lean -t0 -DwarningAsError=true papers/prefix-colours/Statement.lean
 lake env lean -t0 -DwarningAsError=true papers/prefix-colours/ExpectationStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/prefix-colours/BirthStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/prefix-colours/BilinearStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/prefix-colours/Audit.lean
 lake env leanchecker --fresh -v PrefixColours
 ```

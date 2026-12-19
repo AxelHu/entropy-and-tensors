@@ -43,7 +43,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 16 do throwError "unexpected count: {m}"
+  unless m == 17 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, paper {own} declarations / {ownTs} proof constants; {audit.axioms}"
 
 #print axioms PrefixColours.upper
@@ -62,6 +62,11 @@ run_cmd do
 #print axioms PrefixColours.Expectation.expected_budget
 #print axioms PrefixColours.Expectation.random_arbitrarily_large
 #print axioms PrefixColours.Stability.stability_ratio_eventual
+#print axioms PrefixColours.Bilinear.projected_deficit
+#print axioms PrefixColours.Bilinear.prune_lines
+#print axioms PrefixColours.Bilinear.finite_flag
+#print axioms PrefixColours.Bilinear.uniform_fraction
+#print axioms PrefixColours.Bilinear.eventual_fraction
 #print axioms PrefixColours.PriceSlack.bounded_prefix_slack
 #print axioms PrefixColours.PriceSlack.exceptions
 #print axioms PrefixColours.PriceSlack.weighted_failure
