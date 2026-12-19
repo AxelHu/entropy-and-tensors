@@ -17,4 +17,14 @@ theorem explicit_counts {V W : Type*} [AddCommGroup V] [Module K V] [FiniteDimen
   dsimp only at u ⊢
   rwa [BinaryHyperplanes.FourCells.zero_cell_eq_representations] at u
 
+/-- Every prescribed pair of input bits occurs for each nonzero output
+once the common dimension is at least four. -/
+theorem prescribed_bits {V W : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    [AddCommGroup W] [Module K W] [FiniteDimensional K W]
+    (B : V →ₗ[K] V →ₗ[K] W) (dim : finrank K V = finrank K W) (big : 4 ≤ finrank K V)
+    (sym : ∀ x y, B x y = B y x) (nz : ∀ x y, B x y = 0 → x = 0 ∨ y = 0)
+    (ell : Dual K V) (h : ell ≠ 0) (e : W) (he : e ≠ 0) (i j : K) :
+    ∃ x y, B x y = e ∧ ell x = i ∧ ell y = j :=
+  BinaryHyperplanes.FourCells.all_prescribed_bits B dim big sym nz ell h e he i j
+
 end BinaryHyperplaneFourCellTests
