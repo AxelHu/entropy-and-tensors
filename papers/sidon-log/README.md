@@ -42,6 +42,7 @@ From the repository root, with the pinned Mathlib cache:
 
 ~~~sh
 lake build SidonLog
+lake env lean -t0 -DwarningAsError=true papers/sidon-log/LogStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/sidon-log/GrowthStatement.lean
 lake env leanchecker --fresh SidonLog
 lake env lean -t0 -DwarningAsError=true papers/sidon-log/Audit.lean
