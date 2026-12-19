@@ -91,7 +91,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [83](../papers/steiner-matching/) | [`SteinerMatching`](SteinerMatching.lean) | [55 modules](SteinerMatching/) | — | — |
 | [84](../papers/clock-projections/) | [`ClockProjections`](ClockProjections.lean) | [12 modules](ClockProjections/) | — | — |
 | [85](../papers/star-ratio/) | [`StarRatio`](StarRatio.lean) | [20 modules](StarRatio/) | — | — |
-| [86](../papers/parabolic-layers/) | [`ParabolicLayers`](ParabolicLayers.lean) | [21 modules](ParabolicLayers/) | [DiagonalDimension](DiagonalDimension.lean) | — |
+| [86](../papers/parabolic-layers/) | [`ParabolicLayers`](ParabolicLayers.lean) | [23 modules](ParabolicLayers/) | [DiagonalDimension](DiagonalDimension.lean) | — |
 | [87](../papers/planar-star/) | [`PlanarStar`](PlanarStar.lean) | [56 modules](PlanarStar/) | [StarRatio](StarRatio.lean) | — |
 | [88](../papers/triangular-rates/) | [`TriangularRates`](TriangularRates.lean) | [7 modules](TriangularRates/) | — | [68](../papers/affine-overlap/) |
 | [89](../papers/polygon-star/) | [`PolygonStar`](PolygonStar.lean) | [42 modules](PolygonStar/) | [PlanarStar](PlanarStar.lean) | — |
@@ -115,7 +115,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [108](../papers/delay-spectrum/) | [`DelaySpectrum`](DelaySpectrum.lean) | [single file](DelaySpectrum.lean) | — | [74](../papers/similarity-dimension/) |
 | [109](../papers/pruning/) | [`Pruning`](Pruning.lean) | [35 modules](Pruning/) | — | — |
 | [110](../papers/spectrum-projections/) | [`SlopeClouds`](SlopeClouds.lean) | [18 modules](SlopeClouds/) | — | — |
-| [111](../papers/staircase/) | [`Staircase`](Staircase.lean) | [13 modules](Staircase/) | — | — |
+| [111](../papers/staircase/) | [`Staircase`](Staircase.lean) | [15 modules](Staircase/) | — | — |
 | [112](../papers/cluster-pressure/) | [`ClusterPressure`](ClusterPressure.lean) | [single file](ClusterPressure.lean) | — | — |
 | [113](../papers/analytic-craters/) | [`PowerCrust`](PowerCrust.lean) | [13 modules](PowerCrust/) | — | — |
 | [114](../papers/guarded-words/) | [`GuardedWords`](GuardedWords.lean) | [single file](GuardedWords.lean) | — | — |
@@ -131,5 +131,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [124](../papers/symbolic-minima/) | [`SymbolicMinima`](SymbolicMinima.lean) | [single file](SymbolicMinima.lean) | — | — |
 | [125](../papers/channel-flags/) | [`ChannelFlags`](ChannelFlags.lean) | [14 modules](ChannelFlags/) | [ProductFlags](ProductFlags.lean) | [123](../papers/product-flags/) |
 | [126](../papers/sparse-switches/) | [`SparseSwitches`](SparseSwitches.lean) | [single file](SparseSwitches.lean) | — | — |
-| [127](../papers/binary-hyperplanes/) | [`BinaryHyperplanes`](BinaryHyperplanes.lean) | [16 modules](BinaryHyperplanes/) | — | — |
-| [128](../papers/sidon-log/) | [`SidonLog`](SidonLog.lean) | [single file](SidonLog.lean) | — | — |
+| [127](../papers/binary-hyperplanes/) | [`BinaryHyperplanes`](BinaryHyperplanes.lean) | [24 modules](BinaryHyperplanes/) | — | — |
+| [128](../papers/sidon-log/) | [`SidonLog`](SidonLog.lean) | [7 modules](SidonLog/) | — | — |

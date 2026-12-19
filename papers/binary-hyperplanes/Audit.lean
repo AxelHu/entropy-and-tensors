@@ -43,7 +43,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 17 do throwError "unexpected count: {m}"
+  unless m == 25 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, paper {own} declarations / {ownTs} proof constants; {audit.axioms}"
 
 #print axioms BinaryHyperplanes.parity
@@ -62,3 +62,25 @@ run_cmd do
 #print axioms BinaryHyperplanes.cover
 #print axioms BinaryHyperplanes.obstruction
 #print axioms BinaryHyperplanes.example_three
+
+#print axioms BinaryHyperplanes.Reconstruction.pivot_bijective
+#print axioms BinaryHyperplanes.Reconstruction.test_is_component
+#print axioms BinaryHyperplanes.Reconstruction.reconstruct
+
+#print axioms BinaryHyperplanes.FourCells.four_cell_counts
+#print axioms BinaryHyperplanes.FourCells.all_prescribed_bits
+
+#print axioms BinaryHyperplanes.Syndrome.reed_muller_iff_zero_syndrome
+#print axioms BinaryHyperplanes.Syndrome.same_syndrome_iff
+#print axioms BinaryHyperplanes.Syndrome.simplex_moments
+#print axioms BinaryHyperplanes.DeterminantSyndrome.determinant_even
+#print axioms BinaryHyperplanes.DeterminantSyndrome.determinant_second_moment
+#print axioms BinaryHyperplanes.DeterminantSyndrome.determinant_transverse_from_coordinates
+#print axioms BinaryHyperplanes.Syndrome.even_weight_lower
+#print axioms BinaryHyperplanes.Syndrome.simplex_injective
+#print axioms BinaryHyperplanes.Alternating.rank_cut
+#print axioms BinaryHyperplanes.Alternating.simplex_gram
+#print axioms BinaryHyperplanes.Syndrome.exact_distance
+#print axioms BinaryHyperplanes.ExactDistance.determinant_distance
+#print axioms BinaryHyperplanes.ExactDistance.intrinsic_distance
+#print axioms BinaryHyperplanes.ExactDistance.restricted_distance

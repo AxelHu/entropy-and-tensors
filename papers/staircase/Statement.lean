@@ -26,15 +26,22 @@ theorem example_in_the_plane :
       (∀ C ε : ℝ, 0 < C → 0 < ε →
         ∃ z ∈ K, ∃ w ∈ K, ∃ R : ℝ, 0 < R ∧ R < ε ∧ R < d z w ∧
           ∀ x ∈ K, d z x ≤ R → d z x < C * R) ∧
-      ∀ s c ε : ℝ, 0 < s → 0 < c → 0 < ε →
+      (∀ s c ε : ℝ, 0 < s → 0 < c → 0 < ε →
         ∃ z ∈ K, ∃ w ∈ K, ∃ R ρ : ℝ, 0 < ρ ∧ ρ < R ∧ R < ε ∧ R < d z w ∧
+          ∃ P : Finset (ℝ × ℝ),
+            (∀ x ∈ K, d z x ≤ R → ∃ y ∈ P, d y x < ρ) ∧
+            (P.card : ℝ) < c * (R/ρ)^s) ∧
+      ∀ θ : ℝ, 3/4 ≤ θ → θ < 1 → ∀ s c ε : ℝ, 0 < s → 0 < c → 0 < ε →
+        ∃ z ∈ K, ∃ w ∈ K, ∃ R : ℝ, let ρ := R ^ θ⁻¹
+          0 < ρ ∧ ρ < R ∧ R < ε ∧ R < d z w ∧
           ∃ P : Finset (ℝ × ℝ),
             (∀ x ∈ K, d z x ≤ R → ∃ y ∈ P, d y x < ρ) ∧
             (P.card : ℝ) < c * (R/ρ)^s := by
   exact ⟨Staircase.F, Staircase.G, Staircase.K, Staircase.K_compact,
     Staircase.K_nontrivial, Staircase.K_invariant, Staircase.K_unique,
     Staircase.K_strong, Staircase.onto.1, Staircase.onto.2,
-    Staircase.regular_maps, Staircase.diagonal, Staircase.not_uniform, Staircase.lower_fails⟩
+    Staircase.regular_maps, Staircase.diagonal, Staircase.not_uniform, Staircase.lower_fails,
+    Staircase.lower_spectrum_fails⟩
 
 #print axioms example_in_the_plane
 
